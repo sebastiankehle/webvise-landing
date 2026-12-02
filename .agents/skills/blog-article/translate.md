@@ -71,6 +71,7 @@ webvise is an engineer-led one-person studio, not an agency.
   imperative where natural in German).
 - "webvise" stays where it carries weight: first mention, CTAs, the closing
   `/#contact` paragraph.
+- Sebastian's first-person "I" stays "ich". Never turn it back into "webvise".
 
 ## Executor prompt template
 
