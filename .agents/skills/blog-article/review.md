@@ -76,8 +76,11 @@ story in enough detail for the prospect to recognise it.
    `apps/web/content/blog/`; each `/services/<slug>` exists in
    `apps/web/src/data/services.ts`; no locale-prefixed internal link; external
    links load (fetch them).
-5. **Mechanics:** run the scrub script and the validation command from
-   `SKILL.md` and `pnpm test`. Report the numbers.
+5. **Mechanics:** do not run them. The orchestrator runs the scrub script,
+   the validation command, `tsc` and `pnpm test` before spawning you and
+   pastes the results into your prompt. Read those results and flag only real
+   hits; German ordinal dates ("2. Dezember") and abbreviations ("MwSt.") are
+   false sentence ends, and "US" in "US only" is not first-person plural.
 
 ## Output contract
 
@@ -97,18 +100,39 @@ block it and say why; Sebastian can overrule.
 
 ## Orchestrator procedure
 
-1. Commit the article to its branch, then spawn the reviewer with:
+1. Run the mechanics yourself (scrub script on both locales, validation
+   command, `npx tsc --noEmit --project apps/web/tsconfig.json`, `pnpm test`)
+   and fix anything they flag. Commit the article to its branch, then spawn
+   the reviewer with:
 
    ```
    You are the pre-merge reviewer for a webvise blog article. Read
    /Users/sebastiankehle/Documents/webvise/repos/internals/webvise-landing/.agents/skills/blog-article/review.md
    in full and follow it exactly. Slug: {SLUG}. Base ref: {BASE}.
    Working directory: /Users/sebastiankehle/Documents/webvise/repos/internals/webvise-landing
+   Mechanics already run by the orchestrator: {RESULTS}
    You are read-only: do not edit, commit, push or merge anything.
    ```
 
 2. Fix every blocking finding: English by the orchestrator, German through the
    `translate.md` executor.
-3. Spawn a **new** reviewer on the fixed version. Repeat until PASS.
+3. Spawn a **new** reviewer in re-review mode (below) on the fixed version.
+   Repeat until PASS.
 4. Put the final verdict line and the list of fixed findings in the PR body.
    Open or merge the PR only on PASS.
+
+## Re-review mode
+
+After a FAIL, the next reviewer checks the fix instead of starting over. Add
+to its prompt the previous reviewed commit (`{LAST_REVIEWED}`) and the
+previous findings, verbatim. It then:
+
+1. Reads both locales in full once and repeats checks A1 to A4 (recognition,
+   public claims, private data, legal exposure) on the whole article. These
+   need no web fetches; a cut or reworded passage can still point back to a
+   client.
+2. Runs A5, A6 and B1 to B4 only on the blocks in
+   `git diff {LAST_REVIEWED}..HEAD -- apps/web/content/blog/{SLUG}/` and on
+   the previous findings. It fetches a URL or reads a source only for a claim
+   in a changed block. Facts verified in the earlier round stand.
+3. Confirms each previous blocking finding is fixed, or repeats it.
