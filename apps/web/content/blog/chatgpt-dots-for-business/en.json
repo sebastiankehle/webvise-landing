@@ -1,0 +1,248 @@
+{
+  "date": "2026-12-02",
+  "readingTime": 8,
+  "keyword": "ChatGPT dots for business",
+  "title": "ChatGPT dots for business: when they're enough and when to build your own automation",
+  "excerpt": "ChatGPT dots reached Plus and the EU on December 2, 2026. Use a dot for one person's follow-ups and briefings, and build automation for the workflows a team depends on.",
+  "metaDescription": "ChatGPT dots for business: use them for one person's follow-ups on a Business seat, and build automation for team workflows that write to your systems.",
+  "cta": "Scope your first automation",
+  "tags": ["AI Agents", "Automation", "Small Business", "AI"],
+  "blocks": [
+    {
+      "type": "p",
+      "text": "ChatGPT dots for business are worth switching on for one person's follow-ups, morning briefings and background watches, on a ChatGPT Business seat as soon as client data is involved. A workflow a team depends on, one that writes to your CRM, accounting or ticket system, still needs a built automation with logs, an owner and a fallback."
+    },
+    {
+      "type": "p",
+      "text": "I ran a self-hosted version of this for months and switched it off on **August 27, 2026**, because its notifications had turned into spam."
+    },
+    {
+      "type": "p",
+      "text": "If you run a business in Germany, the EEA or Switzerland, dots arrived on your Plus plan on **December 2, 2026**, and OpenAI's launch examples read like your week. This guide covers which plan client data needs, which jobs to give a dot, the two failures webvise hit with its own always-on agent, and the point where a custom automation pays for itself."
+    },
+    {
+      "type": "ul",
+      "items": [
+        "**Recommendation:** give a dot the watch-and-draft jobs of one person, and keep every send, payment and record change behind your approval.",
+        "**Client data needs a Business seat.** On a private Plus account OpenAI Ireland is the controller and there is no processor contract under GDPR.",
+        "**A dot keeps its own follow-up list.** Point it at the CRM and task tracker you already run, or you end up with two lists that disagree.",
+        "**Background agents fail quietly.** webvise's own agent ran 16 days with a broken search key while its status check reported success.",
+        "**Build when the workflow belongs to the team:** shared data, writes to a system of record, an audit trail and someone on call when it breaks."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "If one workflow already eats hours every week, [webvise's AI workflow automation](/services/ai-automation) builds it on your real data and tools in 3 to 6 weeks, with review states and monitoring included."
+    },
+    {
+      "type": "h2",
+      "text": "What OpenAI shipped on December 2"
+    },
+    {
+      "type": "p",
+      "text": "OpenAI [introduced dots on September 29, 2026](https://openai.com/index/introducing-dots/) for Pro and Business Premium in eligible markets. The [December 2 expansion](https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/) adds Plus worldwide and opens every plan to the EEA, the UK and Switzerland. A dot has its own cloud computer and browser, reads the apps you connect, and keeps watching for changes while you do other work."
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Feature",
+        "Status for a German business on December 2, 2026",
+        "What it means for you"
+      ],
+      "rows": [
+        [
+          "Dots on Plus, Pro, Business Standard, Business Premium",
+          "Available",
+          "A Plus seat is enough to try it, as long as no client data goes in"
+        ],
+        [
+          "Enterprise",
+          "On by default, free until January 13, 2027",
+          "Billing starts January 14, so decide on scope before then"
+        ],
+        [
+          "Email, calendar, Google Drive, 10,000+ plugins",
+          "Available",
+          "The dot sees what you connect, so connect less than you think"
+        ],
+        [
+          "ChatGPT Wallet checkout",
+          "US only, Plus and Pro",
+          "A dot can't check out for you in Europe yet"
+        ],
+        [
+          "Own email address, in-meeting help",
+          "Announced as coming, no date",
+          "Plan with what ships today"
+        ],
+        [
+          "Usage",
+          "Dot conversations are outside your limits; Codex and ChatGPT Work tasks it starts count",
+          "Long file or coding jobs still draw on your plan"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "text": "The control model decides how safe a dot is. Background research runs on read-only tools, and Custom Rules let you allow, require approval for, or block specific actions. Some actions, such as changing a password, always stay with you."
+    },
+    {
+      "type": "h2",
+      "text": "Which ChatGPT plan can touch client data"
+    },
+    {
+      "type": "p",
+      "text": "OpenAI signs a data-processing agreement only for ChatGPT Business, Enterprise and the API. On a private Plus or Pro account, OpenAI Ireland is itself the controller and may train on content by default. The training switch stops training on new chats, and it changes neither the contract nor where the data is processed."
+    },
+    {
+      "type": "p",
+      "text": "In November, webvise reviewed an education provider where a staff member ran ChatGPT's desktop agent on a private account over fee lists and bank statements. Names of families, amounts and addresses had reached OpenAI without a processor contract. webvise's report split the work in two: tasks without personal data may stay on existing accounts with training switched off, and anything with personal data moves to a tool with a contract and a fixed process."
+    },
+    {
+      "type": "p",
+      "text": "A dot makes the same mistake easier, because connecting your inbox is step one of the setup. For a business the rule is short: personal errands can live on Plus, and the moment a dot reads client email or calendar entries, it needs a Business seat. In Germany a standard seat costs **€21 a month billed yearly or €26 monthly, VAT included, from two seats** as of November 2026, so on yearly billing it costs less than the €23 for Plus. Check the split with your data-protection officer before you connect a shared mailbox."
+    },
+    {
+      "type": "h2",
+      "text": "What webvise learned running its own always-on agent"
+    },
+    {
+      "type": "p",
+      "text": "Before dots, I ran a self-hosted [Hermes agent](/blog/hermes-desktop-personal-agent-runtime) on a private server. It read six calendars, sent daily and weekly briefings, answered on Telegram, ran scheduled jobs and kept my notes in sync. I rebuilt it several times between June and August 2026, and two failures shaped how I'd set up a dot today."
+    },
+    {
+      "type": "p",
+      "text": "**The first failure was silent.** From July 22 to August 7, every web search the agent ran failed, because the API key had been pasted with invisible terminal markers around it. The status command printed a green check the whole time. An agent that watches in the background and finds nothing looks exactly like an agent that is broken."
+    },
+    {
+      "type": "p",
+      "text": "**The second was one login for everything.** On August 6, a single account-level logout cut off both agents on that server at once, while the auth status still said logged in. Only the request logs showed the 401 errors."
+    },
+    {
+      "type": "p",
+      "text": "OpenAI now carries the hosting, the logins and the restarts, which removes most of that plumbing. The habits still transfer. Ask each watch to report \"nothing found\" on a fixed day, check the dot's activity view once a week, and delete a watch nobody has acted on in a month, because that is how my briefings turned into the spam I switched off on August 27."
+    },
+    {
+      "type": "h2",
+      "text": "Give your dot jobs that end in a draft"
+    },
+    {
+      "type": "p",
+      "text": "OpenAI's own starter prompts share one shape: watch for a change, then draft the next step for a person to approve. That shape is safe and useful. The table sorts common small-business jobs by how well they fit a dot and where the result should land."
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Job",
+        "Fit for a dot",
+        "Approval rule",
+        "Where the result lands"
+      ],
+      "rows": [
+        [
+          "Weekday brief from calendar and inbox",
+          "Strong",
+          "None, it only reads",
+          "Your dot chat"
+        ],
+        [
+          "Follow-ups across email and Slack",
+          "Strong",
+          "Dot drafts, you send",
+          "Your CRM or task tracker"
+        ],
+        [
+          "Overnight prospect research",
+          "Strong",
+          "Research free, outreach approved",
+          "A CRM record per prospect"
+        ],
+        [
+          "Price and subscription watch",
+          "Good",
+          "Approve every refund or cancellation",
+          "One note per finding"
+        ],
+        [
+          "Invoices and bookings in accounting",
+          "Weak",
+          "Every write approved, every time",
+          "Better as a built automation"
+        ],
+        [
+          "Replies to customers",
+          "No",
+          "A dot acts for you alone",
+          "A Business Agent or your own website assistant"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Set Custom Rules before the first real task. Block sending email, posting and deleting, and require approval for anything that spends money or changes a record. webvise runs its own coding agents under a similar written policy, described in the [approval policy for Claude Ship](/blog/claude-ship-approval-policy)."
+    },
+    {
+      "type": "h2",
+      "text": "Keep one task list"
+    },
+    {
+      "type": "p",
+      "text": "OpenAI's follow-up prompt asks the dot to keep a list of open promises and \"keep the list fresh\". That list lives inside the dot. Your team, your CRM and your calendar can't see it."
+    },
+    {
+      "type": "p",
+      "text": "webvise works on a rule written down for its own agents: Linear holds the work, Attio holds the relationships, and the knowledge base holds what was learned. An agent files a change into the owning tool in the same turn, and never keeps a list of its own. Two lists drift apart, and then nobody trusts either of them."
+    },
+    {
+      "type": "p",
+      "text": "Give a dot the same instruction. OpenAI names HubSpot and Atlassian among its work plugins and shows dots updating Linear tickets, so tell your dot to write each follow-up as a CRM next step or a ticket. If your CRM or ERP has no plugin, the dot falls back to its own list, and a direct integration becomes the useful build."
+    },
+    {
+      "type": "h2",
+      "text": "When to build your own automation"
+    },
+    {
+      "type": "p",
+      "text": "A dot belongs to one person. OpenAI's specialist dots, with their own identity and access to company systems, exist only as enterprise pilots today. When the workflow belongs to the team, the requirements change."
+    },
+    {
+      "type": "table",
+      "headers": ["Question", "A dot is enough", "Build an automation"],
+      "rows": [
+        [
+          "Who owns the result?",
+          "One person",
+          "A team or a role that changes hands"
+        ],
+        [
+          "Does it write to a system of record?",
+          "No, it drafts",
+          "Yes: CRM, accounting, ERP, tickets"
+        ],
+        [
+          "Does it touch client or employee data?",
+          "Only on a Business seat",
+          "With a processor contract, logs and access rules"
+        ],
+        [
+          "What happens when it breaks?",
+          "You notice it in the chat",
+          "A monitor shows what ran, what failed, what needs review"
+        ],
+        [
+          "How often does it run?",
+          "Ad hoc or daily for one person",
+          "Every order, invoice or inquiry"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Three or more answers in the right column mean the dot is a good prototype and a poor home. Use it for two weeks to learn which steps matter, then build the workflow properly. [Where to start with AI when you have no use case](/blog/where-to-start-with-ai-no-use-case) explains how webvise picks that first workflow, and [webvise's AI workflow automation](/services/ai-automation) delivers it with a monitoring dashboard and a maintenance playbook."
+    },
+    {
+      "type": "p",
+      "text": "To decide which of your workflows a dot can cover and which one deserves a build, [describe the workflow to webvise](/#contact) and get a scoped estimate after one discovery call."
+    }
+  ]
+}
