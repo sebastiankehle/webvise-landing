@@ -70,7 +70,7 @@ Project-local skills live in `.agents/skills/` and are surfaced to Claude Code v
 
 | Skill                  | Purpose                                                                                     |
 | ---------------------- | ------------------------------------------------------------------------------------------- |
-| `blog-article`         | Author blog posts in EN + DE                                                                |
+| `blog-article`         | Author blog posts in EN + DE; `review.md` is the pre-merge review every post must pass        |
 | `design-webvise-asset` | Design webvise-branded sales, marketing and web assets; also linked globally for decks and proposals |
 
 To register a new `.agents/skills/<name>` skill for Claude Code:

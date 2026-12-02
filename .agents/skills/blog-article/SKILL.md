@@ -1,6 +1,6 @@
 ---
 name: blog-article
-description: Create a new blog article for the webvise blog in English and German (max 1 article/week, hard first-party gate). Use when the user wants a new blog post, mentions writing for the blog, or invokes /blog-article.
+description: Create a new blog article for the webvise blog in English and German (max 1 article/week, hard first-party gate, independent pre-merge review). Use when the user wants a new blog post, mentions writing for the blog, or invokes /blog-article.
 ---
 
 # Blog Article Creation Skill
@@ -484,6 +484,7 @@ Every article opens with this sequence:
     Also verify for `de.json`: (a) zero em/en/spaced dashes, (b) every internal link is locale-agnostic — zero occurrences of `/en/` or `/de/` anywhere inside a markdown `](...)` target; paths must start with a bare segment like `/blog/`, `/services/`, `/#contact` (c) block count matches English.
 12. **Validate JSON.** Run the validation command below.
 13. **Type check.** Run `npx tsc --noEmit --project apps/web/tsconfig.json`.
+14. **Pre-merge review (hard gate).** Commit to a branch, then run `.agents/skills/blog-article/review.md`: a fresh read-only reviewer subagent proofreads both locales and checks client recognition, public claims, private data, legal exposure and facts. Fix every blocking finding and re-run a new reviewer until it returns PASS. Open or merge the PR only on PASS, with the verdict in the PR body. The same gate applies to any later change to a published article.
 
 ## Slop Smell Self-Check (mandatory before declaring done)
 
