@@ -13,7 +13,19 @@ import { getOfferingTranslationKey, offeringGroups } from "@/data/offerings";
 import { type LocaleParams, pinLocale } from "@/i18n/static-locale";
 import { generateAlternates, localizedUrl, shareImage } from "@/lib/seo";
 
-const generalKeys = ["0", "1", "2", "3", "4", "5", "9", "6", "7", "8"] as const;
+const generalKeys = [
+	"0",
+	"1",
+	"2",
+	"3",
+	"10",
+	"4",
+	"5",
+	"9",
+	"6",
+	"7",
+	"8",
+] as const;
 
 export async function generateMetadata({
 	params,
