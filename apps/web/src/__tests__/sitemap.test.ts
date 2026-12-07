@@ -39,4 +39,19 @@ describe("sitemap", () => {
 			expect(languages["x-default"]).toBe(languages.de);
 		}
 	});
+
+	// Google ignores lastmod on a site whose dates move with every deploy.
+	it("dates no page to the time the sitemap is built", () => {
+		const buildTime = new Date("2099-01-01T00:00:00Z");
+		vi.useFakeTimers({ now: buildTime });
+		try {
+			for (const entry of sitemap()) {
+				expect(new Date(entry.lastModified ?? 0).getTime(), entry.url).not.toBe(
+					buildTime.getTime()
+				);
+			}
+		} finally {
+			vi.useRealTimers();
+		}
+	});
 });
