@@ -25,23 +25,26 @@ export default function LanguageSwitcher({
 	const pathname = usePathname();
 	const params = useParams<Record<string, string | string[]>>();
 
-	function switchLocale(nextLocale: string) {
-		if (nextLocale === locale) {
-			return;
-		}
-
+	function pathFor(targetLocale: string) {
 		const { locale: _locale, ...routeParams } = params;
 		const href =
 			Object.keys(routeParams).length > 0
 				? { pathname, params: routeParams }
 				: pathname;
-		const newPath = getPathname({
-			locale: nextLocale,
+		return getPathname({
+			locale: targetLocale,
 			href: href as Parameters<typeof getPathname>[0]["href"],
 		});
+	}
+
+	function switchLocale(nextLocale: string) {
+		if (nextLocale === locale) {
+			return;
+		}
+
 		const sectionHash = normalizeHomepageSectionHash(window.location.hash);
 		const hash = sectionHash ? `#${sectionHash}` : "";
-		const newUrl = `${newPath}${window.location.search}${hash}`;
+		const newUrl = `${pathFor(nextLocale)}${window.location.search}${hash}`;
 
 		// Without the cookie, an English browser asking for German at an
 		// unprefixed URL would be sent back to /en.
@@ -60,22 +63,37 @@ export default function LanguageSwitcher({
 			id={id}
 		>
 			{routing.locales.map((loc) => (
-				<button
-					aria-pressed={locale === loc}
+				// A real link, so crawlers find each page's other language.
+				<a
+					aria-current={locale === loc ? "true" : undefined}
 					className={cn(
-						"h-[1.875rem] rounded-full px-3 font-medium outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-ring/70",
+						"inline-flex h-[1.875rem] items-center rounded-full px-3 font-medium outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-ring/70",
 						locale === loc
 							? "bg-card text-foreground shadow-[0_0_0_1px_rgba(14,18,23,0.08),0_1px_2px_rgba(14,18,23,0.12)] dark:shadow-[0_0_0_1px_rgba(255,255,255,0.12)]"
 							: "text-muted-foreground hover:text-foreground"
 					)}
+					href={pathFor(loc)}
+					hrefLang={loc}
 					key={loc}
 					lang={loc}
-					onClick={() => switchLocale(loc)}
-					type="button"
+					onClick={(event) => {
+						// Let a new tab or window open as with any link.
+						if (
+							event.button !== 0 ||
+							event.metaKey ||
+							event.ctrlKey ||
+							event.shiftKey ||
+							event.altKey
+						) {
+							return;
+						}
+						event.preventDefault();
+						switchLocale(loc);
+					}}
 				>
 					{loc.toUpperCase()}
 					<span className="sr-only"> {localeLabels[loc]}</span>
-				</button>
+				</a>
 			))}
 		</div>
 	);
