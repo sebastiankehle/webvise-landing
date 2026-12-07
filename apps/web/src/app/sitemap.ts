@@ -13,7 +13,8 @@ type ChangeFrequency = NonNullable<
 
 interface EntryOptions {
 	changeFrequency: ChangeFrequency;
-	lastModified: Date;
+	// Only a real change date: Google ignores lastmod when it moves with every deploy.
+	lastModified?: Date;
 	priority: number;
 }
 
@@ -32,81 +33,64 @@ function entriesForPath(
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
-	const now = new Date();
-
 	const staticPages: MetadataRoute.Sitemap = [
 		...entriesForPath("/", {
-			lastModified: now,
 			changeFrequency: "weekly",
 			priority: 1,
 		}),
 		...entriesForPath("/blog", {
-			lastModified: now,
 			changeFrequency: "weekly",
 			priority: 0.8,
 		}),
 		...entriesForPath("/case-studies", {
-			lastModified: now,
 			changeFrequency: "weekly",
 			priority: 0.8,
 		}),
 		...entriesForPath("/services", {
-			lastModified: now,
 			changeFrequency: "monthly",
 			priority: 0.8,
 		}),
 		...entriesForPath("/faq", {
-			lastModified: now,
 			changeFrequency: "monthly",
 			priority: 0.6,
 		}),
 		...entriesForPath("/wp-health-report", {
-			lastModified: now,
 			changeFrequency: "monthly",
 			priority: 0.7,
 		}),
 		...entriesForPath("/tools", {
-			lastModified: now,
 			changeFrequency: "monthly",
 			priority: 0.7,
 		}),
 		...entriesForPath("/tools/robots-llms-generator", {
-			lastModified: now,
 			changeFrequency: "monthly",
 			priority: 0.7,
 		}),
 		...entriesForPath("/tools/ai-visibility-check", {
-			lastModified: now,
 			changeFrequency: "monthly",
 			priority: 0.7,
 		}),
 		...entriesForPath("/tools/project-scope", {
-			lastModified: now,
 			changeFrequency: "monthly",
 			priority: 0.7,
 		}),
 		...entriesForPath("/about", {
-			lastModified: now,
 			changeFrequency: "monthly",
 			priority: 0.5,
 		}),
 		...entriesForPath("/book", {
-			lastModified: now,
 			changeFrequency: "monthly",
 			priority: 0.8,
 		}),
 		...entriesForPath("/privacy", {
-			lastModified: now,
 			changeFrequency: "yearly",
 			priority: 0.3,
 		}),
 		...entriesForPath("/terms", {
-			lastModified: now,
 			changeFrequency: "yearly",
 			priority: 0.3,
 		}),
 		...entriesForPath("/imprint", {
-			lastModified: now,
 			changeFrequency: "yearly",
 			priority: 0.3,
 		}),
@@ -114,13 +98,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
 	const industryPages = [
 		...entriesForPath("/industries", {
-			lastModified: now,
 			changeFrequency: "monthly",
 			priority: 0.7,
 		}),
 		...industries.flatMap((industry) =>
 			entriesForPath(`/industries/${industry.slug}`, {
-				lastModified: now,
 				changeFrequency: "monthly",
 				priority: 0.7,
 			})
@@ -129,7 +111,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
 	const servicePages = offerings.flatMap((offering) =>
 		entriesForPath(`/services/${offering.slug}`, {
-			lastModified: now,
 			changeFrequency: "monthly",
 			priority: 0.8,
 		})
