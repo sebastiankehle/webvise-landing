@@ -9,10 +9,7 @@ const ENGLISH_HOME = /\/en$/;
 const ENGLISH_IMPRINT = /\/en\/imprint$/;
 
 const chooseGerman = (page: Page) =>
-	page
-		.locator("#lang-desktop")
-		.getByRole("button", { name: "Deutsch" })
-		.click();
+	page.locator("#lang-desktop").getByRole("link", { name: "Deutsch" }).click();
 
 test.describe("English browser", () => {
 	test.use({ locale: "en-US" });
@@ -59,5 +56,18 @@ test.describe("German browser", () => {
 		await chooseGerman(page);
 		await expect(page).toHaveURL(GERMAN_HOME);
 		await expect(page.locator("html")).toHaveAttribute("lang", "de");
+	});
+});
+
+test.describe("Crawler", () => {
+	// No browser language and no JavaScript, as Googlebot fetches a page.
+	test("finds each page's other language as a plain link", async ({
+		request,
+	}) => {
+		const german = await (await request.get("/impressum")).text();
+		expect(german).toContain('href="/en/imprint"');
+
+		const english = await (await request.get("/en/imprint")).text();
+		expect(english).toContain('href="/impressum"');
 	});
 });
