@@ -10,7 +10,7 @@
   "blocks": [
     {
       "type": "p",
-      "text": "**Product liability for software has applied in Germany since December 9, 2026.** Whoever develops software and whoever has it developed are both liable without fault when a defect injures a natural person, damages their private property or destroys their private data. There is no upper limit, and no contract can exclude that liability towards the injured person."
+      "text": "**Product liability for software has applied in Germany since December 9, 2026.** Whoever develops software and whoever has it developed can both be liable without fault when a defect injures a natural person, damages their private property or destroys their private data. There is no upper limit, and no contract can exclude that liability towards the injured person."
     },
     {
       "type": "p",
@@ -31,7 +31,7 @@
     },
     {
       "type": "p",
-      "text": "If you are planning custom software now, [webvise's custom business applications](/services/full-stack-applications) go live with a CI/CD pipeline from commit to production and with monitoring, so the update path exists from the first release and has a named owner."
+      "text": "If you are planning custom software now, [webvise's custom business applications](/services/full-stack-applications) go live with a CI/CD pipeline from commit to production and with monitoring, so the update path exists from the first release."
     },
     {
       "type": "h2",
@@ -83,11 +83,11 @@
     },
     {
       "type": "p",
-      "text": "§ 3 names as manufacturer whoever develops or manufactures a product, and whoever has it designed or manufactured. The [government's explanatory memorandum](https://dserver.bundestag.de/btd/21/042/2104297.pdf) ties the word develops to software. In my reading, a client portal I build therefore has two manufacturers: me as developer, and the company that commissioned it. Putting your name or brand on the product makes you a manufacturer as well (§ 3 sentence 2)."
+      "text": "§ 3 names as manufacturer whoever develops or manufactures a product or has it designed or manufactured. The [government's explanatory memorandum](https://dserver.bundestag.de/btd/21/042/2104297.pdf) ties the word develops to software. In my reading, a client portal therefore has two manufacturers: the developer and the company that commissioned it. Putting your name or brand on the product makes you a manufacturer as well (§ 3 sentence 2)."
     },
     {
       "type": "p",
-      "text": "Both are jointly and severally liable to the injured person (§ 15). That person can claim the full amount from either, and the two settle afterwards according to who mainly caused the damage. According to the memorandum, repairs and other work that leave a product substantially unchanged fall outside the law, while someone who substantially changes a product outside the original manufacturer's control and provides it again becomes its manufacturer (§ 5)."
+      "text": "Both are jointly and severally liable to the injured person (§ 15). That person can claim the full amount from either, and the two settle afterwards according to the circumstances, in particular who mainly caused the damage. According to the memorandum, repairs and other work that leave a product substantially unchanged fall outside the law, while someone who substantially changes a product without the original manufacturer's consent and provides it again becomes its manufacturer (§ 5)."
     },
     {
       "type": "p",
@@ -99,7 +99,7 @@
     },
     {
       "type": "p",
-      "text": "Only natural persons can claim. A company whose server fails because of faulty software has no claim under this law and keeps its contract and § 823 BGB. § 1 covers injury and death, including medically recognized psychological harm, damage to property that is not used exclusively for work, and destroyed or corrupted data that is not used for work. Pure financial loss stays outside, and so does damage to the defective product itself."
+      "text": "Only natural persons can claim. A company that loses a day of business to a software defect must rely on its contract and on tort law (§ 823 BGB). § 1 covers injury and death, including medically recognized psychological harm, damage to property that is not used exclusively for work, and destroyed or corrupted data that is not used for work. Pure financial loss stays outside, and so does damage to the defective product itself."
     },
     {
       "type": "p",
@@ -107,13 +107,13 @@
     },
     {
       "type": "p",
-      "text": "Applied to the types of software in webvise's catalogue, that gives very different exposure. The right column is my reading, and no court has tested it yet."
+      "text": "Applied to the types of software in webvise's catalogue, plus device control for comparison, that gives very different exposure. The right column is my reading, and no court has tested it yet."
     },
     {
       "type": "table",
       "headers": [
         "Software",
-        "Used by",
+        "People affected",
         "Damage the law can reach",
         "My read of the exposure"
       ],
@@ -164,11 +164,11 @@
     },
     {
       "type": "p",
-      "text": "The memorandum adds that a manufacturer who can still update has to adapt the product to new security requirements, even though the law sets no duty to ship updates. When an attacker exploits a vulnerability, the manufacturer stays fully liable. A user's claim shrinks only if they skipped a security update the manufacturer had provided (§ 14 with § 254 BGB)."
+      "text": "The memorandum adds that a manufacturer who can still update has to adapt the product to new security requirements, even though the law sets no duty to ship updates. When an attacker exploits a vulnerability, the manufacturer stays fully liable. Only the user's own fault reduces the claim, for example when they skipped a security update the manufacturer had provided (§ 14 with § 254 BGB)."
     },
     {
       "type": "p",
-      "text": "By that definition I have control over every app I host. The August update took one prompt and a few minutes, and all 15 production deployments went live with zero source changes. Users of hosted software install nothing themselves, so the developer's pipeline is the only update path, and the time from a published fix to production becomes evidence."
+      "text": "By that definition a developer who hosts the apps and deploys them through a pipeline keeps control. My August update shows how short that path is: one prompt, a few minutes, and all 15 production deployments live with zero source changes. Users of hosted software install nothing themselves, so the developer's pipeline is the only update path, and the time from a published fix to production becomes evidence."
     },
     {
       "type": "p",
@@ -176,7 +176,7 @@
     },
     {
       "type": "p",
-      "text": "Control ends on a date someone sets. A developer who stops updates should announce it, document it and switch off the path the updates came through. As long as that path stays open, the later point in time keeps counting."
+      "text": "[ITMR recommends](https://itmr-legal.de/blog/produkthaftungsgesetz-software-saas-ki) that every contract give the end of control a date: the developer announces that updates stop, documents it and switches off the path they came through. While that path stays open, a defect is still judged at the later date."
     },
     {
       "type": "h2",
@@ -192,7 +192,7 @@
         "**Update owner and end date.** Name who ships security updates, how fast for each severity, and the date and procedure by which control ends.",
         "**Go-live dates.** Record when each application, instance and major version went live, so both sides know which law applies (§ 23).",
         "**Recourse.** Agree who indemnifies whom between client and developer. That agreement works only between the two of you; towards the injured person both stay liable (§§ 15, 18).",
-        "**Evidence per release.** Keep tests, the dependency list, vulnerability reports and the deploy log for each version. A party that ignores a disclosure order faces a presumption of defect (§ 20).",
+        "**Evidence per release.** Keep tests, the dependency list, vulnerability reports and the deploy log for each version. A defendant who ignores a disclosure order faces a presumption of defect (§ 20).",
         "**Insurance.** Ask which policy pays for an injury or property claim caused by software. Many IT liability policies cover only pure financial loss, as [ITMR points out](https://itmr-legal.de/blog/produkthaftungsgesetz-software-saas-ki), while this law concerns injury, property and data."
       ]
     },
