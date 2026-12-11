@@ -14,7 +14,7 @@
     },
     {
       "type": "p",
-      "text": "Am 5. August 2026 habe ich 15 Produktiv-Apps in einem Durchgang auf eine neue Next.js-Version gehoben, mit je einem Claude-Subagenten pro Repository, der erst nach grünem Build pushte. Unter dem neuen Gesetz hat diese Fähigkeit eine rechtliche Folge: Solange ein Hersteller noch Updates ausliefern kann, geht ein fehlendes Sicherheitsupdate zu seinen Lasten."
+      "text": "Am 5. August 2026 habe ich 15 Produktiv-Apps in einem Durchgang auf eine neue Next.js-Version gehoben, mit je einem Claude-Subagenten pro Repository, der erst nach grünem Build pushte. Unter dem neuen Gesetz zählt dieses Tempo: Solange ein Hersteller noch Updates ausliefern kann, geht ein fehlendes Sicherheitsupdate zu seinen Lasten."
     },
     {
       "type": "p",
@@ -99,7 +99,7 @@
     },
     {
       "type": "p",
-      "text": "Open-Source-Bibliotheken gelten als Teil Ihres Produkts. Als ich am 11. Dezember 2026 die Produktionsabhängigkeiten von webvise.io gezählt habe, bezog die Web-App knapp 600 Paketversionen aus mehr als 550 Projekten, und alle bis auf eine Handvoll deklarieren eine Open-Source-Lizenz. Ihre Autoren bleiben außerhalb des Gesetzes, solange sie außerhalb einer gewerblichen Tätigkeit arbeiten (§§ 2 und 4). Wer ihren Code in ein kommerzielles Produkt einbaut, haftet für dessen Fehler, als hätte er ihn selbst geschrieben."
+      "text": "Open-Source-Bibliotheken gelten als Teil Ihres Produkts. Als ich am 11. Dezember 2026 die Produktionsabhängigkeiten von webvise.io gezählt habe, bezog die Web-App knapp 600 Versionen von mehr als 550 Open-Source-Paketen, jede Version im Lockfile festgeschrieben. Ihre Autoren bleiben außerhalb des Gesetzes, solange sie außerhalb einer gewerblichen Tätigkeit arbeiten (§§ 2 und 4). Wer ihren Code in ein kommerzielles Produkt einbaut, haftet für dessen Fehler, als hätte er ihn selbst geschrieben."
     },
     {
       "type": "h2",
@@ -115,7 +115,7 @@
     },
     {
       "type": "p",
-      "text": "Auf die Softwaretypen im Angebot von webvise angewandt, dazu Gerätesteuerung zum Vergleich, ergibt das sehr unterschiedliche Risiken. Die rechte Spalte ist meine Lesart, und kein Gericht hat sie bisher geprüft."
+      "text": "Auf gängige Arten von Unternehmenssoftware angewandt, ergibt das sehr unterschiedliche Risiken. Die rechte Spalte ist meine Lesart, und kein Gericht hat sie bisher geprüft."
     },
     {
       "type": "table",
@@ -147,7 +147,7 @@
         [
           "KI-Chatbot oder Telefonassistent",
           "Privatkunden",
-          "Eine falsche Antwort ist meist Information oder Vermögensschaden",
+          "Schaden durch eine Antwort ist meist ein Vermögensschaden",
           "Offen; höher, wenn der Zweck des Assistenten die Sicherheit betrifft, etwa bei Dosierungen"
         ],
         [
@@ -176,7 +176,7 @@
     },
     {
       "type": "p",
-      "text": "Nach dieser Definition behält ein Entwickler, der seine Apps selbst hostet und über eine Pipeline ausliefert, die Kontrolle. Mein Update im August zeigt, wie kurz der Update-Weg ist: ein Prompt, wenige Minuten, und alle 15 Produktiv-Deployments gingen ohne eine einzige Änderung am Quellcode live. Nutzer gehosteter Software installieren selbst nichts, daher ist die Pipeline des Entwicklers der einzige Update-Weg, und die Zeit vom veröffentlichten Fix bis zur Produktion wird zum Beweismittel."
+      "text": "Nach dieser Definition behält ein Entwickler, der seine Apps baut, selbst hostet und über eine Pipeline ausliefert, die Kontrolle. Mein Update im August zeigt, wie kurz der Update-Weg ist: ein Prompt, wenige Minuten, und alle 15 Produktiv-Deployments gingen ohne eine einzige Änderung am Quellcode live. Nutzer gehosteter Software installieren selbst nichts, daher ist die Pipeline des Entwicklers der einzige Update-Weg, und die Zeit vom veröffentlichten Fix bis zur Produktion wird zum Beweismittel."
     },
     {
       "type": "p",
@@ -200,8 +200,8 @@
         "**Update-Verantwortlicher und Enddatum.** Benennen Sie, wer Sicherheitsupdates ausliefert, wie schnell je Schweregrad, und mit welchem Datum und Verfahren die Kontrolle endet.",
         "**Go-live-Daten.** Halten Sie fest, wann jede Anwendung, Instanz und Hauptversion live ging, damit beide Seiten wissen, welches Gesetz gilt (§ 23).",
         "**Rückgriff.** Vereinbaren Sie, wer im Verhältnis zwischen Auftraggeber und Entwickler wen freistellt. Diese Vereinbarung wirkt nur zwischen Ihnen beiden; gegenüber dem Geschädigten haften beide weiter (§§ 15, 18).",
-        "**Nachweise je Release.** Bewahren Sie Tests, Abhängigkeitsliste, Schwachstellenberichte und Deploy-Log für jede Version auf. Auf webvise.io erzeugt jedes Release bereits einen CI-Lauf mit Typprüfung, Tests und Build, ein Lockfile mit jeder Abhängigkeitsversion und ein Deploy-Log von Vercel. Ein Beklagter, der eine Offenlegungsanordnung ignoriert, löst die Vermutung der Fehlerhaftigkeit aus (§ 20).",
-        "**Versicherung.** Fragen Sie, welche Police für einen durch Software verursachten Personen- oder Sachschaden zahlt. Viele IT-Haftpflichtpolicen decken nur reine Vermögensschäden, wie [ITMR anmerkt](https://itmr-legal.de/blog/produkthaftungsgesetz-software-saas-ki), während dieses Gesetz Verletzung, Sachen und Daten betrifft."
+        "**Nachweise je Release.** Bewahren Sie Tests, Abhängigkeitsliste, Schwachstellenberichte und Deploy-Log für jede Version auf. Zu jedem Release auf webvise.io gibt es bereits einen CI-Lauf mit Typprüfung, Tests und Build, das Lockfile mit jeder Abhängigkeitsversion und ein Deploy-Log von Vercel. Ein Beklagter, der eine Offenlegungsanordnung ignoriert, löst die Vermutung der Fehlerhaftigkeit aus (§ 20).",
+        "**Versicherung.** Prüfen Sie, ob Ihre eigene Betriebshaftpflicht für Personen-, Sach- oder Datenschäden durch Software zahlt, die Sie haben bauen lassen, denn auch der Auftraggeber kann Hersteller sein."
       ]
     },
     {
@@ -210,7 +210,7 @@
     },
     {
       "type": "p",
-      "text": "webvise baut Kundenportale, Buchungsplattformen und interne Tools mit Update-Weg, Abhängigkeitsliste und Deploy-Log ab dem ersten Release. Wenn Sie eines planen, [schildern Sie webvise Ihren Ablauf](/#contact) und achten Sie darauf, dass jedes Angebot festhält, wer die Updates verantwortet und bis wann."
+      "text": "webvise baut Kundenportale, Buchungsplattformen und interne Tools mit Update-Weg, Abhängigkeitsliste und Deploy-Log ab dem ersten Release. Jedes Angebot von webvise nennt, wer nach dem Start die Sicherheitsupdates liefert und bis wann. Wenn Sie solche Software planen, [schildern Sie webvise Ihren Ablauf](/#contact)."
     }
   ]
 }
