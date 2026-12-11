@@ -246,6 +246,7 @@ Use this as a quiet structural texture, not as a full-page motif.
 
 - One button shape: flat fill, 6 px radius (`--radius-sm`), 40 or 48 px tall (`actionVariants` in `apps/web/src/components/marketing/action.tsx`). Primary is orange with white text, the alternative is ink, the quiet one a 6% ink tint.
 - Inputs share the 6 px radius, 44 px height and 16 px text.
+- Text links are ink with a 25–30% ink underline that fills on hover (`ArrowLink` in `action.tsx`, `InlineLink` in `components/ui/typography.tsx`). Orange never colours link text: darkened far enough to read on paper, it turns brown.
 - Pictures use one crop, 1512:768, with a 10 px radius and no border.
 
 ### Motion
