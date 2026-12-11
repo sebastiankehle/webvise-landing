@@ -18,7 +18,7 @@
     },
     {
       "type": "p",
-      "text": "If a developer built your client portal, booking platform or internal tool, news about software liability probably reached you this week. This guide explains who counts as manufacturer when an agency builds your software and which damage the law covers. It then shows why the update path now carries the risk, and which five points every software contract should settle from now on."
+      "text": "If a developer built your client portal, booking platform or internal tool, news about software liability probably reached you this week. This guide explains who counts as manufacturer when an agency builds your software, and which damage the law covers. It then shows why the update path now carries the risk and which five points every software contract should settle from now on."
     },
     {
       "type": "ul",
@@ -75,7 +75,7 @@
     },
     {
       "type": "p",
-      "text": "The new law applies to products placed on the market or put into service from December 9. Software that went live up to December 8 stays under the 1989 law (§ 23). For SaaS nobody knows yet whether the product is the customer's instance, the contract or the version currently running. [ITMR's analysis of the law](https://itmr-legal.de/blog/produkthaftungsgesetz-software-saas-ki) calls this the most important open question for software providers, and no court has ruled on it."
+      "text": "The new law applies to products placed on the market or put into service from December 9. Software that went live up to December 8 stays under the 1989 law (§ 23). For SaaS it is still open whether the product is the customer's instance, the contract or the version currently running. [ITMR's analysis of the law](https://itmr-legal.de/blog/produkthaftungsgesetz-software-saas-ki) calls this the most important open question for software providers, and no court has ruled on it."
     },
     {
       "type": "h2",
@@ -87,11 +87,11 @@
     },
     {
       "type": "p",
-      "text": "Both are jointly and severally liable to the injured person (§ 15). That person can claim the full amount from either, and the two settle afterwards depending on the circumstances, in particular on who mainly caused the damage. According to the memorandum, repairs and other work that leave a product substantially unchanged fall outside the law. Whoever substantially changes a product without the original manufacturer's consent and provides it again becomes its manufacturer (§ 5)."
+      "text": "Both are jointly and severally liable to the injured person (§ 15). That person can claim the full amount from either, and the two settle afterwards depending on the circumstances, in particular on who mainly caused the damage. According to the memorandum, repairs and other work that leave a product substantially unchanged fall outside the law. Whoever substantially changes a product without the original manufacturer's consent and provides it again becomes the manufacturer of the changed product (§ 5)."
     },
     {
       "type": "p",
-      "text": "Open-source libraries count as part of your product. When I counted the production dependencies of webvise.io on December 11, 2026, the web app pulled in close to 700 package versions from more than 650 projects, and all but a handful declare an open-source license. Their authors stay outside the law as long as they work outside a commercial activity (§§ 2 and 4). Whoever builds their code into a commercial product answers for its defects as if they had written it."
+      "text": "Open-source libraries count as part of your product. When I counted the production dependencies of webvise.io on December 11, 2026, the web app pulled in close to 600 package versions from more than 550 projects, and all but a handful declare an open-source license. Their authors stay outside the law as long as they work outside a commercial activity (§§ 2 and 4). Whoever builds their code into a commercial product answers for its defects as if they had written it."
     },
     {
       "type": "h2",
@@ -168,7 +168,7 @@
     },
     {
       "type": "p",
-      "text": "By that definition a developer that builds the apps, hosts them and deploys them through a pipeline keeps control. My August update shows how short the update path is: one prompt, a few minutes, and all 15 production deployments live with zero source changes. Users of hosted software install nothing themselves, so the developer's pipeline is the only update path, and the time from a published fix to production becomes evidence."
+      "text": "By that definition a developer that builds its apps, hosts them and deploys them through a pipeline keeps control. My August update shows how short the update path is: one prompt, a few minutes, and all 15 production deployments live with zero source changes. Users of hosted software install nothing themselves, so the developer's pipeline is the only update path, and the time from a published fix to production becomes evidence."
     },
     {
       "type": "p",
@@ -192,7 +192,7 @@
         "**Update owner and end date.** Name who ships security updates, how fast for each severity, and the date and procedure by which control ends.",
         "**Go-live dates.** Record when each application, instance and major version went live, so both sides know which law applies (§ 23).",
         "**Recourse.** Agree who indemnifies whom between client and developer. That agreement works only between the two of you; towards the injured person both stay liable (§§ 15, 18).",
-        "**Evidence per release.** Keep tests, the dependency list, vulnerability reports and the deploy log for each version. On webvise.io each release leaves the CI run with type check, tests and build, the lockfile with every dependency version, and the Vercel deploy log. A defendant who ignores a disclosure order faces a presumption of defect (§ 20).",
+        "**Evidence per release.** Keep tests, the dependency list, vulnerability reports and the deploy log for each version. On webvise.io each release already produces a CI run with type check, tests and build, a lockfile with every dependency version and a Vercel deploy log. A defendant who ignores a disclosure order faces a presumption of defect (§ 20).",
         "**Insurance.** Ask which policy pays for an injury or property claim caused by software. Many IT liability policies cover only pure financial loss, as [ITMR points out](https://itmr-legal.de/blog/produkthaftungsgesetz-software-saas-ki), while this law concerns injury, property and data."
       ]
     },
@@ -202,7 +202,7 @@
     },
     {
       "type": "p",
-      "text": "webvise builds client portals, booking platforms and internal tools with the update path, the dependency list and the deploy log in place from the first release. If you are planning one, [describe the workflow to webvise](/#contact), and make sure the estimate names who owns updates, and until when."
+      "text": "webvise builds client portals, booking platforms and internal tools with the update path, the dependency list and the deploy log in place from the first release. If you are planning one, [describe the workflow to webvise](/#contact), and make sure any estimate names who owns updates, and until when."
     }
   ]
 }
