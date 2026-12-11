@@ -1,0 +1,208 @@
+{
+  "date": "2026-12-11",
+  "readingTime": 7,
+  "keyword": "product liability for software",
+  "title": "Product Liability for Software: What Applies Since December 9, 2026",
+  "excerpt": "Germany's new Produkthaftungsgesetz treats software as a product since December 9, 2026. Who counts as manufacturer when an agency builds your software, which damage counts, and why the update path now carries the risk.",
+  "metaDescription": "Product liability for software applies since December 9, 2026. Who is liable, which damage counts, and why your update path now decides the risk.",
+  "cta": "Scope your custom application",
+  "tags": ["Security", "Business Strategy", "Maintenance"],
+  "blocks": [
+    {
+      "type": "p",
+      "text": "**Product liability for software has applied in Germany since December 9, 2026.** Whoever develops software and whoever has it developed are both liable without fault when a defect injures a natural person, damages their private property or destroys their private data. There is no upper limit, and no contract can exclude that liability towards the injured person."
+    },
+    {
+      "type": "p",
+      "text": "On August 5, 2026 I moved 15 production apps to a new Next.js version in one pass, one Claude subagent per repository, each pushing only after a green build. Under the new law that ability carries a legal consequence: as long as a manufacturer can still ship updates, a missing security update counts against them."
+    },
+    {
+      "type": "p",
+      "text": "If a developer built your client portal, booking platform or internal tool, news about software liability probably reached you this week. This guide explains who counts as manufacturer when an agency builds your software, which damage the law covers, why the update path now carries the risk, and five points to settle in every software contract from now on."
+    },
+    {
+      "type": "ul",
+      "items": [
+        "**Software is a product** since December 9, 2026, SaaS and AI systems included. Software that went live up to December 8 stays under the 1989 law.",
+        "**Developer and client can both be manufacturers**, jointly and severally liable. No clause limits that liability towards the injured person.",
+        "**Only natural persons can claim**, for injury, private property and private data. A tool used only for work carries far less exposure than a customer portal.",
+        "**The update path decides.** While someone can still ship updates, a missing security update counts against the manufacturer."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "If you are planning custom software now, [webvise's custom business applications](/services/full-stack-applications) go live with a CI/CD pipeline from commit to production and with monitoring, so the update path exists from the first release and has a named owner."
+    },
+    {
+      "type": "h2",
+      "text": "What changed on December 9, 2026"
+    },
+    {
+      "type": "p",
+      "text": "The Bundestag passed the law modernizing product liability on October 8, 2026. It is dated October 22, appeared in the Federal Law Gazette on October 27 (BGBl. 2026 I Nr. 321) and took effect on December 9, the deadline for transposing [Directive (EU) 2024/2853](https://eur-lex.europa.eu/eli/dir/2024/2853/oj). It is the first complete rewrite of German product liability since 1989, and the [FAQ of the Federal Ministry of Justice and Consumer Protection](https://www.bmjv.de/SharedDocs/FAQ/DE/FAQ_Database/Produkthaftung/FAQ-Produkfthaftung-Liste.html) lists software, cloud and AI software included, as its first change."
+    },
+    {
+      "type": "table",
+      "headers": ["Point", "Law of 1989", "Law since December 9, 2026"],
+      "rows": [
+        [
+          "Software",
+          "Not named in the text",
+          "A product however it is supplied, SaaS and AI systems included (§ 2)"
+        ],
+        [
+          "Damage covered",
+          "Death, injury, privately used property, minus a €500 deductible",
+          "Adds medically recognized psychological harm, mixed-use property and data not used for work, with no deductible (§ 1)"
+        ],
+        ["Upper limit", "€85 million for personal injury", "None"],
+        [
+          "Time that counts",
+          "Placing on the market",
+          "The end of the manufacturer's control, which lasts while updates remain possible (§ 8)"
+        ],
+        [
+          "Evidence in court",
+          "General civil procedure only",
+          "Courts can order disclosure, and refusing it triggers a presumption of defect (§§ 19, 20)"
+        ],
+        [
+          "Expiry",
+          "10 years after placing on the market",
+          "10 years, 25 for injuries that show late (§ 17)"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "text": "The new law applies to products placed on the market or put into service from December 9. Software that went live up to December 8 stays under the 1989 law (§ 23). For SaaS nobody knows yet whether the product is the customer's instance, the contract or the version currently running: [ITMR's analysis of the law](https://itmr-legal.de/blog/produkthaftungsgesetz-software-saas-ki) calls this the most important open question for software providers, and no court has ruled on it."
+    },
+    {
+      "type": "h2",
+      "text": "Who is the manufacturer when an agency builds your software"
+    },
+    {
+      "type": "p",
+      "text": "§ 3 names as manufacturer whoever develops or manufactures a product, and whoever has it designed or manufactured. The [government's explanatory memorandum](https://dserver.bundestag.de/btd/21/042/2104297.pdf) ties the word develops to software. In my reading, a client portal I build therefore has two manufacturers: me as developer, and the company that commissioned it. Putting your name or brand on the product makes you a manufacturer as well (§ 3 sentence 2)."
+    },
+    {
+      "type": "p",
+      "text": "Both are jointly and severally liable to the injured person (§ 15). That person can claim the full amount from either, and the two settle afterwards according to who mainly caused the damage. According to the memorandum, repairs and other work that leave a product substantially unchanged fall outside the law, while someone who substantially changes a product outside the original manufacturer's control and provides it again becomes its manufacturer (§ 5)."
+    },
+    {
+      "type": "p",
+      "text": "Open-source libraries count as part of your product. When I counted the production dependencies of webvise.io on December 11, 2026, the web app pulled in 692 package versions from 656 projects, and all but four declare an open-source license. Their authors stay outside the law as long as they work outside a commercial activity (§§ 2 and 4). Whoever builds their code into a commercial product answers for its defects as if they had written it."
+    },
+    {
+      "type": "h2",
+      "text": "Which damage counts, and why an internal tool carries less risk"
+    },
+    {
+      "type": "p",
+      "text": "Only natural persons can claim. A company whose server fails because of faulty software has no claim under this law and keeps its contract and § 823 BGB. § 1 covers injury and death, including medically recognized psychological harm, damage to property that is not used exclusively for work, and destroyed or corrupted data that is not used for work. Pure financial loss stays outside, and so does damage to the defective product itself."
+    },
+    {
+      "type": "p",
+      "text": "Property and data follow opposite rules. A laptop used for work and at home counts, while data used for work and privately does not, according to the memorandum. Holiday photos in a customer account fall under the law, and a freelancer's invoices in the same account do not."
+    },
+    {
+      "type": "p",
+      "text": "Applied to the types of software in webvise's catalogue, that gives very different exposure. The right column is my reading, and no court has tested it yet."
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Software",
+        "Used by",
+        "Damage the law can reach",
+        "My read of the exposure"
+      ],
+      "rows": [
+        [
+          "Internal tool or dashboard",
+          "Employees",
+          "Little: work data and devices used only for work are excluded",
+          "Low under this law; the contract still applies"
+        ],
+        [
+          "Client portal or business app with customer accounts",
+          "Private customers",
+          "Documents, photos and records customers upload",
+          "Real: destroyed or corrupted private data counts"
+        ],
+        [
+          "Booking or event platform",
+          "Private customers",
+          "Their booking data; a missed booking is financial loss",
+          "Moderate"
+        ],
+        [
+          "AI chatbot or phone assistant",
+          "Private customers",
+          "A wrong answer is mostly information or financial loss",
+          "Open; higher when the assistant's purpose is safety, such as dosages"
+        ],
+        [
+          "Software that controls devices or machines",
+          "Anyone nearby",
+          "Injury and property",
+          "Highest"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "text": "A court presumes a defect when a product breaches mandatory safety requirements meant to prevent the risk at hand, under the AI Act for example (§ 20). The [AI Act transparency obligations](/blog/ai-act-transparency-obligations-2026) for chatbots apply in addition."
+    },
+    {
+      "type": "h2",
+      "text": "The update path now decides the risk"
+    },
+    {
+      "type": "p",
+      "text": "§ 8 moves the moment a defect is judged. If the manufacturer keeps control after launch, the product is judged at the time it leaves that control, and control lasts as long as the manufacturer can provide updates itself or through someone else. § 9 then removes the defense that the defect arose later, when it stems from the software, an update, a related service or a missing security update."
+    },
+    {
+      "type": "p",
+      "text": "The memorandum adds that a manufacturer who can still update has to adapt the product to new security requirements, even though the law sets no duty to ship updates. When an attacker exploits a vulnerability, the manufacturer stays fully liable. A user's claim shrinks only if they skipped a security update the manufacturer had provided (§ 14 with § 254 BGB)."
+    },
+    {
+      "type": "p",
+      "text": "By that definition I have control over every app I host. The August update took one prompt and a few minutes, and all 15 production deployments went live with zero source changes. Users of hosted software install nothing themselves, so the developer's pipeline is the only update path, and the time from a published fix to production becomes evidence."
+    },
+    {
+      "type": "p",
+      "text": "The PHP2Shell fixes of October 21, 2026 are a recent example. The PHP project published patches for two critical flaws that let attackers run code on a server, and [the PHP2Shell article](/blog/php2shell-php-wordpress-security-update) covers what that meant for WordPress sites. Under the new law, each day between such a patch and its deployment is a day the manufacturer may have to explain in court."
+    },
+    {
+      "type": "p",
+      "text": "Control ends on a date someone sets. A developer who stops updates should announce it, document it and switch off the path the updates came through. As long as that path stays open, the later point in time keeps counting."
+    },
+    {
+      "type": "h2",
+      "text": "Five points for every software contract from now on"
+    },
+    {
+      "type": "p",
+      "text": "§ 18 rules out any clause that limits liability towards the injured person. A contract still decides who ships updates, who pays whom afterwards, and which evidence exists when a court orders disclosure under § 19."
+    },
+    {
+      "type": "ul",
+      "items": [
+        "**Update owner and end date.** Name who ships security updates, how fast for each severity, and the date and procedure by which control ends.",
+        "**Go-live dates.** Record when each application, instance and major version went live, so both sides know which law applies (§ 23).",
+        "**Recourse.** Agree who indemnifies whom between client and developer. That agreement works only between the two of you; towards the injured person both stay liable (§§ 15, 18).",
+        "**Evidence per release.** Keep tests, the dependency list, vulnerability reports and the deploy log for each version. A party that ignores a disclosure order faces a presumption of defect (§ 20).",
+        "**Insurance.** Ask which policy pays for an injury or property claim caused by software. Many IT liability policies cover only pure financial loss, as [ITMR points out](https://itmr-legal.de/blog/produkthaftungsgesetz-software-saas-ki), while this law concerns injury, property and data."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "[The web application security requirements checklist](/blog/web-application-security-requirements-checklist) turns the first point into testable terms, with severity bands and duties after handover. This article is my reading as a developer and no legal advice, so have the contract wording checked by a lawyer who works in IT law."
+    },
+    {
+      "type": "p",
+      "text": "webvise builds client portals, booking platforms and internal tools with the update path, the dependency list and the deploy log in place from the first release. If you are planning one, [describe the workflow to webvise](/#contact) and get an estimate that names who owns updates, and until when."
+    }
+  ]
+}
