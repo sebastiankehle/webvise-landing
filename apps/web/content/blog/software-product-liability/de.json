@@ -18,7 +18,7 @@
     },
     {
       "type": "p",
-      "text": "Wenn ein Entwickler Ihr Kundenportal, Ihre Buchungsplattform oder Ihr internes Tool gebaut hat, haben Sie diese Woche vermutlich von der Software-Haftung gehört. Dieser Leitfaden erklärt, wer als Hersteller gilt, wenn eine Agentur Ihre Software baut, welche Schäden das Gesetz erfasst, warum der Update-Weg jetzt das Risiko trägt und welche fünf Punkte künftig in jeden Softwarevertrag gehören."
+      "text": "Wenn ein Entwickler Ihr Kundenportal, Ihre Buchungsplattform oder Ihr internes Tool gebaut hat, haben Sie diese Woche vermutlich von der Software-Haftung gehört. Dieser Leitfaden erklärt, wer als Hersteller gilt, wenn eine Agentur Ihre Software baut, und welche Schäden das Gesetz erfasst. Danach zeigt er, warum der Update-Weg jetzt das Risiko trägt und welche fünf Punkte künftig in jeden Softwarevertrag gehören."
     },
     {
       "type": "ul",
@@ -83,7 +83,7 @@
     },
     {
       "type": "p",
-      "text": "Das neue Gesetz gilt für Produkte, die ab dem 9. Dezember in Verkehr gebracht oder in Betrieb genommen werden. Software, die bis zum 8. Dezember live ging, bleibt beim Gesetz von 1989 (§ 23). Bei SaaS ist noch offen, ob das Produkt die Instanz des Kunden, der Vertrag oder die aktuell laufende Version ist: [ITMRs Analyse des Gesetzes](https://itmr-legal.de/blog/produkthaftungsgesetz-software-saas-ki) nennt das die wichtigste offene Frage für Softwareanbieter, und kein Gericht hat sie bisher entschieden."
+      "text": "Das neue Gesetz gilt für Produkte, die ab dem 9. Dezember in Verkehr gebracht oder in Betrieb genommen werden. Software, die bis zum 8. Dezember live ging, bleibt beim Gesetz von 1989 (§ 23). Bei SaaS ist noch offen, ob das Produkt die Instanz des Kunden, der Vertrag oder die aktuell laufende Version ist. [ITMRs Analyse des Gesetzes](https://itmr-legal.de/blog/produkthaftungsgesetz-software-saas-ki) nennt das die wichtigste offene Frage für Softwareanbieter, und kein Gericht hat sie bisher entschieden."
     },
     {
       "type": "h2",
@@ -95,11 +95,11 @@
     },
     {
       "type": "p",
-      "text": "Beide haften dem Geschädigten als Gesamtschuldner (§ 15). Der Geschädigte kann den vollen Betrag von jedem fordern, und die beiden gleichen sich anschließend nach den Umständen untereinander aus, vor allem danach, wer den Schaden überwiegend verursacht hat. Laut Begründung fallen Reparaturen und andere Arbeiten, die ein Produkt im Wesentlichen unverändert lassen, nicht unter das Gesetz, während Hersteller wird, wer ein Produkt ohne Einverständnis des ursprünglichen Herstellers wesentlich verändert und erneut bereitstellt (§ 5)."
+      "text": "Beide haften dem Geschädigten als Gesamtschuldner (§ 15). Der Geschädigte kann den vollen Betrag von jedem fordern, und die beiden gleichen sich anschließend nach den Umständen untereinander aus, vor allem danach, wer den Schaden überwiegend verursacht hat. Laut Begründung fallen Reparaturen und andere Arbeiten, die ein Produkt im Wesentlichen unverändert lassen, nicht unter das Gesetz. Wer ein Produkt ohne Einverständnis des ursprünglichen Herstellers wesentlich verändert und erneut bereitstellt, wird dessen Hersteller (§ 5)."
     },
     {
       "type": "p",
-      "text": "Open-Source-Bibliotheken gelten als Teil Ihres Produkts. Als ich am 11. Dezember 2026 die Produktionsabhängigkeiten von webvise.io gezählt habe, bezog die Web-App 692 Paketversionen aus 656 Projekten, und alle bis auf vier deklarieren eine Open-Source-Lizenz. Ihre Autoren bleiben außerhalb des Gesetzes, solange sie außerhalb einer gewerblichen Tätigkeit arbeiten (§§ 2 und 4). Wer ihren Code in ein kommerzielles Produkt einbaut, haftet für dessen Fehler, als hätte er ihn selbst geschrieben."
+      "text": "Open-Source-Bibliotheken gelten als Teil Ihres Produkts. Als ich am 11. Dezember 2026 die Produktionsabhängigkeiten von webvise.io gezählt habe, bezog die Web-App knapp 700 Paketversionen aus mehr als 650 Projekten, und alle bis auf eine Handvoll deklarieren eine Open-Source-Lizenz. Ihre Autoren bleiben außerhalb des Gesetzes, solange sie außerhalb einer gewerblichen Tätigkeit arbeiten (§§ 2 und 4). Wer ihren Code in ein kommerzielles Produkt einbaut, haftet für dessen Fehler, als hätte er ihn selbst geschrieben."
     },
     {
       "type": "h2",
@@ -200,7 +200,7 @@
         "**Update-Verantwortlicher und Enddatum.** Benennen Sie, wer Sicherheitsupdates ausliefert, wie schnell je Schweregrad, und mit welchem Datum und Verfahren die Kontrolle endet.",
         "**Go-live-Daten.** Halten Sie fest, wann jede Anwendung, Instanz und Hauptversion live ging, damit beide Seiten wissen, welches Gesetz gilt (§ 23).",
         "**Rückgriff.** Vereinbaren Sie, wer im Verhältnis zwischen Auftraggeber und Entwickler wen freistellt. Diese Vereinbarung wirkt nur zwischen Ihnen beiden; gegenüber dem Geschädigten haften beide weiter (§§ 15, 18).",
-        "**Nachweise je Release.** Bewahren Sie Tests, Abhängigkeitsliste, Schwachstellenberichte und Deploy-Log für jede Version auf. Ein Beklagter, der eine Offenlegungsanordnung ignoriert, löst die Vermutung der Fehlerhaftigkeit aus (§ 20).",
+        "**Nachweise je Release.** Bewahren Sie Tests, Abhängigkeitsliste, Schwachstellenberichte und Deploy-Log für jede Version auf. Auf webvise.io hinterlässt jedes Release den CI-Lauf mit Typprüfung, Tests und Build, das Lockfile mit jeder Abhängigkeitsversion und das Deploy-Log von Vercel. Ein Beklagter, der eine Offenlegungsanordnung ignoriert, löst die Vermutung der Fehlerhaftigkeit aus (§ 20).",
         "**Versicherung.** Fragen Sie, welche Police für einen durch Software verursachten Personen- oder Sachschaden zahlt. Viele IT-Haftpflichtpolicen decken nur reine Vermögensschäden, wie [ITMR anmerkt](https://itmr-legal.de/blog/produkthaftungsgesetz-software-saas-ki), während dieses Gesetz Verletzung, Sachen und Daten betrifft."
       ]
     },
@@ -210,7 +210,7 @@
     },
     {
       "type": "p",
-      "text": "webvise baut Kundenportale, Buchungsplattformen und interne Tools mit Update-Weg, Abhängigkeitsliste und Deploy-Log ab dem ersten Release. Wenn Sie eines planen, [schildern Sie webvise Ihren Ablauf](/#contact) und erhalten Sie eine Schätzung, die nennt, wer die Updates verantwortet und bis wann."
+      "text": "webvise baut Kundenportale, Buchungsplattformen und interne Tools mit Update-Weg, Abhängigkeitsliste und Deploy-Log ab dem ersten Release. Wenn Sie eines planen, [schildern Sie webvise Ihren Ablauf](/#contact) und achten Sie darauf, dass das Angebot festhält, wer die Updates verantwortet und bis wann."
     }
   ]
 }
