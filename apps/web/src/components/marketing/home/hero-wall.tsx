@@ -49,7 +49,7 @@ const PHONE_FRAME = 2.6;
  *
  * The order decides what stands in view when the page loads: the middle of
  * each column. There the wall shows Old World Labs, Märkische Projekt Bau,
- * screencurve, Keel, Kernspan and the Obsidian vault, each pair of phones
+ * screencurve, Keel, Kernspan and Vellkeep, each pair of phones
  * beside a desktop screen. The other projects fill the rest and drift in. */
 const COLUMNS: Tile[][] = [
 	[
@@ -93,12 +93,12 @@ const COLUMNS: Tile[][] = [
 		{ src: `${shots}/ohyp-fintech/form-step-v2.webp`, wide: true },
 	],
 	[
-		{ src: `${shots}/old-world-labs/services.webp`, wide: true },
-		{ src: `${shots}/mp-bau-construction/team.webp?v=065b54f` },
 		{
 			src: `${shots}/rautenberg-pitch-engine/docx-output.webp${obsidian}`,
 			wide: true,
 		},
+		{ src: `${shots}/mp-bau-construction/team.webp?v=065b54f` },
+		{ src: `${shots}/vellkeep/decision.webp`, wide: true },
 		{
 			phones: [
 				{ src: `${wall}/kernspan-phone.webp` },
