@@ -37,16 +37,16 @@ export default async function Navbar() {
 		}),
 	}));
 
-	// Client work first, then the studies built in-house: the menu reaches all.
-	const projects = [
-		...getCaseStudies(locale, { kind: "client" }),
-		...getCaseStudies(locale, { kind: "concept" }),
-	].map((project) => ({
-		client: project.client,
-		image: project.menuImage ?? project.cardImage ?? project.coverImage,
-		industry: project.industry,
-		slug: project.slug,
-	}));
+	// Projects with a menu subtitle fill the grid. The rest stay in the list.
+	const projects = getCaseStudies(locale).map((project) => {
+		const subtitleKey = `menuProjects.${project.slug}`;
+		return {
+			client: project.client,
+			image: project.menuImage ?? project.cardImage ?? project.coverImage,
+			slug: project.slug,
+			subtitle: t.has(subtitleKey) ? t(subtitleKey) : undefined,
+		};
+	});
 
 	return (
 		<NavbarShell

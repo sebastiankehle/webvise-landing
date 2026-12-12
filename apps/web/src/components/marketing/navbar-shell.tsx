@@ -31,8 +31,8 @@ export interface NavbarIndustry {
 export interface NavbarProject {
 	client: string;
 	image?: string;
-	industry: string;
 	slug: string;
+	subtitle?: string;
 }
 
 type MenuKey = "industries" | "services" | "work";
@@ -43,8 +43,6 @@ const MENU_HOME = {
 	services: "/services",
 	work: "/case-studies",
 } as const;
-/** Projects shown with a picture in the menu; the rest follow as a list. */
-const FEATURED_PROJECTS = 6;
 
 export interface NavbarServiceGroup {
 	image: string;
@@ -112,13 +110,22 @@ function Wordmark({
 
 /** The large picture beside a menu's list. It shows the page's top-left
  * corner at a size where the screen can be read, and fades when it changes. */
-function MenuPreview({ image }: { image?: string }) {
+function MenuPreview({
+	centered = false,
+	image,
+}: {
+	centered?: boolean;
+	image?: string;
+}) {
 	return (
 		<div className={panelPreviewClassName}>
 			{image && (
 				<Image
 					alt=""
-					className="fade-in animate-in object-cover object-left-top duration-200 ease-out motion-reduce:animate-none"
+					className={cn(
+						"fade-in animate-in object-cover duration-200 ease-out motion-reduce:animate-none",
+						!centered && "object-left-top"
+					)}
 					fill
 					key={image}
 					sizes="420px"
@@ -536,7 +543,7 @@ export default function NavbarShell({
 											<div className="grid grid-cols-[1fr_20rem] gap-x-3 p-3 lg:grid-cols-[1fr_10rem_22rem]">
 												<div className="grid grid-cols-2 content-start gap-1">
 													{projects
-														.slice(0, FEATURED_PROJECTS)
+														.filter((project) => project.subtitle)
 														.map((project) => (
 															<Link
 																className={panelItemClassName}
@@ -552,26 +559,26 @@ export default function NavbarShell({
 																	setPreviewProject(project.slug)
 																}
 															>
-																<span className="block truncate font-medium text-base text-foreground">
+																<span className="block whitespace-nowrap font-medium text-base text-foreground">
 																	{project.client}
 																</span>
-																<span className="mt-0.5 line-clamp-2 text-muted-foreground text-sm">
-																	{project.industry}
+																<span className="mt-0.5 block whitespace-nowrap text-muted-foreground text-sm">
+																	{project.subtitle}
 																</span>
 															</Link>
 														))}
 												</div>
-												<div className="hidden border-foreground/[0.07] border-l py-2 pr-1 pl-4 lg:block">
+												<div className="hidden border-foreground/[0.07] border-l py-3 pr-1 pl-4 lg:block">
 													<p className="px-2 text-muted-foreground text-sm">
 														{labels.menuMoreWork}
 													</p>
-													<ul className="mt-1.5">
+													<ul className="mt-3">
 														{projects
-															.slice(FEATURED_PROJECTS)
+															.filter((project) => !project.subtitle)
 															.map((project) => (
 																<li key={project.slug}>
 																	<Link
-																		className="block rounded-sm px-2 py-1.5 text-base text-foreground outline-none transition-colors duration-150 hover:bg-foreground/[0.05] focus-visible:bg-foreground/[0.05] data-[active=true]:bg-foreground/[0.05]"
+																		className="block rounded-sm px-2 py-2.5 text-base text-foreground outline-none transition-colors duration-150 hover:bg-foreground/[0.05] focus-visible:bg-foreground/[0.05] data-[active=true]:bg-foreground/[0.05]"
 																		data-active={
 																			project.slug === previewProject
 																		}
@@ -594,6 +601,7 @@ export default function NavbarShell({
 													</ul>
 												</div>
 												<MenuPreview
+													centered={previewProject === "vellkeep"}
 													image={
 														projects.find(
 															(project) => project.slug === previewProject
