@@ -95,6 +95,17 @@ const scenes: Record<ProjectSceneSlug, Entry> = {
 	},
 	relay: { plain: sheet },
 	screencurve: { live: (locale) => <ScScene locale={locale} />, name: "sc" },
+	vellkeep: {
+		plain: (opening, sizes) => (
+			<Image
+				alt=""
+				className="object-cover transition-transform duration-300 ease-out motion-safe:group-hover:scale-[1.035]"
+				fill
+				sizes={sizes}
+				src={opening}
+			/>
+		),
+	},
 	"von-platen-coaching": {
 		live: (locale) => <VpScene locale={locale} />,
 		name: "vp",

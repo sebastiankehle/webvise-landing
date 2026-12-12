@@ -1,0 +1,303 @@
+/* Vellkeep's paper stock and cobalt sleeve stay inside the project frame. */
+.vk-scene {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	grid-template-columns: 41% 55%;
+	gap: 4%;
+	align-items: center;
+	min-width: 0;
+	padding: 0 6%;
+	color: #101c31;
+	background:
+		url("/images/case-studies/vellkeep/folio.svg") center bottom / 114% 95%
+		no-repeat,
+		radial-gradient(
+			ellipse at 86% 60%,
+			#c2dbff 0%,
+			#e8f2ff 33%,
+			transparent 68%
+		),
+		#f8faff;
+}
+.vk-title {
+	font-size: clamp(30px, 4cqw, 50px);
+	font-weight: 500;
+	line-height: 1.07;
+	letter-spacing: -0.035em;
+	text-wrap: balance;
+}
+.vk-picker {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin-top: 28px;
+}
+.vk-scene button {
+	display: flex;
+	gap: 6px;
+	align-items: center;
+	justify-content: center;
+	min-height: 40px;
+	padding: 0 12px;
+	font-size: 14px;
+	font-weight: 500;
+	cursor: pointer;
+	background: #ffffffdc;
+	border-radius: 10px;
+	box-shadow:
+		0 1px 3px #172f5f19,
+		0 0 0 1px #244e9c17;
+}
+.vk-scene button:focus-visible {
+	outline: 3px solid #163a81;
+	outline-offset: 3px;
+}
+.vk-picker span {
+	font-variant-numeric: tabular-nums;
+	color: #576887;
+}
+.vk-picker [aria-pressed="true"] {
+	color: white;
+	background: #204edb;
+}
+.vk-picker [aria-pressed="true"] span {
+	color: #dce7ff;
+}
+.vk-folder {
+	position: relative;
+}
+.vk-scene .ss-stage {
+	--ss-font: var(--font-hanken-grotesk), sans-serif;
+	background: transparent;
+}
+.vk-deck {
+	position: absolute;
+	inset: 10% 8% 8%;
+	isolation: isolate;
+	transform: rotate(-6deg);
+}
+.vk-deck::before {
+	position: absolute;
+	inset: 20% 2% 0;
+	content: "";
+	background: linear-gradient(180deg, #689eff, #1235bd);
+	border-radius: 24px;
+	box-shadow: 0 30px 52px -16px #132f7a55;
+}
+.vk-sheet {
+	position: absolute;
+	inset: 0 10% 20%;
+	padding: 28px 30px;
+	background: linear-gradient(150deg, #fff 15%, #f9fbff 65%, #e0e9fa);
+	border-radius: 18px;
+	box-shadow:
+		0 0 0 1px #2b3c5a14,
+		inset 0 2px 1px white,
+		0 2px 3px #223a6f1c,
+		0 10px 24px #223a6f26;
+	transform-origin: 50% 92%;
+}
+.vk-sheet[data-position="0"] {
+	z-index: 2;
+	transform: rotate(3deg);
+}
+.vk-sheet[data-position="0"]::after {
+	position: absolute;
+	top: -16px;
+	right: 36px;
+	width: 33px;
+	height: 76px;
+	content: "";
+	background:
+		url("/images/case-studies/vellkeep/clip.svg") center / contain no-repeat;
+	filter: drop-shadow(2px 3px 2px #11244646);
+	transform: rotate(7deg);
+}
+.vk-sheet[data-position="1"] {
+	transform: translate(6%, 7%) rotate(18deg);
+}
+.vk-sheet[data-position="2"] {
+	transform: translate(-5%, 7%) rotate(-14deg);
+}
+.vk-label {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+	height: 30px;
+	font-size: 20px;
+	font-weight: 500;
+}
+.vk-sheet[data-position="1"] .vk-label {
+	flex-direction: row-reverse;
+}
+.vk-label img {
+	width: 26px;
+	height: 26px;
+	object-fit: contain;
+}
+.vk-note {
+	margin-top: 20px;
+	font-size: 21px;
+	line-height: 1.34;
+	letter-spacing: -0.015em;
+	text-wrap: pretty;
+}
+.vk-source {
+	margin-top: 14px;
+	font-size: 17px;
+	color: #516181;
+}
+.vk-sheet:not([data-position="0"])
+	:is(.vk-note, .vk-source, .vk-label > span:not(.ss-brand)) {
+	opacity: 0;
+}
+.vk-sheet:not([data-position="0"])::before {
+	position: absolute;
+	inset: 90px 22px 115px;
+	content: "";
+	background: repeating-linear-gradient(#d7dfef 0 4px, transparent 4px 26px);
+}
+.vk-sleeve {
+	position: absolute;
+	inset: auto 0 0;
+	z-index: 3;
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	height: 44%;
+	padding: 16px 0 0 36px;
+	font-size: 27px;
+	font-weight: 500;
+	color: white;
+	letter-spacing: -0.04em;
+	background:
+		url("/images/case-studies/vellkeep/sleeve.svg") center / 100% 100% no-repeat;
+	filter: drop-shadow(0 -5px 9px #0727832e) drop-shadow(0 4px 1px #073b98)
+		drop-shadow(0 7px 8px #112d7152);
+}
+.vk-sleeve img {
+	width: 35px;
+	filter: brightness(0) invert(1);
+}
+.vk-turn {
+	position: absolute;
+	top: 75%;
+	right: 12%;
+	display: flex;
+	gap: 10px;
+	align-items: center;
+	font-size: 14px;
+	font-weight: 500;
+	font-variant-numeric: tabular-nums;
+	color: white;
+	transform: rotate(-6deg) translateY(-50%);
+}
+.vk-turn button {
+	width: 40px;
+	padding: 0;
+	background: #ffffff24;
+	border-radius: 50%;
+	box-shadow:
+		0 1px 3px #12357a30,
+		inset 0 0 0 1px #ffffff66;
+}
+.vk-turn button:focus-visible {
+	outline-color: white;
+}
+@container (max-width: 999px) {
+	.vk-picker span {
+		display: none;
+	}
+	.vk-picker button {
+		padding: 0 9px;
+	}
+	.vk-turn {
+		right: 10%;
+		gap: 6px;
+	}
+}
+@container (max-width: 719px) {
+	.vk-scene {
+		grid-template-columns: 100%;
+		gap: 12px;
+		align-content: center;
+		padding: 0 12px;
+		text-align: center;
+		background-size:
+			auto 70%,
+			cover;
+	}
+	.vk-title {
+		max-width: 22ch;
+		margin: auto;
+		font-size: clamp(23px, 6.6cqw, 32px);
+	}
+	.vk-picker {
+		justify-content: center;
+		margin-top: 16px;
+	}
+	.vk-folder {
+		width: min(100%, 520px);
+		margin: auto;
+		text-align: left;
+	}
+	.vk-turn {
+		right: 11%;
+	}
+}
+@container (max-width: 430px) {
+	.vk-sheet {
+		padding: 21px 24px;
+	}
+	.vk-label {
+		font-size: 23px;
+	}
+	.vk-note {
+		margin-top: 16px;
+		font-size: 25px;
+		line-height: 1.27;
+	}
+	.vk-source {
+		display: none;
+	}
+}
+@container (max-width: 390px) {
+	.vk-turn {
+		gap: 8px;
+	}
+	.vk-turn span {
+		display: none;
+	}
+}
+@media (prefers-reduced-motion: no-preference) {
+	.vk-sheet {
+		transition: transform 420ms cubic-bezier(0.23, 1, 0.32, 1);
+	}
+	.vk-source,
+	.vk-note {
+		transition: opacity 180ms ease;
+	}
+	.vk-scene button {
+		transition:
+			background-color 0.15s ease,
+			transform 0.12s cubic-bezier(0.23, 1, 0.32, 1);
+	}
+	.vk-scene button:active {
+		transform: scale(0.97);
+	}
+	.vk-deck[data-open="false"] .vk-sheet {
+		transform: translateY(12%) rotate(2deg);
+	}
+	.vk-scene:has(:focus-visible) .vk-sheet {
+		transition: none;
+	}
+}
+@media (hover: hover) and (pointer: fine) {
+	.vk-turn button:hover {
+		background: #ffffff42;
+	}
+	.vk-picker button:not([aria-pressed="true"]):hover {
+		background: #edf4ff;
+	}
+}

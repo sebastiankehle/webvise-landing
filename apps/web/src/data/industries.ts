@@ -33,7 +33,7 @@ export const industries: Industry[] = [
 	},
 	{
 		slug: "software-it",
-		proof: ["hyyve", "keel", "morrow"],
+		proof: ["hyyve", "keel", "morrow", "vellkeep"],
 		services: [
 			"landing-pages",
 			"mvp-development",

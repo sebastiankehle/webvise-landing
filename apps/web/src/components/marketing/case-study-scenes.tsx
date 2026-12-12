@@ -30,6 +30,10 @@ const FzScene = dynamic(
 	() => import("@/components/marketing/home/scenes/project-fz"),
 	{ ssr: false }
 );
+const VellkeepScene = dynamic(
+	() => import("@/components/marketing/home/scenes/project-vellkeep"),
+	{ ssr: false }
+);
 const VpScene = dynamic(
 	() => import("@/components/marketing/home/scenes/project-vp"),
 	{ ssr: false }
@@ -362,6 +366,25 @@ const tiles: Record<ProjectSceneSlug, Tile[]> = {
 			),
 		},
 	],
+	vellkeep: [
+		{
+			id: "folder",
+			interactive: true,
+			shape: "full",
+			controls: false,
+			frame:
+				"h-[clamp(486px,128cqw,670px)] bg-[#edf4ff] @[720px]:h-[clamp(400px,51cqw,650px)]",
+			render: (locale) => <VellkeepScene locale={locale} />,
+			stills: (locale) => {
+				const suffix = locale === "de" ? "-de" : "";
+				const base = "/images/case-studies/vellkeep";
+				return {
+					compact: `${base}/atlas${suffix}.webp`,
+					wide: `${base}/preview${suffix}.jpg`,
+				};
+			},
+		},
+	],
 	"von-platen-coaching": [
 		{
 			// Comes to rest within 5 s
@@ -540,7 +563,10 @@ function SceneTile({
 				<div className="absolute inset-0 group-has-[.ss-stage]/scene:hidden">
 					<Image
 						alt=""
-						className="@[1000px]:hidden object-cover"
+						className={cn(
+							"@[1000px]:hidden",
+							tile.id === "folder" ? "object-contain" : "object-cover"
+						)}
 						fill
 						sizes="100vw"
 						src={stills.compact}

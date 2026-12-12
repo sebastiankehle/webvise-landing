@@ -11,7 +11,7 @@ export const CASE_STUDY_COLLECTIONS = {
 		"finanzierungszertifikat",
 		"rautenberg-pitch-engine",
 	],
-	concept: ["relay", "keel", "kernspan", "morrow"],
+	concept: ["vellkeep", "relay", "keel", "kernspan", "morrow"],
 } as const;
 
 const CASE_STUDY_ORDER = [
@@ -23,6 +23,7 @@ const CASE_STUDY_ORDER = [
 	"hyyve",
 	"von-platen-coaching",
 	"webvise",
+	"vellkeep",
 	"relay",
 	"keel",
 	"kernspan",
