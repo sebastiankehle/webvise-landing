@@ -55,8 +55,7 @@ export default async function CaseStudiesPage({
 		getTranslations("caseStudies"),
 		getTranslations("industries"),
 	]);
-	// Every project: client work first, then the ones built in-house. Twelve
-	// cards fill four rows of three.
+	// Every project: client work first, then the ones built in-house.
 	const projects = [
 		...getCaseStudies(locale, { kind: "client" }),
 		...getCaseStudies(locale, { kind: "concept" }),

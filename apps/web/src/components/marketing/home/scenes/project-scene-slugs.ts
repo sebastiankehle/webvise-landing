@@ -10,6 +10,7 @@ export const projectSceneSlugs = [
 	"rautenberg-pitch-engine",
 	"relay",
 	"screencurve",
+	"vellkeep",
 	"von-platen-coaching",
 ] as const;
 
@@ -22,7 +23,12 @@ export function hasProjectScene(slug: string): slug is ProjectSceneSlug {
 /** Cards whose picture holds still or moves for 5 s or less: the static
  * sheets and von Platen's scale. The rest carry pause and restart buttons
  * (WCAG 2.2.2). */
-const still = new Set<string>(["morrow", "relay", "von-platen-coaching"]);
+const still = new Set<string>([
+	"morrow",
+	"relay",
+	"vellkeep",
+	"von-platen-coaching",
+]);
 
 /** Where a card's pause and restart buttons sit: top right of its picture,
  * where the scenes' windows leave margin, or false for a picture that

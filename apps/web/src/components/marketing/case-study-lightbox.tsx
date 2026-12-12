@@ -22,6 +22,12 @@ interface CaseStudyLightboxProps {
 }
 
 const imageDimensions: Record<string, { height: number; width: number }> = {
+	"/images/case-studies/vellkeep/site.webp": { height: 1152, width: 2268 },
+	"/images/case-studies/vellkeep/decision.webp": { height: 1152, width: 2268 },
+	"/images/case-studies/vellkeep/connectors.webp": {
+		height: 1152,
+		width: 2268,
+	},
 	"/images/case-studies/keel/fullpage-v2.webp": { height: 10_738, width: 1440 },
 	"/images/case-studies/morrow/fullpage-v3.webp": {
 		height: 10_182,
