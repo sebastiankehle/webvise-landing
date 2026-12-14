@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 
 import { actionVariants } from "@/components/marketing/action";
-import { Link } from "@/i18n/navigation";
+import { IntentLink } from "@/components/marketing/intent-link";
 import {
 	clearAnalyticsStorage,
 	readConsent,
@@ -61,12 +61,12 @@ export function ConsentBanner() {
 				<p className="font-medium text-base text-foreground">{t("title")}</p>
 				<p className="mt-1.5 text-muted-foreground text-sm leading-6">
 					{t("body")}{" "}
-					<Link
+					<IntentLink
 						className="text-foreground underline decoration-foreground/30 underline-offset-4 outline-none transition-colors duration-150 hover:decoration-foreground focus-visible:decoration-foreground"
 						href="/privacy"
 					>
 						{t("privacyLink")}
-					</Link>
+					</IntentLink>
 					.
 				</p>
 				<div className="mt-4 grid grid-cols-2 gap-2">

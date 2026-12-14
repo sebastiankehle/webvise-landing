@@ -3,6 +3,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 
 import { ActionArrow } from "@/components/marketing/action";
 import Closing from "@/components/marketing/home/closing";
+import { IntentLink } from "@/components/marketing/intent-link";
 import {
 	ConstructedGrid,
 	GridContainer,
@@ -59,7 +60,7 @@ export default async function ToolsPage({ params }: { params: LocaleParams }) {
 						</p>
 						<div className="mt-12 grid gap-5 md:mt-16 md:grid-cols-2">
 							{freeTools.map((tool) => (
-								<Link
+								<IntentLink
 									className="group/arrow flex flex-col rounded-[20px] bg-card p-6 shadow-[0_0_0_1px_rgba(14,18,23,0.06),0_24px_48px_-36px_rgba(14,18,23,0.35)] outline-none transition-shadow duration-200 hover:shadow-[0_0_0_1px_rgba(14,18,23,0.1),0_28px_56px_-32px_rgba(14,18,23,0.45)] focus-visible:ring-2 focus-visible:ring-ring/70 md:p-7 dark:shadow-[0_0_0_1px_rgba(255,255,255,0.08)]"
 									href={tool.href}
 									key={tool.key}
@@ -77,7 +78,7 @@ export default async function ToolsPage({ params }: { params: LocaleParams }) {
 										{t("open")}
 										<ActionArrow />
 									</span>
-								</Link>
+								</IntentLink>
 							))}
 						</div>
 						<p className="mt-10 max-w-[62ch] text-base text-muted-foreground leading-[1.6]">

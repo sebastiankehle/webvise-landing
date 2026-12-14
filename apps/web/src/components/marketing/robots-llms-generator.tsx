@@ -6,11 +6,11 @@ import {
 	GENERATOR_CRAWLERS,
 } from "@webvise-app/api/services/robots-llms/crawlers";
 import type { PrefillResult } from "@webvise-app/api/services/robots-llms/prefill";
-import { Check, Copy, Download, Loader2, Plus, Trash2, X } from "lucide-react";
+import { Check, Copy, Download, Plus, Trash2, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useId, useRef, useState } from "react";
 
-import { actionVariants } from "@/components/marketing/action";
+import { actionVariants, SubmitLabel } from "@/components/marketing/action";
 import SectionWrapper, {
 	ConstructedGrid,
 	GridContainer,
@@ -681,13 +681,9 @@ export default function RobotsLlmsGenerator() {
 										disabled={loading}
 										type="submit"
 									>
-										{loading && (
-											<Loader2
-												aria-hidden="true"
-												className="size-4 animate-spin"
-											/>
-										)}
-										{t("prefill.submit")}
+										<SubmitLabel busy={loading}>
+											{t("prefill.submit")}
+										</SubmitLabel>
 									</button>
 								</div>
 								<Muted id={`${urlId}-hint`}>{t("prefill.hint")}</Muted>

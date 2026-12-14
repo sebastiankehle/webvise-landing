@@ -4,14 +4,21 @@
 .hw {
 	--hw-gap: 0.75rem;
 }
+/* The five tracks must exist while the browser is still parsing the
+   first column. Each track holds nine 2:1 and nine 16:10 tiles. */
 .hw-plane {
 	gap: var(--hw-gap);
 	width: 250%;
+	container-type: inline-size;
 	transform: translate(-50%, -50%) rotate(-7deg);
 }
 .hw-col,
 .hw-pair {
 	gap: var(--hw-gap);
+}
+.hw-plane > .hw-col {
+	--tile-width: calc((100cqw - 4 * var(--hw-gap)) / 5);
+	height: calc(10.125 * var(--tile-width) + 17 * var(--hw-gap));
 }
 .hw-up {
 	animation: hw-up var(--hw-seconds) linear infinite;
@@ -70,6 +77,14 @@
 	88%,
 	100% {
 		transform: translateY(0);
+	}
+}
+
+/* On phones the outer two columns never intersect the crop, even at
+   the tilted corners. Keep the tracks in place without fetching their tiles. */
+@media (width < 640px) {
+	.hw-plane > :is(:first-child, :last-child) > * {
+		display: none;
 	}
 }
 

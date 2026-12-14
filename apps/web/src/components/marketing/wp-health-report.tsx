@@ -2,13 +2,17 @@
 
 import { useForm } from "@tanstack/react-form";
 import { TRPCClientError } from "@trpc/client";
-import { Check, Loader2, X } from "lucide-react";
-import { animate, motion, useMotionValue, useTransform } from "motion/react";
+import { Check, X } from "lucide-react";
+import dynamic from "next/dynamic";
 import { useLocale, useTranslations } from "next-intl";
-import { useEffect, useState } from "react";
-import z from "zod";
+import { useState } from "react";
+import * as z from "zod/mini";
 
-import { ArrowLink, actionVariants } from "@/components/marketing/action";
+import {
+	ArrowLink,
+	actionVariants,
+	SubmitLabel,
+} from "@/components/marketing/action";
 import {
 	ConstructedGrid,
 	GridContainer,
@@ -80,8 +84,23 @@ function scoreTone(score: number | null) {
 	return "text-destructive";
 }
 
-// Lighthouse's own gauge: radius 56 in a 120 box.
-const RING = 2 * Math.PI * 56;
+function StaticScore({ large, score }: { large?: boolean; score: number }) {
+	return (
+		<span
+			className={cn(
+				"font-display tabular-nums leading-none tracking-[-0.03em]",
+				large ? "text-4xl" : "text-2xl sm:text-3xl"
+			)}
+		>
+			{score}
+		</span>
+	);
+}
+
+// A report is still useful if the animation chunk never arrives.
+const AnimatedScore = dynamic(() =>
+	import("./wp-score-ring").catch(() => StaticScore)
+);
 
 function ScoreRing({
 	large = false,
@@ -92,17 +111,6 @@ function ScoreRing({
 	label: string;
 	score: number;
 }) {
-	const count = useMotionValue(0);
-	const rounded = useTransform(count, (v) => Math.round(v));
-
-	useEffect(() => {
-		const controls = animate(count, score, {
-			duration: 1,
-			ease: [0.16, 1, 0.3, 1],
-		});
-		return () => controls.stop();
-	}, [count, score]);
-
 	return (
 		<div className="flex flex-col items-center gap-3">
 			<span
@@ -112,40 +120,7 @@ function ScoreRing({
 					scoreTone(score)
 				)}
 			>
-				<svg
-					aria-hidden="true"
-					className="absolute inset-0 size-full -rotate-90"
-					viewBox="0 0 120 120"
-				>
-					<circle
-						cx="60"
-						cy="60"
-						fill="currentColor"
-						fillOpacity="0.1"
-						r="56"
-					/>
-					<motion.circle
-						animate={{ strokeDashoffset: RING - (RING * score) / 100 }}
-						cx="60"
-						cy="60"
-						fill="none"
-						initial={{ strokeDashoffset: RING }}
-						r="56"
-						stroke="currentColor"
-						strokeDasharray={RING}
-						strokeLinecap="round"
-						strokeWidth="8"
-						transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-					/>
-				</svg>
-				<motion.span
-					className={cn(
-						"font-display tabular-nums leading-none tracking-[-0.03em]",
-						large ? "text-4xl" : "text-2xl sm:text-3xl"
-					)}
-				>
-					{rounded}
-				</motion.span>
+				<AnimatedScore large={large} score={score} />
 			</span>
 			<span className="text-base text-foreground">{label}</span>
 		</div>
@@ -445,7 +420,7 @@ function TeaserResults({
 	function handleUnlock(e: React.FormEvent) {
 		e.preventDefault();
 		const trimmed = email.trim();
-		if (!(trimmed && z.string().email().safeParse(trimmed).success)) {
+		if (!(trimmed && z.email().safeParse(trimmed).success)) {
 			setEmailError(t("errors.emailInvalid"));
 			return;
 		}
@@ -507,10 +482,7 @@ function TeaserResults({
 							disabled={unlocking}
 							type="submit"
 						>
-							{unlocking && (
-								<Loader2 aria-hidden="true" className="size-4 animate-spin" />
-							)}
-							{t("gate.viewReport")}
+							<SubmitLabel busy={unlocking}>{t("gate.viewReport")}</SubmitLabel>
 						</button>
 					</div>
 					<div aria-atomic="true" aria-live="polite">
@@ -543,7 +515,7 @@ export default function WpHealthReport() {
 		defaultValues: { url: "" },
 		validators: {
 			onSubmit: z.object({
-				url: z.string().min(1, t("errors.urlRequired")),
+				url: z.string().check(z.minLength(1, t("errors.urlRequired"))),
 			}),
 		},
 		onSubmit: async ({ value }) => {
@@ -555,6 +527,8 @@ export default function WpHealthReport() {
 			}
 
 			track("analyzer_submitted", { url });
+			// Prepare the score animation in parallel with the report.
+			import("./wp-score-ring").catch(() => undefined);
 
 			try {
 				const result = await trpcClient.wpHealth.run.mutate({ url });
@@ -696,13 +670,9 @@ export default function WpHealthReport() {
 													disabled={!canSubmit || isSubmitting}
 													type="submit"
 												>
-													{isSubmitting && (
-														<Loader2
-															aria-hidden="true"
-															className="size-4 animate-spin"
-														/>
-													)}
-													{t("form.submit")}
+													<SubmitLabel busy={isSubmitting}>
+														{t("form.submit")}
+													</SubmitLabel>
 												</button>
 											)}
 										</form.Subscribe>

@@ -1,6 +1,6 @@
 "use client";
 
-import { env } from "@webvise-app/env/web";
+import { env } from "@webvise-app/env/public";
 import Script from "next/script";
 import { useEffect, useState } from "react";
 

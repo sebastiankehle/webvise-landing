@@ -29,11 +29,9 @@ const CLIENT_MESSAGE_NAMESPACES = [
 	"caseStudies",
 	"chatWidget",
 	"consent",
-	"media",
 	"reportDownload",
 	"scenes",
 	"themeSwitcher",
-	"wpHealthReport",
 ] as const;
 
 function pickClientMessages(messages: Record<string, unknown>) {
