@@ -8,7 +8,7 @@ import { H1, Lead } from "@/components/ui/typography";
 
 const FACTS = ["files", "grounds", "sizes", "updated"] as const;
 
-/** Every file in the kit comes on these three grounds, in the CI colours. */
+/** The three grounds for the headline banners and wallpapers. */
 const GROUNDS = [
 	{ key: "light", hex: "#f8fafb", logo: "#0e1217" },
 	{ key: "inverted", hex: "#050a0f", logo: "#ffffff" },
@@ -16,8 +16,7 @@ const GROUNDS = [
 ] as const;
 
 /** The media kit's cover, built as the brand guidelines' cover is: title,
- * lead and facts on the dark surface, then the three grounds every file
- * comes on, rising in turn. */
+ * lead and facts on the dark surface, then the three grounds rising in turn. */
 export function MediaHero() {
 	const t = useTranslations("media");
 
