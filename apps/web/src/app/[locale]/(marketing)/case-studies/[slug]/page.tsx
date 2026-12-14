@@ -7,6 +7,8 @@ import {
 	CaseStudyCard,
 	measuredFigures,
 } from "@/components/marketing/case-study-card";
+import CaseStudyCount from "@/components/marketing/case-study-count";
+import CaseStudyFeatures from "@/components/marketing/case-study-features";
 import CaseStudyGallery from "@/components/marketing/case-study-gallery";
 import CaseStudyHeroImage from "@/components/marketing/case-study-hero-image";
 import CaseStudyScenes from "@/components/marketing/case-study-scenes";
@@ -23,6 +25,7 @@ import SectionWrapper, {
 import StaggerChildren from "@/components/marketing/stagger-children";
 import { H1, H2, H3 } from "@/components/ui/typography";
 import {
+	type CaseStudy,
 	getCaseStudies,
 	getCaseStudyBySlug,
 	getRelatedCaseStudies,
@@ -62,6 +65,14 @@ export async function generateMetadata({
 		return {};
 	}
 
+	if (cs.slug === "young-leaders") {
+		return {
+			title: tabTitle(cs.title),
+			description: cs.excerpt,
+			robots: { index: false, follow: false },
+		};
+	}
+
 	const path = `/case-studies/${slug}`;
 	// A purpose-made share card (2400 × 1260) where the project has one
 	const share = cs.shareImage
@@ -99,6 +110,130 @@ export async function generateMetadata({
 	};
 }
 
+function TechnologyStack({
+	stack,
+	title,
+}: {
+	stack: CaseStudy["techStack"];
+	title: string;
+}) {
+	if (Array.isArray(stack) && !stack.length) {
+		return null;
+	}
+	return (
+		<div>
+			{Array.isArray(stack) ? <H3>{title}</H3> : <H2>{title}</H2>}
+			{Array.isArray(stack) ? (
+				<p className="mt-3 max-w-[48ch] text-base text-foreground/80 leading-[1.6]">
+					{stack.join(", ")}
+				</p>
+			) : (
+				<dl className="mt-6 grid gap-x-10 gap-y-7 md:grid-cols-2">
+					{Object.entries(stack).map(([label, detail]) => (
+						<div className="border-foreground/15 border-t pt-4" key={label}>
+							<dt className="font-medium text-lg">{label}</dt>
+							<dd className="mt-1.5 text-base text-foreground/80 leading-[1.6]">
+								{detail}
+							</dd>
+						</div>
+					))}
+				</dl>
+			)}
+		</div>
+	);
+}
+
+function CaseStudyBuild({
+	cs,
+	offeringLinks,
+	servicesLabel,
+	stackLabel,
+}: {
+	cs: CaseStudy;
+	offeringLinks: { slug: string; title: string }[];
+	servicesLabel: string;
+	stackLabel: string;
+}) {
+	const detailedStack = !Array.isArray(cs.techStack);
+	return (
+		<div
+			className={
+				cs.testimonial
+					? "grid content-start gap-8 lg:col-span-5 lg:col-start-8"
+					: cn(
+							"grid gap-x-6 lg:col-span-12",
+							detailedStack ? "gap-y-10" : "gap-y-8 md:grid-cols-2"
+						)
+			}
+		>
+			{offeringLinks.length > 0 && (
+				<div>
+					<H3>{servicesLabel}</H3>
+					<ul
+						className={
+							detailedStack
+								? "mt-3 flex flex-wrap gap-x-8 gap-y-2"
+								: "mt-3 grid gap-1.5"
+						}
+					>
+						{offeringLinks.map((offering) => (
+							<li key={offering.slug}>
+								<Link
+									className={`text-base text-foreground ${factLinkClassName}`}
+									href={{
+										pathname: "/services/[slug]",
+										params: { slug: offering.slug },
+									}}
+								>
+									{offering.title}
+								</Link>
+							</li>
+						))}
+					</ul>
+				</div>
+			)}
+			<TechnologyStack stack={cs.techStack} title={stackLabel} />
+		</div>
+	);
+}
+
+function CaseStudyFigures({
+	study,
+	preview,
+}: {
+	study: CaseStudy;
+	preview: boolean;
+}) {
+	// Preview figures describe the product, not post-launch results.
+	const figures = preview ? (study.metrics ?? []) : measuredFigures(study);
+
+	if (!figures.length) {
+		return null;
+	}
+	return (
+		<dl
+			className={cn(
+				"mt-10 grid grid-cols-2 gap-x-6 gap-y-7 border-foreground/[0.08] border-y py-7 md:mt-14",
+				figures.length === 3 ? "md:grid-cols-3" : "md:grid-cols-4",
+				preview &&
+					figures.length === 3 &&
+					"min-[560px]:grid-cols-3 max-[560px]:[&>div:last-child]:col-span-2"
+			)}
+		>
+			{figures.slice(0, 4).map((metric) => (
+				<div className="flex flex-col-reverse justify-end" key={metric.label}>
+					<dt className="mt-2.5 hyphens-auto text-balance text-muted-foreground text-sm leading-5">
+						{metric.label}
+					</dt>
+					<dd className="font-display text-3xl text-foreground leading-none md:text-4xl">
+						{preview ? <CaseStudyCount value={metric.value} /> : metric.value}
+					</dd>
+				</div>
+			))}
+		</dl>
+	);
+}
+
 export default async function CaseStudyPage({
 	params,
 }: {
@@ -134,7 +269,16 @@ export default async function CaseStudyPage({
 						: tc(`items.${key}.title`),
 			};
 		});
-	const figures = measuredFigures(cs);
+	const preview = cs.slug === "young-leaders";
+
+	const gallery = (
+		<CaseStudyGallery
+			alt={cs.client}
+			alts={cs.imageAlts}
+			images={cs.images}
+			labels={cs.imageLabels}
+		/>
+	);
 	const facts = [
 		{ label: t("industry"), value: cs.industry },
 		{ label: t("location"), value: cs.location },
@@ -211,7 +355,7 @@ export default async function CaseStudyPage({
 
 	return (
 		<>
-			<JsonLd data={jsonLd} />
+			{!preview && <JsonLd data={jsonLd} />}
 
 			<section className="relative pt-12 pb-16 md:pt-20 md:pb-24">
 				<ConstructedGrid variant="page" />
@@ -264,27 +408,9 @@ export default async function CaseStudyPage({
 							</dl>
 						</div>
 
-						{/* Measured figures lead, before any picture */}
-						{figures.length > 0 && (
-							<dl
-								className={cn(
-									"mt-10 grid grid-cols-2 gap-x-6 gap-y-7 border-foreground/[0.08] border-y py-7 md:mt-14",
-									figures.length === 3 ? "md:grid-cols-3" : "md:grid-cols-4"
-								)}
-							>
-								{figures.slice(0, 4).map((metric) => (
-									<div className="flex flex-col-reverse" key={metric.label}>
-										<dt className="mt-2.5 text-muted-foreground text-sm leading-5">
-											{metric.label}
-										</dt>
-										<dd className="font-display text-3xl text-foreground leading-none md:text-4xl">
-											{metric.value}
-										</dd>
-									</div>
-								))}
-							</dl>
-						)}
+						<CaseStudyFigures preview={preview} study={cs} />
 
+						{preview && <div className="mt-12 md:mt-16">{gallery}</div>}
 						{cs.coverImage && !hasProjectScene(cs.slug) && (
 							<div className="mt-12 md:mt-16">
 								<CaseStudyHeroImage
@@ -324,29 +450,38 @@ export default async function CaseStudyPage({
 				<StaggerChildren className="grid gap-x-6 gap-y-12 md:grid-cols-2 lg:grid-cols-12">
 					<div className="lg:col-span-5">
 						<H2>{t("challenge")}</H2>
-						<p className="mt-5 text-base text-foreground/80 leading-[1.6]">
-							{cs.challenge}
-						</p>
+						{cs.challenge.split("\n\n").map((paragraph) => (
+							<p
+								className="mt-5 text-base text-foreground/80 leading-[1.6]"
+								key={paragraph}
+							>
+								{paragraph}
+							</p>
+						))}
 					</div>
 					<div className="lg:col-span-6 lg:col-start-7">
 						<H2>{t("solution")}</H2>
-						<p className="mt-5 text-base text-foreground/80 leading-[1.6]">
-							{cs.solution}
-						</p>
+						{cs.solution.split("\n\n").map((paragraph) => (
+							<p
+								className="mt-5 text-base text-foreground/80 leading-[1.6]"
+								key={paragraph}
+							>
+								{paragraph}
+							</p>
+						))}
 					</div>
 				</StaggerChildren>
-				{cs.images && cs.images.length > 0 && (
-					<div className="mt-14 md:mt-20">
-						<CaseStudyGallery
-							alt={cs.client}
-							alts={cs.imageAlts}
-							images={cs.images}
-							labels={cs.imageLabels}
-						/>
-					</div>
+				{!preview && cs.images && cs.images.length > 0 && (
+					<div className="mt-14 md:mt-20">{gallery}</div>
 				)}
 				<FilmCredits slug={cs.slug} />
 			</SectionWrapper>
+
+			{cs.features && (
+				<SectionWrapper id="features">
+					<CaseStudyFeatures german={locale === "de"} groups={cs.features} />
+				</SectionWrapper>
+			)}
 
 			<SectionWrapper id="case-study-build" surface="alternate">
 				<StaggerChildren className="grid gap-x-6 gap-y-14 lg:grid-cols-12">
@@ -389,42 +524,12 @@ export default async function CaseStudyPage({
 						</figure>
 					)}
 
-					<div
-						className={
-							cs.testimonial
-								? "grid content-start gap-8 lg:col-span-5 lg:col-start-8"
-								: "grid gap-x-6 gap-y-8 md:grid-cols-2 lg:col-span-12"
-						}
-					>
-						{offeringLinks.length > 0 && (
-							<div>
-								<H3>{t("servicesLabel")}</H3>
-								<ul className="mt-3 grid gap-1.5">
-									{offeringLinks.map((offering) => (
-										<li key={offering.slug}>
-											<Link
-												className={`text-base text-foreground ${factLinkClassName}`}
-												href={{
-													pathname: "/services/[slug]",
-													params: { slug: offering.slug },
-												}}
-											>
-												{offering.title}
-											</Link>
-										</li>
-									))}
-								</ul>
-							</div>
-						)}
-						{cs.techStack.length > 0 && (
-							<div>
-								<H3>{t("techStackLabel")}</H3>
-								<p className="mt-3 max-w-[48ch] text-base text-foreground/80 leading-[1.6]">
-									{cs.techStack.join(", ")}
-								</p>
-							</div>
-						)}
-					</div>
+					<CaseStudyBuild
+						cs={cs}
+						offeringLinks={offeringLinks}
+						servicesLabel={t("servicesLabel")}
+						stackLabel={t("techStackLabel")}
+					/>
 				</StaggerChildren>
 			</SectionWrapper>
 

@@ -1,0 +1,210 @@
+{
+  "industry": "Jugendbildung",
+  "location": "Berlin, Deutschland",
+  "deliveryTime": "Laufend",
+  "title": "young leaders wechselt von WordPress zu Next.js",
+  "excerpt": "webvise ersetzt die bisherige WordPress-Website des Bildungsanbieters young leaders. Zahlreiche Plugins und mehrere Formularlösungen erschweren die Wartung. Die neue Next.js-Anwendung vereint die öffentliche Website, die Online-Bewerbung und das Nutzerportal.",
+  "challenge": "young leaders organisiert Akademien, Workshops und Jugendpressekongresse. Für jedes Format gelten eigene Fristen, Altersgrenzen und Bewerbungsfragen. Auf der bisherigen WordPress-Seite muss das Team dafür mehrere Formularlösungen mit jeweils eigenen Einstellungen pflegen.\n\nDas zeigt sich schon bei der Wahl der Redaktion. Bietet eine Akademie neben Print und TV auch einen Podcast an, müssen die Jugendlichen das auf der Website erfahren und im Bewerbungsformular auswählen können.\n\nNach der Zusage braucht das Büro dieselben Angaben für die Gruppenplanung. Rückt jemand von der Warteliste nach, muss das Team einen passenden Platz in der Redaktion finden, ein Bett vergeben und den Fahrtkostenzuschuss für die neue Strecke berechnen.",
+  "solution": "Das Büro pflegt Termine, Fristen und Bewerbungsfragen an einer Stelle. Fügt das Team die Podcast-Redaktion als Option hinzu, erscheint sie auf der Veranstaltungsseite und im Bewerbungsformular. Für die nächste Akademie kann das Team die Veranstaltung samt Formular kopieren.\n\nJugendliche bewerben sich mit ihrem Profil. Im Nutzerportal verfolgen sie den Bewerbungsstand, reichen Unterlagen nach und bestätigen ihren Platz. Auf Wunsch fasst die KI das ehrenamtliche Engagement zusammen und schlägt Rückfragen vor. Über die Plätze entscheidet das Team von young leaders.\n\nDie App übernimmt Termine aus der PDF-Einladung und schlägt Gruppen nach Wünschen und freien Plätzen vor. Wer die Redaktion wechselt, sieht im persönlichen Tagesplan die neuen Termine. Das Büro verteilt Betten per Drag-and-drop. Für die Anreise vergleicht die App Zugverbindungen, berechnet Zuschüsse und teilt passende Bahngutscheine zu.",
+  "metrics": [
+    {
+      "value": "18",
+      "label": "Funktionsbereiche auf einer Plattform"
+    },
+    {
+      "value": "7",
+      "label": "KI-Funktionen für das Organisationsteam"
+    },
+    {
+      "value": "100 %",
+      "label": "Hosting in Deutschland für App, Datenbank und Dateispeicher"
+    }
+  ],
+  "imageAlts": [
+    "Die Startseite von young leaders für engagierte Jugendliche.",
+    "Zwei Veranstaltungen mit Ort, Bewerbungsfrist und direktem Einstieg ins Formular.",
+    "Drei Tage mit parallelen Workshops, gemeinsamen Mahlzeiten und Pausen."
+  ],
+  "imageLabels": [
+    "Landingpage",
+    "App · Veranstaltungssuche",
+    "App · Programmplanung"
+  ],
+  "techStack": {
+    "Hosting und Dateien": "Die App, die PostgreSQL-Datenbank und der Dateispeicher der Vorschau liegen bei Hetzner in Falkenstein. Für KI, E-Mail, Newsletter und Zahlungen nutzt die Plattform externe Dienste.",
+    "Website und App": "Die öffentliche Website, die Bewerbungsformulare, das Nutzerportal und die Verwaltung laufen in einer gemeinsamen Next.js-Anwendung mit TypeScript. Über tRPC und Drizzle ORM greifen sie auf dieselben Veranstaltungsdaten zu.",
+    "KI für Bewerbungen": "Über das AI SDK und OpenRouter nutzt die App Modelle von OpenAI. Das Team kann ehrenamtliche Tätigkeiten verschlagworten, nach ähnlichem Engagement suchen und einzelne Bewerbungen analysieren.",
+    "Programm und Übersetzung": "Die KI erkennt Termine in PDF-Einladungen. Außerdem übersetzt sie auf Wunsch Formularfragen, E-Mail-Vorlagen und Umfragen zwischen Deutsch und Englisch.",
+    "Bahnsuche und Zuschüsse": "Die Bahnhofssuche bündelt Daten von DB InfraGO und KVV. Ein eigener MOTIS-Server prüft mit Fahrplandaten von GTFS.de, welche Verbindungen zum Veranstaltungsbeginn passen.",
+    "E-Mail und Newsletter": "eusend verschickt Bestätigungen, Einladungen und Erinnerungen über Server in Deutschland. Die App gleicht bestätigte Newsletter-Anmeldungen mit Brevo ab.",
+    "Konten und Zahlungen": "Better Auth verwaltet die Anmeldung mit zweitem Faktor. Onlinezahlungen testen wir in der Sandbox von Polar.",
+    "Dokumente": "Das Büro kann Bewerbungen und Rechteformulare getrennt nach Nextcloud exportieren. Die App erkennt bereits übertragene Dateien."
+  },
+  "testimonial": null,
+  "features": [
+    {
+      "title": "KI-Bewerbungsanalyse",
+      "items": [
+        "Ähnliche Tätigkeiten in Bewerbungen finden",
+        "Engagement mit KI zusammenfassen",
+        "Passende Rückfragen vorschlagen lassen"
+      ]
+    },
+    {
+      "title": "Gruppen und Trainings",
+      "items": [
+        "Wünsche, Schulen und freie Plätze abgleichen",
+        "Automatische Gruppenvorschläge anpassen",
+        "Teilnehmerlisten je Gruppe exportieren"
+      ],
+      "screenshot": {
+        "src": "/images/case-studies/preview/participant-plan.webp",
+        "label": "App · Persönliche Gruppenzuteilung",
+        "alt": "Zimmer, Gruppe, Interviewtraining und Podcast-Redaktion mit dem Programm für drei Tage."
+      }
+    },
+    {
+      "title": "Zimmerverteilung",
+      "items": [
+        "Zimmer aus Hotelangeboten übernehmen",
+        "Betten per Drag-and-drop vergeben",
+        "Verknüpfte Doppelrollen nur einmal zählen"
+      ]
+    },
+    {
+      "title": "Programm und Aufgaben",
+      "items": [
+        "Termine aus Einladungs-PDFs übernehmen",
+        "Parallele Workshops und Räume planen",
+        "Tagespläne nach Gruppe und Rolle anzeigen"
+      ]
+    },
+    {
+      "title": "Anreise und Zuschüsse",
+      "items": [
+        "Zugverbindungen vergleichen",
+        "Fahrtkostenzuschüsse berechnen",
+        "Passende Bahngutscheine automatisch zuteilen"
+      ],
+      "screenshot": {
+        "src": "/images/case-studies/preview/travel-grant.webp",
+        "label": "Website · Fahrtkostenzuschuss",
+        "alt": "Die Website erklärt den Zuschuss für die Anreise mit der Bahn."
+      }
+    },
+    {
+      "title": "Website und Inhalte",
+      "items": [
+        "Veranstaltungsseiten zweisprachig pflegen",
+        "Termine direkt mit der Bewerbung verknüpfen",
+        "Berichte mit Fotos und PDFs veröffentlichen"
+      ]
+    },
+    {
+      "title": "Veranstaltungen und Formulare",
+      "items": [
+        "Fristen und Altersgrenzen festlegen",
+        "Rangfolgen und Datei-Uploads einbauen",
+        "Fragen mit KI übersetzen"
+      ],
+      "screenshot": {
+        "src": "/images/case-studies/preview/event-catalogue.webp",
+        "label": "Website · Veranstaltungsformate",
+        "alt": "Die Veranstaltungsübersicht zeigt Akademien, Jugendpressekongresse und Workshops."
+      }
+    },
+    {
+      "title": "Teilnehmerportal",
+      "items": [
+        "Ein Profil für mehrere Bewerbungen nutzen",
+        "Status und offene Schritte einsehen",
+        "Unterlagen einreichen und Platz bestätigen"
+      ],
+      "screenshot": {
+        "src": "/images/case-studies/preview/application-steps.webp",
+        "label": "App · Schritte nach der Zusage",
+        "alt": "Das Portal zeigt die erledigten und offenen Schritte und den Upload für das Rechteformular."
+      }
+    },
+    {
+      "title": "Plätze und Warteliste",
+      "items": [
+        "Bewerbungen nach Schule und Status filtern",
+        "Zusagen, Absagen und Warteliste verwalten",
+        "Rückmeldefristen gemeinsam festlegen"
+      ]
+    },
+    {
+      "title": "Teilnahmebeiträge",
+      "items": [
+        "Onlinezahlungen im Testbetrieb abwickeln",
+        "Rabatte und Befreiungen hinterlegen",
+        "Zahlungen und Erstattungen abgleichen"
+      ]
+    },
+    {
+      "title": "Betreuung vor Ort",
+      "items": [
+        "Verfügbarkeiten und Einsätze abstimmen",
+        "Untergruppen der Redaktion einteilen",
+        "Aufgaben mit Fristen planen und abhaken"
+      ]
+    },
+    {
+      "title": "Referentenportal",
+      "items": [
+        "Einladungen, Anreise und Transfers planen",
+        "Präsentationen hochladen",
+        "Reisekosten mit Belegen abrechnen"
+      ]
+    },
+    {
+      "title": "Verträge und Logistik",
+      "items": [
+        "Angebote und Vertragsfassungen verwalten",
+        "Anzahlungen und Rechnungen verfolgen",
+        "Busse, Mietwagen und Fahrer einplanen"
+      ]
+    },
+    {
+      "title": "Schulen und Lehrkräfte",
+      "items": [
+        "Lehrkräfte ihren Schulen zuordnen",
+        "Kontaktdaten per QR-Code aktualisieren",
+        "Einwilligungen und Versandwünsche pflegen"
+      ]
+    },
+    {
+      "title": "Post und Newsletter",
+      "items": [
+        "Verteiler nach Region und Schulform filtern",
+        "Adresslisten für Serienbriefe exportieren",
+        "Newsletter-Anmeldungen mit Brevo abgleichen"
+      ]
+    },
+    {
+      "title": "Nachrichten",
+      "items": [
+        "E-Mail-Vorlagen je Veranstaltung anpassen",
+        "Rückfragen zur Bewerbung festhalten",
+        "Vor Veranstaltungsbeginn automatisch erinnern"
+      ]
+    },
+    {
+      "title": "Umfragen und Auswertung",
+      "items": [
+        "Feedback zu Workshops und Tagungen einholen",
+        "Umfragen übersetzen und anonym ausfüllen lassen",
+        "Ergebnisse auswerten und exportieren"
+      ]
+    },
+    {
+      "title": "Zugriff und Dateien",
+      "items": [
+        "Zugriffsrechte je Bereich vergeben",
+        "Unterlagen nach Nextcloud exportieren",
+        "Redaktionsbeiträge als ZIP herunterladen"
+      ]
+    }
+  ]
+}

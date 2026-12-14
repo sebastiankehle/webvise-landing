@@ -1,8 +1,9 @@
 "use client";
 
-import { XIcon } from "lucide-react";
+import { XIcon, ZoomIn, ZoomOut } from "lucide-react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
+import { useState } from "react";
 import { marketingSurfaceClassName } from "@/components/marketing/section-wrapper";
 import {
 	Dialog,
@@ -76,8 +77,10 @@ export default function CaseStudyLightbox({
 	alt,
 }: CaseStudyLightboxProps) {
 	const t = useTranslations("caseStudies");
+	const [zoom, setZoom] = useState(false);
+	const preview = src.startsWith("/images/case-studies/preview/");
 	const dimensions = imageDimensions[src.split("?")[0]] ?? {
-		height: 7150,
+		height: preview ? 1700 : 7150,
 		width: 3024,
 	};
 	// A wide screen opens large enough to read; a long page keeps its column
@@ -94,26 +97,59 @@ export default function CaseStudyLightbox({
 						"data-open:zoom-in-97 data-closed:zoom-out-97 fixed inset-0 mx-auto translate-x-0 translate-y-0 overflow-y-auto overscroll-contain bg-transparent p-0 ring-0 sm:inset-6",
 						landscape
 							? "max-w-[1400px] sm:max-w-[min(1400px,calc(100vw-3rem))]"
-							: "max-w-3xl sm:max-w-3xl"
+							: "max-w-3xl sm:max-w-3xl",
+						preview && "grid-cols-1 grid-rows-1 overflow-hidden"
 					)}
 					showCloseButton={false}
 				>
 					<DialogTitle className="sr-only">{alt}</DialogTitle>
-					<div className="flex min-h-full">
-						<Image
-							alt={alt}
-							className="m-auto h-auto w-full"
-							height={dimensions.height}
-							quality={100}
-							sizes={
-								landscape
-									? "(max-width: 1400px) 100vw, 1400px"
-									: "(max-width: 768px) 100vw, 768px"
+					{preview && (
+						<button
+							aria-label={t("expandImage")}
+							aria-pressed={zoom}
+							className={`${marketingSurfaceClassName("inverted")} absolute top-4 right-16 z-[60] grid size-11 cursor-pointer place-items-center border border-border bg-card/90 text-foreground focus-visible:ring-2 sm:top-3 sm:right-14`}
+							onClick={() => setZoom(!zoom)}
+							type="button"
+						>
+							{zoom ? (
+								<ZoomOut className="size-5" />
+							) : (
+								<ZoomIn className="size-5" />
+							)}
+						</button>
+					)}
+					<div
+						className={
+							preview ? "min-h-0 overflow-auto overscroll-contain" : "contents"
+						}
+						ref={(panel) => {
+							if (panel && zoom) {
+								panel.scrollLeft = (panel.scrollWidth - panel.clientWidth) / 2;
+								panel.scrollTop = (panel.scrollHeight - panel.clientHeight) / 2;
 							}
-							src={src}
-							unoptimized
-							width={dimensions.width}
-						/>
+						}}
+					>
+						<div
+							className={cn(
+								"flex min-h-full",
+								zoom && "min-w-[max(1512px,150%)]"
+							)}
+						>
+							<Image
+								alt={alt}
+								className="m-auto h-auto w-full"
+								height={dimensions.height}
+								quality={100}
+								sizes={
+									landscape
+										? "(max-width: 1400px) 100vw, 1400px"
+										: "(max-width: 768px) 100vw, 768px"
+								}
+								src={src}
+								unoptimized
+								width={dimensions.width}
+							/>
+						</div>
 					</div>
 				</DialogContent>
 				<DialogClose

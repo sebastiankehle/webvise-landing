@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { CaseStudyImageAction } from "@/components/marketing/case-study-image-action";
+import { cn } from "@/lib/utils";
 import CaseStudyLightbox from "./case-study-lightbox";
 
 interface CaseStudyGalleryProps {
@@ -32,12 +33,22 @@ export default function CaseStudyGallery({
 
 	return (
 		<>
-			<div className="grid gap-x-6 gap-y-6 md:grid-cols-3">
+			<div
+				className={cn(
+					"grid gap-6",
+					items.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"
+				)}
+			>
 				{items.map((src, i) => (
 					<figure className="m-0" key={src}>
 						<button
 							aria-label={`${t("expandImage")}: ${alts?.[i] ?? `${alt} - screenshot ${i + 1}`}`}
-							className="group relative aspect-[1512/768] w-full cursor-zoom-in overflow-hidden rounded-[10px] bg-card outline-none ring-1 ring-foreground/10 focus-visible:ring-2 focus-visible:ring-ring/70 focus-visible:ring-offset-4 focus-visible:ring-offset-background"
+							className={cn(
+								src.startsWith("/images/case-studies/preview/")
+									? "aspect-video"
+									: "aspect-[1512/768]",
+								"group relative block w-full cursor-zoom-in overflow-hidden rounded-[10px] bg-card outline-none ring-1 ring-foreground/10 focus-visible:ring-2 focus-visible:ring-ring/70 focus-visible:ring-offset-4 focus-visible:ring-offset-background"
+							)}
 							onClick={() => setLightboxSrc(src)}
 							type="button"
 						>
@@ -48,8 +59,13 @@ export default function CaseStudyGallery({
 								fill
 								loading="lazy"
 								quality={95}
-								sizes="(max-width: 768px) 100vw, (max-width: 1320px) 33vw, 420px"
+								sizes={
+									items.length === 2
+										? "(max-width: 768px) 100vw, (max-width: 1320px) 50vw, 648px"
+										: "(max-width: 768px) 100vw, (max-width: 1320px) 33vw, 420px"
+								}
 								src={src}
+								unoptimized={src.startsWith("/images/case-studies/preview/")}
 							/>
 							<CaseStudyImageAction />
 						</button>

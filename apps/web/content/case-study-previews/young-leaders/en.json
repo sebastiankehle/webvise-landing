@@ -1,0 +1,223 @@
+{
+  "client": "young leaders",
+  "date": "2026-12-13",
+  "industry": "Youth education",
+  "location": "Berlin, Germany",
+  "deliveryTime": "Ongoing",
+  "services": [
+    "booking-event-platforms",
+    "internal-tools-dashboards",
+    "client-portals-business-apps",
+    "ai-automation"
+  ],
+  "images": [
+    "/images/case-studies/preview/homepage.webp",
+    "/images/case-studies/preview/opportunities.webp",
+    "/images/case-studies/preview/timetable.webp"
+  ],
+  "title": "young leaders moves from WordPress to Next.js",
+  "excerpt": "webvise is replacing the WordPress site of young leaders, a youth education provider. Numerous plugins and several separate form builders make the current site difficult to maintain. The new Next.js application brings the public website, online applications and participant portal together.",
+  "challenge": "young leaders runs academies, workshops and youth press congresses. Each format has its own deadlines, age limits and application questions. On the existing WordPress site, staff have to maintain several form builders, each with its own settings.\n\nTake the choice of editorial team. If an academy adds a podcast team alongside print and TV, students need to see the new option on the website and be able to select it when they apply.\n\nOnce students accept their places, staff need those same preferences to organise groups. If someone joins from the waiting list, the team needs to find a suitable editorial group, allocate a bed and calculate a travel grant for a different journey.",
+  "solution": "Staff manage dates, deadlines and application questions in one place. When they add the podcast team as an option, it appears on both the event page and the application form. Staff can copy the event and its form for the next academy.\n\nStudents apply using their profile. In the participant portal, they track their application, upload missing documents and confirm their place. On request, AI summarises their volunteer work and suggests follow-up questions. The young leaders team decides who gets a place.\n\nThe app imports sessions from the PDF invitation and suggests groups based on preferences and availability. Students who switch teams see the new sessions in their personal schedule. Staff assign beds by dragging and dropping. The app compares train routes, calculates travel grants and allocates matching rail vouchers.",
+  "metrics": [
+    {
+      "value": "18",
+      "label": "Feature areas in one platform"
+    },
+    {
+      "value": "7",
+      "label": "AI tools for event organisers"
+    },
+    {
+      "value": "100%",
+      "label": "German hosting for the app, database and file storage"
+    }
+  ],
+  "imageAlts": [
+    "The young leaders homepage for students who volunteer.",
+    "Two events with locations, application deadlines and a direct link to apply.",
+    "Three days of parallel workshops, shared meals and breaks."
+  ],
+  "imageLabels": [
+    "Landing page",
+    "App · Event search",
+    "App · Programme planning"
+  ],
+  "techStack": {
+    "Hosting and files": "The preview app, PostgreSQL database and file storage run on Hetzner in Falkenstein, Germany. The platform uses external services for AI, email, newsletters and payments.",
+    "Website and app": "The website, application forms, participant portal and staff tools run in a single Next.js application written in TypeScript. They share the same event data through tRPC and Drizzle ORM.",
+    "AI for applications": "The app uses OpenAI models through the AI SDK and OpenRouter. Staff can tag volunteer activities, search for similar work across applications and review individual applications.",
+    "Programmes and translation": "AI extracts sessions from PDF invitations. It can also translate application questions, email templates and surveys between German and English.",
+    "Rail travel and grants": "Station search combines data from DB InfraGO and KVV. A dedicated MOTIS server uses timetable data from GTFS.de to find trains that arrive in time for each event.",
+    "Email and newsletters": "eusend delivers confirmations, invitations and reminders from servers in Germany. The app syncs confirmed newsletter subscriptions with Brevo.",
+    "Accounts and payments": "Better Auth handles two-factor authentication. We’re testing online payments in Polar’s sandbox.",
+    "Documents": "Staff can export applications and consent forms to separate Nextcloud folders. The app recognises files it has already transferred."
+  },
+  "testimonial": null,
+  "features": [
+    {
+      "title": "AI-assisted application review",
+      "items": [
+        "Find similar activities across applications",
+        "Summarise volunteer work with AI",
+        "Get suggestions for follow-up questions"
+      ]
+    },
+    {
+      "title": "Groups and training",
+      "items": [
+        "Balance preferences, schools and capacity",
+        "Adjust suggested group assignments",
+        "Export a roster for each group"
+      ],
+      "screenshot": {
+        "src": "/images/case-studies/preview/participant-plan.webp",
+        "label": "App · Personal group assignments",
+        "alt": "Room, group, interview training and podcast team above the three-day programme."
+      }
+    },
+    {
+      "title": "Room allocation",
+      "items": [
+        "Import rooms from hotel offers",
+        "Assign beds by dragging and dropping",
+        "Count linked volunteer and speaker roles once"
+      ]
+    },
+    {
+      "title": "Schedules and tasks",
+      "items": [
+        "Import sessions from PDF invitations",
+        "Schedule parallel workshops and assign rooms",
+        "Show daily schedules by group and role"
+      ]
+    },
+    {
+      "title": "Travel and grants",
+      "items": [
+        "Compare train routes",
+        "Calculate travel grants",
+        "Automatically assign matching rail vouchers"
+      ],
+      "screenshot": {
+        "src": "/images/case-studies/preview/travel-grant.webp",
+        "label": "Website · Travel grants",
+        "alt": "The website explains how travel grants work for rail journeys."
+      }
+    },
+    {
+      "title": "Website and content",
+      "items": [
+        "Present events in German and English",
+        "Link event dates to application forms",
+        "Publish reports with photos and PDFs"
+      ]
+    },
+    {
+      "title": "Events and forms",
+      "items": [
+        "Set deadlines and age limits",
+        "Collect ranked choices and file uploads",
+        "Translate questions with AI"
+      ],
+      "screenshot": {
+        "src": "/images/case-studies/preview/event-catalogue.webp",
+        "label": "Website · Event formats",
+        "alt": "The event overview shows academies, youth press conferences and workshops."
+      }
+    },
+    {
+      "title": "Participant portal",
+      "items": [
+        "Use one profile for multiple applications",
+        "Check application status and next steps",
+        "Upload documents and confirm a place"
+      ],
+      "screenshot": {
+        "src": "/images/case-studies/preview/application-steps.webp",
+        "label": "App · After acceptance",
+        "alt": "The portal shows completed and outstanding steps and where to upload the signed consent form."
+      }
+    },
+    {
+      "title": "Offers and waiting lists",
+      "items": [
+        "Filter by school and application status",
+        "Manage offers, rejections and waiting lists",
+        "Set confirmation deadlines in bulk"
+      ]
+    },
+    {
+      "title": "Participation fees",
+      "items": [
+        "Test online payments in the sandbox",
+        "Apply discounts and waivers",
+        "Reconcile payments and refunds"
+      ]
+    },
+    {
+      "title": "Volunteer coordination",
+      "items": [
+        "Check availability and confirm assignments",
+        "Organise editorial subgroups",
+        "Set deadlines and check off tasks"
+      ]
+    },
+    {
+      "title": "Speaker portal",
+      "items": [
+        "Plan invitations, travel and transfers",
+        "Upload presentations",
+        "Submit expenses with receipts"
+      ]
+    },
+    {
+      "title": "Contracts and logistics",
+      "items": [
+        "Manage quotes and contract versions",
+        "Track deposits and invoices",
+        "Arrange coaches, rental cars and drivers"
+      ]
+    },
+    {
+      "title": "Schools and teachers",
+      "items": [
+        "Link teachers to their schools",
+        "Update contact details via QR code",
+        "Manage consent and mailing preferences"
+      ]
+    },
+    {
+      "title": "Post and newsletters",
+      "items": [
+        "Filter recipients by region and school type",
+        "Export address lists for mail merges",
+        "Sync newsletter subscriptions with Brevo"
+      ]
+    },
+    {
+      "title": "Messages",
+      "items": [
+        "Tailor email templates to each event",
+        "Keep questions with the right application",
+        "Send automatic reminders before events"
+      ]
+    },
+    {
+      "title": "Surveys and reporting",
+      "items": [
+        "Collect workshop and event feedback",
+        "Translate surveys and allow anonymous responses",
+        "Analyse and export results"
+      ]
+    },
+    {
+      "title": "Access and files",
+      "items": [
+        "Assign permissions by area",
+        "Export documents to Nextcloud",
+        "Download editorial work in a ZIP file"
+      ]
+    }
+  ]
+}
