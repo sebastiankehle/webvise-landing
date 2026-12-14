@@ -143,6 +143,8 @@ const metric = (index: number) => (facts: Facts) => {
 	return entry ? `${entry.value} ${entry.label}` : undefined;
 };
 
+const FULL_WIDTH_SIZES = "(min-width: 1322px) 1272px, calc(100vw - 50px)";
+
 const tiles: Record<ProjectSceneSlug, Tile[]> = {
 	finanzierungszertifikat: [
 		{
@@ -217,7 +219,7 @@ const tiles: Record<ProjectSceneSlug, Tile[]> = {
 					}
 					priority
 					rail
-					sizes="(min-width: 1322px) 1272px, calc(100vw - 50px)"
+					sizes={FULL_WIDTH_SIZES}
 				/>
 			),
 		},
@@ -565,7 +567,7 @@ function SceneTile({
 					{/* The 1000px container breakpoint plus the two 24px gutters and borders. */}
 					<source
 						media="(min-width: 1050px)"
-						sizes="(min-width: 1322px) 1272px, calc(100vw - 50px)"
+						sizes={FULL_WIDTH_SIZES}
 						srcSet={
 							getImageProps({
 								alt: "",
@@ -632,8 +634,7 @@ export default function CaseStudyScenes({
 	const locale: Locale = useLocale() === "de" ? "de" : "en";
 	const facts: Facts = { imageAlts, images, metrics, results };
 
-	const content = (tile: Tile) => {
-		const first = tile === tiles[slug][0];
+	const content = (tile: Tile, firstRow: boolean) => {
 		if (tile.render) {
 			return <SceneTile facts={facts} locale={locale} tile={tile} />;
 		}
@@ -648,8 +649,8 @@ export default function CaseStudyScenes({
 					alt={pictureAlt}
 					className="object-cover object-top"
 					fill
-					preload={first}
-					sizes="(min-width: 1322px) 1272px, calc(100vw - 50px)"
+					preload={firstRow}
+					sizes={FULL_WIDTH_SIZES}
 					src={picture}
 				/>
 			);
@@ -671,7 +672,7 @@ export default function CaseStudyScenes({
 						alt={pictureAlt}
 						className="object-cover object-left-top"
 						fill
-						preload={first}
+						preload={firstRow}
 						sizes="(min-width: 1322px) 806px, (min-width: 768px) calc(64.4vw - 45px), calc(118vw - 59px)"
 						src={picture}
 						style={tile.sheet && { objectPosition: tile.sheet.position }}
@@ -688,7 +689,7 @@ export default function CaseStudyScenes({
 	let pairs = 0;
 	return (
 		<div className="mt-12 grid grid-cols-1 gap-y-8 md:mt-16">
-			{rows(tiles[slug]).map((row) => {
+			{rows(tiles[slug]).map((row, rowIndex) => {
 				const lone = row[0].shape === "full" || row[0].shape === "film";
 				const flipped = !lone && pairs++ % 2 === 1;
 				return (
@@ -711,7 +712,7 @@ export default function CaseStudyScenes({
 								key={tile.id}
 							>
 								<div className={cn(frame, tile.frame ?? shapes[tile.shape])}>
-									{content(tile)}
+									{content(tile, rowIndex === 0)}
 								</div>
 								<Line>{tile.line?.(facts)}</Line>
 							</figure>

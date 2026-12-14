@@ -7,6 +7,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useTranslations } from "next-intl";
 import {
 	lazy,
+	type ReactNode,
 	Suspense,
 	useCallback,
 	useEffect,
@@ -24,9 +25,13 @@ import { track } from "@/lib/track";
 import { cn } from "@/lib/utils";
 
 const loadMarkdown = () => import("streamdown");
-const Streamdown = lazy(() =>
-	loadMarkdown().then(({ Streamdown }) => ({ default: Streamdown }))
-);
+function PlainText({ children }: { children?: ReactNode }) {
+	return <span className="whitespace-pre-wrap">{children}</span>;
+}
+const Streamdown = lazy(async () => {
+	const markdown = await loadMarkdown().catch(() => null);
+	return { default: markdown?.Streamdown ?? PlainText };
+});
 
 function ChatLink(props: React.AnchorHTMLAttributes<HTMLAnchorElement>) {
 	const isExternal =

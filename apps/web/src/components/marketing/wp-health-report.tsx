@@ -84,7 +84,23 @@ function scoreTone(score: number | null) {
 	return "text-destructive";
 }
 
-const AnimatedScore = dynamic(() => import("./wp-score-ring"));
+function StaticScore({ large, score }: { large?: boolean; score: number }) {
+	return (
+		<span
+			className={cn(
+				"font-display tabular-nums leading-none tracking-[-0.03em]",
+				large ? "text-4xl" : "text-2xl sm:text-3xl"
+			)}
+		>
+			{score}
+		</span>
+	);
+}
+
+// A report is still useful if the animation chunk never arrives.
+const AnimatedScore = dynamic(() =>
+	import("./wp-score-ring").catch(() => StaticScore)
+);
 
 function ScoreRing({
 	large = false,

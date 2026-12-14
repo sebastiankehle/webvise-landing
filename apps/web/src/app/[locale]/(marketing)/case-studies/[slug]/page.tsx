@@ -9,6 +9,7 @@ import {
 } from "@/components/marketing/case-study-card";
 import CaseStudyGallery from "@/components/marketing/case-study-gallery";
 import CaseStudyHeroImage from "@/components/marketing/case-study-hero-image";
+import { CaseStudyViewer } from "@/components/marketing/case-study-image-action";
 import CaseStudyScenes from "@/components/marketing/case-study-scenes";
 import {
 	FilmCredits,
@@ -210,7 +211,7 @@ export default async function CaseStudyPage({
 	};
 
 	return (
-		<>
+		<CaseStudyViewer key={cs.slug}>
 			<JsonLd data={jsonLd} />
 
 			<section className="relative pt-12 pb-16 md:pt-20 md:pb-24">
@@ -438,6 +439,6 @@ export default async function CaseStudyPage({
 					</StaggerChildren>
 				</SectionWrapper>
 			)}
-		</>
+		</CaseStudyViewer>
 	);
 }

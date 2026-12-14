@@ -14,6 +14,9 @@ import type { CaseStudy } from "@/data/case-studies";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 
+const CARD_SIZES =
+	"(min-width: 1322px) 412px, (min-width: 1024px) calc(33.34vw - 30px), (min-width: 768px) calc(50vw - 35px), calc(100vw - 50px)";
+
 type CardCaseStudy = Pick<
 	CaseStudy,
 	| "cardImage"
@@ -58,7 +61,7 @@ export function CaseStudyCard({
 	caseStudy,
 	className,
 	priority = false,
-	sizes = "(min-width: 1322px) 412px, (min-width: 1024px) calc(33.34vw - 30px), (min-width: 768px) calc(50vw - 35px), calc(100vw - 50px)",
+	sizes = CARD_SIZES,
 }: {
 	caseStudy: CardCaseStudy;
 	className?: string;
@@ -194,7 +197,7 @@ export function CaseStudyListCard({
 							<ProjectScene
 								opening={caseStudy.cardImage ?? caseStudy.coverImage}
 								priority={priority}
-								sizes="(min-width: 1322px) 412px, (min-width: 1024px) calc(33.34vw - 30px), (min-width: 768px) calc(50vw - 35px), calc(100vw - 50px)"
+								sizes={CARD_SIZES}
 								slug={caseStudy.slug}
 							/>
 						</ScenePlayer>
@@ -205,7 +208,7 @@ export function CaseStudyListCard({
 								className="object-cover object-left-top transition-transform duration-700 ease-out group-hover:scale-[1.02]"
 								fill
 								preload={priority}
-								sizes="(min-width: 1322px) 412px, (min-width: 1024px) calc(33.34vw - 30px), (min-width: 768px) calc(50vw - 35px), calc(100vw - 50px)"
+								sizes={CARD_SIZES}
 								src={caseStudy.coverImage}
 							/>
 						</div>

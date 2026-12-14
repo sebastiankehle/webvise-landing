@@ -108,7 +108,7 @@ export default async function IndustriesPage({
 														opening={
 															project.cardImage ?? project.coverImage ?? ""
 														}
-														priority={index === 0}
+														priority={index < 3}
 														sizes="(min-width: 1322px) 396px, (min-width: 1024px) calc(33.34vw - 46px), (min-width: 768px) calc(50vw - 51px), calc(100vw - 66px)"
 														slug={project.slug}
 													/>
