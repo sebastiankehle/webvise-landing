@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowDownToLine } from "lucide-react";
+import Image, { type StaticImageData } from "next/image";
 import { useTranslations } from "next-intl";
 import { type CSSProperties, type ReactNode, useCallback, useRef } from "react";
 import { MARK_HEIGHT, MARK_PARTS, MARK_WIDTH, Mark } from "@/components/logo";
@@ -126,28 +127,36 @@ function PreviewFrame({
 
 /** The size and the download, under every preview. */
 function AssetFooter({
+	download,
 	height,
-	onDownload,
 	width,
 }: {
+	download: string | (() => void);
 	height: number;
-	onDownload: () => void;
 	width: number;
 }) {
 	const t = useTranslations("media");
+	const className = actionVariants({ variant: "quiet", size: "md" });
+	const label = (
+		<>
+			<ArrowDownToLine aria-hidden="true" className="size-4" />
+			{t("download")}
+		</>
+	);
 	return (
 		<div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
 			<Caption className="tabular-nums">
 				{width} × {height} px
 			</Caption>
-			<button
-				className={actionVariants({ variant: "quiet", size: "md" })}
-				onClick={onDownload}
-				type="button"
-			>
-				<ArrowDownToLine aria-hidden="true" className="size-4" />
-				{t("download")}
-			</button>
+			{typeof download === "string" ? (
+				<a className={className} download href={download}>
+					{label}
+				</a>
+			) : (
+				<button className={className} onClick={download} type="button">
+					{label}
+				</button>
+			)}
 		</div>
 	);
 }
@@ -229,6 +238,33 @@ interface BannerProps {
 	tagline: Tagline;
 	variant?: Variant;
 	width: number;
+}
+
+export function ProjectBanner({
+	alt,
+	filename,
+	image,
+}: {
+	alt: string;
+	filename: string;
+	image: StaticImageData;
+}) {
+	return (
+		<div className="space-y-3">
+			<Image
+				alt={alt}
+				className="h-auto w-full rounded-[1.25rem]"
+				quality={90}
+				sizes="(min-width: 1320px) 1272px, calc(100vw - 48px)"
+				src={image}
+			/>
+			<AssetFooter
+				download={`/brand-assets/${filename}`}
+				height={image.height}
+				width={image.width}
+			/>
+		</div>
+	);
 }
 
 export function BannerAsset({
@@ -364,7 +400,7 @@ export function BannerAsset({
 				/>
 			</PreviewFrame>
 			<canvas className="hidden" ref={initCanvas} />
-			<AssetFooter height={height} onDownload={handleDownload} width={width} />
+			<AssetFooter download={handleDownload} height={height} width={width} />
 		</div>
 	);
 }
@@ -494,7 +530,7 @@ export function WallpaperAsset({
 				<div className="absolute right-0 bottom-0 left-0 h-1 bg-brand" />
 			</PreviewFrame>
 			<canvas className="hidden" ref={initCanvas} />
-			<AssetFooter height={height} onDownload={handleDownload} width={width} />
+			<AssetFooter download={handleDownload} height={height} width={width} />
 		</div>
 	);
 }

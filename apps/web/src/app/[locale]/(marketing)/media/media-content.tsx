@@ -2,6 +2,10 @@ import { useTranslations } from "next-intl";
 
 import { ActionLink } from "@/components/marketing/action";
 import { BrandNav } from "@/components/marketing/brand-nav";
+import {
+	FILM_CREDITS_SLUG,
+	FilmStillsNote,
+} from "@/components/marketing/film-credits";
 import { GuideSection } from "@/components/marketing/guide-section";
 import { LogoFiles } from "@/components/marketing/logo-files";
 import type { Tagline } from "@/components/marketing/media-asset";
@@ -15,6 +19,9 @@ const SECTIONS = ["logo", "linkedin", "x", "wallpapers"] as const;
  * section's title beside its text, the files at full width below. */
 export default function MediaContent({ tagline }: { tagline: Tagline }) {
 	const t = useTranslations("media");
+	const filmCredit = (
+		<FilmStillsNote className="mt-4" slug={FILM_CREDITS_SLUG} />
+	);
 
 	return (
 		<div>
@@ -36,7 +43,11 @@ export default function MediaContent({ tagline }: { tagline: Tagline }) {
 				paragraphs={[t("sections.linkedin.body")]}
 				title={t("sections.linkedin.title")}
 			>
-				<BannerStage kind="linkedin" tagline={tagline} />
+				<BannerStage
+					filmCredit={filmCredit}
+					kind="linkedin"
+					tagline={tagline}
+				/>
 			</GuideSection>
 
 			{/* X shows headers at 3:1, so the LinkedIn banner would lose its
@@ -46,7 +57,7 @@ export default function MediaContent({ tagline }: { tagline: Tagline }) {
 				paragraphs={[t("sections.x.body")]}
 				title={t("sections.x.title")}
 			>
-				<BannerStage kind="x" tagline={tagline} />
+				<BannerStage filmCredit={filmCredit} kind="x" tagline={tagline} />
 			</GuideSection>
 
 			<GuideSection
