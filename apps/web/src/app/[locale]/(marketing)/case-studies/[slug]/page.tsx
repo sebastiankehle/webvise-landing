@@ -4,6 +4,8 @@ import { getLocale, getTranslations } from "next-intl/server";
 import JsonLd from "@/components/json-ld";
 import { ArrowLink } from "@/components/marketing/action";
 import { measuredFigures } from "@/components/marketing/case-study-card";
+import CaseStudyCount from "@/components/marketing/case-study-count";
+import CaseStudyFeatures from "@/components/marketing/case-study-features";
 import CaseStudyGallery from "@/components/marketing/case-study-gallery";
 import { CaseStudyViewer } from "@/components/marketing/case-study-image-action";
 import CaseStudyOpening from "@/components/marketing/case-study-opening";
@@ -70,6 +72,14 @@ export async function generateMetadata({
 	const cs = getCaseStudyBySlug(slug, locale);
 	if (!cs) {
 		return {};
+	}
+
+	if (cs.slug === "young-leaders") {
+		return {
+			title: tabTitle(cs.title),
+			description: cs.excerpt,
+			robots: { index: false, follow: false },
+		};
 	}
 
 	const path = `/case-studies/${slug}`;
@@ -156,6 +166,70 @@ function Results({
 	);
 }
 
+function TechnologyPills({
+	stack,
+	title,
+}: {
+	stack: CaseStudy["techStack"];
+	title: string;
+}) {
+	if (!(Array.isArray(stack) && stack.length)) {
+		return null;
+	}
+	return (
+		<div>
+			<H3>{title}</H3>
+			<div className="mt-4">
+				<TechPillGroup items={stack} />
+			</div>
+		</div>
+	);
+}
+
+function CaseStudyFigures({
+	cs,
+	preview,
+}: {
+	cs: CaseStudy;
+	preview: boolean;
+}) {
+	// The preview counts product features, not post-launch results.
+	const figures = preview ? (cs.metrics ?? []) : measuredFigures(cs);
+	if (!figures.length) {
+		return null;
+	}
+	return (
+		<dl
+			className={cn(
+				"mb-14 grid grid-cols-2 gap-x-6 gap-y-7 md:mb-20",
+				figures.length === 3 ? "md:grid-cols-3" : "md:grid-cols-4",
+				preview &&
+					figures.length === 3 &&
+					"min-[560px]:grid-cols-3 max-[560px]:[&>div:last-child]:col-span-2"
+			)}
+		>
+			{figures.slice(0, 4).map((metric) => (
+				<div
+					className="flex flex-col-reverse justify-end border-foreground/15 border-t pt-5"
+					key={metric.label}
+				>
+					<dt
+						className={cn(
+							"mt-3 text-muted-foreground text-sm leading-5 first-letter:uppercase",
+							preview && "hyphens-auto text-balance"
+						)}
+					>
+						{metric.label}
+					</dt>
+					<dd className="font-display text-4xl text-foreground leading-none tracking-[-0.03em] md:text-5xl">
+						{preview ? <CaseStudyCount value={metric.value} /> : metric.value}
+					</dd>
+				</div>
+			))}
+		</dl>
+	);
+}
+
 export default async function CaseStudyPage({
 	params,
 }: {
@@ -193,16 +267,30 @@ export default async function CaseStudyPage({
 						: tc(`items.${key}.title`),
 			};
 		});
-	const figures = measuredFigures(cs);
+	const preview = cs.slug === "young-leaders";
+	const statusLabel = locale === "de" ? "Projektstand" : "Project status";
+
 	const facts = [
 		{ label: t("industry"), value: cs.industry },
 		{ label: t("location"), value: cs.location },
-		{ label: t("deliveryTime"), value: cs.deliveryTime },
+		{
+			label: preview ? statusLabel : t("deliveryTime"),
+			value: cs.deliveryTime,
+		},
 	].filter((fact): fact is { label: string; value: string } =>
 		Boolean(fact.value)
 	);
 
 	const world = projectWorld(cs.slug, cs.images);
+	const gallery = (
+		<CaseStudyGallery
+			alt={cs.client}
+			alts={cs.imageAlts}
+			images={cs.images}
+			labels={cs.imageLabels}
+			show={world.gallery}
+		/>
+	);
 	const scenes = {
 		alt: `${cs.client}: ${cs.title}`,
 		imageAlts: cs.imageAlts,
@@ -243,6 +331,17 @@ export default async function CaseStudyPage({
 		</>
 	);
 
+	const opening = preview ? (
+		<SectionWrapper id="preview">
+			{intro}
+			<div className="mt-12 md:mt-16">{gallery}</div>
+		</SectionWrapper>
+	) : (
+		<CaseStudyOpening caseStudy={cs}>
+			{intro}
+			<FilmCreditsCaption slug={cs.slug} />
+		</CaseStudyOpening>
+	);
 	const jsonLd = {
 		"@context": "https://schema.org",
 		"@graph": [
@@ -311,7 +410,7 @@ export default async function CaseStudyPage({
 
 	return (
 		<CaseStudyViewer key={cs.slug}>
-			<JsonLd data={jsonLd} />
+			{!preview && <JsonLd data={jsonLd} />}
 
 			{cs.slug === "kernspan" ? (
 				<CraftStage
@@ -327,10 +426,7 @@ export default async function CaseStudyPage({
 					{intro}
 				</CraftStage>
 			) : (
-				<CaseStudyOpening caseStudy={cs}>
-					{intro}
-					<FilmCreditsCaption slug={cs.slug} />
-				</CaseStudyOpening>
+				opening
 			)}
 
 			{cs.slug === "maerkische-projekt-bau" && (
@@ -353,29 +449,7 @@ export default async function CaseStudyPage({
 			)}
 
 			<SectionWrapper id="challenge-solution">
-				{/* Measured figures lead, where the project has them */}
-				{figures.length > 0 && (
-					<dl
-						className={cn(
-							"mb-14 grid grid-cols-2 gap-x-6 gap-y-7 md:mb-20",
-							figures.length === 3 ? "md:grid-cols-3" : "md:grid-cols-4"
-						)}
-					>
-						{figures.slice(0, 4).map((metric) => (
-							<div
-								className="flex flex-col-reverse justify-end border-foreground/15 border-t pt-5"
-								key={metric.label}
-							>
-								<dt className="mt-3 text-muted-foreground text-sm leading-5 first-letter:uppercase">
-									{metric.label}
-								</dt>
-								<dd className="font-display text-4xl text-foreground leading-none tracking-[-0.03em] md:text-5xl">
-									{metric.value}
-								</dd>
-							</div>
-						))}
-					</dl>
-				)}
+				<CaseStudyFigures cs={cs} preview={preview} />
 				<StaggerChildren className="grid gap-x-6 gap-y-12 md:grid-cols-2">
 					{[
 						{ body: cs.challenge, title: t("challenge") },
@@ -383,9 +457,14 @@ export default async function CaseStudyPage({
 					].map(({ body, title }) => (
 						<div key={title}>
 							<H2>{title}</H2>
-							<p className="mt-5 max-w-[54ch] text-foreground/85 text-lg leading-[1.6]">
-								{body}
-							</p>
+							{body.split("\n\n").map((paragraph) => (
+								<p
+									className="mt-5 max-w-[54ch] text-foreground/85 text-lg leading-[1.6]"
+									key={paragraph}
+								>
+									{paragraph}
+								</p>
+							))}
 						</div>
 					))}
 				</StaggerChildren>
@@ -413,14 +492,7 @@ export default async function CaseStudyPage({
 							</ul>
 						</div>
 					)}
-					{cs.techStack.length > 0 && (
-						<div>
-							<H3>{t("techStackLabel")}</H3>
-							<div className="mt-4">
-								<TechPillGroup items={cs.techStack} />
-							</div>
-						</div>
-					)}
+					<TechnologyPills stack={cs.techStack} title={t("techStackLabel")} />
 				</div>
 			</SectionWrapper>
 
@@ -452,23 +524,38 @@ export default async function CaseStudyPage({
 				</ColourBand>
 			)}
 
-			<SectionWrapper id="views">
-				<h2 className="sr-only">{t("detailsTitle")}</h2>
-				<div className="grid grid-cols-1 gap-y-8">
-					{hasProjectScene(cs.slug) && (
-						<CaseStudyScenes {...scenes} slug={cs.slug} />
-					)}
-					<CaseStudyGallery
-						alt={cs.client}
-						alts={cs.imageAlts}
-						images={cs.images}
-						labels={cs.imageLabels}
-						show={world.gallery}
-					/>
-				</div>
-				<FilmCredits slug={cs.slug} />
-			</SectionWrapper>
-
+			{!preview && (
+				<SectionWrapper id="views">
+					<h2 className="sr-only">{t("detailsTitle")}</h2>
+					<div className="grid grid-cols-1 gap-y-8">
+						{hasProjectScene(cs.slug) && (
+							<CaseStudyScenes {...scenes} slug={cs.slug} />
+						)}
+						{gallery}
+					</div>
+					<FilmCredits slug={cs.slug} />
+				</SectionWrapper>
+			)}
+			{cs.features && (
+				<SectionWrapper id="features">
+					<CaseStudyFeatures german={locale === "de"} groups={cs.features} />
+				</SectionWrapper>
+			)}
+			{!Array.isArray(cs.techStack) && (
+				<SectionWrapper id="technology" surface="alternate">
+					<H2>{t("techStackLabel")}</H2>
+					<dl className="mt-6 grid grid-cols-1 gap-x-10 gap-y-7 [overflow-wrap:anywhere] md:grid-cols-2">
+						{Object.entries(cs.techStack).map(([label, detail]) => (
+							<div className="border-foreground/15 border-t pt-4" key={label}>
+								<dt className="font-medium text-lg">{label}</dt>
+								<dd className="mt-1.5 text-base text-foreground/80 leading-[1.6]">
+									{detail}
+								</dd>
+							</div>
+						))}
+					</dl>
+				</SectionWrapper>
+			)}
 			<Results caseStudy={cs} title={t("built")} />
 
 			{relatedCaseStudies.length > 0 && (

@@ -96,10 +96,13 @@ export default function CaseStudyLightbox({
 		el.scrollLeft = zoomed ? (el.scrollWidth - el.clientWidth) / 2 : 0;
 		el.scrollTop = 0;
 	}, [zoomed]);
-	const dimensions = imageDimensions[src.split("?")[0]] ?? {
-		height: 768,
-		width: 1512,
-	};
+	const preview = src.startsWith("/images/case-studies/preview/");
+	const dimensions = preview
+		? { height: 900, width: 1600 }
+		: (imageDimensions[src.split("?")[0]] ?? {
+				height: 768,
+				width: 1512,
+			});
 	// A wide screen opens large enough to read; a long page keeps its column
 	const landscape = dimensions.width > dimensions.height;
 
@@ -122,14 +125,21 @@ export default function CaseStudyLightbox({
 						"data-open:zoom-in-97 data-closed:zoom-out-97 fixed inset-0 mx-auto translate-x-0 translate-y-0 overflow-y-auto overscroll-contain bg-transparent p-0 ring-0 max-lg:inset-0 max-lg:max-w-none max-lg:grid-cols-1 max-lg:grid-rows-1 max-lg:overflow-hidden lg:inset-6",
 						landscape
 							? "max-w-[1400px] lg:max-w-[min(1400px,calc(100vw-3rem))]"
-							: "max-w-3xl lg:max-w-3xl"
+							: "max-w-3xl lg:max-w-3xl",
+						preview &&
+							"lg:inset-0 lg:max-w-none lg:grid-cols-1 lg:grid-rows-1 lg:overflow-hidden"
 					)}
 					showCloseButton={false}
 				>
 					<DialogTitle className="sr-only">{alt}</DialogTitle>
 					<button
 						aria-label={zoomed ? t("zoomOut") : t("expandImage")}
-						className={`${marketingSurfaceClassName("inverted")} absolute top-3 right-[4.5rem] z-[60] grid size-11 place-items-center border border-border bg-card/90 text-foreground focus-visible:ring-2 lg:hidden`}
+						aria-pressed={zoomed}
+						className={cn(
+							marketingSurfaceClassName("inverted"),
+							"absolute top-3 right-[4.5rem] z-[60] grid size-11 place-items-center border border-border bg-card/90 text-foreground focus-visible:ring-2",
+							!preview && "lg:hidden"
+						)}
 						onClick={() => setZoomed(!zoomed)}
 						type="button"
 					>
@@ -140,13 +150,18 @@ export default function CaseStudyLightbox({
 						)}
 					</button>
 					<div
-						className="max-lg:mt-16 max-lg:min-h-0 max-lg:overflow-auto max-lg:overscroll-contain lg:contents"
+						className={
+							preview
+								? "mt-16 min-h-0 overflow-auto overscroll-contain"
+								: "max-lg:mt-16 max-lg:min-h-0 max-lg:overflow-auto max-lg:overscroll-contain lg:contents"
+						}
 						ref={panel}
 					>
 						<div
 							className={cn(
 								"flex min-h-full",
-								zoomed && "max-lg:w-[max(200%,60rem)]"
+								zoomed && "max-lg:w-[max(200%,60rem)]",
+								preview && zoomed && "lg:w-[max(150%,1512px)]"
 							)}
 						>
 							<Image
@@ -155,7 +170,10 @@ export default function CaseStudyLightbox({
 									"m-auto h-auto w-full",
 									landscape &&
 										!zoomed &&
-										"max-lg:max-h-[calc(100dvh-4rem)] max-lg:object-contain"
+										"max-lg:max-h-[calc(100dvh-4rem)] max-lg:object-contain",
+									preview &&
+										!zoomed &&
+										"lg:max-h-[calc(100dvh-4rem)] lg:max-w-[1448px] lg:object-contain"
 								)}
 								height={dimensions.height}
 								loading="eager"
