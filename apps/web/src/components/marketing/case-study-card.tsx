@@ -58,7 +58,7 @@ export function CaseStudyCard({
 	caseStudy,
 	className,
 	priority = false,
-	sizes = "(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw",
+	sizes = "(min-width: 1322px) 412px, (min-width: 1024px) calc(33.34vw - 30px), (min-width: 768px) calc(50vw - 35px), calc(100vw - 50px)",
 }: {
 	caseStudy: CardCaseStudy;
 	className?: string;
@@ -97,15 +97,16 @@ export function CaseStudyCard({
 							<ProjectScene
 								inLink
 								opening={image}
+								priority={priority}
 								sizes={sizes}
 								slug={sceneSlug}
 							/>
 						) : (
 							<Image
 								alt={`${caseStudy.client} - ${caseStudy.title}`}
-								className="object-cover object-left-top transition-all duration-500 group-hover:brightness-110"
+								className="object-cover object-left-top transition-[filter] duration-500 group-hover:brightness-110"
 								fill
-								priority={priority}
+								preload={priority}
 								sizes={sizes}
 								src={image}
 							/>
@@ -192,7 +193,8 @@ export function CaseStudyListCard({
 						>
 							<ProjectScene
 								opening={caseStudy.cardImage ?? caseStudy.coverImage}
-								sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+								priority={priority}
+								sizes="(min-width: 1322px) 412px, (min-width: 1024px) calc(33.34vw - 30px), (min-width: 768px) calc(50vw - 35px), calc(100vw - 50px)"
 								slug={caseStudy.slug}
 							/>
 						</ScenePlayer>
@@ -202,8 +204,8 @@ export function CaseStudyListCard({
 								alt={`${caseStudy.client}: ${caseStudy.title}`}
 								className="object-cover object-left-top transition-transform duration-700 ease-out group-hover:scale-[1.02]"
 								fill
-								priority={priority}
-								sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+								preload={priority}
+								sizes="(min-width: 1322px) 412px, (min-width: 1024px) calc(33.34vw - 30px), (min-width: 768px) calc(50vw - 35px), calc(100vw - 50px)"
 								src={caseStudy.coverImage}
 							/>
 						</div>

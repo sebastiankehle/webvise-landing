@@ -14,8 +14,9 @@
 	background: linear-gradient(to right, #4a4a4a, #305747, #ffffff);
 }
 .vp-marker {
-	left: 90%;
-	transition: left 2.4s cubic-bezier(0.22, 1, 0.36, 1) 0.5s;
+	left: 50%;
+	transform: translateX(40%);
+	transition: transform 2.4s cubic-bezier(0.22, 1, 0.36, 1) 0.5s;
 }
 .vp-mid,
 .vp-note {
@@ -27,7 +28,7 @@
 	opacity: 0;
 }
 .vp-scene[data-seen="true"] .vp-marker {
-	left: 50%;
+	transform: translateX(0);
 }
 .vp-scene[data-seen="true"] .vp-mid {
 	color: #ffffff;
@@ -43,7 +44,7 @@
 		transition: none;
 	}
 	.vp-marker {
-		left: 50%;
+		transform: translateX(0);
 	}
 	.vp-mid {
 		color: #ffffff;

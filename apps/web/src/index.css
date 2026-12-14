@@ -3,6 +3,16 @@
 @import "shadcn/tailwind.css";
 @source "../node_modules/streamdown/dist/*.js";
 
+/* The default 100.94% Arial adjustment wraps long headings and legal
+   copy too early. Keep Hanken's ascent and descent at native Arial width. */
+@font-face {
+	font-family: "Hanken Arial";
+	src: local("Arial");
+	ascent-override: 100%;
+	descent-override: 30.3%;
+	line-gap-override: 0%;
+}
+
 @custom-variant dark (&:is(.dark *));
 
 :root,

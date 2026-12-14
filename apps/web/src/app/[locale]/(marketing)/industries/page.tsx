@@ -78,7 +78,7 @@ export default async function IndustriesPage({
 							{t("indexLead")}
 						</p>
 						<div className="mt-12 grid gap-5 md:mt-16 md:grid-cols-2 lg:grid-cols-3">
-							{industries.map((industry) => {
+							{industries.map((industry, index) => {
 								const project = getCaseStudyBySlug(industry.proof[0], locale);
 								return (
 									// The scene's buttons sit beside the link, over the picture's corner
@@ -108,7 +108,8 @@ export default async function IndustriesPage({
 														opening={
 															project.cardImage ?? project.coverImage ?? ""
 														}
-														sizes="(min-width: 1024px) 400px, 100vw"
+														priority={index === 0}
+														sizes="(min-width: 1322px) 396px, (min-width: 1024px) calc(33.34vw - 46px), (min-width: 768px) calc(50vw - 51px), calc(100vw - 66px)"
 														slug={project.slug}
 													/>
 												)}

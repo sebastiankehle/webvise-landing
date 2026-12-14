@@ -29,11 +29,9 @@ const CLIENT_MESSAGE_NAMESPACES = [
 	"caseStudies",
 	"chatWidget",
 	"consent",
-	"media",
 	"reportDownload",
 	"scenes",
 	"themeSwitcher",
-	"wpHealthReport",
 ] as const;
 
 function pickClientMessages(messages: Record<string, unknown>) {
@@ -48,6 +46,8 @@ function pickClientMessages(messages: Record<string, unknown>) {
 const hankenGrotesk = Hanken_Grotesk({
 	variable: "--font-hanken-grotesk",
 	subsets: ["latin"],
+	adjustFontFallback: false,
+	fallback: ["Hanken Arial", "sans-serif"],
 	weight: ["400", "500"],
 });
 

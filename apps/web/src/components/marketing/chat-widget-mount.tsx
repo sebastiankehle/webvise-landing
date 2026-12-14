@@ -1,11 +1,11 @@
 "use client";
 
-import { MessageCircle } from "lucide-react";
+import { Loader2, MessageCircle } from "lucide-react";
 import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
-
 import { Button } from "@/components/ui/button";
+import { canPrefetch } from "@/lib/can-prefetch";
 
 function Launcher({
 	disabled,
@@ -28,13 +28,17 @@ function Launcher({
 			disabled={disabled}
 			onClick={onClick}
 			onFocus={onPrefetch}
+			onPointerDown={onPrefetch}
 			onPointerEnter={onPrefetch}
-			onTouchStart={onPrefetch}
 			size="icon-lg"
 			type="button"
 			variant="brand"
 		>
-			<MessageCircle className="h-5 w-5" />
+			{disabled ? (
+				<Loader2 aria-hidden className="size-5 motion-safe:animate-spin" />
+			) : (
+				<MessageCircle className="h-5 w-5" />
+			)}
 		</Button>
 	);
 }
@@ -59,7 +63,9 @@ export default function ChatWidgetMount() {
 		<Launcher
 			onClick={() => setReady(true)}
 			onPrefetch={() => {
-				loadChat();
+				if (canPrefetch()) {
+					loadChat().catch(() => undefined);
+				}
 			}}
 		/>
 	);

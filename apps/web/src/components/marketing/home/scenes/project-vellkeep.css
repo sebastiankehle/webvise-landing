@@ -66,6 +66,12 @@
 }
 .vk-folder {
 	position: relative;
+	/* Centre the 560 × 490 stage at its fitted size from the first frame. */
+	aspect-ratio: 560 / 490;
+}
+.vk-folder > [aria-hidden] {
+	position: absolute;
+	inset: 0;
 }
 .vk-scene .ss-stage {
 	--ss-font: var(--font-hanken-grotesk), sans-serif;

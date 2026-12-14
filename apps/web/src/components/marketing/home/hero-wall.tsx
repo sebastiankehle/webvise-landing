@@ -126,8 +126,12 @@ const SECONDS = [117, 144, 126, 156, 135];
 
 const frame =
 	"relative block overflow-hidden rounded-[10px] bg-white/[0.04] shadow-[0_0_0_1px_rgba(255,255,255,0.1),0_18px_36px_-18px_rgba(0,0,0,0.8)] sm:rounded-[14px]";
-const SCREEN_SIZES = "(min-width: 1024px) 330px, (min-width: 640px) 30vw, 50vw";
-const PHONE_SIZES = "(min-width: 1024px) 160px, (min-width: 640px) 14vw, 25vw";
+// Five columns share the plane (250% on phones, 138% from sm), less
+// four gaps. A phone gets half a column after the gap between the pair.
+const SCREEN_SIZES =
+	"(min-width: 1230px) 312px, (min-width: 640px) calc(27.6vw - 28px), calc(50vw - 34px)";
+const PHONE_SIZES =
+	"(min-width: 1230px) 147px, (min-width: 640px) calc(13.8vw - 23px), calc(25vw - 23px)";
 
 /** What a frame shows: a still that fills it, or a long page that scrolls the
  * way a visitor scrolls it: a stretch at a time, a pause to read, then back to
@@ -195,11 +199,11 @@ export default function HeroWall({
 			className="hw relative aspect-[358/300] overflow-hidden rounded-[18px] bg-[#0b0f14] shadow-[0_0_0_1px_rgba(14,18,23,0.14),0_60px_120px_-50px_rgba(14,18,23,0.55),0_24px_48px_-32px_rgba(14,18,23,0.4)] sm:aspect-[1164/592] sm:rounded-[24px]"
 			role="img"
 		>
-			<div className="hw-plane absolute top-1/2 left-1/2 flex">
+			<div className="hw-plane absolute top-1/2 left-1/2 grid grid-cols-5">
 				{COLUMNS.map((column, c) => (
 					<div
 						className={cn(
-							"hw-col flex flex-1 flex-col",
+							"hw-col flex flex-col",
 							c % 2 === 0 ? "hw-up" : "hw-down"
 						)}
 						key={SECONDS[c]}

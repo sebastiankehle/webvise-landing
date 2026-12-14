@@ -94,7 +94,7 @@ export default async function CaseStudiesPage({
 					items={projects.map((caseStudy, index) => ({
 						slug: caseStudy.slug,
 						node: (
-							<CaseStudyListCard caseStudy={caseStudy} priority={index < 3} />
+							<CaseStudyListCard caseStudy={caseStudy} priority={index === 0} />
 						),
 					}))}
 					label={ti("label")}

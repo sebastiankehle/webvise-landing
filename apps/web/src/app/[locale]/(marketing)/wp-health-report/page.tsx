@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { getLocale, getTranslations } from "next-intl/server";
+import { NextIntlClientProvider } from "next-intl";
+import { getLocale, getMessages, getTranslations } from "next-intl/server";
 import { ActionArrow } from "@/components/marketing/action";
 import SectionWrapper from "@/components/marketing/section-wrapper";
 import StaggerChildren from "@/components/marketing/stagger-children";
@@ -49,10 +50,11 @@ export default async function WpHealthReportPage({
 	params: LocaleParams;
 }) {
 	await pinLocale(params);
-	const [t, tm, locale] = await Promise.all([
+	const [t, tm, locale, messages] = await Promise.all([
 		getTranslations("wpHealthReport"),
 		getTranslations("metrics"),
 		getLocale(),
+		getMessages(),
 	]);
 	// Measured scores: this site and three client sites webvise built.
 	const scores = [
@@ -80,7 +82,11 @@ export default async function WpHealthReportPage({
 
 	return (
 		<>
-			<WpHealthReport />
+			<NextIntlClientProvider
+				messages={{ wpHealthReport: messages.wpHealthReport }}
+			>
+				<WpHealthReport />
+			</NextIntlClientProvider>
 			<SectionWrapper id="scores" surface="alternate">
 				<div className="grid gap-x-6 gap-y-10 lg:grid-cols-12 lg:items-center">
 					<div className="lg:col-span-5">

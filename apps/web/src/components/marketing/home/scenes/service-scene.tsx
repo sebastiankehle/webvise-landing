@@ -26,8 +26,12 @@ const scenes: Record<Kind, (locale: Locale) => ReactNode> = {
 export default function ServiceScene({
 	kind,
 	locale,
+	priority = false,
+	sizes = "(max-width: 1024px) 100vw, 400px",
 }: {
 	kind: Kind;
+	priority?: boolean;
+	sizes?: string;
 	locale: Locale;
 }) {
 	const openings: Record<Kind, string> = {
@@ -48,8 +52,9 @@ export default function ServiceScene({
 					alt=""
 					className="object-cover group-has-[.ss-stage]/scene:hidden"
 					fill
+					preload={priority}
 					quality={90}
-					sizes="(max-width: 1024px) 100vw, 400px"
+					sizes={sizes}
 					src={opening}
 				/>
 				<SceneLayer>

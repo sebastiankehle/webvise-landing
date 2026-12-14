@@ -1,18 +1,17 @@
 "use client";
 
 import { useForm } from "@tanstack/react-form";
-import { Check, Loader2 } from "lucide-react";
+import { Check } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useRef, useState } from "react";
-import z from "zod";
+import * as z from "zod/mini";
 
-import { actionVariants } from "@/components/marketing/action";
+import { actionVariants, SubmitLabel } from "@/components/marketing/action";
 import { FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { H3, Muted } from "@/components/ui/typography";
 import { getPostHog } from "@/lib/posthog-client";
 import { cn } from "@/lib/utils";
-import { trpcClient } from "@/utils/trpc";
 
 export default function ReportDownloadForm({
 	reportId,
@@ -52,6 +51,7 @@ export default function ReportDownloadForm({
 				})
 			);
 			try {
+				const { trpcClient } = await import("@/utils/trpc");
 				await trpcClient.reportDownload.request.mutate({
 					email: value.email.trim(),
 					reportId,
@@ -90,7 +90,7 @@ export default function ReportDownloadForm({
 				</p>
 
 				{submitStatus === "success" ? (
-					<div className="fade-in slide-in-from-bottom-1 mt-6 flex animate-in items-center gap-3 duration-300 ease-out motion-reduce:animate-none">
+					<div className="fade-in slide-in-from-bottom-1 mt-6 flex min-h-[6.25rem] animate-in items-center gap-3 duration-300 ease-out motion-reduce:animate-none sm:min-h-11">
 						<Check
 							aria-hidden="true"
 							className="size-4 shrink-0 text-success"
@@ -162,13 +162,9 @@ export default function ReportDownloadForm({
 									disabled={!canSubmit || isSubmitting}
 									type="submit"
 								>
-									{isSubmitting && (
-										<Loader2
-											aria-hidden="true"
-											className="size-4 animate-spin"
-										/>
-									)}
-									{buttonLabel ?? t("button")}
+									<SubmitLabel busy={isSubmitting}>
+										{buttonLabel ?? t("button")}
+									</SubmitLabel>
 								</button>
 							)}
 						</form.Subscribe>
