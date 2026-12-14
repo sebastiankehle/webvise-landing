@@ -82,7 +82,7 @@ const navLinkClassName =
 const panelItemClassName =
 	"block rounded-[12px] px-3 py-2.5 outline-none transition-colors duration-150 hover:bg-foreground/[0.05] focus-visible:bg-foreground/[0.05] data-[active=true]:bg-foreground/[0.05]";
 const panelPreviewClassName =
-	"relative min-h-[17rem] overflow-hidden rounded-[14px] bg-foreground/[0.04] shadow-[inset_0_0_0_1px_rgba(14,18,23,0.05)] dark:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]";
+	"relative aspect-[16/10] w-full self-center overflow-hidden rounded-[14px] bg-foreground/[0.04] ring-1 ring-foreground/[0.07]";
 
 const panelLinkClassName =
 	"text-foreground underline decoration-foreground/30 underline-offset-4 outline-none transition-colors hover:decoration-foreground focus-visible:decoration-foreground";
@@ -109,24 +109,15 @@ function Wordmark({
 	);
 }
 
-/** The large picture beside a menu's list. It shows the page's top-left
- * corner at a size where the screen can be read, and fades when it changes. */
-function MenuPreview({
-	centered = false,
-	image,
-}: {
-	centered?: boolean;
-	image?: string;
-}) {
+/** The artwork is composed for 16:10. Keep its frame independent of the
+ * height of either list, including when a translated label wraps. */
+function MenuPreview({ image }: { image?: string }) {
 	return (
 		<div className={panelPreviewClassName}>
 			{image && (
 				<Image
 					alt=""
-					className={cn(
-						"fade-in animate-in object-cover duration-200 ease-out motion-reduce:animate-none",
-						!centered && "object-left-top"
-					)}
+					className="fade-in animate-in object-cover object-top duration-200 ease-out motion-reduce:animate-none"
 					fill
 					key={image}
 					sizes="420px"
@@ -602,7 +593,6 @@ export default function NavbarShell({
 													</ul>
 												</div>
 												<MenuPreview
-													centered={previewProject === "vellkeep"}
 													image={
 														projects.find(
 															(project) => project.slug === previewProject
