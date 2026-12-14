@@ -14,6 +14,7 @@ import {
 
 import Logo from "@/components/logo";
 import { ActionArrow, ActionLink } from "@/components/marketing/action";
+import { IntentLink } from "@/components/marketing/intent-link";
 import LanguageSwitcher from "@/components/marketing/language-switcher";
 import { SocialIconButton } from "@/components/marketing/social-icon-button";
 import ThemeSwitcher from "@/components/marketing/theme-switcher";
@@ -97,14 +98,14 @@ function Wordmark({
 	onClick: (event: MouseEvent<HTMLAnchorElement>) => void;
 }) {
 	return (
-		<Link
+		<IntentLink
 			aria-label={label}
 			className="flex items-center gap-2 py-2 text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring/70 focus-visible:ring-offset-4 focus-visible:ring-offset-background lg:justify-self-start"
 			href="/"
 			onClick={onClick}
 		>
 			<Logo animated className="h-[17px] w-auto" />
-		</Link>
+		</IntentLink>
 	);
 }
 
@@ -635,20 +636,20 @@ export default function NavbarShell({
 								</div>
 							</Fragment>
 						))}
-						<Link
+						<IntentLink
 							aria-current={isCurrent("/about") ? "page" : undefined}
 							className={navLinkClassName}
 							href="/about"
 						>
 							{labels.about}
-						</Link>
-						<Link
+						</IntentLink>
+						<IntentLink
 							aria-current={isCurrent("/blog") ? "page" : undefined}
 							className={navLinkClassName}
 							href="/blog"
 						>
 							{labels.blog}
-						</Link>
+						</IntentLink>
 					</nav>
 
 					<div className="hidden items-center gap-2 lg:flex lg:justify-self-end">

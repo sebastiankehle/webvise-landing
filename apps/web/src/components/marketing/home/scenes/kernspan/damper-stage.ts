@@ -374,12 +374,20 @@ export function mountDamper(
 		frame = requestAnimationFrame(tick);
 	};
 
+	let lastWidth = 0;
+	let lastHeight = 0;
 	const resize = () => {
 		const width = host.clientWidth;
 		const height = host.clientHeight;
 		if (!(width && height)) {
 			return;
 		}
+		// ResizeObserver reports the initial box again after the first draw.
+		if (width === lastWidth && height === lastHeight) {
+			return;
+		}
+		lastWidth = width;
+		lastHeight = height;
 		renderer.setSize(width, height, false);
 		const ratio = renderer.getPixelRatio();
 		damper.edgeMat.resolution.set(width * ratio, height * ratio);

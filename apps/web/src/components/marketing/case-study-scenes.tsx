@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 
@@ -143,6 +143,8 @@ const metric = (index: number) => (facts: Facts) => {
 	return entry ? `${entry.value} ${entry.label}` : undefined;
 };
 
+const FULL_WIDTH_SIZES = "(min-width: 1322px) 1272px, calc(100vw - 50px)";
+
 const tiles: Record<ProjectSceneSlug, Tile[]> = {
 	finanzierungszertifikat: [
 		{
@@ -215,8 +217,9 @@ const tiles: Record<ProjectSceneSlug, Tile[]> = {
 							? "Position in der Zerlegung"
 							: "Position in the sequence"
 					}
+					priority
 					rail
-					sizes="(min-width: 768px) 55vw, 100vw"
+					sizes={FULL_WIDTH_SIZES}
 				/>
 			),
 		},
@@ -560,28 +563,41 @@ function SceneTile({
 	const body = (
 		<>
 			{stills && (
-				<div className="absolute inset-0 group-has-[.ss-stage]/scene:hidden">
+				<picture className="absolute inset-0 group-has-[.ss-stage]/scene:hidden">
+					{/* The 1000px container breakpoint plus the two 24px gutters and borders. */}
+					<source
+						media="(min-width: 1050px)"
+						sizes={FULL_WIDTH_SIZES}
+						srcSet={
+							getImageProps({
+								alt: "",
+								fill: true,
+								sizes: "100vw",
+								src: stills.wide,
+							}).props.srcSet
+						}
+					/>
 					<Image
 						alt=""
-						className={cn(
-							"@[1000px]:hidden",
-							tile.id === "folder" ? "object-contain" : "object-cover"
-						)}
+						className={
+							tile.id === "folder"
+								? "object-contain min-[1050px]:object-cover"
+								: "object-cover"
+						}
+						fetchPriority="high"
 						fill
-						sizes="100vw"
+						loading="eager"
+						sizes="calc(100vw - 50px)"
 						src={stills.compact}
 					/>
-					<Image
-						alt=""
-						className="@[1000px]:block hidden object-cover"
-						fill
-						sizes="(min-width: 1280px) 1180px, 100vw"
-						src={stills.wide}
-					/>
-				</div>
+				</picture>
 			)}
 			<SceneLayer>
-				<WhenNear>{tile.render?.(locale, facts)}</WhenNear>
+				{tile.shape === "film" ? (
+					tile.render?.(locale, facts)
+				) : (
+					<WhenNear>{tile.render?.(locale, facts)}</WhenNear>
+				)}
 			</SceneLayer>
 		</>
 	);
@@ -618,7 +634,7 @@ export default function CaseStudyScenes({
 	const locale: Locale = useLocale() === "de" ? "de" : "en";
 	const facts: Facts = { imageAlts, images, metrics, results };
 
-	const content = (tile: Tile) => {
+	const content = (tile: Tile, firstRow: boolean) => {
 		if (tile.render) {
 			return <SceneTile facts={facts} locale={locale} tile={tile} />;
 		}
@@ -633,7 +649,8 @@ export default function CaseStudyScenes({
 					alt={pictureAlt}
 					className="object-cover object-top"
 					fill
-					sizes="(min-width: 1280px) 1180px, 100vw"
+					preload={firstRow}
+					sizes={FULL_WIDTH_SIZES}
 					src={picture}
 				/>
 			);
@@ -655,7 +672,8 @@ export default function CaseStudyScenes({
 						alt={pictureAlt}
 						className="object-cover object-left-top"
 						fill
-						sizes="(min-width: 768px) 55vw, 120vw"
+						preload={firstRow}
+						sizes="(min-width: 1322px) 806px, (min-width: 768px) calc(64.4vw - 45px), calc(118vw - 59px)"
 						src={picture}
 						style={tile.sheet && { objectPosition: tile.sheet.position }}
 					/>
@@ -671,7 +689,7 @@ export default function CaseStudyScenes({
 	let pairs = 0;
 	return (
 		<div className="mt-12 grid grid-cols-1 gap-y-8 md:mt-16">
-			{rows(tiles[slug]).map((row) => {
+			{rows(tiles[slug]).map((row, rowIndex) => {
 				const lone = row[0].shape === "full" || row[0].shape === "film";
 				const flipped = !lone && pairs++ % 2 === 1;
 				return (
@@ -694,7 +712,7 @@ export default function CaseStudyScenes({
 								key={tile.id}
 							>
 								<div className={cn(frame, tile.frame ?? shapes[tile.shape])}>
-									{content(tile)}
+									{content(tile, rowIndex === 0)}
 								</div>
 								<Line>{tile.line?.(facts)}</Line>
 							</figure>

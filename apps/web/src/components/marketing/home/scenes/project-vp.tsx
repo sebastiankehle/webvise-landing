@@ -112,7 +112,9 @@ export default function VpScene({ locale }: { locale: Locale }) {
 				<div className="absolute right-[56px] bottom-[52px] left-[56px]">
 					<div className="relative h-2">
 						<div className="vp-bar absolute inset-0 rounded-full" />
-						<span className="vp-marker absolute top-1/2 size-5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[var(--vp-ground)] shadow-[0_0_0_2px_#ffffff]" />
+						<span className="vp-marker absolute top-1/2 w-full">
+							<span className="absolute size-5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[var(--vp-ground)] shadow-[0_0_0_2px_#ffffff]" />
+						</span>
 					</div>
 					<div className="mt-4 flex justify-between text-[var(--vp-soft)]">
 						<span className={label}>{t.scale[0]}</span>

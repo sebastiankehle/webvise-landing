@@ -110,6 +110,8 @@ export default async function ServicesPage({
 									<ServiceScene
 										kind={group.key}
 										locale={locale === "de" ? "de" : "en"}
+										priority={index === 0}
+										sizes="(min-width: 1322px) 486px, (min-width: 1024px) calc(41.67vw - 64px), calc(100vw - 66px)"
 									/>
 								</div>
 							</div>

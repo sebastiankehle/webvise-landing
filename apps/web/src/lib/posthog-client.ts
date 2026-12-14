@@ -1,4 +1,4 @@
-import { env } from "@webvise-app/env/web";
+import { env } from "@webvise-app/env/public";
 import type { PostHog } from "posthog-js";
 
 import { hasAnalyticsConsent } from "@/lib/consent";

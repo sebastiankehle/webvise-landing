@@ -5,8 +5,16 @@ import { DefaultChatTransport } from "ai";
 import { MessageCircle, Send, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useTranslations } from "next-intl";
-import { useCallback, useEffect, useId, useRef, useState } from "react";
-import { Streamdown } from "streamdown";
+import {
+	lazy,
+	type ReactNode,
+	Suspense,
+	useCallback,
+	useEffect,
+	useId,
+	useRef,
+	useState,
+} from "react";
 
 import { Mark } from "@/components/logo";
 import { Button } from "@/components/ui/button";
@@ -15,6 +23,15 @@ import { Body, Caption, inlineLinkClassName } from "@/components/ui/typography";
 import { loadedPostHog } from "@/lib/posthog-client";
 import { track } from "@/lib/track";
 import { cn } from "@/lib/utils";
+
+const loadMarkdown = () => import("streamdown");
+function PlainText({ children }: { children?: ReactNode }) {
+	return <span className="whitespace-pre-wrap">{children}</span>;
+}
+const Streamdown = lazy(async () => {
+	const markdown = await loadMarkdown().catch(() => null);
+	return { default: markdown?.Streamdown ?? PlainText };
+});
 
 function ChatLink(props: React.AnchorHTMLAttributes<HTMLAnchorElement>) {
 	const isExternal =
@@ -31,7 +48,7 @@ function ChatLink(props: React.AnchorHTMLAttributes<HTMLAnchorElement>) {
 const suggestedQuestionKeys = ["services", "mvp", "stack", "timeline"];
 
 function useIsMobile() {
-	const [mobile, setMobile] = useState(false);
+	const [mobile, setMobile] = useState(() => window.innerWidth < 768);
 	useEffect(() => {
 		const check = () => setMobile(window.innerWidth < 768);
 		check();
@@ -176,6 +193,7 @@ export default function ChatWidget({
 	};
 
 	const handleSuggestion = (question: string) => {
+		loadMarkdown().catch(() => undefined);
 		track("chat_suggestion_clicked", { question });
 		sendMessage({ text: question });
 	};
@@ -276,15 +294,16 @@ export default function ChatWidget({
 										{message.parts?.map((part) => {
 											if (part.type === "text") {
 												return (
-													<Streamdown
-														components={{ a: ChatLink }}
-														isAnimating={
-															isStreaming && message.role === "assistant"
-														}
-														key={part.text}
-													>
-														{part.text}
-													</Streamdown>
+													<Suspense fallback={part.text} key={part.text}>
+														<Streamdown
+															components={{ a: ChatLink }}
+															isAnimating={
+																isStreaming && message.role === "assistant"
+															}
+														>
+															{part.text}
+														</Streamdown>
+													</Suspense>
 												);
 											}
 											return null;
@@ -322,7 +341,12 @@ export default function ChatWidget({
 								data-lpignore="true"
 								enterKeyHint="send"
 								name={`msg-${Date.now()}`}
-								onChange={(e) => setInput(e.target.value)}
+								onChange={(e) => {
+									if (!input && e.target.value) {
+										loadMarkdown().catch(() => undefined);
+									}
+									setInput(e.target.value);
+								}}
 								placeholder={t("placeholder")}
 								ref={inputRef}
 								spellCheck={false}

@@ -26,10 +26,12 @@ const STILL = "/images/case-studies/kernspan/damper.webp";
  * without WebGL, the still shows. */
 export default function KernspanDamper({
 	label,
+	priority = false,
 	rail = false,
 	sizes,
 }: {
 	label?: string;
+	priority?: boolean;
 	rail?: boolean;
 	sizes: string;
 }) {
@@ -47,7 +49,7 @@ export default function KernspanDamper({
 
 	useEffect(() => {
 		held.current = paused;
-		stage.current?.setRunning(visible.current && !paused);
+		stage.current?.setRunning(visible.current && !document.hidden && !paused);
 	}, [paused]);
 
 	useEffect(() => {
@@ -56,12 +58,17 @@ export default function KernspanDamper({
 			return;
 		}
 		let gone = false;
+		const sync = () =>
+			stage.current?.setRunning(
+				visible.current && !document.hidden && !held.current
+			);
+		document.addEventListener("visibilitychange", sync);
 		const mount = async () => {
-			const { mountDamper } = await import("./kernspan/damper-stage");
-			if (gone || !canvas.current) {
-				return;
-			}
 			try {
+				const { mountDamper } = await import("./kernspan/damper-stage");
+				if (gone || !canvas.current) {
+					return;
+				}
 				stage.current = mountDamper(canvas.current, el, {
 					// With the rail, the part keeps the band it sits in clear.
 					inset: rail ? 60 : 0,
@@ -81,7 +88,7 @@ export default function KernspanDamper({
 		const seen = new IntersectionObserver(
 			([entry]) => {
 				visible.current = Boolean(entry?.isIntersecting);
-				stage.current?.setRunning(visible.current && !held.current);
+				sync();
 			},
 			{ threshold: 0.2 }
 		);
@@ -101,6 +108,7 @@ export default function KernspanDamper({
 		near.observe(el);
 		return () => {
 			gone = true;
+			document.removeEventListener("visibilitychange", sync);
 			near.disconnect();
 			seen.disconnect();
 			stage.current?.dispose();
@@ -156,6 +164,7 @@ export default function KernspanDamper({
 				alt=""
 				className="object-cover"
 				fill
+				preload={priority}
 				quality={90}
 				sizes={sizes}
 				src={STILL}

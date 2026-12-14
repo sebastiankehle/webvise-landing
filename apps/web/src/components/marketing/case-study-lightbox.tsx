@@ -87,7 +87,15 @@ export default function CaseStudyLightbox({
 	const landscape = dimensions.width > dimensions.height;
 
 	return (
-		<Dialog onOpenChange={onOpenChange} open={open}>
+		<Dialog
+			onOpenChange={(next) => {
+				if (!next) {
+					setZoom(false);
+				}
+				onOpenChange(next);
+			}}
+			open={open}
+		>
 			<DialogPortal>
 				<DialogOverlay
 					className={`${marketingSurfaceClassName("inverted")} bg-background/90 backdrop-blur-sm`}

@@ -1,5 +1,5 @@
 import { cva, type VariantProps } from "class-variance-authority";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Loader2 } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";
 
 import { TrackClick } from "@/components/marketing/track-click";
@@ -24,6 +24,24 @@ export const actionVariants = cva(
 		defaultVariants: { variant: "primary", size: "lg" },
 	}
 );
+
+/** Keep the label's intrinsic width and accessible name while submitting. */
+export function SubmitLabel({
+	busy,
+	children,
+}: {
+	busy: boolean;
+	children: ReactNode;
+}) {
+	return (
+		<span className="relative inline-grid place-items-center">
+			<span className={busy ? "opacity-0" : undefined}>{children}</span>
+			{busy && (
+				<Loader2 aria-hidden="true" className="absolute size-4 animate-spin" />
+			)}
+		</span>
+	);
+}
 
 export function ActionArrow() {
 	return (

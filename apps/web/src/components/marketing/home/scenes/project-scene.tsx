@@ -29,18 +29,27 @@ const VpScene = dynamic(() => import("./project-vp"), { ssr: false });
 interface Entry {
 	live?: (locale: Locale) => ReactNode;
 	name?: string;
-	plain?: (opening: string, sizes: string) => ReactNode;
+	plain?: (opening: string, sizes: string, priority: boolean) => ReactNode;
 }
 
 /** One of the project's own screens as a framed sheet, pinned top-left and
  * run off the right and the bottom, the way the scenes set their windows. */
-function Sheet({ sizes, src }: { sizes: string; src: string }) {
+function Sheet({
+	sizes,
+	src,
+	priority,
+}: {
+	sizes: string;
+	src: string;
+	priority: boolean;
+}) {
 	return (
 		<div className="absolute top-[10%] left-[7%] aspect-[16/10] w-[118%] overflow-hidden rounded-[10px] bg-card shadow-[0_0_0_1px_rgba(14,18,23,0.08),0_24px_48px_-24px_rgba(14,18,23,0.4)]">
 			<Image
 				alt=""
 				className="object-cover object-left-top"
 				fill
+				preload={priority}
 				sizes={sizes}
 				src={src}
 			/>
@@ -48,8 +57,8 @@ function Sheet({ sizes, src }: { sizes: string; src: string }) {
 	);
 }
 
-const sheet = (opening: string, sizes: string) => (
-	<Sheet sizes={sizes} src={opening} />
+const sheet = (opening: string, sizes: string, priority: boolean) => (
+	<Sheet priority={priority} sizes={sizes} src={opening} />
 );
 
 const scenes: Record<ProjectSceneSlug, Entry> = {
@@ -57,12 +66,13 @@ const scenes: Record<ProjectSceneSlug, Entry> = {
 	hyyve: { name: "hyyveOrbit", plain: () => <HyyveOrbit /> },
 	keel: {
 		name: "keel",
-		plain: (opening, sizes) => (
+		plain: (opening, sizes, priority) => (
 			<>
 				<Image
 					alt=""
 					className="object-cover object-left-top"
 					fill
+					preload={priority}
 					sizes={sizes}
 					src={opening}
 				/>
@@ -74,15 +84,18 @@ const scenes: Record<ProjectSceneSlug, Entry> = {
 	},
 	kernspan: {
 		name: "kernspan",
-		plain: (_opening, sizes) => <KernspanDamper sizes={sizes} />,
+		plain: (_opening, sizes, priority) => (
+			<KernspanDamper priority={priority} sizes={sizes} />
+		),
 	},
 	"maerkische-projekt-bau": { live: () => <MpbChatScene />, name: "mpbChat" },
 	morrow: { plain: sheet },
 	"old-world-labs": {
 		name: "owlPage",
-		plain: (_opening, sizes) => (
+		plain: (_opening, sizes, priority) => (
 			<PageScroll
 				height={3575}
+				priority={priority}
 				sizes={sizes}
 				src="/images/case-studies/old-world-labs/fullpage.webp"
 				width={1512}
@@ -96,11 +109,12 @@ const scenes: Record<ProjectSceneSlug, Entry> = {
 	relay: { plain: sheet },
 	screencurve: { live: (locale) => <ScScene locale={locale} />, name: "sc" },
 	vellkeep: {
-		plain: (opening, sizes) => (
+		plain: (opening, sizes, priority) => (
 			<Image
 				alt=""
 				className="object-cover transition-transform duration-300 ease-out motion-safe:group-hover:scale-[1.035]"
 				fill
+				preload={priority}
 				sizes={sizes}
 				src={opening}
 			/>
@@ -151,7 +165,7 @@ export default function ProjectScene({
 	const names = useTranslations("scenes.names");
 	const entry = scenes[slug];
 	const picture = entry.plain ? (
-		<SceneLayer>{entry.plain(opening, sizes)}</SceneLayer>
+		<SceneLayer>{entry.plain(opening, sizes, priority)}</SceneLayer>
 	) : (
 		<div className="group/scene absolute inset-0">
 			{/* Laid out like the stage, so the swap does not shift: as wide as
@@ -161,7 +175,7 @@ export default function ProjectScene({
 				alt=""
 				className="mx-auto max-w-[800px] object-cover object-top group-has-[.ss-stage]/scene:hidden"
 				fill
-				priority={priority}
+				preload={priority}
 				quality={90}
 				sizes={sizes}
 				src={opening}

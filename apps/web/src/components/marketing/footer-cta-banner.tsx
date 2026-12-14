@@ -24,6 +24,7 @@ interface CtaBannerProps {
 	href?: ComponentProps<typeof ActionLink>["href"];
 	/** Analytics: where on the site this banner sits. */
 	location?: string;
+	shortPage?: boolean;
 	subtext: string;
 }
 
@@ -35,6 +36,7 @@ export function CtaBanner({
 	headline,
 	href = "/book",
 	location = "footer",
+	shortPage = false,
 	subtext,
 }: CtaBannerProps) {
 	return (
@@ -44,7 +46,7 @@ export function CtaBanner({
 					aria-hidden="true"
 					className="pointer-events-none absolute -inset-x-[12%] -inset-y-[40%] -z-10 grid -rotate-6 grid-cols-3 content-center gap-4 opacity-45"
 				>
-					{covers.map((cover) => (
+					{covers.map((cover, index) => (
 						<span
 							className="relative aspect-[16/10] overflow-hidden rounded-[14px]"
 							key={cover}
@@ -53,6 +55,7 @@ export function CtaBanner({
 								alt=""
 								className="object-cover object-top"
 								fill
+								loading={shortPage && index % 3 === 1 ? "eager" : "lazy"}
 								sizes="(min-width: 768px) 34vw, 50vw"
 								src={cover}
 							/>

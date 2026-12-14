@@ -25,6 +25,7 @@ export function ClaudeCodeBadge({ className }: { className?: string }) {
 				alt="Claude Partner Badge – Claude Code"
 				className="size-[52px]"
 				height={600}
+				sizes="52px"
 				src="/images/claude-partner-badge-claude-code.png"
 				width={600}
 			/>

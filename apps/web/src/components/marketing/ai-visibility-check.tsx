@@ -2,12 +2,16 @@
 
 import { useForm } from "@tanstack/react-form";
 import { TRPCClientError } from "@trpc/client";
-import { Check, Loader2, X } from "lucide-react";
+import { Check, X } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { type ReactNode, useState } from "react";
-import z from "zod";
+import * as z from "zod/mini";
 
-import { ArrowLink, actionVariants } from "@/components/marketing/action";
+import {
+	ArrowLink,
+	actionVariants,
+	SubmitLabel,
+} from "@/components/marketing/action";
 import {
 	ConstructedGrid,
 	GridContainer,
@@ -612,7 +616,7 @@ export default function AiVisibilityCheck() {
 										validators={{
 											onSubmit: ({ value }) =>
 												!value.trim() ||
-												z.string().email().safeParse(value.trim()).success
+												z.email().safeParse(value.trim()).success
 													? undefined
 													: t("errors.emailInvalid"),
 										}}
@@ -675,13 +679,9 @@ export default function AiVisibilityCheck() {
 												disabled={isSubmitting}
 												type="submit"
 											>
-												{isSubmitting && (
-													<Loader2
-														aria-hidden="true"
-														className="size-4 animate-spin"
-													/>
-												)}
-												{t("form.submit")}
+												<SubmitLabel busy={isSubmitting}>
+													{t("form.submit")}
+												</SubmitLabel>
 											</button>
 											<div aria-atomic="true" aria-live="polite">
 												{isSubmitting && <Muted>{t("loading")}</Muted>}

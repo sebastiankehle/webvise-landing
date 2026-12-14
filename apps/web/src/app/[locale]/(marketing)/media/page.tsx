@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { getLocale, getTranslations } from "next-intl/server";
+import { NextIntlClientProvider } from "next-intl";
+import { getLocale, getMessages, getTranslations } from "next-intl/server";
 import { type LocaleParams, pinLocale } from "@/i18n/static-locale";
 import { generateAlternates, localizedUrl, shareImage } from "@/lib/seo";
 import MediaContent from "./media-content";
@@ -37,16 +38,19 @@ export default async function MediaPage({ params }: { params: LocaleParams }) {
 	await pinLocale(params);
 	// The assets carry the home page's headline in English, in both locales,
 	// as the share image does
-	const tHome = await getTranslations({ locale: "en", namespace: "home" });
+	const [tHome, messages] = await Promise.all([
+		getTranslations({ locale: "en", namespace: "home" }),
+		getMessages(),
+	]);
 	const tagline = [
 		tHome("hero.titleLead"),
 		tHome.markup("hero.titleRest", { nb: (chunks) => chunks }),
 	] as const;
 
 	return (
-		<>
+		<NextIntlClientProvider messages={{ media: messages.media }}>
 			<MediaHero />
 			<MediaContent tagline={tagline} />
-		</>
+		</NextIntlClientProvider>
 	);
 }

@@ -12,12 +12,14 @@ import "./page-scroll.css";
 export default function PageScroll({
 	height,
 	long = false,
+	priority = false,
 	sizes,
 	src,
 	width,
 }: {
 	height: number;
 	long?: boolean;
+	priority?: boolean;
 	sizes: string;
 	src: string;
 	width: number;
@@ -28,7 +30,14 @@ export default function PageScroll({
 				className={cn("absolute inset-x-0 top-0 ps-page", long && "ps-long")}
 				style={{ aspectRatio: `${width} / ${height}` }}
 			>
-				<Image alt="" className="object-cover" fill sizes={sizes} src={src} />
+				<Image
+					alt=""
+					className="object-cover"
+					fill
+					preload={priority}
+					sizes={sizes}
+					src={src}
+				/>
 			</div>
 		</div>
 	);

@@ -36,7 +36,7 @@ export function NewsletterForm({
 
 	if (status === "success") {
 		return (
-			<Muted className="fade-in slide-in-from-bottom-1 animate-in text-sm text-success duration-300 ease-out motion-reduce:animate-none">
+			<Muted className="fade-in slide-in-from-bottom-1 flex min-h-10 pointer-coarse:min-h-11 animate-in items-center text-sm text-success duration-300 ease-out motion-reduce:animate-none">
 				{success}
 			</Muted>
 		);
