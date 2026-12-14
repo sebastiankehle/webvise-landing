@@ -46,8 +46,6 @@ function pickClientMessages(messages: Record<string, unknown>) {
 const hankenGrotesk = Hanken_Grotesk({
 	variable: "--font-hanken-grotesk",
 	subsets: ["latin"],
-	adjustFontFallback: false,
-	fallback: ["Hanken Arial", "sans-serif"],
 	weight: ["400", "500"],
 });
 
