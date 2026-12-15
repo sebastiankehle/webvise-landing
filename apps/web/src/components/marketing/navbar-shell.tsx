@@ -130,26 +130,36 @@ function MenuPreview({ image }: { image?: string }) {
 
 function MenuIcon({ open }: { open: boolean }) {
 	return (
-		<span aria-hidden="true" className="flex w-[18px] flex-col gap-[5px]">
-			<span
+		<svg
+			aria-hidden="true"
+			height="18"
+			stroke="currentColor"
+			strokeWidth="1.5"
+			viewBox="0 0 18 18"
+			width="18"
+		>
+			<path
 				className={cn(
-					"block h-[1.5px] w-full origin-center bg-current transition-transform duration-200 ease-out",
-					open && "translate-y-[6.5px] rotate-45"
+					"origin-center transition-transform duration-200 ease-out",
+					open ? "rotate-45" : "-translate-y-[6px]"
 				)}
+				d="M0 9h18"
 			/>
-			<span
+			<path
 				className={cn(
-					"block h-[1.5px] w-full bg-current transition-opacity duration-200 ease-out",
+					"transition-opacity duration-200 ease-out",
 					open && "opacity-0"
 				)}
+				d="M0 9h18"
 			/>
-			<span
+			<path
 				className={cn(
-					"block h-[1.5px] w-full origin-center bg-current transition-transform duration-200 ease-out",
-					open && "-translate-y-[6.5px] -rotate-45"
+					"origin-center transition-transform duration-200 ease-out",
+					open ? "-rotate-45" : "translate-y-[6px]"
 				)}
+				d="M0 9h18"
 			/>
-		</span>
+		</svg>
 	);
 }
 
