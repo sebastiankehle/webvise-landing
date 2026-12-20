@@ -57,6 +57,15 @@ for (const prefix of ["", "/en"]) {
 				: "Sebastian Kehle · Design & Entwicklung"
 		);
 		await expect(main.locator("#hero .hw-tile:visible")).toHaveCount(5);
+		for (const [area, project] of [
+			["launch", "hyyve"],
+			["operate", "screencurve"],
+			["automate", "vellkeep"],
+		]) {
+			await expect(
+				main.locator(`#services-${area} img[src*="${project}"]`)
+			).toBeVisible();
+		}
 	});
 
 	test(`All eight portraits are reachable without automatic motion at ${prefix || "/"}`, async ({

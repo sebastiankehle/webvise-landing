@@ -1,11 +1,10 @@
 import Image from "next/image";
 import { getLocale, getTranslations } from "next-intl/server";
-import { campaignCover } from "@/components/campaign/offers";
 import { ActionArrow, ArrowLink } from "@/components/marketing/action";
-import { OrderDocument } from "@/components/marketing/order-document";
 import { SectionHeading } from "@/components/marketing/section-heading";
 import SectionWrapper from "@/components/marketing/section-wrapper";
 import StaggerChildren from "@/components/marketing/stagger-children";
+import { versioned } from "@/data/asset-version";
 import { offeringGroups } from "@/data/offerings";
 import { Link } from "@/i18n/navigation";
 import { offeringTitle } from "@/lib/offering-content";
@@ -17,6 +16,19 @@ export default async function Services() {
 		getTranslations("nav"),
 		getLocale(),
 	]);
+
+	const backdrop = {
+		launch: "bg-[#cde6e1]",
+		operate: "bg-[#e4e0fa]",
+		automate: "bg-[#e2eeff]",
+	};
+	const screens = {
+		launch: "/images/case-studies/hyyve/hero.webp",
+		operate: versioned(
+			`/images/case-studies/screencurve/ask-the-film-scene${locale === "de" ? "-de" : ""}.webp`
+		),
+		automate: `/images/case-studies/vellkeep/atlas${locale === "de" ? "-de" : ""}.webp`,
+	};
 
 	return (
 		<SectionWrapper id="services" surface="alternate">
@@ -36,23 +48,25 @@ export default async function Services() {
 							href={{ pathname: "/lp/[offer]", params: { offer: key } }}
 							prefetch={false}
 						>
-							<div className="relative aspect-[16/10] overflow-hidden rounded-[14px] bg-foreground/[0.04]">
-								{key === "automate" ? (
-									<OrderDocument de={locale === "de"} />
-								) : (
+							<div
+								className={`grid aspect-[16/10] place-items-center overflow-hidden rounded-[14px] ${backdrop[key]}`}
+							>
+								<div
+									className={
+										key === "automate"
+											? "relative size-full"
+											: "relative aspect-[1.966] w-[92%] overflow-hidden rounded-lg shadow-lg ring-1 ring-black/5"
+									}
+								>
 									<Image
 										alt=""
-										className={
-											key === "launch"
-												? "object-cover object-left"
-												: "object-cover"
-										}
+										className="object-contain"
 										fill
 										quality={90}
 										sizes="(min-width:1322px) 392px, (min-width:1024px) 31vw, calc(100vw - 64px)"
-										src={campaignCover(key, locale)}
+										src={screens[key]}
 									/>
-								)}
+								</div>
 							</div>
 							<div className="px-4 pt-5 pb-4 md:px-3 lg:px-5 lg:pt-6 lg:pb-5">
 								<div className="flex items-center justify-between gap-2 text-brand-readable text-sm">
