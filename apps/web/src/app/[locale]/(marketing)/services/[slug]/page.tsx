@@ -136,14 +136,18 @@ export default async function ServicePage({
 
 /** The two proof screens with their alt texts: the service's own screens,
  * or the case study's first two pictures with the case study's alts. */
-function proofScreens(shots: string[] | undefined, caseStudy?: CaseStudy) {
+function proofScreens(
+	shots: (string | number)[] | undefined,
+	caseStudy?: CaseStudy
+) {
 	const generic = caseStudy ? `${caseStudy.client}: ${caseStudy.title}` : "";
-	if (shots) {
-		return shots.map((src) => ({ alt: generic, src }));
-	}
-	return (caseStudy?.images ?? [])
-		.slice(0, 2)
-		.map((src, i) => ({ alt: caseStudy?.imageAlts?.[i] ?? generic, src }));
+	return (shots ?? [0, 1]).flatMap((shot) => {
+		if (typeof shot === "string") {
+			return [{ alt: generic, src: shot }];
+		}
+		const src = caseStudy?.images?.[shot];
+		return src ? [{ alt: caseStudy?.imageAlts?.[shot] ?? generic, src }] : [];
+	});
 }
 
 function ProjectScreens({

@@ -38,9 +38,7 @@
 	justify-self: end;
 	transform: rotate(6deg) translateY(8%);
 }
-.collage[data-offer="operate"] > div:nth-child(2) {
-	margin-bottom: 2%;
-}
+
 .collage[data-offer="launch"] > div:nth-child(2) {
 	width: 92%;
 }
@@ -59,8 +57,8 @@
 	display: grid;
 	place-items: center;
 	aspect-ratio: 10 / 7;
-	color: #123e34;
-	background: #e4efe8;
+	color: #733809;
+	background: #fff0d9;
 }
 .collage .inbox {
 	gap: 5%;
@@ -69,8 +67,7 @@
 	background: #eef3ff;
 }
 .inbox > div,
-.inbox > span,
-.dispatch {
+.inbox > span {
 	display: flex;
 	gap: 3cqw;
 	align-items: center;
@@ -83,8 +80,7 @@
 	width: 11cqw;
 	height: 11cqw;
 }
-.inbox > span,
-.dispatch {
+.inbox > span {
 	padding: 4cqw 6cqw;
 	font-size: 7.1cqw;
 	background: white;
@@ -94,14 +90,7 @@
 .inbox svg {
 	color: #12624b;
 }
-.dispatch {
-	position: absolute;
-	bottom: 9%;
-	left: 8%;
-	padding-block: 2.6cqw;
-	color: white;
-	background: #163c39;
-}
+
 .event svg {
 	width: 8cqw;
 	height: 8cqw;
@@ -137,13 +126,13 @@
 }
 .week span:nth-child(4) {
 	color: white;
-	background: #123e34;
+	background: #89410a;
 	border-radius: 100%;
 }
 .event {
 	justify-content: center;
 	padding: 2.4cqw;
-	background: #e5f4ed;
+	background: #fff0d9;
 	border-radius: 2cqw;
 }
 
@@ -160,7 +149,7 @@
 }
 @media (width < 48rem) {
 	.scene {
-		max-width: clamp(15rem, calc(62svh - 14rem), 32.5rem);
+		max-width: clamp(15rem, calc(62svh - 14.5rem), 32.5rem);
 	}
 }
 .scene > div {
@@ -172,10 +161,7 @@
 }
 .browser,
 .enquiry,
-.sources,
 .search,
-.orders,
-.statuses,
 .messages span,
 .knot,
 .meeting {
@@ -229,40 +215,81 @@
 	width: 5cqw;
 	height: 5cqw;
 }
-.orders {
-	top: 5%;
+
+.order,
+.entry {
+	display: grid;
+	border-radius: 4cqw;
+	box-shadow:
+		0 12px 30px -6px #102e3033,
+		0 1px 5px #14212c12,
+		0 0 0 1px #14212c0d;
+}
+.order {
+	top: 7%;
 	left: 6%;
-	width: 78%;
-	transform: rotate(-4deg);
+	gap: 4cqw;
+	align-content: start;
+	width: 87%;
+	height: 62%;
+	padding: 5cqw 6cqw;
+	color: white;
+	background: linear-gradient(130deg, #052e29, #105641);
+	transform: rotate(-3deg);
 }
-.statuses {
-	right: 4%;
-	bottom: 7%;
-	width: 72%;
-	padding: 1.5cqw 3.5cqw;
-	transform: rotate(4deg);
-}
-.statuses > div {
+.order > div,
+.entry span,
+.entry strong {
 	display: flex;
-	gap: 1cqw;
+	gap: 2.1cqw;
 	align-items: center;
-	justify-content: space-between;
-	padding: 2cqw 0;
-	font-size: clamp(0.875rem, 4.15cqw, 1.375rem);
 }
-.statuses > div + div {
-	border-top: 1px solid #e8ebee;
+.order > div {
+	font-size: 4cqw;
+	color: #ccf6db;
 }
-.statuses span + span {
-	padding: 1.3cqw 2.4cqw;
-	font-size: 0.92em;
-	color: #774212;
-	background: #ffecd5;
-	border-radius: 30px;
+.order > span {
+	padding-top: 3cqw;
+	font-size: 5.1cqw;
+	border-top: 1px solid #ffffff3d;
 }
-.statuses div + div span + span {
-	color: #12583e;
-	background: #def6e6;
+.order svg,
+.entry svg {
+	width: 5cqw;
+	height: 5cqw;
+	stroke-width: 1.75;
+}
+.entry {
+	bottom: 6%;
+	left: 11%;
+	gap: 2.4cqw;
+	width: 38%;
+	padding: 4cqw;
+	color: #182d55;
+	background: linear-gradient(125deg, #fff, #edf3ff);
+	transform: rotate(-5deg);
+}
+.entry:last-child {
+	right: 10%;
+	bottom: 4%;
+	left: auto;
+	color: #123e34;
+	background: linear-gradient(135deg, #fff, #e3f7ea);
+	transform: rotate(5deg);
+}
+.entry span {
+	font-size: 4.15cqw;
+}
+.entry strong {
+	padding: 2cqw;
+	font-size: 4.6cqw;
+	font-weight: 500;
+	background: white;
+	border-radius: 2cqw;
+	box-shadow: 0 1.4cqw 4cqw #10372112;
+}
+.entry strong svg {
+	color: #116842;
 }
 .knot {
 	top: 12%;
@@ -297,8 +324,7 @@
 	height: auto;
 }
 
-.enquiry,
-.sources {
+.enquiry {
 	display: flex;
 	gap: 2.5cqw;
 	align-items: center;
@@ -328,38 +354,17 @@
 	font-weight: 400;
 	color: #475465;
 }
-.sources {
-	top: 0;
-	right: 4%;
-	gap: 1.75cqw;
-	transform: rotate(3deg);
-}
-.sources svg,
-.sources img {
-	width: 5cqw;
-	height: 5cqw;
-}
-.sources svg {
-	color: #2563c4;
-}
-.sources span {
-	margin-inline: 1cqw;
-	color: #647183;
-}
-
 /* Keep the two details in the same visual field as the main document. */
 @media (width < 48rem) {
 	.collage {
-		max-width: clamp(15.5rem, calc(80svh - 24rem), 30rem);
+		max-width: clamp(15.5rem, calc(80svh - 25rem), 30rem);
 		padding-block: 0 3%;
 	}
 	.collage > div:nth-child(2) {
 		width: 76%;
 		margin-bottom: -11%;
 	}
-	.collage[data-offer="operate"] > div:nth-child(2) {
-		margin-bottom: -12%;
-	}
+
 	.collage[data-offer="launch"] > div:nth-child(2) {
 		width: 90%;
 	}
@@ -371,7 +376,7 @@
 	}
 }
 
-@media (width < 48rem) and (height < 750px) {
+@media (width < 48rem) and (height < 780px) {
 	.collage,
 	.scene {
 		max-width: 24rem;

@@ -5,9 +5,11 @@ import {
 	FileCheck2,
 	FileText,
 	Keyboard,
+	Mail,
 	MapPin,
 	PackageCheck,
 	Search,
+	TriangleAlert,
 } from "lucide-react";
 import Image from "next/image";
 import { useId } from "react";
@@ -103,12 +105,12 @@ function LocalSearch({ locale }: { locale: Language }) {
 				<Image
 					alt={
 						de
-							? "Projektgalerie mit Standorten und Fotos der Bauvorhaben"
-							: "Project gallery with locations and photographs of completed work"
+							? "Firmenvorstellung auf der Website von Märkische Projekt Bau"
+							: "Company introduction on the Märkische Projekt Bau website"
 					}
 					height={626}
 					sizes="(max-width: 700px) 86vw, 600px"
-					src={`/images/home/services/mpb-projects-${locale}.jpg`}
+					src={`/images/home/services/mpb-office-${locale}.jpg`}
 					width={1230}
 				/>
 			</div>
@@ -144,17 +146,17 @@ function Handoff({ de, calendar }: { de: boolean; calendar: boolean }) {
 	const order = de
 		? [
 				"Auftrag 418",
-				"Vertrieb",
-				"Lager",
+				"Auftrag",
+				"Packliste",
 				"Liefertermin",
-				"Eine Änderung für beide Teams",
+				"Keine zweite Liste im Lager",
 			]
 		: [
 				"Order 418",
-				"Sales",
-				"Warehouse",
+				"Order",
+				"Packing list",
 				"Delivery date",
-				"One update reaches both teams",
+				"No second list to update",
 			];
 	const [subject, from, to, change, summary] = calendar ? meeting : order;
 	const end = de ? "21. Mai" : "21 May";
@@ -218,9 +220,45 @@ function Handoff({ de, calendar }: { de: boolean; calendar: boolean }) {
 	);
 }
 
-function ImportTime({ de }: { de: boolean }) {
+function ReviewOrder({ de }: { de: boolean }) {
 	return (
 		<>
+			<figcaption className={styles.caption}>
+				<span>
+					<FileText aria-hidden size={17} />
+					{de ? "Bestellung 418" : "Order 418"}
+				</span>
+				<span>{de ? "Eingang" : "Inbox"}</span>
+			</figcaption>
+			<div className={styles.passed}>
+				<Check aria-hidden size={18} />
+				{de ? "Menge bestätigt" : "Quantity confirmed"}
+				<span>{de ? "120 Stück" : "120 units"}</span>
+			</div>
+			<div className={styles.conflict}>
+				<div>
+					<FileText aria-hidden size={17} />
+					{de ? "Liefertermin im PDF" : "Delivery date in PDF"}
+					<mark>{de ? "21. Mai" : "21 May"}</mark>
+				</div>
+				<div>
+					<Mail aria-hidden size={17} />
+					{de ? "Termin in der E-Mail" : "Date in email"}
+					<mark>{de ? "22. Mai" : "22 May"}</mark>
+				</div>
+			</div>
+			<div className={styles.hold}>
+				<TriangleAlert aria-hidden size={17} />
+				{de
+					? "Liefertermin wartet auf Freigabe"
+					: "Delivery date awaiting approval"}
+			</div>
+		</>
+	);
+}
+export function ImportTime({ de }: { de: boolean }) {
+	return (
+		<figure className={styles.chart} data-service="automate">
 			<figcaption className={styles.caption}>
 				<span>
 					<FileText aria-hidden size={17} />
@@ -266,7 +304,7 @@ function ImportTime({ de }: { de: boolean }) {
 						: "An architect then checks each item. The times above exclude that review."}
 				</span>
 			</div>
-		</>
+		</figure>
 	);
 }
 
@@ -275,30 +313,30 @@ export function CampaignChart({ offer, locale, calendar }: ChartProps) {
 	const [title, copy] = {
 		launch: de
 			? [
-					"Von der lokalen Suche zur Projektanfrage.",
-					"Für Märkische Projekt Bau habe ich die Website nach Orten und Leistungen gegliedert. Bauherren sehen, was die Firma in ihrer Nähe gebaut hat, und können direkt ein Angebot anfragen.",
+					"Arbeiten Sie auch in meiner Region?",
+					"Bleibt diese Frage offen, suchen Interessenten weiter. Für Märkische Projekt Bau habe ich eigene Seiten für die Orte entwickelt, in denen das Unternehmen baut.",
 				]
 			: [
-					"From a local search to a project enquiry.",
-					"I organised the Märkische Projekt Bau website by service and location. Visitors can compare similar projects nearby and contact the builder directly.",
+					"Do you work in my area?",
+					"If the website leaves that question open, buyers may look elsewhere. I built local pages for Märkische Projekt Bau that show which services the company offers in each town.",
 				],
 		operate: de
 			? [
-					"Ein Auftrag, ein Liefertermin.",
-					"Ein Kunde verschiebt die Lieferung. Der Vertrieb ändert den Termin im Auftrag. Auf der Packliste im Lager erscheint das neue Datum, ohne dass jemand eine zweite Liste pflegen muss.",
+					"Der Vertrieb weiß es schon. Und das Lager?",
+					"Der Kunde verschiebt die Lieferung um eine Woche. Steht auf der Packliste noch das alte Datum, geht die Ware zu früh raus. Ich verbinde die Systeme so, dass sich die Packliste mit dem Auftrag ändert.",
 				]
 			: [
-					"A delivery date both teams can trust.",
-					"A customer reschedules a delivery. Sales changes the date on the order and the warehouse sees it on the packing list. Nobody needs to update a second spreadsheet or call to check.",
+					"Sales knows. Does the warehouse?",
+					"A customer asks for delivery a week later. If the packing list still shows the old date, the order may ship early. I connect the two systems so updating the order also updates the packing list.",
 				],
 		automate: de
 			? [
-					"Vom PDF in die Kalkulation.",
-					"Märkische Projekt Bau nutzt mein Portal, um Leistungsverzeichnisse aus PDFs in die Kalkulationssoftware zu übernehmen. Früher tippte ein Architekt jede Position ab.",
+					"Welcher Liefertermin stimmt?",
+					"In der Bestellung steht der 21. Mai, in der E-Mail der 22. Mai. Ich richte den Import so ein, dass Ihr Team beide Angaben am Original vergleichen kann. Der Termin bleibt offen, bis jemand ihn bestätigt.",
 				]
 			: [
-					"From PDF to estimate.",
-					"I built a portal for Märkische Projekt Bau that extracts line items from a PDF bill of quantities. The comparison covers the time it takes to enter them into the estimating software.",
+					"What if the dates disagree?",
+					"The order says 21 May. The email says 22 May. I set up the import to show both sources side by side. The date stays blank until someone on your team confirms it.",
 				],
 		calendar: de
 			? [
@@ -329,7 +367,7 @@ export function CampaignChart({ offer, locale, calendar }: ChartProps) {
 				{(offer === "operate" || calendar) && (
 					<Handoff calendar={calendar} de={de} />
 				)}
-				{offer === "automate" && !calendar && <ImportTime de={de} />}
+				{offer === "automate" && !calendar && <ReviewOrder de={de} />}
 			</figure>
 		</section>
 	);

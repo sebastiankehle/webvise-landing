@@ -2,7 +2,7 @@ import { versioned } from "@/data/asset-version";
 
 export function serviceScreens(locale: string) {
 	return {
-		launch: `/images/home/services/mpb-projects-${locale}.jpg`,
+		launch: `/images/home/services/mpb-office-${locale}.jpg`,
 		operate: versioned(
 			`/images/case-studies/screencurve/ask-the-film-scene${locale === "de" ? "-de" : ""}.webp`
 		),

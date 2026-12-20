@@ -243,3 +243,64 @@
 .sync {
 	justify-content: center;
 }
+
+.passed,
+.conflict > div,
+.hold {
+	display: flex;
+	gap: 0.55rem;
+	align-items: center;
+	font-size: clamp(0.875rem, 4cqi, 1rem);
+	line-height: 1.35;
+}
+.passed svg,
+.conflict svg,
+.hold svg {
+	flex: none;
+}
+.passed {
+	padding: 1rem;
+	background: color-mix(in oklch, var(--success) 10%, var(--card));
+	border-radius: 12px;
+}
+.passed span,
+.conflict mark {
+	margin-left: auto;
+	font-weight: 500;
+	white-space: nowrap;
+}
+.conflict {
+	display: grid;
+	margin: 1rem 0;
+	border: 1px solid var(--grid-line-strong);
+	border-radius: 12px;
+}
+.conflict > div {
+	padding: 1.15rem 1rem;
+}
+.conflict > div + div {
+	border-top: 1px solid var(--grid-line-strong);
+}
+.conflict mark {
+	padding: 0.22rem 0.48rem;
+	color: var(--foreground);
+	background: var(--brand-surface);
+	border-radius: 4px;
+	box-shadow: inset 0 -2px 0 var(--brand-border);
+}
+.hold {
+	padding: 0.35rem 0.15rem 0;
+}
+.hold svg {
+	color: var(--brand-readable);
+}
+@container (width < 18rem) {
+	.conflict > div,
+	.passed {
+		padding: 0.875rem 0.5rem;
+	}
+	.conflict svg,
+	.passed svg {
+		display: none;
+	}
+}

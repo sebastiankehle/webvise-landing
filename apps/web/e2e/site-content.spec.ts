@@ -58,7 +58,7 @@ for (const prefix of ["", "/en"]) {
 		);
 		await expect(main.locator("#hero .hw-tile:visible")).toHaveCount(5);
 		for (const [area, project] of [
-			["launch", "mpb-projects"],
+			["launch", "mpb-office"],
 			["operate", "screencurve"],
 			["automate", "vellkeep"],
 		]) {
@@ -187,5 +187,35 @@ for (const prefix of ["", "/en"]) {
 				.locator('main a[href$="/case-studies/rautenberg-pitch-engine"]')
 				.first()
 		).toBeVisible();
+	});
+}
+
+for (const locale of ["de", "en"]) {
+	test(`${locale} presents MP as a single website without its portfolio grid`, async ({
+		page,
+	}) => {
+		const prefix = locale === "de" ? "" : "/en";
+		for (const path of [
+			"/",
+			"/industries/local-business",
+			"/services/seo-geo",
+			"/services/wordpress-migration",
+			"/case-studies/maerkische-projekt-bau",
+			"/lp/launch",
+			"/lp/launch?utm_content=lokale_suche",
+		]) {
+			await page.goto(prefix + path);
+			await expect(page.locator("main h1").first()).toBeVisible();
+			await expect(
+				page.locator(
+					'img[src*="mpb-projects"], img[src*="mp-bau-construction"][src*="references.webp"]'
+				)
+			).toHaveCount(0);
+			if (path.startsWith("/services/")) {
+				await expect(
+					page.locator(`#approach img[src*="mpb-office-${locale}"]`)
+				).toHaveCount(1);
+			}
+		}
 	});
 }

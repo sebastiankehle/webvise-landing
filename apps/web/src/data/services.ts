@@ -8,8 +8,8 @@ export interface Service {
 		/** The picture for a still proof, or the stand-in before a live scene
 		 * loads when the project has no card picture. */
 		image?: string;
-		/** Two screens to show under the approach, instead of the project's first two. */
-		shots?: string[];
+		/** Asset paths or zero-based indices into the project's translated gallery. */
+		shots?: (string | number)[];
 		/** The screens' shape, when it is not 16:10 (CSS aspect-ratio). */
 		shotAspect?: string;
 		/** Show the picture itself where the project would play its live scene. */
@@ -47,10 +47,7 @@ export const services: Service[] = [
 		faqCount: 4,
 		proof: {
 			caseStudySlug: "maerkische-projekt-bau",
-			shots: [
-				"/images/case-studies/mp-bau-construction/site-hero.webp",
-				"/images/case-studies/mp-bau-construction/references.webp?v=065b54f",
-			],
+			shots: [3, 1],
 		},
 	},
 	{
@@ -90,10 +87,7 @@ export const services: Service[] = [
 			// A migration is judged by the site that came out of it: its real
 			// first screen and two of its pages, not the internal portal.
 			image: "/images/case-studies/mp-bau-construction/site-hero.webp",
-			shots: [
-				"/images/case-studies/mp-bau-construction/references.webp?v=065b54f",
-				"/images/case-studies/mp-bau-construction/team.webp?v=065b54f",
-			],
+			shots: [1, 2],
 			still: true,
 		},
 	},

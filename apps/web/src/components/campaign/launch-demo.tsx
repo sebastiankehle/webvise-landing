@@ -1,4 +1,11 @@
-import { Check, Mail, Search } from "lucide-react";
+import {
+	Check,
+	ClipboardList,
+	Clock3,
+	Mail,
+	PackageCheck,
+	Search,
+} from "lucide-react";
 import Image from "next/image";
 import { OrderDocument } from "@/components/marketing/order-document";
 import type { Language, Offer } from "./campaign";
@@ -83,81 +90,45 @@ function Websites({ locale, targeted }: VisualProps) {
 	);
 }
 
-function Software({ locale, targeted }: VisualProps) {
+function Software({ locale }: { locale: Language }) {
 	const de = locale === "de";
-	const image = (
-		<Image
-			alt={de ? "Aufträge der letzten Woche" : "Orders over the past week"}
-			height={756}
-			loading="eager"
-			sizes="(max-width: 580px) 74vw, 398px"
-			src={`/images/campaign/orders-${locale}.webp`}
-			width={1080}
-		/>
-	);
-	if (targeted) {
-		return (
-			<>
-				<div className={styles.orders}>{image}</div>
-				<div className={styles.sources}>
-					<Mail aria-hidden />
-					{de ? "E‑Mail" : "Email"}
-					<span aria-hidden>+</span>
-					<Image
-						alt=""
-						height={26}
-						src="/images/campaign/microsoft-excel.svg"
-						unoptimized
-						width={26}
-					/>
-					Excel
-				</div>
-				<div className={styles.statuses}>
-					<div>
-						<span>{de ? "Auftrag 413" : "Order 413"}</span>
-						<span>{de ? "In Arbeit" : "In progress"}</span>
-					</div>
-					<div>
-						<span>{de ? "Auftrag 414" : "Order 414"}</span>
-						<span>{de ? "Versandbereit" : "Ready to ship"}</span>
-					</div>
-				</div>
-			</>
-		);
-	}
+	const day = de ? "21. Mai" : "21 May";
 	return (
 		<>
-			<div className={styles.inbox}>
+			<div className={styles.order}>
 				<div>
-					<Image
-						alt=""
-						height={28}
-						src="/images/campaign/microsoft-outlook.svg"
-						unoptimized
-						width={28}
-					/>
+					<Mail aria-hidden />
 					{de ? "Auftrag 418" : "Order 418"}
 				</div>
-				<span>{de ? "Lieferung am 21. Mai" : "Delivery on 21 May"}</span>
-			</div>
-			<div>{image}</div>
-			<div>
-				<Image
-					alt={de ? "Lieferroute auf einer Karte" : "Delivery route on a map"}
-					height={756}
-					loading="eager"
-					sizes="(max-width: 580px) 44vw, 242px"
-					src="/images/campaign/route.webp"
-					width={1080}
-				/>
-				<span className={styles.dispatch}>
-					{de ? "418 · Unterwegs" : "418 · In transit"}
+				<span>
+					{de
+						? "Bitte erst am 21. Mai liefern."
+						: "Please move delivery to 21 May."}
 				</span>
+			</div>
+			<div className={styles.entry}>
+				<span>
+					<ClipboardList aria-hidden />
+					{de ? "Vertrieb" : "Sales"}
+				</span>
+				<strong>
+					<Check aria-hidden />
+					{day}
+				</strong>
+			</div>
+			<div className={styles.entry}>
+				<span>
+					<PackageCheck aria-hidden />
+					{de ? "Packliste" : "Packing list"}
+				</span>
+				<strong>
+					<Check aria-hidden />
+					{day}
+				</strong>
 			</div>
 		</>
 	);
 }
-
 function Office({ locale, targeted }: VisualProps) {
 	const de = locale === "de";
 	const image = (
@@ -237,8 +208,8 @@ function Office({ locale, targeted }: VisualProps) {
 						))}
 					</div>
 					<div className={styles.event}>
-						<Check aria-hidden />
-						{de ? "Lieferung" : "Delivery"}
+						<Clock3 aria-hidden />
+						{de ? "Prüfen" : "Review"}
 					</div>
 				</div>
 			</div>
@@ -257,20 +228,22 @@ export function CampaignCollage({
 			? "Webdesign · screencurve, Märkische Projekt Bau und Kernspan"
 			: "Web design · screencurve, Märkische Projekt Bau and Kernspan",
 		operate: de
-			? "Auftrag 418 von der E-Mail über die Auftragsübersicht bis zur Lieferung"
-			: "Order 418 from an email to the order dashboard and delivery",
+			? "Auftrag 418. Neuer Liefertermin in Vertrieb und Packliste."
+			: "Order 418 with the new date in sales and on the packing list",
 		automate: de
-			? "Menge und Liefertermin aus einer PDF-Bestellung in Auftragsliste und Kalender übernehmen"
-			: "Extract the quantity and delivery date from a PDF order for the order list and calendar",
+			? "Bestellung aus einem PDF. Menge übernommen, Liefertermin zur Prüfung."
+			: "Quantity extracted from a PDF order. Delivery date awaiting review.",
 	}[offer];
 	return (
 		<figure
-			aria-label={targeted ? undefined : label}
-			className={targeted ? styles.scene : styles.collage}
+			aria-label={targeted && offer !== "operate" ? undefined : label}
+			className={
+				offer === "operate" || targeted ? styles.scene : styles.collage
+			}
 			data-offer={offer}
 		>
 			{offer === "launch" && <Websites locale={locale} targeted={targeted} />}
-			{offer === "operate" && <Software locale={locale} targeted={targeted} />}
+			{offer === "operate" && <Software locale={locale} />}
 			{offer === "automate" && <Office locale={locale} targeted={targeted} />}
 		</figure>
 	);

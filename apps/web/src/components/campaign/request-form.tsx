@@ -24,7 +24,8 @@ const copy = {
 	de: {
 		email: "Ihre E-Mail-Adresse",
 		sending: "Wird gesendet …",
-		reply: "Ich melde mich persönlich per E‑Mail.",
+		reply: "Sie erhalten einen Terminvorschlag per E‑Mail.",
+		documentReply: "Terminvorschlag per E‑Mail. Eine Beschreibung genügt.",
 		privacy: "Datenschutz",
 		invalid: "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
 		error:
@@ -36,7 +37,8 @@ const copy = {
 	en: {
 		email: "Your email address",
 		sending: "Sending…",
-		reply: "I’ll reply personally by email.",
+		reply: "I’ll email you a time for our call.",
+		documentReply: "I’ll email you a time. No documents needed.",
 		privacy: "Privacy",
 		invalid: "Please enter a valid email address.",
 		error: "Your request didn’t go through. Please try again.",
@@ -259,7 +261,7 @@ export function RequestForm({
 						aria-label={t.email}
 						autoCapitalize="none"
 						autoComplete="email"
-						className="ph-no-capture h-12 scroll-mt-24 rounded-sm border-foreground/30 px-4 text-base placeholder:text-muted-foreground focus-visible:border-foreground focus-visible:ring-foreground md:text-base"
+						className="ph-no-capture h-[3.25rem] scroll-mt-24 rounded-sm border-foreground/50 px-4 text-base placeholder:text-muted-foreground focus-visible:border-foreground focus-visible:ring-foreground md:text-base"
 						enterKeyHint="send"
 						id="request-email"
 						inputMode="email"
@@ -289,7 +291,7 @@ export function RequestForm({
 					<button
 						className={cn(
 							actionVariants({ variant: "ink" }),
-							"h-auto min-h-12 whitespace-normal @min-[29rem]:px-5 px-4 leading-tight shadow-[0_3px_8px_var(--grid-line-strong)] focus-visible:ring-foreground"
+							"h-auto min-h-[3.25rem] whitespace-normal @min-[29rem]:px-5 px-4 leading-tight shadow-[0_3px_8px_var(--grid-line-strong)] focus-visible:ring-foreground"
 						)}
 						disabled={!ready || pending}
 						type="submit"
@@ -321,15 +323,17 @@ export function RequestForm({
 				)}
 				<div
 					className={cn(
-						"mt-2.5 text-center text-muted-foreground text-sm leading-5",
+						"mt-3 text-center text-muted-foreground text-sm leading-5",
 						inline && "@min-[29rem]:text-left"
 					)}
 				>
-					<div className="text-balance" id="request-note">
+					<div className="text-pretty" id="request-note">
 						{inline && (
 							<span className="block text-foreground/80">{benefit}</span>
 						)}
-						{t.reply}
+						{offer === "automate" && query.utm_content !== "terminbestaetigung"
+							? t.documentReply
+							: t.reply}
 					</div>
 					{!inline && (
 						<CampaignSiteLink
@@ -405,7 +409,7 @@ export function RequestButton({
 				// Focusing it must not scroll the form back into view and remove it.
 				className: compact
 					? "h-11 cursor-pointer -scroll-mt-20 px-4"
-					: "h-auto min-h-12 max-w-full cursor-pointer whitespace-normal px-5",
+					: "h-auto min-h-14 w-full cursor-pointer whitespace-normal px-5 py-3 text-base shadow-[0_6px_14px_-7px_var(--foreground)] focus-visible:ring-foreground sm:text-lg",
 			})}
 			onClick={() => {
 				const input = document.getElementById("request-email");

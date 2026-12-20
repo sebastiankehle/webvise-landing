@@ -5,13 +5,15 @@ import { H2 } from "@/components/ui/typography";
 import { versioned } from "@/data/asset-version";
 import { getCaseStudyBySlug } from "@/data/case-studies";
 import type { Language, Offer } from "./campaign";
+import { ImportTime } from "./campaign-chart";
 
 interface Props {
 	calendar: boolean;
+	local: boolean;
 	locale: Language;
 	offer: Offer;
 }
-export function Evidence({ locale }: { locale: Language }) {
+export function Evidence({ locale, local }: Pick<Props, "locale" | "local">) {
 	const project = getCaseStudyBySlug("maerkische-projekt-bau", locale);
 	const quote = project?.testimonial;
 	if (!(project && quote)) {
@@ -19,7 +21,14 @@ export function Evidence({ locale }: { locale: Language }) {
 	}
 	const de = locale === "de";
 	return (
-		<section className="mb-12 grid gap-6 lg:mb-20 lg:grid-cols-2" id="evidence">
+		<section
+			className={
+				local
+					? "mb-12 lg:mb-20 [&_figure]:mx-auto [&_figure]:max-w-[48rem]"
+					: "mb-12 grid gap-6 lg:mb-20 lg:grid-cols-2"
+			}
+			id="evidence"
+		>
 			<figure className="flex flex-col justify-center gap-5 rounded-2xl bg-card p-6 shadow-[0_0_0_1px_var(--grid-line-strong)] sm:p-8">
 				<blockquote className="text-pretty text-lg leading-relaxed">
 					{de ? "„" : "“"}
@@ -28,26 +37,28 @@ export function Evidence({ locale }: { locale: Language }) {
 				</blockquote>
 				<QuoteAuthor author={quote.author} detail={quote.role} />
 			</figure>
-			<div className="flex flex-col justify-center gap-4 rounded-2xl bg-card p-6 shadow-[0_0_0_1px_var(--grid-line-strong)] sm:p-8">
-				<p className="text-base text-muted-foreground">
-					{de ? "ChatGPT · 7. Dezember 2026" : "ChatGPT · 7 December 2026"}
-				</p>
-				<p className="flex items-center gap-2 text-base">
-					<Search aria-hidden className="size-4 shrink-0" />
-					<span lang="en">best construction company wildau</span>
-				</p>
-				<p className="flex items-center gap-3 rounded-lg bg-brand-surface p-3 text-base">
-					<span
-						aria-hidden
-						className="grid size-7 shrink-0 place-items-center rounded-full bg-card font-medium"
-					>
-						1
-					</span>
-					{de
-						? "ChatGPT nannte Märkische Projekt Bau an erster Stelle."
-						: "ChatGPT recommended Märkische Projekt Bau first."}
-				</p>
-			</div>
+			{!local && (
+				<div className="flex flex-col justify-center gap-4 rounded-2xl bg-card p-6 shadow-[0_0_0_1px_var(--grid-line-strong)] sm:p-8">
+					<p className="text-base text-muted-foreground">
+						{de ? "ChatGPT · 7. Dezember 2026" : "ChatGPT · 7 December 2026"}
+					</p>
+					<p className="flex items-center gap-2 text-base">
+						<Search aria-hidden className="size-4 shrink-0" />
+						<span lang="en">best construction company wildau</span>
+					</p>
+					<p className="flex items-center gap-3 rounded-lg bg-brand-surface p-3 text-base">
+						<span
+							aria-hidden
+							className="grid size-7 shrink-0 place-items-center rounded-full bg-card font-medium"
+						>
+							1
+						</span>
+						{de
+							? "ChatGPT nannte Märkische Projekt Bau an erster Stelle."
+							: "ChatGPT recommended Märkische Projekt Bau first."}
+					</p>
+				</div>
+			)}
 		</section>
 	);
 }
@@ -64,8 +75,8 @@ function TeamSoftware({ de }: { de: boolean }) {
 				? "Filmsuche mit Fundstelle und Zeitmarke"
 				: "A search result with a frame and timecode",
 			copy: de
-				? "Redakteure sehen die Antwort und die passende Szene in derselben Ansicht. Ein Klick führt zur Zeitmarke im Film."
-				: "Editors see each answer alongside the relevant scene. One click takes them to the exact timecode.",
+				? "Statt den Film für jede Rückfrage neu zu durchsuchen, springen Redakteure aus der Antwort direkt zur richtigen Szene."
+				: "Editors can jump from an answer to the exact scene without watching the entire film again.",
 		},
 		{
 			title: de ? "Angebote kalkulieren" : "Preparing an estimate",
@@ -75,8 +86,8 @@ function TeamSoftware({ de }: { de: boolean }) {
 				? "Positionen mit Menge und Einheit vor dem Export"
 				: "Quantities and units before export",
 			copy: de
-				? "Das Portal bereitet die Positionen eines Leistungsverzeichnisses auf. Kalkulatoren prüfen die Mengen, statt jede Zeile abzutippen."
-				: "The portal extracts line items from a bill of quantities. Estimators check the figures and export them without retyping each line.",
+				? "Die Kalkulatoren prüfen die Mengen im Portal. Die freigegebenen Positionen können sie direkt in ihre Kalkulationssoftware übernehmen."
+				: "Estimators check quantities in the portal and transfer the line items to their existing software without entering them a second time.",
 		},
 	];
 	return (
@@ -85,9 +96,7 @@ function TeamSoftware({ de }: { de: boolean }) {
 			id="examples"
 		>
 			<H2 className="text-balance tracking-[-.035em]">
-				{de
-					? "So arbeiten Teams mit ihrer Software"
-					: "How teams use the software"}
+				{de ? "Welche Arbeit im Alltag entfällt" : "Where teams save a step"}
 			</H2>
 			<div className="mt-7 grid gap-9 md:grid-cols-2 md:gap-6">
 				{projects.map(({ title, brand, src, alt, copy }) => (
@@ -117,8 +126,95 @@ function TeamSoftware({ de }: { de: boolean }) {
 	);
 }
 
-export function Examples({ locale, offer, calendar }: Props) {
+function Estimate({ de }: { de: boolean }) {
+	return (
+		<div
+			className="grid gap-8 border-grid-line-strong border-t py-12 md:gap-10 md:py-16"
+			id="examples"
+		>
+			<div className="grid items-center gap-8 lg:grid-cols-[.8fr_1.2fr] lg:gap-16">
+				<div>
+					<H2 className="max-w-[22ch] text-balance tracking-[-.035em]">
+						{de
+							? "Unter fünf Minuten für den PDF-Import"
+							: "Importing a bill of quantities in under five minutes"}
+					</H2>
+					<p className="mt-4 max-w-[48ch] text-pretty text-foreground/80 leading-relaxed md:text-lg">
+						{de
+							? "Bei Märkische Projekt Bau tippte ein Architekt früher jede Position aus einem Leistungsverzeichnis ab. Ich habe ein Portal entwickelt, das die Daten aus dem PDF für die Kalkulation aufbereitet."
+							: "An architect at Märkische Projekt Bau used to type out every line of a bill of quantities. I built a portal that reads the PDF and prepares the figures for their estimating software."}
+					</p>
+				</div>
+				<ImportTime de={de} />
+			</div>
+			<figure className="grid items-center gap-7 rounded-2xl bg-muted p-5 md:grid-cols-[1.3fr_1fr] md:gap-12 md:p-9">
+				<Image
+					alt={
+						de
+							? "Erkannte Positionen mit Mengen und Einheiten in der Kalkulation"
+							: "Extracted items with quantities and units in the estimating portal"
+					}
+					className="w-full rounded-xl ring-1 ring-grid-line-strong"
+					height={1365}
+					quality={90}
+					sizes="(max-width:768px) 90vw,540px"
+					src="/images/case-studies/mp-bau-construction/admin-portal.webp?v=065b54f"
+					width={2184}
+				/>
+				<figcaption>
+					<p className="font-medium text-lg">
+						{de
+							? "Die geprüften Daten gehen in die Kalkulation"
+							: "From review to estimate"}
+					</p>
+					<p className="mt-3 text-pretty text-base text-foreground/80 leading-relaxed">
+						{de
+							? "Er vergleicht Mengen und Einheiten mit dem Original. Danach öffnet er die geprüfte Liste als GAEB-Datei in seiner gewohnten Software."
+							: "He checks the quantities and units against the source, then opens the list as a GAEB file in his usual estimating software."}
+					</p>
+				</figcaption>
+			</figure>
+		</div>
+	);
+}
+
+export function Examples({ locale, offer, calendar, local }: Props) {
 	const de = locale === "de";
+	if (local) {
+		return (
+			<figure
+				className="grid items-center gap-8 border-grid-line-strong border-t py-12 md:grid-cols-[.8fr_1.2fr] md:gap-16 md:py-16"
+				id="examples"
+			>
+				<figcaption>
+					<H2 className="text-balance tracking-[-.035em]">
+						{de
+							? "Von der Suche in Wildau zur Anfrage"
+							: "From a search in Wildau to an enquiry"}
+					</H2>
+					<p className="mt-4 max-w-[48ch] text-pretty text-foreground/80 leading-relaxed md:text-lg">
+						{de
+							? "Auf der Seite für Wildau sehen Bauherren, was Märkische Projekt Bau vor Ort anbietet. Direkt unter den Leistungen können sie ihr eigenes Vorhaben anfragen."
+							: "I built a page for Märkische Projekt Bau in Wildau. People can check which services the company offers locally and enquire about a project without hunting for a contact page."}
+					</p>
+				</figcaption>
+				<div className="rounded-2xl bg-muted p-5 sm:p-8">
+					<Image
+						alt={
+							de
+								? "Website von Märkische Projekt Bau mit Leistungen und Anfrage für Wildau"
+								: "Märkische Projekt Bau website showing local services and the enquiry link for Wildau"
+						}
+						className="mx-auto w-full max-w-[380px] rounded-xl shadow-lg"
+						height={de ? 901 : 878}
+						sizes="(max-width:480px) 80vw,380px"
+						src={`/images/campaign/wildau-${locale}.jpg`}
+						width={810}
+					/>
+				</div>
+			</figure>
+		);
+	}
 	if (offer === "launch") {
 		return (
 			<figure className="mx-auto max-w-[740px] py-10 md:py-14" id="examples">
@@ -152,38 +248,7 @@ export function Examples({ locale, offer, calendar }: Props) {
 		return <TeamSoftware de={de} />;
 	}
 	if (!calendar) {
-		return (
-			<figure
-				className="mx-auto grid max-w-[1000px] items-center gap-6 border-grid-line-strong border-t py-10 md:grid-cols-[1.3fr_1fr] md:gap-12 md:py-14"
-				id="examples"
-			>
-				<Image
-					alt={
-						de
-							? "Erkannte Positionen mit Mengen und Einheiten in der Kalkulation"
-							: "Extracted items with quantities and units in the estimating portal"
-					}
-					className="w-full rounded-xl ring-1 ring-grid-line-strong"
-					height={1365}
-					quality={90}
-					sizes="(max-width:768px) 90vw,540px"
-					src="/images/case-studies/mp-bau-construction/admin-portal.webp?v=065b54f"
-					width={2184}
-				/>
-				<figcaption>
-					<H2 className="text-balance tracking-[-.035em]">
-						{de
-							? "Jede Position bleibt prüfbar"
-							: "Check every item against the source"}
-					</H2>
-					<p className="mt-4 text-pretty text-base text-foreground/75">
-						{de
-							? "Das Portal zeigt zu jeder Position die Leistung, die Menge und die Einheit. Der Kalkulator kann die Liste als GAEB-Datei in seiner gewohnten Software öffnen."
-							: "The portal shows each task, quantity and unit together. The estimator can open the exported GAEB file in the software they already use."}
-					</p>
-				</figcaption>
-			</figure>
-		);
+		return <Estimate de={de} />;
 	}
 	return (
 		<figure
@@ -220,8 +285,22 @@ export function Examples({ locale, offer, calendar }: Props) {
 	);
 }
 
-export function Founder({ locale }: { locale: Language }) {
+export function Founder({ locale, offer, calendar }: Omit<Props, "local">) {
 	const de = locale === "de";
+	const personal = {
+		launch: de
+			? "Sie zeigen mir, wie Sie einem Kunden Ihre Arbeit erklären. Ich schreibe die Texte, gestalte die Seiten und programmiere die Website selbst."
+			: "You show me how you explain your work to a customer. I write the copy, design the pages and build the website myself.",
+		operate: de
+			? "Ich gehe den Ablauf mit Ihrem Team am Arbeitsplatz durch. Danach entwerfe und programmiere ich die Software selbst und begleite die ersten Aufträge."
+			: "I watch how your team works, design the screens with them and write the code. I work alongside them on the first orders.",
+		calendar: de
+			? "Ich richte die Verbindung zwischen Ihrem Chat und dem Kalender selbst ein. Gemeinsam testen wir, wer Änderungen bestätigen darf."
+			: "I connect your chat and calendar myself. Together we test who can approve each change.",
+		automate: de
+			? "Ich gehe mit Ihrem Team die Belege durch, bei denen heute Rückfragen entstehen. Dann entwickle ich den Import und teste ihn mit den Menschen, die die Daten prüfen."
+			: "I work through the documents that make your team stop and ask questions. Then I build the import and test it with the people who check the data.",
+	}[calendar ? "calendar" : offer];
 	return (
 		<section
 			aria-labelledby="founder-name"
@@ -246,15 +325,11 @@ export function Founder({ locale }: { locale: Language }) {
 					</p>
 				</div>
 				<div className="col-span-2 max-w-[52ch] space-y-3 text-pretty text-base text-foreground/80 leading-relaxed md:col-span-1 md:text-lg">
+					<p>{personal}</p>
 					<p>
 						{de
-							? "Seit 2016 führe ich webvise. Ich arbeite direkt mit Ihrem Team, entwerfe die Oberfläche und schreibe den Code."
-							: "I’ve run webvise since 2016. I work directly with your team, design the interface and write the code."}
-					</p>
-					<p>
-						{de
-							? "Während der Umsetzung erhalten Sie jede Woche eine Vorschau. Wenn Ihr Team eine Änderung braucht, besprechen Sie sie direkt mit mir."
-							: "Each week I send you a working preview. Your team can try it and discuss changes directly with me."}
+							? "Seit 2016 führe ich webvise. Sie arbeiten direkt mit mir und können jede Woche den aktuellen Stand prüfen."
+							: "I’ve run webvise since 2016. You work directly with me and get a working preview every week."}
 					</p>
 				</div>
 				<Image

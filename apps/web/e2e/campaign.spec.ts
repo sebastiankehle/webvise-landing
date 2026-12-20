@@ -54,7 +54,7 @@ const ads = {
 		content: "custom_software",
 		de: "Alle Aufträge",
 		en: "All your orders",
-		scene: { de: "Auftrag 413", en: "Order 413" },
+		scene: { de: "Auftrag 418", en: "Order 418" },
 	},
 	automate: {
 		content: "terminbestaetigung",
@@ -109,17 +109,27 @@ for (const lang of ["de", "en"] as const) {
 					"aria-describedby",
 					"request-note"
 				);
-				await expect(main.locator("form button")).toHaveText(
-					de ? "Erstgespräch anfragen" : "Request a consultation"
-				);
+				const action = {
+					launch: de ? "Website besprechen" : "Discuss my website",
+					operate: de ? "Software besprechen" : "Discuss my workflow",
+					automate: de ? "PDF-Import besprechen" : "Discuss PDF imports",
+				}[offer];
+				const label =
+					offer === "automate" && url !== path
+						? { de: "Kalender besprechen", en: "Discuss my calendar" }[lang]
+						: action;
+				await expect(main.locator("form button")).toHaveText(label);
+				await expect(main.locator("#request button")).toHaveText(label);
 				await expect(main.locator("form")).toContainText(
-					de ? "persönlich per E‑Mail" : "personally by email"
+					de ? "Terminvorschlag per E‑Mail" : "email you a time"
 				);
 				const visual = main.locator("#concept figure");
 				await expect(visual).not.toContainText(conceptBadge);
 				if (url === path) {
 					await expect(visual.locator(":scope > div")).toHaveCount(3);
-					await expect(visual).not.toContainText(ad.scene[lang]);
+					if (offer !== "operate") {
+						await expect(visual).not.toContainText(ad.scene[lang]);
+					}
 					if (offer === "operate") {
 						await expect(visual).toContainText(
 							de ? "Auftrag 418" : "Order 418"
@@ -136,7 +146,7 @@ for (const lang of ["de", "en"] as const) {
 					await expect(visual).toContainText(ad.scene[lang]);
 					const story = {
 						launch: de ? "Projektanfrage" : "Project enquiry",
-						operate: "Excel",
+						operate: de ? "Packliste" : "Packing list",
 						automate: de ? "Freigegeben." : "Approved.",
 					};
 					await expect(visual).toContainText(story[offer]);
@@ -163,16 +173,38 @@ for (const lang of ["de", "en"] as const) {
 						"#concept h2,#concept figcaption, #preview-title, a[href*='film-credits']"
 					)
 				).toHaveCount(0);
-				const totals = chart.locator("dd");
+				const totals = main.locator(
+					offer === "automate" && url === path ? "#examples dd" : "#outcome dd"
+				);
 				if (offer === "automate" && url === path) {
 					await expect(totals).toHaveText(
 						de ? ["ca. 5 Std.", "< 5 Min."] : ["~5 hours", "< 5 min"]
 					);
-					await expect(chart).toContainText(de ? "Architekt" : "architect");
+					await expect(main.locator("#examples")).toContainText(
+						de ? "Architekt" : "architect"
+					);
+					await expect(chart.locator("mark")).toHaveText(
+						de ? ["21. Mai", "22. Mai"] : ["21 May", "22 May"]
+					);
+					await expect(chart).toContainText(de ? "Freigabe" : "approval");
+					await expect(visual).toContainText(de ? "Prüfen" : "Review");
+					await expect(main.locator("#request-note")).toContainText(
+						de ? "Beschreibung genügt" : "No documents needed"
+					);
 				} else if (offer === "launch") {
 					await expect(chart).toContainText("Wildau");
 					await expect(chart).toContainText("August 2026");
-					await expect(chart.locator("img")).toHaveCount(1);
+					await expect(chart.locator("img")).toHaveAttribute(
+						"src",
+						new RegExp(`mpb-office-${lang}`)
+					);
+					if (url !== path) {
+						await expect(main.locator("#examples img")).toHaveAttribute(
+							"src",
+							new RegExp(`wildau-${lang}`)
+						);
+						await expect(main.locator("#examples")).not.toContainText("hyyve");
+					}
 					await expect(chart).not.toContainText("3%");
 				} else {
 					const target = de ? "21. Mai" : "21 May";
@@ -199,23 +231,32 @@ for (const lang of ["de", "en"] as const) {
 				await expect(main.locator("#terms")).toContainText(
 					de ? offerTerms : "free"
 				);
-				await expect(main.locator("#terms")).toContainText(
-					de ? "separates Angebot" : "separately"
+				await expect(main.locator("#request-note span")).toHaveText(
+					await main.locator("#request p").innerText()
 				);
 				await expect(main.locator("#process h3").last()).toHaveText(
 					{
-						launch: de ? "Entwicklung und Betrieb" : "Development and support",
-						operate: de
-							? "Entwicklung und Einführung"
-							: "Integration and rollout",
-						automate: de ? "Prüfung und Freigabe" : "Testing and approval",
+						launch: de ? "Ein Angebot anfragen" : "Ask for a quote",
+						operate: de ? "Einführung im Team" : "Roll out with your team",
+						automate:
+							url === path
+								? { de: "Import mit Ausnahmen testen", en: "Test exceptions" }[
+										lang
+									]
+								: { de: "Freigabe testen", en: "Test approvals" }[lang],
 					}[offer]
 				);
 				if (offer === "operate") {
 					await expect(main.locator("#concept")).not.toContainText(
 						constructionCopy
 					);
-					await expect(visual.locator("img")).toHaveCount(url === path ? 3 : 2);
+					await expect(
+						visual.locator('img[src*="/route."],img[src*="orders-"]')
+					).toHaveCount(0);
+					await expect(visual.locator("strong")).toHaveText(
+						de ? ["21. Mai", "21. Mai"] : ["21 May", "21 May"]
+					);
+					await expect(visual).toContainText(de ? "Packliste" : "Packing list");
 					await expect(main.locator("#examples")).toContainText("screencurve");
 					await expect(main.locator("#examples")).toContainText(
 						"Märkische Projekt Bau"
@@ -606,6 +647,18 @@ for (const lang of ["de", "en"] as const) {
 				});
 				expect(layout, `${lang}/${offer} at ${width} × ${height}`).toBe(true);
 			}
+			const cta = fresh.locator("#request button");
+			await fresh
+				.locator("#terms")
+				.evaluate((e) =>
+					e.scrollIntoView({ block: "start", behavior: "instant" })
+				);
+			await expect(cta).toBeInViewport({ ratio: 1 });
+			const size = await cta.boundingBox();
+			expect(size?.width).toBeGreaterThanOrEqual(210);
+			expect(size?.height).toBeGreaterThanOrEqual(52);
+			await cta.click();
+			await expect(fresh.locator("#request-email")).toBeFocused();
 			await fresh.close();
 		});
 	}
@@ -684,7 +737,9 @@ test("launch presents three distinct websites and connects the dated result to i
 }) => {
 	await page.goto("/lp/launch");
 	for (const name of ["screencurve", "Kernspan", "Märkische Projekt Bau"]) {
-		await expect(page.getByRole("img", { name })).toBeVisible();
+		await expect(
+			page.locator("#concept").getByRole("img", { name, exact: true })
+		).toBeVisible();
 	}
 	await expect(page.locator("#concept figure img")).toHaveCount(3);
 	await expect(page.locator("#concept figure button")).toHaveCount(0);
@@ -692,7 +747,9 @@ test("launch presents three distinct websites and connects the dated result to i
 	await expect(page.locator("#evidence")).toContainText(
 		"best construction company wildau"
 	);
-	const result = page.getByRole("img", { name: "Märkische Projekt Bau" });
+	const result = page
+		.locator("#concept")
+		.getByRole("img", { name: "Märkische Projekt Bau", exact: true });
 	await result.scrollIntoViewIfNeeded();
 	expect(await result.getAttribute("src")).toContain("site-hero");
 	await expect

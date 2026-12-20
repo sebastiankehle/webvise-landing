@@ -28,14 +28,16 @@ export default async function Landing({ params, searchParams }: CampaignProps) {
 	const query = attribution(await searchParams);
 	const t = campaignFor(locale, offer, query.utm_content);
 	const calendar = t.targeted && offer === "automate";
+	const local = t.targeted && offer === "launch";
+
 	return (
 		<div className="group/funnel">
 			<section
-				className="mx-auto grid max-w-[1232px] items-center gap-y-4 px-6 pt-5 pb-10 md:grid-cols-[1.14fr_1fr] md:gap-x-7 md:px-8 md:py-14 lg:gap-x-10 lg:px-12 lg:py-[clamp(4rem,7vw,7.5rem)] [@media(max-height:610px)]:pt-1 [@media(max-height:740px)]:gap-y-2 [@media(max-height:780px)]:pt-3"
+				className="mx-auto grid max-w-[1232px] items-center gap-y-6 px-6 pt-5 pb-10 md:grid-cols-[1.14fr_1fr] md:gap-x-7 md:px-8 md:py-14 lg:gap-x-10 lg:px-12 lg:py-[clamp(4rem,7vw,7.5rem)] [@media(max-height:610px)]:pt-1 [@media(max-height:780px)]:pt-3 [@media(max-height:850px)]:gap-y-3"
 				id="concept"
 			>
 				<div className="@container mx-auto w-full min-w-0 max-w-[600px]">
-					<div className="mb-4 flex @max-[20.5rem]:hidden w-fit items-center gap-2 text-base text-muted-foreground [@media(max-height:820px)]:hidden">
+					<div className="mb-4 flex @max-[20.5rem]:hidden w-fit items-center gap-2 text-base text-muted-foreground [@media(max-height:839px)]:hidden">
 						<Image
 							alt=""
 							className="size-7 shrink-0 rounded-full object-cover"
@@ -55,7 +57,7 @@ export default async function Landing({ params, searchParams }: CampaignProps) {
 							{t.detail}
 						</span>
 					</h1>
-					<p className="my-4 max-w-[49ch] text-pretty @min-[30rem]:text-lg text-base text-foreground/80 leading-normal md:my-6 md:leading-relaxed [@media(max-height:700px)]:leading-snug [@media(max-height:780px)]:leading-normal [@media(max-height:820px)]:my-2.5">
+					<p className="my-4 max-w-[46ch] text-pretty @min-[30rem]:text-lg text-base text-foreground/80 leading-normal md:my-6 md:leading-relaxed [@media(max-height:700px)]:leading-snug [@media(max-height:780px)]:leading-normal [@media(max-height:839px)]:my-2.5">
 						{t.pitch}
 					</p>
 					<RequestForm
@@ -72,20 +74,20 @@ export default async function Landing({ params, searchParams }: CampaignProps) {
 			</section>
 			<GridContainer className="max-w-[1232px] md:px-12">
 				<CampaignChart calendar={calendar} locale={locale} offer={offer} />
-				{offer === "launch" && <Evidence locale={locale} />}
+				{offer === "launch" && <Evidence local={local} locale={locale} />}
 				<section
-					className="grid items-start gap-8 border-grid-line-strong border-t pt-12 pb-8 md:pt-16 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16"
+					className="grid items-start gap-8 border-grid-line-strong border-t py-12 md:py-16 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16"
 					id="process"
 				>
 					<div>
 						<H2 className="max-w-[19ch] text-balance tracking-[-.035em]">
 							{t.process}
 						</H2>
-						<p className="mt-3 max-w-[62ch] text-pretty text-foreground/80 leading-relaxed">
+						<p className="mt-4 max-w-[54ch] text-pretty text-foreground/80 leading-relaxed md:text-lg">
 							{t.intro}
 						</p>
 					</div>
-					<ol className="grid gap-5 md:gap-6">
+					<ol className="grid gap-6 md:gap-8">
 						{t.headings.map((name, i) => (
 							<li
 								className="grid grid-cols-[auto_1fr] items-start gap-x-4 gap-y-1.5 border-grid-line-strong border-t pt-5 first:border-0 first:pt-0"
@@ -107,27 +109,47 @@ export default async function Landing({ params, searchParams }: CampaignProps) {
 						))}
 					</ol>
 				</section>
-				<Examples calendar={calendar} locale={locale} offer={offer} />
-				<Founder locale={locale} />
+				<Examples
+					calendar={calendar}
+					local={local}
+					locale={locale}
+					offer={offer}
+				/>
+				<Founder calendar={calendar} locale={locale} offer={offer} />
 			</GridContainer>
+
 			<section
-				className="relative border-grid-line border-t bg-card"
+				aria-labelledby="invite"
+				className="group-has-[#request-sent]/funnel:hidden [@media(scripting:none)]:hidden"
 				id="terms"
 			>
-				<GridContainer className="flex flex-col items-center py-12 text-center md:py-16">
-					<H2 className="max-w-[24ch] text-balance">{t.close}</H2>
-					<p className="mt-4 mb-6 max-w-[57ch] text-pretty text-base text-foreground/80 leading-relaxed md:text-lg">
-						{t.consultation}
-					</p>
-					<div
-						className="group-has-[#request-sent]/funnel:hidden [@media(scripting:none)]:hidden"
-						id="request"
-					>
-						<RequestButton title={t.cta} />
+				<GridContainer className="max-w-[1232px] pb-16 md:px-12 md:pb-24">
+					<div className="relative isolate grid items-center gap-7 overflow-hidden rounded-[20px] bg-brand-surface px-6 py-9 sm:px-10 sm:py-12 lg:grid-cols-[1.4fr_1fr] lg:gap-16 lg:px-16 lg:py-[4.5rem]">
+						<div
+							aria-hidden
+							className="pointer-events-none absolute inset-0 -z-10 opacity-60 [background-image:radial-gradient(var(--brand-border)_1px,transparent_1px)] [background-size:12px_12px] [mask-image:radial-gradient(ellipse_at_top_right,black,transparent_55%)]"
+						/>
+						<div>
+							<H2
+								className="max-w-[24ch] text-balance tracking-[-.035em]"
+								id="invite"
+							>
+								{t.close}
+							</H2>
+							<p className="mt-4 max-w-[53ch] text-pretty text-base text-foreground/80 leading-relaxed md:text-lg">
+								{t.consultation}
+							</p>
+						</div>
+						<div
+							className="w-full max-w-[25rem] lg:justify-self-end"
+							id="request"
+						>
+							<RequestButton title={t.cta} />
+							<p className="mt-3 text-balance text-center text-foreground/80 text-sm leading-5">
+								{t.benefit}
+							</p>
+						</div>
 					</div>
-					<p className="mt-4 max-w-[58ch] text-balance text-base text-muted-foreground">
-						{t.terms}
-					</p>
 				</GridContainer>
 			</section>
 		</div>
