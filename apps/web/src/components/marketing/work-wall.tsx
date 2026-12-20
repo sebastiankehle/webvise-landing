@@ -26,7 +26,7 @@ export default function WorkWall({
 	bento?: boolean;
 	projects: Pick<
 		CaseStudy,
-		"cardImage" | "client" | "coverImage" | "industry" | "slug"
+		"cardImage" | "client" | "coverImage" | "title" | "slug"
 	>[];
 }) {
 	return (
@@ -56,9 +56,9 @@ export default function WorkWall({
 									? `wall-scene-${project.slug}`
 									: undefined
 							}
-							// Client and industry are inline text, which Chromium joins
+							// Client and title are inline text, which Chromium joins
 							// without a space; the label keeps the name in words
-							aria-label={`${project.client}, ${project.industry}`}
+							aria-label={`${project.client}, ${project.title}`}
 							className="group/arrow flex min-w-0 flex-1 flex-col outline-none"
 							href={{
 								pathname: "/case-studies/[slug]",
@@ -87,7 +87,7 @@ export default function WorkWall({
 										/>
 									) : (
 										<Image
-											alt={`${project.client}: ${project.industry}`}
+											alt={`${project.client}: ${project.title}`}
 											className="object-cover object-left-top transition-transform duration-700 ease-out group-hover/arrow:scale-[1.015]"
 											fill
 											sizes="(min-width: 768px) 50vw, 100vw"
@@ -97,10 +97,10 @@ export default function WorkWall({
 								</span>
 							</span>
 							<span className="mt-3 flex items-center justify-between gap-4 px-2">
-								<span className="flex min-w-0 flex-col text-base text-foreground md:block md:truncate">
+								<span className="flex min-w-0 flex-col gap-1 text-base text-foreground">
 									{project.client}
-									<span className="text-muted-foreground md:ml-2">
-										{project.industry}
+									<span className="text-muted-foreground text-sm leading-snug">
+										{project.title}
 									</span>
 								</span>
 								<span className="text-foreground/50 transition-colors group-hover/arrow:text-foreground">

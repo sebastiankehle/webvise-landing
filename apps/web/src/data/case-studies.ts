@@ -375,7 +375,15 @@ export function getRelatedCaseStudies(
 	locale: string,
 	limit = 2
 ): CaseStudy[] {
-	return getCaseStudies(locale)
-		.filter((caseStudy) => caseStudy.slug !== slug)
+	const projects = getCaseStudies(locale);
+	const services = new Set(
+		projects.find((project) => project.slug === slug)?.services
+	);
+	const shared = (project: CaseStudy) =>
+		project.services.filter((service) => services.has(service)).length;
+	// Keep the editorial order when two projects have the same overlap.
+	return projects
+		.filter((project) => project.slug !== slug)
+		.sort((a, b) => shared(b) - shared(a))
 		.slice(0, Math.max(0, limit));
 }

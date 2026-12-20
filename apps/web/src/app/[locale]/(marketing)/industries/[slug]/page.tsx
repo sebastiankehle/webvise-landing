@@ -1,9 +1,13 @@
-import { Plus } from "lucide-react";
 import type { Metadata } from "next";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 
-import { ActionArrow, ActionLink } from "@/components/marketing/action";
+import {
+	ActionArrow,
+	ActionLink,
+	ArrowLink,
+} from "@/components/marketing/action";
 import { CaseStudyCard } from "@/components/marketing/case-study-card";
 import Closing from "@/components/marketing/home/closing";
 import ProjectScene, {
@@ -15,6 +19,7 @@ import {
 } from "@/components/marketing/home/scenes/project-scene-slugs";
 import { QuoteAuthor } from "@/components/marketing/quote-author";
 import { ScenePlayer } from "@/components/marketing/scene-player";
+import { SectionHeading } from "@/components/marketing/section-heading";
 import SectionWrapper, {
 	ConstructedGrid,
 	GridContainer,
@@ -122,17 +127,28 @@ export default async function IndustryPage({
 						{lead && hasProjectScene(lead.slug) && (
 							<div className="rounded-[20px] bg-card p-2 shadow-[0_0_0_1px_rgba(14,18,23,0.06),0_24px_48px_-36px_rgba(14,18,23,0.35)] lg:col-span-6 dark:shadow-[0_0_0_1px_rgba(255,255,255,0.08)]">
 								<div className="relative aspect-[16/10] overflow-hidden rounded-[14px] bg-foreground/[0.04]">
-									<ScenePlayer
-										className="absolute inset-0"
-										controls={projectSceneControls(lead.slug)}
-									>
-										<ProjectScene
-											opening={lead.cardImage ?? lead.coverImage ?? ""}
-											priority
-											sizes="(min-width: 1024px) 620px, 100vw"
-											slug={lead.slug}
+									{industry.cover ? (
+										<Image
+											alt={t(`items.${slug}.task`)}
+											className="object-cover object-top"
+											fill
+											preload
+											sizes="(min-width:1024px) 620px, 100vw"
+											src={industry.cover}
 										/>
-									</ScenePlayer>
+									) : (
+										<ScenePlayer
+											className="absolute inset-0"
+											controls={projectSceneControls(lead.slug)}
+										>
+											<ProjectScene
+												opening={lead.cardImage ?? lead.coverImage ?? ""}
+												priority
+												sizes="(min-width: 1024px) 620px, 100vw"
+												slug={lead.slug}
+											/>
+										</ScenePlayer>
+									)}
 								</div>
 							</div>
 						)}
@@ -241,32 +257,42 @@ export default async function IndustryPage({
 
 			{projects.length > 0 && (
 				<SectionWrapper hatch id="proof" surface="inverted">
-					<H2>{t("proofTitle")}</H2>
-					<StaggerChildren className="mt-10 grid gap-5 md:mt-14 md:grid-cols-2 lg:grid-cols-3">
+					<SectionHeading
+						action={
+							<ArrowLink href="/case-studies">{t("allProjects")}</ArrowLink>
+						}
+						title={t("proofTitle")}
+					/>
+					<StaggerChildren
+						className={
+							projects.length <= 3
+								? "mt-10 grid gap-5 md:mt-14 md:grid-cols-2 lg:grid-cols-3"
+								: "mt-10 grid gap-5 md:mt-14 md:grid-cols-2"
+						}
+					>
 						{projects.map((project) => (
 							<CaseStudyCard caseStudy={project} key={project.slug} />
 						))}
-						{/* With two projects, the third place is the visitor's own. */}
-						{projects.length % 3 !== 0 && (
+						{projects.length === 2 && (
 							<Link
-								className="surface-card group flex flex-col justify-between overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+								className="group/arrow flex flex-col justify-end rounded-[20px] border border-foreground/20 p-6 outline-none hover:border-foreground/50 focus-visible:ring-2 focus-visible:ring-foreground md:col-span-2 md:p-7 lg:col-span-1"
 								href="/book"
 							>
-								<div className="media-frame relative flex aspect-[16/10] w-full items-center justify-center bg-foreground/[0.04]">
-									<span className="flex size-14 items-center justify-center rounded-[14px] border border-foreground/25 border-dashed text-foreground/45 transition-colors duration-300 group-hover:border-foreground/45 group-hover:text-foreground/70">
-										<Plus aria-hidden="true" className="size-5" />
-									</span>
-								</div>
-								<div className="flex flex-1 flex-col p-6 md:p-7">
-									<H3>{t("yours.title")}</H3>
-									<p className="mt-3 text-base text-muted-foreground leading-[1.6]">
-										{t("yours.body")}
-									</p>
-									<span className="mt-auto inline-flex items-center gap-1.5 pt-6 text-base text-foreground">
-										{th("hero.cta")}
-										<ActionArrow />
-									</span>
-								</div>
+								<Image
+									alt=""
+									className="mb-auto size-16 rounded-full object-cover"
+									height={64}
+									src="/images/founder.jpeg"
+									width={64}
+								/>
+								<H3 className="mt-8">{t("yours.title")}</H3>
+								<p className="mt-3 text-base text-foreground/75 leading-[1.6]">
+									{t("yours.body")}
+								</p>
+								<span className="mt-6 inline-flex min-h-11 items-center gap-1.5 text-base">
+									{th("hero.cta")}
+									<ActionArrow />
+								</span>
 							</Link>
 						)}
 					</StaggerChildren>

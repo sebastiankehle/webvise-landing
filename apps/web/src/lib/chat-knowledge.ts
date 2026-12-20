@@ -110,7 +110,7 @@ function about(): string {
 	).map((item) => `- ${item.role}, ${item.company}, ${item.period}`);
 	return [
 		text(en, "about.intro.description"),
-		...bio,
+		...bio.map((paragraph) => paragraph.replace(/<\/?project>/g, "")),
 		"Experience:",
 		...roles,
 	].join("\n");
@@ -152,12 +152,12 @@ export function siteKnowledge(): string {
 - /about: Sebastian's background
 - /blog: articles
 - /faq: common questions
-- /book: book a call or write a message
+- /book: choose a time for a call or contact Sebastian by email
 - /tools: every free tool
 - /wp-health-report: the free WordPress check
 - /tools/ai-visibility-check: the free check of whether ChatGPT, Gemini and Perplexity know a business and cite its website
 - /tools/robots-llms-generator: the free robots.txt and llms.txt generator
-- /tools/project-scope: the free project scope estimator, which shows a project's scope, what drives the effort and the minimum project price of €5,000 net
+- /tools/project-scope: the free project planner, which identifies the scope, main cost drivers and questions to clarify before requesting a quote
 
 ## Services
 Every service has its own page. Recommend the one that fits the visitor's workflow.

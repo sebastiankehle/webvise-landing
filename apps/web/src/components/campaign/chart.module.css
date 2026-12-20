@@ -1,0 +1,234 @@
+.mark {
+	display: inline-block;
+	width: 1.32em;
+	margin-right: 0.19em;
+	vertical-align: -0.035em;
+	color: var(--chart-1);
+}
+.section {
+	display: grid;
+	gap: 1.75rem;
+	align-items: center;
+	padding-block: clamp(2.75rem, 6vw, 5.25rem);
+	border-top: 1px solid var(--grid-line-strong);
+}
+.growth {
+	width: 1.5em;
+	color: oklch(0.59 0.155 151);
+}
+.chart {
+	--blue: oklch(0.542 0.205 261);
+	--purple: oklch(0.425 0.183 294);
+	--blue-line: light-dark(var(--blue), oklch(0.77 0.13 255));
+	--purple-line: light-dark(var(--purple), oklch(0.72 0.157 302));
+	min-width: 0;
+	padding: clamp(1rem, 1.8vw, 1.5rem);
+	container-type: inline-size;
+	font-variant-numeric: tabular-nums;
+	background: var(--card);
+	border-radius: 20px;
+	box-shadow:
+		0 0 0 1px var(--grid-line-strong),
+		0 12px 30px -14px var(--grid-line-strong),
+		0 3px 6px -4px var(--grid-line);
+}
+.caption,
+.caption span,
+.numbers dt,
+.result,
+.app {
+	display: flex;
+	align-items: center;
+}
+.caption {
+	flex-wrap: wrap;
+	gap: 0.25rem 0.75rem;
+	justify-content: space-between;
+	margin-bottom: 0.875rem;
+	font-size: 0.875rem;
+}
+.caption span:first-child {
+	gap: 0.45rem;
+	font-weight: 500;
+}
+.caption span:last-child,
+.ticks {
+	color: var(--muted-foreground);
+}
+.numbers {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0.625rem;
+}
+.numbers > div {
+	padding: clamp(0.75rem, 3.8cqi, 1rem) clamp(0.75rem, 4cqi, 1.25rem);
+	color: white;
+	background: var(--blue);
+	border-radius: 14px;
+}
+.numbers > div + div {
+	background: var(--purple);
+}
+.numbers dt {
+	gap: 0.375rem;
+	font-size: 0.875rem;
+	line-height: 1.3;
+}
+.numbers :where(dt) svg {
+	flex: none;
+	width: 1rem;
+	height: 1rem;
+}
+.numbers dd {
+	margin-top: 0.26rem;
+	font-size: clamp(1.65rem, 7.5cqi, 2.25rem);
+	line-height: 1.03;
+	letter-spacing: -0.04em;
+}
+.trend,
+.duration {
+	margin-block: clamp(1.25rem, 6cqi, 2rem) 1rem;
+}
+.lines {
+	display: block;
+	width: 100%;
+	height: clamp(9.75rem, 42cqi, 13.4rem);
+	overflow: visible;
+}
+.ticks {
+	display: flex;
+	justify-content: space-between;
+	margin-top: 0.7rem;
+	font-size: 0.8125rem;
+	line-height: 1.3;
+}
+.trend .ticks {
+	position: relative;
+	height: 1.3em;
+}
+.trend .ticks span {
+	position: absolute;
+	white-space: nowrap;
+	transform: translateX(-50%);
+}
+.trend .ticks span:first-child {
+	transform: none;
+}
+.trend .ticks span:last-child {
+	transform: translateX(-100%);
+}
+.result {
+	gap: 0.75rem;
+	padding: 0.8rem 0.875rem;
+	font-size: 0.9375rem;
+	line-height: 1.3;
+	border-radius: 13px;
+	box-shadow:
+		0 0 0 1px var(--grid-line),
+		0 4px 12px -4px var(--grid-line);
+}
+.app {
+	flex: none;
+	justify-content: center;
+	width: 2.375rem;
+	height: 2.375rem;
+	color: white;
+	background: linear-gradient(160deg, oklch(0.79 0.115 242), var(--blue));
+	border-radius: 10px;
+	box-shadow:
+		inset 0 1px 2px #ffffff57,
+		0 4px 10px -2px color-mix(in oklch, var(--blue) 25%, transparent);
+}
+.app svg {
+	width: 58%;
+	height: 58%;
+	stroke-width: 1.75;
+}
+.result strong {
+	margin-left: auto;
+	font-size: clamp(1.625rem, 6.6cqi, 2rem);
+	font-weight: 500;
+	letter-spacing: -0.04em;
+}
+.duration {
+	padding-top: 0.35rem;
+}
+.manual,
+.imported {
+	position: relative;
+	height: clamp(2.6rem, 10cqi, 3.75rem);
+	background: var(--muted);
+	border-radius: 8px;
+}
+.manual {
+	background: linear-gradient(
+		to right,
+		color-mix(in oklch, var(--blue) 78%, white),
+		var(--blue)
+	);
+}
+.imported {
+	margin-top: 1rem;
+}
+.imported::before {
+	display: block;
+	width: calc(100% / 60);
+	height: 100%;
+	content: "";
+	background: var(--purple-line);
+	border-radius: 8px 2px 2px 8px;
+}
+.manual::after,
+.imported::after {
+	position: absolute;
+	inset: 0;
+	content: "";
+	background: repeating-linear-gradient(
+		90deg,
+		transparent 0 calc(20% - 2px),
+		var(--card) calc(20% - 2px) 20%
+	);
+}
+@media (prefers-reduced-motion: no-preference) {
+	@supports (animation-timeline: view()) {
+		.lines {
+			animation: draw linear both;
+			animation-timeline: view();
+			animation-range: entry 0% entry 75%;
+		}
+	}
+}
+@keyframes draw {
+	from {
+		clip-path: inset(-4px 100% -4px -4px);
+	}
+	to {
+		clip-path: inset(-4px);
+	}
+}
+@container (width < 18rem) {
+	.numbers > div {
+		padding: 0.75rem 0.625rem;
+	}
+	.numbers dt,
+	.caption {
+		font-size: 0.8125rem;
+	}
+	.numbers :where(dt) svg {
+		display: none;
+	}
+	.numbers dd {
+		font-size: clamp(1.2rem, 8.5cqi, 1.5rem);
+	}
+	.result {
+		gap: 0.625rem;
+		padding: 0.75rem;
+		font-size: 0.875rem;
+	}
+}
+@media (width >= 64rem) {
+	.section {
+		grid-template-columns: 0.8fr 1.2fr;
+		gap: 4rem;
+	}
+}

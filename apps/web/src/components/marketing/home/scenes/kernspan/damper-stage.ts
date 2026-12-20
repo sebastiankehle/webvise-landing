@@ -214,16 +214,21 @@ export function mountDamper(
 		onJourney?: (journey: number) => void;
 		onReady?: () => void;
 	} = {}
-): DamperStage {
+): DamperStage | null {
 	const fill = options.fill ?? 0.86;
 	const inset = options.inset ?? 0;
 	const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-	const renderer = new THREE.WebGLRenderer({
+	// Keep the still when software rendering would block scrolling.
+	const context = canvas.getContext("webgl2", {
 		antialias: true,
-		canvas,
+		failIfMajorPerformanceCaveat: true,
 		powerPreference: "high-performance",
 	});
+	if (!context) {
+		return null;
+	}
+	const renderer = new THREE.WebGLRenderer({ canvas, context });
 	renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 
 	const scene = new THREE.Scene();

@@ -3,6 +3,7 @@ import ChatWidgetMount from "@/components/marketing/chat-widget-mount";
 import Footer from "@/components/marketing/footer";
 import HashLinkScrollManager from "@/components/marketing/hash-link-scroll-manager";
 import Navbar from "@/components/marketing/navbar";
+import { SiteNavigation } from "@/components/marketing/site-navigation";
 import { type LocaleParams, pinLocale } from "@/i18n/static-locale";
 
 export default async function MarketingLayout({
@@ -29,13 +30,17 @@ export default async function MarketingLayout({
 			<noscript>
 				<style>{".stagger-hidden > * { opacity: 1; transform: none; }"}</style>
 			</noscript>
-			<Navbar />
+			<SiteNavigation>
+				<Navbar />
+			</SiteNavigation>
 			<HashLinkScrollManager />
 			<main className="border-grid-line border-x" id="main-content">
 				{children}
 			</main>
-			<Footer ctaBanner={cta} />
-			<ChatWidgetMount />
+			<SiteNavigation>
+				<Footer ctaBanner={cta} />
+				<ChatWidgetMount />
+			</SiteNavigation>
 		</>
 	);
 }

@@ -62,15 +62,17 @@ export function CaseStudyCard({
 	className,
 	priority = false,
 	sizes = CARD_SIZES,
+	still,
 }: {
 	caseStudy: CardCaseStudy;
 	className?: string;
 	priority?: boolean;
 	sizes?: string;
+	still?: string;
 }) {
-	const screen = screenFirst(caseStudy);
+	const screen = Boolean(still) || screenFirst(caseStudy);
 	const image = screen
-		? (caseStudy.coverImage ?? caseStudy.cardImage)
+		? (still ?? caseStudy.coverImage ?? caseStudy.cardImage)
 		: (caseStudy.cardImage ?? caseStudy.coverImage);
 	// A live scene describes the link instead of opening its name
 	const sceneSlug =
@@ -121,7 +123,9 @@ export function CaseStudyCard({
 					<Caption className="block text-brand-readable">
 						{caseStudy.industry}
 					</Caption>{" "}
-					<H3 className="mt-3">{caseStudy.title}</H3>{" "}
+					<H3 className="mt-3 hyphens-auto [overflow-wrap:anywhere]">
+						{caseStudy.title}
+					</H3>{" "}
 					<Muted className="mt-3 line-clamp-4">{caseStudy.excerpt}</Muted>
 					<div className="mt-auto flex items-center justify-end pt-6">
 						<ArrowRight className="h-4 w-4 text-brand-icon transition-transform duration-300 group-hover:translate-x-1" />

@@ -1,13 +1,14 @@
-import { Shield } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import JsonLd from "@/components/json-ld";
+import { ArrowLink } from "@/components/marketing/action";
 import { BlogNewsletterCard } from "@/components/marketing/blog-newsletter-card";
 import BlogShare from "@/components/marketing/blog-share";
 import { MarketingTag } from "@/components/marketing/marketing-tag";
 import ReportDownloadForm from "@/components/marketing/report-download-form";
+import { SectionHeading } from "@/components/marketing/section-heading";
 import SectionWrapper, {
 	ConstructedGrid,
 	DetailPageSection,
@@ -29,8 +30,10 @@ import {
 	getBlogPosts,
 } from "@/data/blog";
 import { topicsForTags } from "@/data/blog-topics";
+import { offeringArticles, offerings } from "@/data/offerings";
 import { Link } from "@/i18n/navigation";
 import { homepageSectionHref } from "@/lib/homepage-section-href";
+import { offeringTitle } from "@/lib/offering-content";
 import {
 	generateAlternates,
 	localizedUrl,
@@ -129,7 +132,7 @@ function renderLink(href: string, label: string, key: string, locale: string) {
 	}
 
 	const homepageHashMatch = href.match(HOMEPAGE_HASH_LINK_RE);
-	// Articles link to "the contact form". That form now lives on /book.
+	// Historic home contact links now open the booking page.
 	if (homepageHashMatch?.[1] === "contact") {
 		return (
 			<Link className={inlineLinkClassName} href="/book" key={key}>
@@ -315,11 +318,17 @@ export default async function BlogPostPage({
 	}
 	const topics = topicsForTags(post.tags ?? []);
 
-	const t = await getTranslations("blog");
-	const tn = await getTranslations("blog.newsletter");
-	const tschema = await getTranslations("schema");
-	const tt = await getTranslations("trust.blogBanner");
-	const ta = await getTranslations("about");
+	const [t, tn, tschema, ta, ts, tc] = await Promise.all([
+		getTranslations("blog"),
+		getTranslations("blog.newsletter"),
+		getTranslations("schema"),
+		getTranslations("about"),
+		getTranslations("services"),
+		getTranslations("customSystems"),
+	]);
+	const service = offerings.find(
+		(item) => offeringArticles[item.slug] === slug
+	);
 	const postUrl = localizedUrl(`/blog/${slug}`, locale);
 	const { prev, next } = getAdjacentPosts(slug, locale);
 
@@ -379,17 +388,32 @@ export default async function BlogPostPage({
 		anchors.set(idx, anchor);
 		headings.push({ anchor, text: block.text });
 	});
+	const contents =
+		headings.length > 1 ? (
+			<ol className="mt-3 grid gap-2.5">
+				{headings.map((heading) => (
+					<li key={heading.anchor}>
+						<a
+							className="text-base text-foreground/70 leading-snug outline-none transition-colors duration-150 hover:text-foreground focus-visible:text-foreground focus-visible:underline focus-visible:underline-offset-4"
+							href={`#${heading.anchor}`}
+						>
+							{heading.text}
+						</a>
+					</li>
+				))}
+			</ol>
+		) : null;
 
 	return (
 		<>
 			<JsonLd data={jsonLd} />
 
 			{/* Header */}
-			<section className="relative pt-12 pb-12 md:pt-20 md:pb-16">
+			<section className="relative pt-10 pb-6 md:pt-20 md:pb-12">
 				<ConstructedGrid variant="page" />
 				<GridContainer>
-					<div className="grid min-w-0 items-center gap-14 lg:grid-cols-[1.02fr_0.98fr] lg:gap-20">
-						<div className="w-full min-w-0 max-w-[20rem] sm:max-w-none">
+					<div className="flex min-w-0 flex-col gap-6">
+						<div className="w-full min-w-0 max-w-4xl">
 							<Caption className="text-brand-readable">
 								<time dateTime={post.date}>
 									{new Date(post.date).toLocaleDateString(locale, {
@@ -412,12 +436,14 @@ export default async function BlogPostPage({
 									</>
 								)}
 								{" \u00B7 "}
-								{post.readingTime} {t("minRead")}
+								<span className="whitespace-nowrap">
+									{post.readingTime} {t("minRead")}
+								</span>
 							</Caption>
-							<H1 className="mt-4 max-w-full text-pretty break-words [overflow-wrap:anywhere] md:max-w-4xl md:[overflow-wrap:normal]">
+							<H1 className="mt-4 max-w-full text-balance [overflow-wrap:anywhere] md:max-w-4xl">
 								{post.title}
 							</H1>
-							<Lead className="mt-8 max-w-2xl">{post.excerpt}</Lead>
+							<Lead className="mt-5 max-w-2xl">{post.excerpt}</Lead>
 							{topics.length > 0 && (
 								<div className="mt-6 flex flex-wrap items-center gap-2">
 									{topics.map((topic) => (
@@ -433,26 +459,49 @@ export default async function BlogPostPage({
 									))}
 								</div>
 							)}
+						</div>
+
+						<div className="flex flex-wrap items-center justify-between gap-5">
+							<Link
+								className="group/arrow flex w-fit items-center gap-3 outline-none focus-visible:underline focus-visible:underline-offset-4"
+								href="/about"
+							>
+								<Image
+									alt=""
+									className="size-11 shrink-0 rounded-full object-cover"
+									height={44}
+									src="/images/founder.jpeg"
+									width={44}
+								/>
+								<span className="min-w-0">
+									<span className="block font-medium text-base text-foreground leading-6">
+										{ta("intro.name")}
+									</span>
+									<span className="block text-muted-foreground text-sm leading-5">
+										{ta("intro.role")}
+									</span>
+								</span>
+							</Link>
 							<BlogShare
-								className="mt-8"
+								className="hidden sm:flex"
 								title={post.title}
 								url={postUrl}
 								withBorder={false}
 							/>
 						</div>
-
-						<BlogNewsletterCard
-							buttonLabel={tn("button")}
-							error={tn("error")}
-							placeholder={tn("placeholder")}
-							success={tn("success")}
-							title={tn("divider")}
-						/>
+						{contents && (
+							<details className="border-foreground/10 border-t pt-4 lg:hidden">
+								<summary className="cursor-pointer rounded-sm py-2 text-base">
+									{t("contents")}
+								</summary>
+								<nav aria-label={t("contents")}>{contents}</nav>
+							</details>
+						)}
 					</div>
 				</GridContainer>
 			</section>
 
-			<SectionWrapper className="pt-14 md:pt-20" id="content">
+			<SectionWrapper className="pt-6 md:pt-14" id="content">
 				<div className="grid min-w-0 items-start gap-12 lg:grid-cols-[minmax(0,42rem)_24rem] lg:gap-14">
 					<article className="w-full min-w-0 max-w-full [overflow-wrap:anywhere] md:max-w-2xl">
 						{(() => {
@@ -467,67 +516,61 @@ export default async function BlogPostPage({
 							));
 						})()}
 
-						{post.tags?.some((tag) =>
-							["ai", "security"].some((t) => tag.toLowerCase().includes(t))
-						) && (
-							<div className="surface-card mt-14 flex items-center gap-3 p-5 text-sm">
-								<Shield
-									className="h-4 w-4 shrink-0 text-brand-icon"
-									strokeWidth={1.5}
+						{service && (
+							<p className="mt-10 border-foreground/10 border-t pt-6 text-base leading-relaxed">
+								<span className="mr-3 text-muted-foreground">
+									{t("relatedService")}
+								</span>
+								<ArrowLink
+									href={{
+										pathname: "/services/[slug]",
+										params: { slug: service.slug },
+									}}
+								>
+									{offeringTitle(service, ts, tc)}
+								</ArrowLink>
+							</p>
+						)}
+						<BlogShare
+							className="mt-8"
+							title={post.title}
+							url={postUrl}
+							withBorder={false}
+						/>
+						{!post.blocks.some((block) => block.type === "download") && (
+							<div className="mt-12">
+								<BlogNewsletterCard
+									buttonLabel={tn("button")}
+									error={tn("error")}
+									placeholder={tn("placeholder")}
+									success={tn("success")}
+									title={tn("divider")}
 								/>
-								<Muted>{tt("text")}</Muted>
 							</div>
 						)}
 					</article>
-					{/* Beside the text: who wrote it and where it goes */}
+					{/* The contents stay beside the article on desktop. */}
 					<aside className="hidden lg:sticky lg:top-28 lg:block">
-						<Link
-							className="group/arrow flex items-center gap-3 outline-none focus-visible:underline focus-visible:underline-offset-4"
-							href="/about"
-						>
-							<Image
-								alt=""
-								className="size-11 shrink-0 rounded-full object-cover"
-								height={44}
-								src="/images/founder.jpeg"
-								width={44}
-							/>
-							<span className="min-w-0">
-								<span className="block font-medium text-base text-foreground leading-6">
-									{ta("intro.name")}
-								</span>
-								<span className="block text-muted-foreground text-sm leading-5">
-									{ta("intro.role")}
-								</span>
-							</span>
-						</Link>
-						{headings.length > 1 && (
+						{contents && (
 							<nav
 								aria-label={t("contents")}
-								className="mt-8 border-foreground/[0.08] border-t pt-6"
+								className="border-foreground/[0.08] border-t pt-6"
 							>
 								<p className="text-muted-foreground text-sm">{t("contents")}</p>
-								<ol className="mt-3 grid gap-2.5">
-									{headings.map((heading) => (
-										<li key={heading.anchor}>
-											<a
-												className="text-base text-foreground/70 leading-snug outline-none transition-colors duration-150 hover:text-foreground focus-visible:text-foreground focus-visible:underline focus-visible:underline-offset-4"
-												href={`#${heading.anchor}`}
-											>
-												{heading.text}
-											</a>
-										</li>
-									))}
-								</ol>
+								{contents}
 							</nav>
 						)}
 					</aside>
 				</div>
 			</SectionWrapper>
 
-			<DetailPageSection className="pt-12 pb-28" id="post-navigation">
+			<DetailPageSection className="pt-8 pb-14" id="post-navigation">
+				<SectionHeading
+					action={<ArrowLink href="/blog">{t("viewAll")}</ArrowLink>}
+					title={t("moreArticles")}
+				/>
 				{(prev || next) && (
-					<div className="grid gap-6 md:grid-cols-2">
+					<div className="mt-8 grid gap-6 md:grid-cols-2">
 						{prev && (
 							<Link
 								className="surface-card group p-6 outline-none focus-visible:ring-2 focus-visible:ring-ring/50"

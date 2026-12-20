@@ -8,7 +8,15 @@ import { H2 } from "@/components/ui/typography";
 import { CLOSING_TESTIMONIAL_KEY } from "@/data/testimonials";
 
 /** The strongest client voice sits right beside the one action of the page. */
-export default async function Closing() {
+export default async function Closing({
+	title,
+	description,
+	withQuote = false,
+}: {
+	title?: string;
+	description?: string;
+	withQuote?: boolean;
+}) {
 	const [t, tc, tt, tf] = await Promise.all([
 		getTranslations("home"),
 		getTranslations("contact"),
@@ -20,13 +28,19 @@ export default async function Closing() {
 
 	return (
 		<SectionWrapper id="contact" surface="inverted">
-			<StaggerChildren className="grid gap-x-6 gap-y-14 md:grid-cols-12">
-				<div className="md:col-span-6">
-					<H2>{tc("title")}</H2>
+			<StaggerChildren
+				className={
+					withQuote
+						? "grid gap-x-6 gap-y-14 md:grid-cols-12"
+						: "flex justify-center text-center"
+				}
+			>
+				<div className="max-w-[34rem] md:col-span-6">
+					<H2>{title ?? tc("title")}</H2>
 					<p className="mt-5 max-w-[48ch] text-foreground/80 text-lg leading-[1.6]">
-						{tc("subtitle")}
+						{description ?? tc("subtitle")}
 					</p>
-					<p className="mt-4 text-muted-foreground text-sm">{tc("promise")}</p>
+
 					<ActionLink
 						arrow
 						className="mt-10"
@@ -45,15 +59,17 @@ export default async function Closing() {
 						</a>
 					</p>
 				</div>
-				<figure className="surface-card flex flex-col justify-between gap-10 self-start p-6 md:col-span-5 md:col-start-8 md:p-8">
-					<blockquote className="text-foreground text-lg leading-[1.6]">
-						{tt(`${quote}.quote`)}
-					</blockquote>
-					<QuoteAuthor
-						author={tt(`${quote}.author`)}
-						detail={`${tt(`${quote}.role`)}, ${tt(`${quote}.company`)}`}
-					/>
-				</figure>
+				{withQuote && (
+					<figure className="surface-card flex flex-col justify-between gap-10 self-start p-6 md:col-span-5 md:col-start-8 md:p-8">
+						<blockquote className="text-foreground text-lg leading-[1.6]">
+							{tt(`${quote}.quote`)}
+						</blockquote>
+						<QuoteAuthor
+							author={tt(`${quote}.author`)}
+							detail={`${tt(`${quote}.role`)}, ${tt(`${quote}.company`)}`}
+						/>
+					</figure>
+				)}
 			</StaggerChildren>
 		</SectionWrapper>
 	);

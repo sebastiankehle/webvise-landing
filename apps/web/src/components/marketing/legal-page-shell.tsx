@@ -13,10 +13,12 @@ function renderDefaultBody(body: string) {
 }
 
 export function LegalPageShell({
+	children,
 	page,
 	renderBody = renderDefaultBody,
 	trustText,
 }: {
+	children?: ReactNode;
 	page: LegalPage;
 	renderBody?: (body: string) => ReactNode;
 	trustText: string;
@@ -26,7 +28,9 @@ export function LegalPageShell({
 			<ConstructedGrid hatch variant="page" />
 			<GridContainer>
 				<div className="max-w-2xl">
-					<H1>{page.title}</H1>
+					<H1 className="hyphens-auto [overflow-wrap:anywhere]">
+						{page.title}
+					</H1>
 					<Lead className="mt-4">{page.subtitle}</Lead>
 				</div>
 
@@ -48,6 +52,7 @@ export function LegalPageShell({
 							)}
 						</section>
 					))}
+					{children}
 				</div>
 
 				<div className="mt-16 flex max-w-2xl items-center gap-3 border border-border/40 bg-card/35 p-5">

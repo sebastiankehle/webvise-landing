@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 
-import { ActionArrow } from "@/components/marketing/action";
+import { CampaignCollage } from "@/components/campaign/launch-demo";
+import { campaignFor } from "@/components/campaign/offers";
+import { ActionArrow, ArrowLink } from "@/components/marketing/action";
 import Closing from "@/components/marketing/home/closing";
-import ServiceScene from "@/components/marketing/home/scenes/service-scene";
 import SectionWrapper, {
 	ConstructedGrid,
 	GridContainer,
@@ -47,7 +48,7 @@ export async function generateMetadata({
 }
 
 /** Every offering on one page, in its three groups. Each group opens with
- * its live scene and lists what can be ordered under it. */
+ * a project collage and links to the individual services. */
 export default async function ServicesPage({
 	params,
 }: {
@@ -75,24 +76,25 @@ export default async function ServicesPage({
 							{offeringGroups.map((group) => (
 								<li key={group.key}>
 									<a
-										className="inline-flex h-10 items-center gap-2 rounded-full bg-card px-4 text-base text-foreground shadow-[0_0_0_1px_rgba(14,18,23,0.09)] outline-none transition-colors duration-150 hover:bg-foreground/[0.04] focus-visible:ring-2 focus-visible:ring-ring/70 dark:shadow-[0_0_0_1px_rgba(255,255,255,0.1)]"
+										className="inline-flex h-10 items-center rounded-full bg-card px-4 text-base text-foreground shadow-[0_0_0_1px_rgba(14,18,23,0.09)] outline-none transition-colors duration-150 hover:bg-foreground/[0.04] focus-visible:ring-2 focus-visible:ring-ring/70 dark:shadow-[0_0_0_1px_rgba(255,255,255,0.1)]"
 										href={`#${group.key}`}
 									>
-										{t(`groups.${group.key}.title`)}
-										<span className="text-muted-foreground">
-											{group.items.length}
-										</span>
+										{t(`groups.${group.key}.line`)}
 									</a>
 								</li>
 							))}
 						</ul>
-						<Link
-							className="group/arrow mt-6 inline-flex items-center gap-1.5 text-base text-foreground outline-none focus-visible:underline focus-visible:underline-offset-4"
-							href="/industries"
-						>
-							{t("hub.byIndustry")}
-							<ActionArrow />
-						</Link>
+						<div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-3">
+							<ArrowLink href="/industries">{t("hub.byIndustry")}</ArrowLink>
+							<ArrowLink
+								href={{
+									pathname: "/decks/[slug]",
+									params: { slug: "leistungsuebersicht" },
+								}}
+							>
+								{t("hub.guide")}
+							</ArrowLink>
+						</div>
 					</div>
 				</GridContainer>
 			</section>
@@ -104,26 +106,22 @@ export default async function ServicesPage({
 					surface={index % 2 === 0 ? "alternate" : "default"}
 				>
 					<div className="grid gap-x-12 gap-y-10 lg:grid-cols-12 lg:items-start">
-						<div className="lg:sticky lg:top-28 lg:col-span-5">
-							<div className="rounded-[20px] bg-card p-2 shadow-[0_0_0_1px_rgba(14,18,23,0.06),0_24px_48px_-36px_rgba(14,18,23,0.35)] dark:shadow-[0_0_0_1px_rgba(255,255,255,0.08)]">
-								<div className="relative aspect-[4/3] overflow-hidden rounded-[14px] bg-foreground/[0.04] shadow-[inset_0_0_0_1px_rgba(14,18,23,0.05)] dark:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.07)]">
-									<ServiceScene
-										kind={group.key}
-										locale={locale === "de" ? "de" : "en"}
-										priority={index === 0}
-										sizes="(min-width: 1322px) 486px, (min-width: 1024px) calc(41.67vw - 64px), calc(100vw - 66px)"
-									/>
-								</div>
-							</div>
+						<div className="max-lg:mx-auto max-lg:w-full max-lg:max-w-md lg:sticky lg:top-28 lg:col-span-5">
+							<CampaignCollage
+								locale={locale === "de" ? "de" : "en"}
+								offer={group.key}
+								targeted={false}
+							/>
 						</div>
 						<div className="lg:col-span-6 lg:col-start-7">
 							<p className="text-brand-readable text-sm">
-								{t(`groups.${group.key}.line`)}
+								{t(`groups.${group.key}.title`)}
 							</p>
-							<H2 className="mt-2">{t(`groups.${group.key}.title`)}</H2>
+							<H2 className="mt-2">{t(`groups.${group.key}.line`)}</H2>
 							<p className="mt-4 max-w-[52ch] text-lg text-muted-foreground leading-[1.6]">
 								{t(`groups.${group.key}.description`)}
 							</p>
+
 							<ul className="mt-8 border-foreground/[0.07] border-t">
 								{group.items.map((item) => {
 									const key = getOfferingTranslationKey(item);
@@ -159,6 +157,13 @@ export default async function ServicesPage({
 									);
 								})}
 							</ul>
+							<ArrowLink
+								className="mt-5 min-h-11"
+								href={{ pathname: "/lp/[offer]", params: { offer: group.key } }}
+								prefetch={false}
+							>
+								{campaignFor(locale === "de" ? "de" : "en", group.key).link}
+							</ArrowLink>
 						</div>
 					</div>
 				</SectionWrapper>

@@ -20,9 +20,7 @@ export const testimonialProjects: Record<string, string> = {
 	"Sebastian Kundoch": "maerkische-projekt-bau",
 };
 
-/** Keys into `testimonials.items` in the message files, in the order the
- * homepage shows them. The seventh quote closes the page. */
-export const HOME_TESTIMONIAL_KEYS = ["5", "6", "1", "3", "4", "0"] as const;
+export const HOME_TESTIMONIAL_KEYS = ["3", "6", "4", "5", "1"] as const;
 export const CLOSING_TESTIMONIAL_KEY = "2";
 
 const whitespacePattern = /\s+/;

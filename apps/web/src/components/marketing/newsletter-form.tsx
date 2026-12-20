@@ -1,5 +1,6 @@
 "use client";
 
+import { useSelectedLayoutSegments } from "next/navigation";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -18,6 +19,29 @@ interface NewsletterFormProps {
 }
 
 export function NewsletterForm({
+	title,
+	...props
+}: NewsletterFormProps & { title: string }) {
+	const [segment, detail] = useSelectedLayoutSegments();
+	if (
+		segment === "unsubscribe" ||
+		segment === "newsletter-confirmed" ||
+		segment === "book" ||
+		(segment === "blog" && detail)
+	) {
+		return null;
+	}
+	return (
+		<div className="mt-6 max-w-[320px]">
+			<p className="text-muted-foreground text-sm">{title}</p>
+			<div className="mt-3">
+				<SubscribeForm {...props} />
+			</div>
+		</div>
+	);
+}
+
+function SubscribeForm({
 	placeholder,
 	buttonLabel,
 	success,

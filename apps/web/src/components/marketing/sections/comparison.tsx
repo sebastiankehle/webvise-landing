@@ -17,7 +17,7 @@ export default async function Comparison() {
 	const t = await getTranslations("comparison");
 
 	return (
-		<SectionWrapper hideOnMobile id="comparison" surface="alternate">
+		<SectionWrapper id="comparison" surface="alternate">
 			<div className="max-w-[640px]">
 				<H2 className="text-balance">
 					{t.rich("title", {
@@ -34,7 +34,7 @@ export default async function Comparison() {
 						className="surface-card relative flex flex-col p-6 md:p-8"
 						key={key}
 					>
-						<div className="flex items-center gap-3">
+						<div className="flex flex-wrap items-center gap-3">
 							<H3 className="text-xl leading-snug">
 								{t(`options.${key}.name`)}
 							</H3>

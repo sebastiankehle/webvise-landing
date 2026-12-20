@@ -1,15 +1,15 @@
 {
   "menuImage": "/images/home/work/menu-rautenberg-de.webp",
   "industry": "Medien / Dokumentarfilm",
-  "title": "Ein Claude-Code-Recherche-Studio für einen Doku-Produzenten",
+  "title": "Vom Recherchearchiv zum ersten Doku-Exposé",
   "liveUrlLabel": "Privates Repository",
-  "excerpt": "Für einen Doku-Produzenten, der Deutschlands größte öffentlich-rechtliche Sender pitcht, entstand ein privates KI-Recherche- und Schreib-Studio. Der Hieronymus Vault kombiniert eine Obsidian-native Wissensbasis, einen versionierten stilometrischen Korpus, eigene Claude-Code-Skills und eine Multi-Agent-Fan-out-Architektur. Von der Idee zum sendefertigen Exposé als DOCX in unter drei Stunden, in seiner Stimme und mit Quelle zu jeder Aussage.",
+  "excerpt": "Ein Dokumentarfilmer durchsucht frühere Recherchen, prüft Quellen und erstellt in unter drei Stunden einen ersten Entwurf in seinem Schreibstil und seiner Word-Vorlage.",
   "signature": {
     "title": "Das System schreibt in der Stimme des Produzenten",
     "body": "Acht seiner früheren Pitches wurden zu einem Stimmkorpus zerlegt, an dem sich das Modell beim Schreiben orientiert. Recherche-Agenten arbeiten parallel an Quellen, Expertenbesetzung und Lücken im Senderportfolio, und das fertige Exposé entsteht als DOCX im Corporate Design des Verlags. Jede externe Korrektur fließt zurück in den Vault und schärft den Korpus."
   },
-  "challenge": "Ein einziger Doku-Auftrag bewegt sich im sechs- bis siebenstelligen Bereich und hängt an einem fünfzehnseitigen Exposé, das bei der Redakteurin genau den richtigen Ton treffen muss. Doku-Produzenten verschicken Dutzende davon pro Jahr. Jeder Pitch verlangt tiefe historische Recherche über mehrere Kontinente, eine Analyse der Lücken im Senderprogramm, die Suche nach passenden Experten und einen Text in einer Stimme, die die Redaktion sofort wiedererkennt. Die Arbeit ist kreativ, aber sie steht auf Technik: Die Typografie muss jedes Mal gleich sitzen, jede Aussage braucht ihre Quelle, und der Ton darf über Hunderte Seiten nicht kippen. Ein schwaches Exposé kostet den Auftrag. Der Kunde brauchte ein System, mit dem er ein Vielfaches schafft, ohne dass seine Stimme oder sein Anspruch darunter leiden.",
-  "solution": "webvise baute den Hieronymus Vault: ein Recherche-Studio, das Claude Code steuert, rund um einen einzigen Obsidian-Vault. Er ist Wissensbasis, stilometrischer Korpus und lückenloses Protokoll in einem. Jede Notiz trägt validierte YAML-Metadaten aus neun festen Entitätsklassen, sodass sich Agenten ohne Datenbank darin zurechtfinden. Ein semantischer Index über Notizen, Quellen, Expertenprofile und Archiveinträge findet Verbindungen zwischen Themen, ohne dass der Agent seinen Arbeitsablauf verlässt. Acht seiner bisherigen Pitches wurden zu einem versionierten Stimmkorpus zerlegt, an dem sich das Modell beim Schreiben orientiert. Ein eigener /zdfinfo-format-Skill lädt diese Stimme und verteilt die Recherche parallel auf Sub-Agenten (document-specialist, scientist, executor, explore): Quellen, Expertensuche und Lücken im Senderprogramm. Jeder Sub-Agent arbeitet in einem eigenen Kontextfenster, damit sich die Recherchestränge nicht vermischen; zusammengeführt wird beim Hauptagenten. Eine Überwachung prüft rund um die Uhr alle 30 Minuten die Ausschreibungsportale der Sender, Archivfreigaben und Nachrichten. Das fertige Exposé entsteht über python-docx-Vorlagen als sendefertige DOCX-Datei im Corporate Design des Verlags, mit immer gleicher Typografie. Jede Korrektur von außen fließt zurück in den Vault: Das System vergleicht sie mit der vorherigen Fassung und übernimmt die stilistischen Änderungen in den Stimmkorpus, sodass es sich mit jedem Durchgang selbst nachschärft.",
+  "challenge": "Für ein Exposé prüft der Produzent das bisherige Senderprogramm, sucht Fachleute und belegt historische Aussagen. Der Text soll seine Handschrift tragen und in die Vorlage des Verlags passen. Für jeden neuen Vorschlag begann die Recherche erneut.",
+  "solution": "Ich habe ein Recherchearchiv in Obsidian mit Claude Code verbunden. Das System durchsucht frühere Recherchen, findet Fachleute und prüft das Senderprogramm. Acht frühere Exposés dienen als sprachliche Vorlage. Der Produzent erhält einen Word-Entwurf im Layout des Verlags und kann die Aussagen an den verknüpften Quellen prüfen.",
   "results": [
     "Ein Obsidian-Vault als Wissensbasis, Stimmkorpus und Protokoll",
     "Eigene Claude-Code-Skills für das Pitch-Format des Senders",
@@ -25,15 +25,15 @@
     },
     {
       "value": "10",
-      "label": "Orchestrierte Pipeline-Phasen"
+      "label": "Arbeitsschritte je Exposé"
     },
     {
       "value": "8",
-      "label": "Pitches im Stimm-Korpus"
+      "label": "Frühere Exposés als Stilvorlage"
     },
     {
       "value": "24/7",
-      "label": "Autonomes Sender-Monitoring"
+      "label": "Suche nach neuen Ausschreibungen"
     }
   ],
   "techStack": [

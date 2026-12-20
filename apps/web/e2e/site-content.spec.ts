@@ -1,0 +1,136 @@
+import { expect, test } from "@playwright/test";
+
+const websitePattern = /websites?/i;
+
+for (const prefix of ["", "/en"]) {
+	test(`Homepage keeps the three service paths, individual services and customer voices on ${prefix || "/"}`, async ({
+		page,
+	}) => {
+		await page.goto(prefix || "/");
+		const main = page.getByRole("main");
+		const headline = main.getByRole("heading", { level: 1 });
+		await expect(headline).toBeVisible();
+		await expect(headline).not.toContainText(websitePattern);
+		for (const area of ["launch", "operate", "automate"]) {
+			const group = main.locator(`#services-${area}`);
+			await expect(
+				group.locator(`a[href="${prefix}/lp/${area}"]`)
+			).toBeVisible();
+			await expect(group.locator('a[href*="/services/"]')).toHaveCount(5);
+		}
+		for (const section of [
+			"problem",
+			"systems",
+			"metrics",
+			"mid-cta",
+			"comparison",
+			"engineer-led",
+			"blog",
+			"safeguards",
+		]) {
+			await expect(main.locator(`#${section}`)).toBeVisible();
+		}
+		const authors = main.locator("#voices figcaption, #contact figcaption");
+		await expect(authors).toHaveCount(7);
+		expect(new Set(await authors.allTextContents()).size).toBe(7);
+		await expect(main.locator(`#hero a[href="${prefix}/about"]`)).toBeVisible();
+	});
+
+	test(`About shows all six contact links on mobile at ${prefix}/about`, async ({
+		page,
+	}) => {
+		await page.setViewportSize({ width: 360, height: 800 });
+		await page.goto(`${prefix}/about`);
+		for (const href of [
+			"https://linkedin.com/in/sebastiankehle",
+			"https://github.com/sebastiankehle",
+			"https://x.com/sebastiankehle",
+			"https://www.instagram.com/webvise.io",
+			"mailto:sebastian.kehle@webvise.io",
+			"https://sebastiankehle.com",
+		]) {
+			await expect(page.locator(`main a[href="${href}"]`)).toBeVisible();
+		}
+	});
+
+	test(`Services link to the guide, the full scope and further reading on ${prefix}/services`, async ({
+		page,
+	}) => {
+		await page.setViewportSize({ width: 390, height: 844 });
+		await page.goto(`${prefix}/services`);
+		for (const area of ["launch", "operate", "automate"]) {
+			await expect(
+				page.locator(`footer a[href="${prefix}/services#${area}"]`)
+			).toBeVisible();
+			await expect(
+				page.locator(`main #${area} figure[data-offer]`).first()
+			).toBeVisible();
+		}
+		const slug = "client-portals-business-apps";
+		const path = `${prefix}/services/${slug}`;
+		await page.goto(`${prefix}/decks/${slug}`);
+		await page.locator(`main a[href="${path}"]`).click();
+		await expect(page.locator("#capabilities li")).toHaveCount(6);
+		await expect(page.locator("#deliverables li")).toHaveCount(6);
+		await page.locator('main a[href="#service-deck"]').click();
+		await expect(
+			page.locator("#service-deck input[type=email]")
+		).toBeInViewport();
+		await page
+			.locator(`#faq a[href="${prefix}/blog/client-portal-development"]`)
+			.click();
+		await expect(
+			page.locator(`article a[href="${path}"]`).last()
+		).toBeVisible();
+		await page.locator("main details summary").first().click();
+		await expect(page.locator("main details nav a").first()).toBeVisible();
+		await expect(
+			page.locator(`#post-navigation a[href="${prefix}/blog"]`)
+		).toBeVisible();
+	});
+
+	test(`Dashboard projects show the internal screens on ${prefix}/services/internal-tools-dashboards`, async ({
+		page,
+	}) => {
+		await page.goto(`${prefix}/services/internal-tools-dashboards`);
+		const work = page.locator("#related-work");
+		await expect(work.locator('img[src*="admin-dashboard"]')).toHaveCount(1);
+		await expect(work.locator('img[src*="admin-portal"]')).toHaveCount(1);
+	});
+
+	test(`Case studies show the technology and link back to the portfolio on ${prefix}/case-studies`, async ({
+		page,
+	}) => {
+		await page.goto(`${prefix}/case-studies/screencurve`);
+		await expect(page.locator("#case-study-build")).toContainText("TypeScript");
+		await expect(page.locator("#case-study-build details")).toHaveCount(0);
+		await expect(
+			page.locator(`#related-case-studies a[href="${prefix}/case-studies"]`)
+		).toBeVisible();
+	});
+
+	test(`Service illustrations match the work on ${prefix}/services`, async ({
+		page,
+	}) => {
+		await page.setViewportSize({ width: 375, height: 812 });
+		await page.goto(`${prefix}/services/ai-chatbots`);
+		const example = page.locator("#approach");
+		await expect(example.locator('img[src*="chatbot"]')).toHaveCount(1);
+		await expect(
+			example.locator('img[src*="admin-portal"],img[src*="references"]')
+		).toHaveCount(0);
+		await expect(page.locator("main")).toContainText(
+			prefix ? "What do you build?" : "Welche Leistungen bieten Sie an?"
+		);
+		await page.goto(`${prefix}/services/ai-automation`);
+		await expect(page.locator("main")).toContainText("180 m²");
+		await expect(page.locator("#approach")).toContainText(
+			prefix ? "An architect" : "ein Architekt"
+		);
+		await expect(
+			page
+				.locator('main a[href$="/case-studies/rautenberg-pitch-engine"]')
+				.first()
+		).toBeVisible();
+	});
+}

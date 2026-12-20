@@ -4,7 +4,7 @@ import Image from "next/image";
 import { getLocale, getTranslations } from "next-intl/server";
 import type { CSSProperties } from "react";
 import JsonLd from "@/components/json-ld";
-import { ActionArrow } from "@/components/marketing/action";
+import { ActionArrow, ActionLink } from "@/components/marketing/action";
 import { ClaudeCodeBadge } from "@/components/marketing/claude-code-badge";
 import { OpenAiPartnerBadge } from "@/components/marketing/openai-partner-badge";
 import SectionWrapper, {
@@ -14,7 +14,13 @@ import SectionWrapper, {
 import { skillIcons } from "@/components/marketing/skill-icons";
 import StaggerChildren from "@/components/marketing/stagger-children";
 import WorkWall from "@/components/marketing/work-wall";
-import { Caption, H1, H2, H3 } from "@/components/ui/typography";
+import {
+	Caption,
+	H1,
+	H2,
+	H3,
+	inlineLinkClassName,
+} from "@/components/ui/typography";
 import { getCaseStudies } from "@/data/case-studies";
 import { Link } from "@/i18n/navigation";
 import { type LocaleParams, pinLocale } from "@/i18n/static-locale";
@@ -229,14 +235,19 @@ export default async function AboutPage({ params }: { params: LocaleParams }) {
 							<p className="mt-6 max-w-[58ch] text-foreground text-lg leading-[1.6]">
 								{t("intro.lead")}
 							</p>
-							<ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2">
+							<div className="mt-8">
+								<ActionLink arrow href="/book" location="about_hero">
+									{tn("bookCall")}
+								</ActionLink>
+							</div>
+							<ul className="mt-5 grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 sm:flex sm:flex-wrap sm:gap-x-5">
 								{connectLinks.map(({ key, href }) => (
 									<li key={key}>
 										<a
-											className="group/arrow inline-flex items-center gap-1 text-base text-foreground underline decoration-foreground/25 underline-offset-4 outline-none transition-colors duration-150 hover:decoration-foreground focus-visible:decoration-foreground"
+											className="group/arrow inline-flex min-h-11 items-center gap-1 text-base text-foreground underline decoration-foreground/25 underline-offset-4 outline-none transition-colors duration-150 hover:decoration-foreground focus-visible:decoration-foreground max-[360px]:text-sm"
 											href={href}
 											rel="noopener noreferrer"
-											target="_blank"
+											target={key === "email" ? undefined : "_blank"}
 										>
 											{t(`connect.${key}`)}
 											<ArrowUpRight
@@ -295,13 +306,25 @@ export default async function AboutPage({ params }: { params: LocaleParams }) {
 						</p>
 						<div className="mt-8 gap-x-10 md:columns-2">
 							{Array.from({ length: bioCount - 1 }, (_, i) => {
-								const paragraph = t(`bio.paragraphs.${i + 1}`);
+								const key = `bio.paragraphs.${i + 1}`;
 								return (
 									<p
 										className="mb-5 break-inside-avoid text-base text-foreground/80 leading-[1.6]"
-										key={paragraph}
+										key={key}
 									>
-										{paragraph}
+										{t.rich(key, {
+											project: (text) => (
+												<Link
+													className={inlineLinkClassName}
+													href={{
+														pathname: "/case-studies/[slug]",
+														params: { slug: "screencurve" },
+													}}
+												>
+													{text}
+												</Link>
+											),
+										})}
 									</p>
 								);
 							})}

@@ -54,7 +54,7 @@ export function ScenePlayer({
 	return (
 		<Playback.Provider value={{ paused, run }}>
 			<div
-				className={cn("relative", className)}
+				className={cn("group/player relative", className)}
 				data-scene-paused={paused || undefined}
 				ref={root}
 			>
@@ -62,7 +62,7 @@ export function ScenePlayer({
 				{controls !== false && (
 					<div
 						className={cn(
-							"pointer-events-none absolute z-20 flex gap-1.5 motion-reduce:hidden [@media(scripting:none)]:hidden",
+							"pointer-events-none absolute z-20 flex gap-1.5 group-has-[.scene-still]/player:hidden motion-reduce:hidden [@media(scripting:none)]:hidden",
 							controls
 						)}
 					>

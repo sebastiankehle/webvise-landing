@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { getLocale, getTranslations } from "next-intl/server";
 
-import { ActionArrow } from "@/components/marketing/action";
+import { ActionArrow, ArrowLink } from "@/components/marketing/action";
 import Closing from "@/components/marketing/home/closing";
 import ProjectScene, {
 	ProjectSceneDescription,
@@ -15,7 +16,7 @@ import {
 	ConstructedGrid,
 	GridContainer,
 } from "@/components/marketing/section-wrapper";
-import { H1, H3, inlineLinkClassName } from "@/components/ui/typography";
+import { H1, H3 } from "@/components/ui/typography";
 import { getCaseStudyBySlug } from "@/data/case-studies";
 import { industries } from "@/data/industries";
 import { Link } from "@/i18n/navigation";
@@ -61,9 +62,8 @@ export default async function IndustriesPage({
 	params: LocaleParams;
 }) {
 	await pinLocale(params);
-	const [t, tn, locale] = await Promise.all([
+	const [t, locale] = await Promise.all([
 		getTranslations("industries"),
-		getTranslations("nav"),
 		getLocale(),
 	]);
 
@@ -79,7 +79,9 @@ export default async function IndustriesPage({
 						</p>
 						<div className="mt-12 grid gap-5 md:mt-16 md:grid-cols-2 lg:grid-cols-3">
 							{industries.map((industry, index) => {
-								const project = getCaseStudyBySlug(industry.proof[0], locale);
+								const project = industry.cover
+									? undefined
+									: getCaseStudyBySlug(industry.proof[0], locale);
 								return (
 									// The scene's buttons sit beside the link, over the picture's corner
 									<ScenePlayer
@@ -102,6 +104,16 @@ export default async function IndustriesPage({
 											}}
 										>
 											<div className="relative aspect-[16/10] overflow-hidden rounded-[14px] bg-foreground/[0.04]">
+												{industry.cover && (
+													<Image
+														alt=""
+														className="object-cover object-top"
+														fill
+														preload={index < 3}
+														sizes="(min-width:1024px) 396px, (min-width:768px) 44vw, 95vw"
+														src={industry.cover}
+													/>
+												)}
 												{project && hasProjectScene(project.slug) && (
 													<ProjectScene
 														inLink
@@ -120,7 +132,7 @@ export default async function IndustriesPage({
 													{t(`items.${industry.slug}.name`)}
 												</div>{" "}
 												<H3 className="mt-1.5 text-xl leading-snug">
-													{t(`items.${industry.slug}.title`)}
+													{t(`items.${industry.slug}.task`)}
 												</H3>{" "}
 												<span className="mt-5 inline-flex items-center gap-1.5 text-base text-foreground">
 													{t("more")}
@@ -138,13 +150,15 @@ export default async function IndustriesPage({
 								);
 							})}
 						</div>
-						<p className="mt-10 max-w-[62ch] text-base text-muted-foreground leading-[1.6]">
-							<span className="text-foreground">{t("other.title")}</span>{" "}
-							{t("other.body")}{" "}
-							<Link className={inlineLinkClassName} href="/book">
-								{tn("menuPromptCta")}
-							</Link>
-						</p>
+						<div className="mt-12 flex flex-wrap items-center justify-between gap-5 border-foreground/10 border-t pt-8 md:mt-16">
+							<div className="max-w-[56ch]">
+								<H3>{t("other.title")}</H3>
+								<p className="mt-2 text-base text-muted-foreground leading-[1.6]">
+									{t("other.body")}
+								</p>
+							</div>
+							<ArrowLink href="/book">{t("yours.title")}</ArrowLink>
+						</div>
 					</div>
 				</GridContainer>
 			</section>

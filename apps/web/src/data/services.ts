@@ -3,7 +3,7 @@ export interface Service {
 	faqCount: number;
 	featureCount: number;
 	painPointCount: number;
-	proof: {
+	proof?: {
 		caseStudySlug: string;
 		/** The picture for a still proof, or the stand-in before a live scene
 		 * loads when the project has no card picture. */
@@ -46,10 +46,11 @@ export const services: Service[] = [
 		painPointCount: 3,
 		faqCount: 4,
 		proof: {
-			// The site that ranks first for its search four weeks after relaunch.
 			caseStudySlug: "maerkische-projekt-bau",
-			image: "/images/case-studies/mp-bau-construction/site-hero.webp",
-			still: true,
+			shots: [
+				"/images/case-studies/mp-bau-construction/site-hero.webp",
+				"/images/case-studies/mp-bau-construction/references.webp?v=065b54f",
+			],
 		},
 	},
 	{
@@ -60,11 +61,6 @@ export const services: Service[] = [
 		toolCount: 4,
 		painPointCount: 3,
 		faqCount: 4,
-		proof: {
-			caseStudySlug: "rautenberg-pitch-engine",
-			image:
-				"/images/case-studies/rautenberg-pitch-engine/vault-structure.webp?v=20261111-eagle-obsidian",
-		},
 	},
 	{
 		slug: "ai-chatbots",
@@ -75,10 +71,10 @@ export const services: Service[] = [
 		painPointCount: 3,
 		faqCount: 5,
 		proof: {
-			// The assistant on the Märkische Projekt Bau website, live.
 			caseStudySlug: "maerkische-projekt-bau",
-			image: "/images/case-studies/mp-bau-construction/chatbot.webp?v=065b54f",
-			still: true,
+			shots: [
+				"/images/case-studies/mp-bau-construction/chatbot.webp?v=065b54f",
+			],
 		},
 	},
 	{
@@ -111,8 +107,9 @@ export const services: Service[] = [
 		faqCount: 4,
 		proof: {
 			caseStudySlug: "maerkische-projekt-bau",
-			image:
+			shots: [
 				"/images/case-studies/mp-bau-construction/admin-portal.webp?v=065b54f",
+			],
 		},
 	},
 	{
@@ -138,9 +135,10 @@ export const services: Service[] = [
 		painPointCount: 3,
 		faqCount: 4,
 		proof: {
-			caseStudySlug: "rautenberg-pitch-engine",
-			image:
-				"/images/case-studies/rautenberg-pitch-engine/docx-output.webp?v=20261111-eagle-obsidian",
+			caseStudySlug: "maerkische-projekt-bau",
+			shots: [
+				"/images/case-studies/mp-bau-construction/admin-portal.webp?v=065b54f",
+			],
 		},
 	},
 	{
@@ -152,9 +150,11 @@ export const services: Service[] = [
 		painPointCount: 3,
 		faqCount: 4,
 		proof: {
-			caseStudySlug: "screencurve",
-			// Screencurve's views are 1512:768, as the case study's gallery
-			shotAspect: "1512 / 768",
+			caseStudySlug: "finanzierungszertifikat",
+			shots: [
+				"/images/case-studies/ohyp-fintech/form-step-v2.webp",
+				"/images/case-studies/ohyp-fintech/admin-dashboard-v2.webp",
+			],
 		},
 	},
 ];

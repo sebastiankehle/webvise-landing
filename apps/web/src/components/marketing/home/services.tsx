@@ -1,85 +1,96 @@
-import { ArrowRight } from "lucide-react";
+import Image from "next/image";
 import { getLocale, getTranslations } from "next-intl/server";
-
-import ServiceScene from "@/components/marketing/home/scenes/service-scene";
+import { campaignCover } from "@/components/campaign/offers";
+import { ActionArrow, ArrowLink } from "@/components/marketing/action";
+import { OrderDocument } from "@/components/marketing/order-document";
 import { SectionHeading } from "@/components/marketing/section-heading";
 import SectionWrapper from "@/components/marketing/section-wrapper";
 import StaggerChildren from "@/components/marketing/stagger-children";
-import { getOfferingTranslationKey, offeringGroups } from "@/data/offerings";
+import { offeringGroups } from "@/data/offerings";
 import { Link } from "@/i18n/navigation";
+import { offeringTitle } from "@/lib/offering-content";
 
-/** Three kinds of work. Each card opens with a live scene drawn from a real
- * project and lists the offerings behind it. */
 export default async function Services() {
-	const [ts, tc, locale] = await Promise.all([
+	const [t, systems, nav, locale] = await Promise.all([
 		getTranslations("services"),
 		getTranslations("customSystems"),
+		getTranslations("nav"),
 		getLocale(),
 	]);
 
 	return (
 		<SectionWrapper id="services" surface="alternate">
-			<SectionHeading description={ts("subtitle")} title={ts("title")} />
+			<SectionHeading
+				action={<ArrowLink href="/services">{nav("menuAll")}</ArrowLink>}
+				title={t("title")}
+			/>
 			<StaggerChildren className="mt-10 grid gap-5 md:mt-14 lg:grid-cols-3">
-				{offeringGroups.map((group) => {
-					return (
-						<section
-							aria-labelledby={`services-${group.key}-title`}
-							className="group/card flex scroll-mt-28 flex-col rounded-[20px] bg-card p-2 shadow-[0_0_0_1px_rgba(14,18,23,0.06),0_24px_48px_-36px_rgba(14,18,23,0.35)] dark:shadow-[0_0_0_1px_rgba(255,255,255,0.08)]"
-							id={`services-${group.key}`}
-							key={group.key}
+				{offeringGroups.map(({ key, items }) => (
+					<section
+						className="surface-card flex min-w-0 scroll-mt-24 flex-col p-2"
+						id={`services-${key}`}
+						key={key}
+					>
+						<Link
+							className="group/arrow flex flex-1 flex-col rounded-[14px] outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-4"
+							href={{ pathname: "/lp/[offer]", params: { offer: key } }}
+							prefetch={false}
 						>
-							{/* The scene, on a quiet plain ground */}
-							<div className="relative aspect-[4/3] overflow-hidden rounded-[14px] bg-foreground/[0.04] shadow-[inset_0_0_0_1px_rgba(14,18,23,0.05)] dark:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.07)]">
-								<ServiceScene
-									kind={group.key}
-									locale={locale === "de" ? "de" : "en"}
-								/>
+							<div className="relative aspect-[16/10] overflow-hidden rounded-[14px] bg-foreground/[0.04]">
+								{key === "automate" ? (
+									<OrderDocument de={locale === "de"} />
+								) : (
+									<Image
+										alt=""
+										className={
+											key === "launch"
+												? "object-cover object-left"
+												: "object-cover"
+										}
+										fill
+										quality={90}
+										sizes="(min-width:1322px) 392px, (min-width:1024px) 31vw, calc(100vw - 64px)"
+										src={campaignCover(key, locale)}
+									/>
+								)}
 							</div>
-
-							<div className="flex flex-1 flex-col px-4 pt-4 pb-3 md:px-5">
-								<h3
-									className="font-display text-foreground text-xl leading-snug"
-									id={`services-${group.key}-title`}
-								>
-									{ts(`groups.${group.key}.title`)}
+							<div className="px-4 pt-5 pb-4 md:px-3 lg:px-5 lg:pt-6 lg:pb-5">
+								<div className="flex items-center justify-between gap-2 text-brand-readable text-sm">
+									{t(`groups.${key}.title`)}
+									<ActionArrow />
+								</div>
+								<h3 className="mt-2 text-balance font-display text-2xl leading-tight tracking-tight md:text-xl lg:text-2xl">
+									{t(`groups.${key}.line`)}
 								</h3>
-								<p className="mt-2 text-base text-muted-foreground leading-[1.6] lg:min-h-[4.8em]">
-									{ts(`groups.${group.key}.description`)}
+								<p className="mt-3 text-pretty text-base text-muted-foreground leading-relaxed">
+									{t(`groups.${key}.description`)}
 								</p>
-								<ul className="mt-5 border-foreground/[0.07] border-t">
-									{group.items.map((item) => {
-										const key = getOfferingTranslationKey(item);
-										return (
-											<li
-												className="border-foreground/[0.07] border-b last:border-b-0"
-												key={item.slug}
-											>
-												<Link
-													className="group/row -mx-2 flex items-center justify-between gap-4 rounded-[8px] px-2 py-3 text-base text-foreground outline-none transition-colors duration-150 hover:bg-foreground/[0.04] focus-visible:bg-foreground/[0.04]"
-													href={{
-														pathname: "/services/[slug]",
-														params: { slug: item.slug },
-													}}
-												>
-													{item.kind === "service"
-														? ts(`${key}.title`)
-														: tc(`items.${key}.title`)}
-													<span className="flex size-6 shrink-0 items-center justify-center rounded-full text-foreground/35 transition-[background-color,color,translate] duration-150 ease-out group-hover/row:translate-x-0.5 group-hover/row:bg-brand group-hover/row:text-brand-foreground group-focus-visible/row:bg-brand group-focus-visible/row:text-brand-foreground">
-														<ArrowRight
-															aria-hidden="true"
-															className="size-3.5"
-														/>
-													</span>
-												</Link>
-											</li>
-										);
-									})}
-								</ul>
 							</div>
-						</section>
-					);
-				})}
+						</Link>
+						<ul className="mx-4 mb-2 border-foreground/[0.08] border-t md:mx-3 lg:mx-5">
+							{items.map((item) => (
+								<li
+									className="border-foreground/[0.08] border-b last:border-b-0"
+									key={item.slug}
+								>
+									<Link
+										className="group/arrow flex min-h-12 items-center justify-between gap-3 rounded-sm py-3 text-base leading-snug outline-none hover:text-brand-readable focus-visible:ring-2 focus-visible:ring-foreground"
+										href={{
+											pathname: "/services/[slug]",
+											params: { slug: item.slug },
+										}}
+										prefetch={false}
+									>
+										{offeringTitle(item, t, systems)}
+										<span className="shrink-0 text-muted-foreground">
+											<ActionArrow />
+										</span>
+									</Link>
+								</li>
+							))}
+						</ul>
+					</section>
+				))}
 			</StaggerChildren>
 		</SectionWrapper>
 	);

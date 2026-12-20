@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
+import { ArrowLink } from "@/components/marketing/action";
 import { ScenePlayer } from "@/components/marketing/scene-player";
 import { SectionHeading } from "@/components/marketing/section-heading";
 import SectionWrapper from "@/components/marketing/section-wrapper";
@@ -242,7 +243,11 @@ export default async function Process() {
 
 	return (
 		<SectionWrapper id="process">
-			<SectionHeading description={t("subtitle")} title={t("title")} />
+			<SectionHeading
+				action={<ArrowLink href="/about">{t("about")}</ArrowLink>}
+				description={t("subtitle")}
+				title={t("title")}
+			/>
 			{/* The order is carried by the list itself and by the line that
 			    draws through the steps once they come into view. */}
 			{/* The sketches loop while in view: the buttons sit above them, in

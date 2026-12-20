@@ -2,6 +2,7 @@
 
 import { Loader2, MessageCircle } from "lucide-react";
 import dynamic from "next/dynamic";
+import { useSelectedLayoutSegment } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -55,6 +56,10 @@ const loadChat = () => import("./chat-widget");
  * clicks the button. */
 export default function ChatWidgetMount() {
 	const [ready, setReady] = useState(false);
+	const segment = useSelectedLayoutSegment();
+	if (segment === "book") {
+		return null;
+	}
 
 	if (ready) {
 		return <ChatWidget defaultOpen />;

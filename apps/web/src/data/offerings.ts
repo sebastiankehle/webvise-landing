@@ -85,6 +85,24 @@ export const offeringGroups: OfferingGroup[] = [
 
 export const offerings = offeringGroups.flatMap((group) => group.items);
 
+// Longer guides for readers comparing approaches before they start a project.
+export const offeringArticles: Partial<Record<string, string>> = {
+	"landing-pages": "landing-page-cost-2026",
+	"seo-geo": "website-audit-checklist",
+	"mvp-development": "how-long-does-it-take-to-build-an-mvp",
+	"website-to-app-upgrades": "landing-page-conversion-tracking",
+	"wordpress-migration": "wordpress-to-nextjs-migration-faq",
+	"internal-tools-dashboards": "replace-excel-with-web-app",
+	"client-portals-business-apps": "client-portal-development",
+	"full-stack-applications": "custom-web-application-cost-2026",
+	coaching: "claude-code-rollout",
+	"ai-consulting": "where-to-start-with-ai-no-use-case",
+	"ai-chatbots": "ai-receptionist-build-vs-buy",
+	"company-brain-memory-systems": "how-to-set-up-a-company-knowledge-base",
+	"ai-automation": "ai-automation-roi-calculation",
+	"agentic-workflow-automation": "ai-document-automation-small-business",
+};
+
 export function getOfferingBySlug(slug: string): Offering | undefined {
 	return offerings.find((offering) => offering.slug === slug);
 }

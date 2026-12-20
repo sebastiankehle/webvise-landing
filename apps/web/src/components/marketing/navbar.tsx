@@ -1,5 +1,6 @@
 import { getLocale, getTranslations } from "next-intl/server";
 
+import { campaignCover } from "@/components/campaign/offers";
 import NavbarShell, {
 	type NavbarServiceGroup,
 } from "@/components/marketing/navbar-shell";
@@ -18,11 +19,7 @@ export default async function Navbar() {
 
 	const groups: NavbarServiceGroup[] = offeringGroups.map((group) => ({
 		key: group.key,
-		// Each group's scene, as the picture it ends on
-		image:
-			group.key === "launch"
-				? `/images/home/services/menu-launch-${locale === "de" ? "de" : "en"}.webp`
-				: `/images/home/services/menu-${group.key}.webp`,
+		image: campaignCover(group.key, locale),
 		title: ts(`groups.${group.key}.title`),
 		line: ts(`groups.${group.key}.line`),
 		items: group.items.map((item) => {
@@ -54,7 +51,11 @@ export default async function Navbar() {
 			industries={industries.map((industry) => {
 				const proof = getCaseStudyBySlug(industry.proof[0], locale);
 				return {
-					image: proof?.menuImage ?? proof?.cardImage ?? proof?.coverImage,
+					image:
+						industry.cover ??
+						proof?.menuImage ??
+						proof?.cardImage ??
+						proof?.coverImage,
 					line: ti(`items.${industry.slug}.title`),
 					name: ti(`items.${industry.slug}.name`),
 					slug: industry.slug,

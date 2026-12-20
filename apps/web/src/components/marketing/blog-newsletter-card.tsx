@@ -40,6 +40,7 @@ export function BlogNewsletterCard({
 				) : (
 					<form className="mt-8 flex flex-col gap-3" onSubmit={handleSubscribe}>
 						<Input
+							aria-label={placeholder}
 							className="h-9 px-2.5 text-xs md:text-xs"
 							onChange={(e) => setEmail(e.target.value)}
 							placeholder={placeholder}

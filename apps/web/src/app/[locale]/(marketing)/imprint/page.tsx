@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
+import {
+	FILM_CREDITS_SLUG,
+	FilmCredits,
+} from "@/components/marketing/film-credits";
 import { LegalPageShell } from "@/components/marketing/legal-page-shell";
 import { InlineLink } from "@/components/ui/typography";
 import { getLegalPage } from "@/data/legal";
@@ -72,6 +76,8 @@ export default async function ImprintPage({
 				))
 			}
 			trustText={tt("text")}
-		/>
+		>
+			<FilmCredits slug={FILM_CREDITS_SLUG} />
+		</LegalPageShell>
 	);
 }

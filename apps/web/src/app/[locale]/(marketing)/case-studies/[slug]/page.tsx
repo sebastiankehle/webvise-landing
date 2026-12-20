@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
-
 import JsonLd from "@/components/json-ld";
+import { ArrowLink } from "@/components/marketing/action";
 import {
 	CaseStudyCard,
 	measuredFigures,
@@ -17,6 +17,7 @@ import {
 } from "@/components/marketing/film-credits";
 import { hasProjectScene } from "@/components/marketing/home/scenes/project-scene-slugs";
 import { QuoteAuthor } from "@/components/marketing/quote-author";
+import { SectionHeading } from "@/components/marketing/section-heading";
 import SectionWrapper, {
 	ConstructedGrid,
 	GridContainer,
@@ -221,14 +222,7 @@ export default async function CaseStudyPage({
 					<div className="stagger-visible">
 						<div className="grid gap-x-6 gap-y-10 lg:grid-cols-12 lg:items-end">
 							<div className="lg:col-span-8">
-								<div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-									<H1 className="[overflow-wrap:anywhere]">{cs.client}</H1>
-									{cs.kind === "concept" && (
-										<span className="text-base text-muted-foreground">
-											{t("conceptNote")}
-										</span>
-									)}
-								</div>
+								<H1 className="[overflow-wrap:anywhere]">{cs.client}</H1>
 								<p className="mt-6 max-w-[58ch] text-foreground text-lg leading-[1.6]">
 									{cs.excerpt}
 								</p>
@@ -375,7 +369,6 @@ export default async function CaseStudyPage({
 							</ol>
 						</div>
 					)}
-
 					{cs.testimonial && (
 						<figure className="lg:col-span-6">
 							<blockquote className="text-foreground text-lg leading-[1.6]">
@@ -428,10 +421,12 @@ export default async function CaseStudyPage({
 					</div>
 				</StaggerChildren>
 			</SectionWrapper>
-
 			{relatedCaseStudies.length > 0 && (
 				<SectionWrapper id="related-case-studies">
-					<H2>{t("relatedTitle")}</H2>
+					<SectionHeading
+						action={<ArrowLink href="/case-studies">{t("viewAll")}</ArrowLink>}
+						title={t("relatedTitle")}
+					/>
 					<StaggerChildren className="mt-10 grid gap-5 md:mt-14 md:grid-cols-2 lg:grid-cols-3">
 						{relatedCaseStudies.map((related) => (
 							<CaseStudyCard caseStudy={related} key={related.slug} />

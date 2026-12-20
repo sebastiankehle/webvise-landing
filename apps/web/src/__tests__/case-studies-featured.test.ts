@@ -73,12 +73,23 @@ describe("case study content module", () => {
 		expect(relay?.industry).toEqual("KI-Agenten / Service Operations");
 	});
 
-	it("returns related studies in the same sorted order without the current slug", () => {
-		const related = getRelatedCaseStudies("relay", "en", 2);
-		const expected = getCaseStudies("en")
-			.filter((caseStudy) => caseStudy.slug !== "relay")
-			.slice(0, 2);
-
-		expect(related).toEqual(expected);
+	it("prefers shared services, keeping editorial order for ties", () => {
+		for (const locale of ["de", "en"]) {
+			const studies = getCaseStudies(locale);
+			for (const current of studies) {
+				const related = getRelatedCaseStudies(current.slug, locale, 3);
+				expect(related).toHaveLength(3);
+				expect(related).not.toContainEqual(current);
+				const candidates = studies.filter((item) => item.slug !== current.slug);
+				const scores = candidates.map(
+					(item) =>
+						item.services.filter((service) =>
+							current.services.includes(service)
+						).length
+				);
+				const best = candidates[scores.indexOf(Math.max(...scores))];
+				expect(related[0]).toEqual(best);
+			}
+		}
 	});
 });

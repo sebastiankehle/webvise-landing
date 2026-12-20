@@ -1,7 +1,8 @@
 /** A broad field webvise has built for. `proof` lists the projects that back
- * the page, first one shown live in the hero; `services` are the offerings
+ * the page, with a focused crop where the default scene shows a different task; `services` are the offerings
  * its three "what webvise builds" lines link to, in the same order. */
 export interface Industry {
+	cover?: string;
 	proof: string[];
 	services: [string, string, string];
 	slug: string;
@@ -10,17 +11,20 @@ export interface Industry {
 export const industries: Industry[] = [
 	{
 		slug: "construction-real-estate",
+		cover:
+			"/images/case-studies/mp-bau-construction/admin-portal.webp?v=065b54f",
 		proof: ["maerkische-projekt-bau", "finanzierungszertifikat"],
 		services: [
 			"landing-pages",
-			"agentic-workflow-automation",
-			"full-stack-applications",
+			"ai-automation",
+			"client-portals-business-apps",
 		],
 	},
 	{
 		slug: "manufacturing",
+		cover: "/images/case-studies/kernspan/assembly-v2.webp",
 		proof: ["old-world-labs", "kernspan"],
-		services: ["landing-pages", "landing-pages", "wordpress-migration"],
+		services: ["landing-pages", "seo-geo", "website-to-app-upgrades"],
 	},
 	{
 		slug: "media-entertainment",
@@ -33,6 +37,7 @@ export const industries: Industry[] = [
 	},
 	{
 		slug: "software-it",
+		cover: "/images/case-studies/hyyve/hero.webp",
 		proof: ["hyyve", "keel", "morrow", "vellkeep"],
 		services: [
 			"landing-pages",
@@ -51,8 +56,9 @@ export const industries: Industry[] = [
 	},
 	{
 		slug: "local-business",
+		cover: "/images/case-studies/mp-bau-construction/references.webp?v=065b54f",
 		proof: ["von-platen-coaching", "maerkische-projekt-bau", "kernspan"],
-		services: ["landing-pages", "landing-pages", "wordpress-migration"],
+		services: ["seo-geo", "landing-pages", "wordpress-migration"],
 	},
 ];
 

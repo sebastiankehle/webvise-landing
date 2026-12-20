@@ -1,8 +1,9 @@
 "use client";
 
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import { useLocale } from "next-intl";
-import { getPathname, usePathname } from "@/i18n/navigation";
+import type { ComponentProps } from "react";
+import { getPathname, Link, usePathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { normalizeHomepageSectionHash } from "@/lib/homepage-section-href";
 import { cn } from "@/lib/utils";
@@ -11,6 +12,28 @@ const localeLabels: Record<string, string> = {
 	en: "English",
 	de: "Deutsch",
 };
+
+function rememberLocale(nextLocale: string) {
+	// Without the cookie, an English browser asking for German at an
+	// unprefixed URL would be sent back to /en.
+	// biome-ignore lint/suspicious/noDocumentCookie: Cookie Store API not supported in all browsers yet
+	document.cookie = `NEXT_LOCALE=${nextLocale}; path=/; SameSite=Lax`;
+}
+
+// Campaign links set the page language independently of the visitor's cookie.
+export function CampaignSiteLink(
+	props: Pick<
+		ComponentProps<"a">,
+		"aria-label" | "children" | "className" | "rel" | "target"
+	> & {
+		href: "/" | "/privacy" | "/imprint";
+	}
+) {
+	const locale = useLocale();
+	return (
+		<Link {...props} onClick={() => rememberLocale(locale)} prefetch={false} />
+	);
+}
 
 interface LanguageSwitcherProps {
 	className?: string;
@@ -23,6 +46,7 @@ export default function LanguageSwitcher({
 }: LanguageSwitcherProps) {
 	const locale = useLocale();
 	const pathname = usePathname();
+	const router = useRouter();
 	const params = useParams<Record<string, string | string[]>>();
 
 	function pathFor(targetLocale: string) {
@@ -46,10 +70,14 @@ export default function LanguageSwitcher({
 		const hash = sectionHash ? `#${sectionHash}` : "";
 		const newUrl = `${pathFor(nextLocale)}${window.location.search}${hash}`;
 
-		// Without the cookie, an English browser asking for German at an
-		// unprefixed URL would be sent back to /en.
-		// biome-ignore lint/suspicious/noDocumentCookie: Cookie Store API not supported in all browsers yet
-		document.cookie = `NEXT_LOCALE=${nextLocale}; path=/; SameSite=Lax`;
+		rememberLocale(nextLocale);
+		// The request form hands its draft to the translated page in memory.
+		if (pathname === "/lp/[offer]/request" || pathname === "/lp/[offer]") {
+			router.push(newUrl as Parameters<typeof router.push>[0], {
+				scroll: false,
+			});
+			return;
+		}
 		window.location.href = newUrl;
 	}
 

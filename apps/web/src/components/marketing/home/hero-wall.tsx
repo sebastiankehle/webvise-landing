@@ -8,7 +8,6 @@ import "./hero-wall.css";
 
 const shots = "/images/case-studies";
 const wall = "/images/home/wall";
-const obsidian = "?v=20261111-eagle-obsidian";
 
 /** A desktop screen. A wide one is 2:1, the others 16:10, as the screens
  * are. With `page`, the picture is a long page (its height over its width)
@@ -48,13 +47,13 @@ const PHONE_FRAME = 2.6;
  * seamless loop depends on.
  *
  * The order decides what stands in view when the page loads: the middle of
- * each column. There the wall shows Old World Labs, Märkische Projekt Bau,
- * screencurve, Keel, Kernspan and Vellkeep, each pair of phones
+ * each column. There the wall shows a mix of websites, internal tools and AI,
+ * with each pair of phones
  * beside a desktop screen. The other projects fill the rest and drift in. */
 const COLUMNS: Tile[][] = [
 	[
 		{ src: `${shots}/ohyp-fintech/landing-v2.webp`, wide: true },
-		{ src: `${shots}/relay/view-3.webp` },
+		{ src: `${shots}/mp-bau-construction/team.webp?v=065b54f` },
 		{ src: `${shots}/old-world-labs/sectors.webp`, wide: true },
 		{ src: `${shots}/morrow/hero-v3.webp` },
 		{
@@ -65,9 +64,13 @@ const COLUMNS: Tile[][] = [
 		{ src: `${shots}/kernspan/assembly-v2.webp` },
 	],
 	[
-		{ src: `${shots}/ohyp-fintech/certificate-v2.webp`, wide: true },
-		{ src: `${shots}/morrow/dashboard-v3.webp` },
 		{ src: `${shots}/old-world-labs/hero.webp`, wide: true },
+		{ src: `${shots}/relay/view-3.webp` },
+		{
+			src: "/images/campaign/site-hero-en.webp",
+			de: `${shots}/mp-bau-construction/site-hero.webp`,
+			wide: true,
+		},
 		{
 			phones: [
 				{ src: `${wall}/owl-phone.webp` },
@@ -78,8 +81,8 @@ const COLUMNS: Tile[][] = [
 	],
 	[
 		{ src: `${shots}/von-platen-coaching/view-2.webp` },
-		{ src: `${shots}/keel/hero-v2.webp` },
-		{ src: `${shots}/mp-bau-construction/site-hero.webp`, wide: true },
+		{ src: `${shots}/ohyp-fintech/admin-dashboard-v2.webp`, wide: true },
+		{ src: `${shots}/morrow/dashboard-v3.webp` },
 		{
 			page: SCREENCURVE_PAGE,
 			src: versioned(`${shots}/screencurve/landing-page.webp`),
@@ -94,10 +97,10 @@ const COLUMNS: Tile[][] = [
 	],
 	[
 		{
-			src: `${shots}/rautenberg-pitch-engine/docx-output.webp${obsidian}`,
+			src: `${shots}/mp-bau-construction/admin-portal.webp?v=065b54f`,
 			wide: true,
 		},
-		{ src: `${shots}/mp-bau-construction/team.webp?v=065b54f` },
+		{ src: `${shots}/keel/hero-v2.webp` },
 		{ src: `${shots}/vellkeep/decision.webp`, wide: true },
 		{
 			phones: [
@@ -109,7 +112,7 @@ const COLUMNS: Tile[][] = [
 	],
 	[
 		{
-			src: `${shots}/rautenberg-pitch-engine/vault-structure.webp${obsidian}`,
+			src: `${shots}/vellkeep/connectors.webp`,
 			wide: true,
 		},
 		{ src: `${shots}/relay/hero-v2.webp` },

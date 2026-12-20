@@ -5,9 +5,7 @@ import { ActionLink } from "@/components/marketing/action";
 import HeroWall from "@/components/marketing/home/hero-wall";
 import { ScenePlayer } from "@/components/marketing/scene-player";
 import { GridContainer } from "@/components/marketing/section-wrapper";
-
-// Credentials first, then the track record.
-const factKeys = ["3", "0"] as const;
+import { Link } from "@/i18n/navigation";
 
 export default async function Hero() {
 	const t = await getTranslations("home");
@@ -33,10 +31,9 @@ export default async function Hero() {
 			<GridContainer>
 				{/* CSS-only entrance: the first screen never waits for script */}
 				<div className="stagger-visible">
-					<h1 className="mx-auto max-w-[70rem] text-balance text-center font-display text-[2.125rem] text-foreground leading-[1.06] tracking-[-0.04em] sm:text-5xl lg:text-[4rem] lg:leading-[1.04] xl:text-[4.5rem]">
-						{t("hero.titleLead")}
-						<br />
-						<span className="text-foreground/45">
+					<h1 className="-mx-3 max-w-[70rem] text-center font-display text-[clamp(1.375rem,7.15vw,4.5rem)] text-foreground leading-[1.1] tracking-[-0.04em] sm:mx-auto sm:text-[clamp(2.5rem,6.65vw,4.5rem)] lg:leading-[1.04]">
+						<span className="block text-balance">{t("hero.titleLead")}</span>{" "}
+						<span className="block text-balance text-foreground/70">
 							{t.rich("hero.titleRest", {
 								nb: (chunks) => (
 									<span className="whitespace-nowrap">{chunks}</span>
@@ -44,13 +41,13 @@ export default async function Hero() {
 							})}
 						</span>
 					</h1>
-					<p className="mx-auto mt-6 max-w-[58ch] text-balance text-center text-[1.0625rem] text-foreground/65 leading-[1.6] lg:text-lg">
+					<p className="mx-auto mt-6 max-w-[58ch] text-balance text-center text-[1.0625rem] text-foreground/75 leading-[1.6] lg:text-lg">
 						{t("hero.subtitle")}
 					</p>
 					<div className="mt-9 flex flex-wrap items-center justify-center gap-3">
 						<ActionLink
 							arrow
-							className="h-11 px-5 text-[0.9375rem] shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_10px_24px_-12px_rgba(14,18,23,0.7)]"
+							className="h-11 px-3 text-[0.9375rem] shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_10px_24px_-12px_rgba(14,18,23,0.7)] sm:px-5"
 							href="/book"
 							location="hero"
 							variant="ink"
@@ -58,7 +55,7 @@ export default async function Hero() {
 							{t("hero.cta")}
 						</ActionLink>
 						<ActionLink
-							className="h-11 bg-card px-5 text-[0.9375rem] shadow-[0_0_0_1px_rgba(14,18,23,0.09),0_2px_6px_-2px_rgba(14,18,23,0.14)] hover:bg-card/70 dark:shadow-[0_0_0_1px_rgba(255,255,255,0.1)]"
+							className="h-11 bg-card px-3 text-[0.9375rem] shadow-[0_0_0_1px_rgba(14,18,23,0.09),0_2px_6px_-2px_rgba(14,18,23,0.14)] hover:bg-card/70 sm:px-5 dark:shadow-[0_0_0_1px_rgba(255,255,255,0.1)]"
 							href="/case-studies"
 							location="hero_secondary"
 							variant="quiet"
@@ -66,36 +63,28 @@ export default async function Hero() {
 							{t("hero.secondary")}
 						</ActionLink>
 					</div>
-					<ul className="mt-7 flex flex-col items-center gap-1.5 text-foreground/55 text-sm lg:flex-row lg:justify-center lg:gap-0">
-						{/* One quiet line: the person first, then the proof */}
-						<li className="flex items-center gap-2 whitespace-nowrap text-foreground/75">
+					<div className="mt-6 flex flex-col items-center justify-center gap-y-1 text-center text-sm sm:gap-x-5 lg:flex-row">
+						<Link
+							className="inline-flex min-h-11 items-center gap-2 rounded-sm text-foreground/80 underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-foreground"
+							href="/about"
+						>
 							<Image
 								alt=""
-								className="size-6 shrink-0 rounded-full object-cover"
-								height={24}
+								className="size-7 rounded-full object-cover"
+								height={28}
 								src="/images/founder.jpeg"
-								width={24}
+								width={28}
 							/>
 							{t("hero.direct")}
-						</li>
-						{factKeys.map((key) => (
-							<li className="flex items-center" key={key}>
-								<span
-									aria-hidden="true"
-									className="mx-2.5 hidden text-foreground/25 lg:inline"
-								>
-									·
-								</span>
-								<span className="text-balance text-center lg:whitespace-nowrap">
-									{t.rich(`hero.facts.${key}`, {
-										nb: (chunks) => (
-											<span className="whitespace-nowrap">{chunks}</span>
-										),
-									})}
-								</span>
-							</li>
-						))}
-					</ul>
+						</Link>
+						<span className="text-balance text-muted-foreground">
+							{t.rich("hero.facts.3", {
+								nb: (chunks) => (
+									<span className="whitespace-nowrap">{chunks}</span>
+								),
+							})}
+						</span>
+					</div>
 
 					<div className="relative mx-auto mt-12 max-w-[1180px] md:mt-16">
 						<ScenePlayer>

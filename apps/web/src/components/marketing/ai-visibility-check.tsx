@@ -434,7 +434,6 @@ export default function AiVisibilityCheck() {
 			category: "",
 			city: "",
 			email: "",
-			firstName: "",
 		},
 		onSubmit: async ({ value }) => {
 			setErrorMessage("");
@@ -448,7 +447,6 @@ export default function AiVisibilityCheck() {
 					category: optional(value.category),
 					city: optional(value.city),
 					email: optional(value.email),
-					firstName: optional(value.firstName),
 					locale: locale === "de" ? "de" : "en",
 				});
 				show(data);
@@ -468,7 +466,7 @@ export default function AiVisibilityCheck() {
 
 	return (
 		<section
-			className="section-inverted relative border-grid-line border-t py-16 md:py-32"
+			className="section-inverted relative border-grid-line border-t py-10 md:py-24"
 			id="ai-visibility-check"
 		>
 			<ConstructedGrid variant="section" />
@@ -477,7 +475,7 @@ export default function AiVisibilityCheck() {
 					<Results data={result} onReset={() => show(null)} />
 				) : (
 					<>
-						<div className="grid items-start gap-12 md:grid-cols-2 md:gap-16">
+						<div className="grid items-start gap-7 md:grid-cols-2 md:gap-16">
 							<div>
 								<H1>
 									{t.rich("hero.title", {
@@ -570,7 +568,7 @@ export default function AiVisibilityCheck() {
 									)}
 								</form.Field>
 
-								<div className="grid gap-4 sm:grid-cols-2">
+								<div className="grid grid-cols-2 gap-3">
 									<form.Field name="category">
 										{(field) => (
 											<FormItem>
@@ -610,60 +608,38 @@ export default function AiVisibilityCheck() {
 									</form.Field>
 								</div>
 
-								<div className="grid gap-4 sm:grid-cols-2">
-									<form.Field
-										name="email"
-										validators={{
-											onSubmit: ({ value }) =>
-												!value.trim() ||
-												z.email().safeParse(value.trim()).success
-													? undefined
-													: t("errors.emailInvalid"),
-										}}
-									>
-										{(field) => (
-											<FormItem>
-												<OptionalLabel htmlFor="ai-email">
-													{t("form.email")}
-												</OptionalLabel>
-												<Input
-													aria-describedby="ai-email-hint"
-													aria-invalid={field.state.meta.errors.length > 0}
-													autoComplete="email"
-													className={fieldClassName}
-													id="ai-email"
-													maxLength={200}
-													name={field.name}
-													onBlur={field.handleBlur}
-													onChange={(e) => field.handleChange(e.target.value)}
-													placeholder={t("form.emailPlaceholder")}
-													type="email"
-													value={field.state.value}
-												/>
-												<FormMessage errors={field.state.meta.errors} />
-											</FormItem>
-										)}
-									</form.Field>
-									<form.Field name="firstName">
-										{(field) => (
-											<FormItem>
-												<OptionalLabel htmlFor="ai-first-name">
-													{t("form.firstName")}
-												</OptionalLabel>
-												<Input
-													autoComplete="given-name"
-													className={fieldClassName}
-													id="ai-first-name"
-													maxLength={100}
-													name={field.name}
-													onChange={(e) => field.handleChange(e.target.value)}
-													placeholder={t("form.firstNamePlaceholder")}
-													value={field.state.value}
-												/>
-											</FormItem>
-										)}
-									</form.Field>
-								</div>
+								<form.Field
+									name="email"
+									validators={{
+										onSubmit: ({ value }) =>
+											!value.trim() || z.email().safeParse(value.trim()).success
+												? undefined
+												: t("errors.emailInvalid"),
+									}}
+								>
+									{(field) => (
+										<FormItem>
+											<OptionalLabel htmlFor="ai-email">
+												{t("form.email")}
+											</OptionalLabel>
+											<Input
+												aria-describedby="ai-email-hint"
+												aria-invalid={field.state.meta.errors.length > 0}
+												autoComplete="email"
+												className={fieldClassName}
+												id="ai-email"
+												maxLength={200}
+												name={field.name}
+												onBlur={field.handleBlur}
+												onChange={(e) => field.handleChange(e.target.value)}
+												placeholder={t("form.emailPlaceholder")}
+												type="email"
+												value={field.state.value}
+											/>
+											<FormMessage errors={field.state.meta.errors} />
+										</FormItem>
+									)}
+								</form.Field>
 								<p className="text-muted-foreground text-sm" id="ai-email-hint">
 									{t("form.emailHint")}
 								</p>

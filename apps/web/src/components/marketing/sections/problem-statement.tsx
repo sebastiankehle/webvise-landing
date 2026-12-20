@@ -49,7 +49,7 @@ function pieces(
 		{
 			key: "sheets",
 			turn: -5,
-			// A sheet with a broken cell where a figure should be
+			// The delivery date in the sheet conflicts with the inbox
 			picture: (
 				<div
 					className={`grid h-full grid-cols-[1.2fr_1fr_1.2fr] grid-rows-4 gap-px overflow-hidden rounded-[6px] bg-foreground/10 md:grid-cols-[1.25fr_1fr_1.1fr_0.8fr] ${tiny}`}
@@ -64,14 +64,14 @@ function pieces(
 					))}
 					{[0, 1, 2].map((line) =>
 						cols.map((col) => {
-							const broken = line === 1 && col === 2;
+							const disputed = line === 1 && col === 2;
 							return (
 								<span
 									className={`items-center truncate bg-card px-1 ${col === 3 ? "hidden md:flex" : "flex"} ${
-										broken
+										disputed
 											? "font-medium text-brand shadow-[inset_0_0_0_1.5px_var(--brand)]"
 											: "text-foreground/65"
-									} ${col === 2 && !broken ? "justify-end tabular-nums" : ""}`}
+									} ${col === 2 && !disputed ? "justify-end tabular-nums" : ""}`}
 									key={`${line}-${col}`}
 								>
 									{t(`sketch.sheet.rows.${line}.${col}`)}
@@ -169,7 +169,7 @@ export default async function ProblemStatement() {
 	const t = await getTranslations("problemStatement");
 
 	return (
-		<SectionWrapper className="md:py-28" id="problem" surface="alternate">
+		<SectionWrapper className="md:py-28" id="problem">
 			<ScrollFillHeading text={`${t("known")} ${t("pain")}`} />
 			<ul className="mx-auto mt-12 grid max-w-[1040px] grid-cols-2 gap-x-4 gap-y-8 md:mt-16 md:grid-cols-4 md:gap-x-5">
 				{pieces((key) => t(key)).map((piece, place) => (
