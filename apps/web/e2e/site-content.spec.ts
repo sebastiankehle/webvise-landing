@@ -58,7 +58,7 @@ for (const prefix of ["", "/en"]) {
 		);
 		await expect(main.locator("#hero .hw-tile:visible")).toHaveCount(5);
 		for (const [area, project] of [
-			["launch", "hyyve"],
+			["launch", "mpb-projects"],
 			["operate", "screencurve"],
 			["automate", "vellkeep"],
 		]) {

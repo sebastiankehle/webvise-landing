@@ -18,12 +18,12 @@ export default async function Services() {
 	]);
 
 	const backdrop = {
-		launch: "bg-[#cde6e1]",
+		launch: "bg-[#dce4ec]",
 		operate: "bg-[#e4e0fa]",
 		automate: "bg-[#e2eeff]",
 	};
 	const screens = {
-		launch: "/images/case-studies/hyyve/hero.webp",
+		launch: `/images/home/services/mpb-projects-${locale}.jpg`,
 		operate: versioned(
 			`/images/case-studies/screencurve/ask-the-film-scene${locale === "de" ? "-de" : ""}.webp`
 		),
