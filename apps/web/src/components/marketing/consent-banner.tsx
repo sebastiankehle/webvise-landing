@@ -17,10 +17,12 @@ import { cn } from "@/lib/utils";
 export function ConsentBanner({ inline = false }: { inline?: boolean }) {
 	const pathname = usePathname();
 	const onRequest = pathname === "/lp/[offer]/request";
-	if (onRequest !== inline) {
+	const onLanding = pathname === "/lp/[offer]";
+	// On short phones the notice belongs between the form and the artwork.
+	if ((onRequest || onLanding) !== inline) {
 		return null;
 	}
-	return <ConsentNotice compact={pathname === "/lp/[offer]"} inline={inline} />;
+	return <ConsentNotice compact={onLanding} inline={onRequest} />;
 }
 
 function ConsentNotice({
@@ -75,10 +77,12 @@ function ConsentNotice({
 					? "mt-6"
 					: "fixed inset-x-0 bottom-0 z-[45] px-4 pb-4 md:inset-x-auto md:right-6 md:bottom-6 md:left-auto md:w-[380px] md:px-0 md:pb-0",
 				compact &&
-					"@container mx-auto max-w-[660px] px-3 pb-3 md:inset-x-0 md:bottom-4 md:w-full md:px-0 md:pb-0 [@media(max-height:30rem)]:static",
+					"@container mx-auto max-w-[660px] px-3 pb-3 md:inset-x-0 md:bottom-4 md:w-full md:px-0 md:pb-0 [@media(max-height:30rem)]:static [@media(max-height:749px)]:max-md:static [@media(max-height:749px)]:max-md:my-4 [@media(max-height:749px)]:max-md:p-0",
 				closing
-					? "fade-out slide-out-to-bottom-4 pointer-events-none animate-out fill-mode-forwards duration-300 ease-in"
-					: "slide-in-from-bottom-4 fade-in animate-in duration-500 ease-out"
+					? "fade-out pointer-events-none animate-out fill-mode-forwards duration-300 ease-in"
+					: "fade-in animate-in duration-500 ease-out",
+				!compact &&
+					(closing ? "slide-out-to-bottom-4" : "slide-in-from-bottom-4")
 			)}
 			role="dialog"
 		>

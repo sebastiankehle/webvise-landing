@@ -2,11 +2,12 @@ import { Search } from "lucide-react";
 import Image from "next/image";
 import { QuoteAuthor } from "@/components/marketing/quote-author";
 import { H2 } from "@/components/ui/typography";
+import { versioned } from "@/data/asset-version";
 import { getCaseStudyBySlug } from "@/data/case-studies";
 import type { Language, Offer } from "./campaign";
-import { OperateArt } from "./operate-art";
 
 interface Props {
+	calendar: boolean;
 	locale: Language;
 	offer: Offer;
 }
@@ -51,7 +52,72 @@ export function Evidence({ locale }: { locale: Language }) {
 	);
 }
 
-export function Examples({ locale, offer }: Props) {
+function TeamSoftware({ de }: { de: boolean }) {
+	const projects = [
+		{
+			title: de ? "Filmaufnahmen durchsuchen" : "Searching footage",
+			brand: "screencurve",
+			src: versioned(
+				`/images/case-studies/screencurve/ask-the-film-scene${de ? "-de" : ""}.webp`
+			),
+			alt: de
+				? "Filmsuche mit Fundstelle und Zeitmarke"
+				: "A search result with a frame and timecode",
+			copy: de
+				? "Redakteure sehen die Antwort und die passende Szene in derselben Ansicht. Ein Klick führt zur Zeitmarke im Film."
+				: "Editors see each answer alongside the relevant scene. One click takes them to the exact timecode.",
+		},
+		{
+			title: de ? "Angebote kalkulieren" : "Preparing an estimate",
+			brand: "Märkische Projekt Bau",
+			src: "/images/case-studies/mp-bau-construction/admin-portal.webp?v=065b54f",
+			alt: de
+				? "Positionen mit Menge und Einheit vor dem Export"
+				: "Quantities and units before export",
+			copy: de
+				? "Das Portal bereitet die Positionen eines Leistungsverzeichnisses auf. Kalkulatoren prüfen die Mengen, statt jede Zeile abzutippen."
+				: "The portal extracts line items from a bill of quantities. Estimators check the figures and export them without retyping each line.",
+		},
+	];
+	return (
+		<div
+			className="border-grid-line-strong border-t py-10 md:py-14"
+			id="examples"
+		>
+			<H2 className="text-balance tracking-[-.035em]">
+				{de
+					? "So arbeiten Teams mit ihrer Software"
+					: "How teams use the software"}
+			</H2>
+			<div className="mt-7 grid gap-9 md:grid-cols-2 md:gap-6">
+				{projects.map(({ title, brand, src, alt, copy }) => (
+					<figure key={brand}>
+						<div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-grid-line-strong bg-card">
+							<Image
+								alt={alt}
+								className="object-contain"
+								fill
+								quality={90}
+								sizes="(max-width:768px) 90vw,540px"
+								src={src}
+							/>
+						</div>
+						<figcaption className="mt-4">
+							<p className="font-medium">
+								{brand} · {title}
+							</p>
+							<p className="mt-1 max-w-[48ch] text-base text-foreground/75">
+								{copy}
+							</p>
+						</figcaption>
+					</figure>
+				))}
+			</div>
+		</div>
+	);
+}
+
+export function Examples({ locale, offer, calendar }: Props) {
 	const de = locale === "de";
 	if (offer === "launch") {
 		return (
@@ -76,70 +142,47 @@ export function Examples({ locale, offer }: Props) {
 				</div>
 				<figcaption className="mt-4 text-center text-base text-muted-foreground">
 					{de
-						? "hyyve · Die Produktseite auf Laptop und Smartphone"
-						: "hyyve · The product page on desktop and mobile"}
+						? "hyyve · Besucher können direkt auf der Produktseite Zugang anfragen."
+						: "hyyve · Visitors can request access right on the product page."}
 				</figcaption>
 			</figure>
 		);
 	}
 	if (offer === "operate") {
+		return <TeamSoftware de={de} />;
+	}
+	if (!calendar) {
 		return (
-			<div
-				className="mx-auto grid max-w-[1000px] gap-8 py-10 text-base text-muted-foreground md:grid-cols-2 md:gap-6 md:py-14"
+			<figure
+				className="mx-auto grid max-w-[1000px] items-center gap-6 border-grid-line-strong border-t py-10 md:grid-cols-[1.3fr_1fr] md:gap-12 md:py-14"
 				id="examples"
 			>
-				<figure>
-					<div className="relative flex aspect-[2] flex-col overflow-hidden rounded-xl bg-[#16191f] text-white">
-						<div className="flex items-center gap-2 px-4 py-3 text-sm sm:text-base">
-							<Search aria-hidden className="size-4" />
-							{de
-								? "Wo ist das Cabrio zu sehen?"
-								: "Where does the convertible appear?"}
-						</div>
-						<div className="grid min-h-0 flex-1 grid-cols-2 gap-0.5">
-							<Image
-								alt={
-									de
-										? "Ein Cabrio auf der Landstraße"
-										: "A convertible on a country road"
-								}
-								className="size-full object-cover"
-								height={360}
-								sizes="(max-width:768px) 45vw,245px"
-								src="/images/case-studies/screencurve/car-spotter/00618.webp"
-								width={720}
-							/>
-							<Image
-								alt={
-									de
-										? "Dasselbe Auto auf einem Foto"
-										: "The same car in a photo"
-								}
-								className="size-full object-cover"
-								height={360}
-								sizes="(max-width:768px) 45vw,245px"
-								src="/images/case-studies/screencurve/car-spotter/00701.webp"
-								width={720}
-							/>
-						</div>
-					</div>
-					<figcaption className="mt-4 text-center">
+				<Image
+					alt={
+						de
+							? "Erkannte Positionen mit Mengen und Einheiten in der Kalkulation"
+							: "Extracted items with quantities and units in the estimating portal"
+					}
+					className="w-full rounded-xl ring-1 ring-grid-line-strong"
+					height={1365}
+					quality={90}
+					sizes="(max-width:768px) 90vw,540px"
+					src="/images/case-studies/mp-bau-construction/admin-portal.webp?v=065b54f"
+					width={2184}
+				/>
+				<figcaption>
+					<H2 className="text-balance tracking-[-.035em]">
 						{de
-							? "screencurve · Szenensuche mit Zeitmarken"
-							: "screencurve · Scene search with timecodes"}
-					</figcaption>
-				</figure>
-				<figure>
-					<div className="relative aspect-[2] overflow-hidden rounded-xl">
-						<OperateArt locale={locale} />
-					</div>
-					<figcaption className="mt-4 text-center">
+							? "Jede Position bleibt prüfbar"
+							: "Check every item against the source"}
+					</H2>
+					<p className="mt-4 text-pretty text-base text-foreground/75">
 						{de
-							? "Märkische Projekt Bau · Digitale Flächenermittlung"
-							: "Märkische Projekt Bau · Floor area measurement"}
-					</figcaption>
-				</figure>
-			</div>
+							? "Das Portal zeigt zu jeder Position die Leistung, die Menge und die Einheit. Der Kalkulator kann die Liste als GAEB-Datei in seiner gewohnten Software öffnen."
+							: "The portal shows each task, quantity and unit together. The estimator can open the exported GAEB file in the software they already use."}
+					</p>
+				</figcaption>
+			</figure>
 		);
 	}
 	return (
@@ -199,19 +242,19 @@ export function Founder({ locale }: { locale: Language }) {
 						Sebastian Kehle
 					</H2>
 					<p className="mt-1 text-base text-muted-foreground">
-						{de ? "Gründer von webvise" : "Founder of webvise"}
+						{de ? "Design & Entwicklung" : "Design & Engineering"}
 					</p>
 				</div>
 				<div className="col-span-2 max-w-[52ch] space-y-3 text-pretty text-base text-foreground/80 leading-relaxed md:col-span-1 md:text-lg">
 					<p>
 						{de
-							? "Ich habe webvise 2016 als Designstudio gegründet. Heute entwerfe ich die Oberfläche, schreibe den Code und verbinde die Anwendung mit den Systemen meiner Kunden."
-							: "I started webvise as a design studio in 2016. Today I design interfaces, write the code and connect the software to the systems my clients already use."}
+							? "Seit 2016 führe ich webvise. Ich arbeite direkt mit Ihrem Team, entwerfe die Oberfläche und schreibe den Code."
+							: "I’ve run webvise since 2016. I work directly with your team, design the interface and write the code."}
 					</p>
 					<p>
 						{de
-							? "Im ersten Gespräch sprechen Sie mit mir. Während der Umsetzung bekommen Sie jede Woche einen Link zur aktuellen Version und können mir direkt Rückmeldung geben."
-							: "I’m the person you’ll speak to on our first call. During development I send you a working preview every week so you can give me feedback directly."}
+							? "Während der Umsetzung erhalten Sie jede Woche eine Vorschau. Wenn Ihr Team eine Änderung braucht, besprechen Sie sie direkt mit mir."
+							: "Each week I send you a working preview. Your team can try it and discuss changes directly with me."}
 					</p>
 				</div>
 				<Image

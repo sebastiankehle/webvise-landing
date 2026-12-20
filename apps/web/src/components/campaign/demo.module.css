@@ -160,7 +160,7 @@
 }
 @media (width < 48rem) {
 	.scene {
-		max-width: clamp(15rem, 36svh, 32.5rem);
+		max-width: clamp(15rem, calc(62svh - 14rem), 32.5rem);
 	}
 }
 .scene > div {
@@ -345,4 +345,35 @@
 .sources span {
 	margin-inline: 1cqw;
 	color: #647183;
+}
+
+/* Keep the two details in the same visual field as the main document. */
+@media (width < 48rem) {
+	.collage {
+		max-width: clamp(15.5rem, calc(80svh - 24rem), 30rem);
+		padding-block: 0 3%;
+	}
+	.collage > div:nth-child(2) {
+		width: 76%;
+		margin-bottom: -11%;
+	}
+	.collage[data-offer="operate"] > div:nth-child(2) {
+		margin-bottom: -12%;
+	}
+	.collage[data-offer="launch"] > div:nth-child(2) {
+		width: 90%;
+	}
+	.collage > div:last-child {
+		transform: rotate(5deg);
+	}
+	.collage > div:first-child {
+		transform: rotate(-5deg);
+	}
+}
+
+@media (width < 48rem) and (height < 750px) {
+	.collage,
+	.scene {
+		max-width: 24rem;
+	}
 }

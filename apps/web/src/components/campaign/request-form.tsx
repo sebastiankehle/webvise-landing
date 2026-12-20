@@ -66,6 +66,7 @@ function submitError(error: unknown) {
 }
 
 interface Props {
+	benefit: string;
 	inline?: boolean;
 	locale: Language;
 	offer: Offer;
@@ -82,6 +83,7 @@ let translating:
 	| undefined;
 
 export function RequestForm({
+	benefit,
 	inline = false,
 	locale,
 	offer,
@@ -250,7 +252,9 @@ export function RequestForm({
 			>
 				<div className="flex @min-[29rem]:flex-row flex-col gap-2.5">
 					<Input
-						aria-describedby={problem ? "request-error" : undefined}
+						aria-describedby={
+							problem ? "request-error request-note" : "request-note"
+						}
 						aria-invalid={status === "invalid"}
 						aria-label={t.email}
 						autoCapitalize="none"
@@ -317,14 +321,19 @@ export function RequestForm({
 				)}
 				<div
 					className={cn(
-						"mt-2.5 flex flex-wrap items-center justify-center gap-x-3 text-muted-foreground",
-						inline && "@min-[29rem]:justify-start"
+						"mt-2.5 text-center text-muted-foreground text-sm leading-5",
+						inline && "@min-[29rem]:text-left"
 					)}
 				>
-					<span>{t.reply}</span>
+					<div className="text-balance" id="request-note">
+						{inline && (
+							<span className="block text-foreground/80">{benefit}</span>
+						)}
+						{t.reply}
+					</div>
 					{!inline && (
 						<CampaignSiteLink
-							className="underline underline-offset-4"
+							className="inline-flex min-h-11 items-center underline underline-offset-4"
 							href="/privacy"
 							rel="noopener noreferrer"
 							target="_blank"

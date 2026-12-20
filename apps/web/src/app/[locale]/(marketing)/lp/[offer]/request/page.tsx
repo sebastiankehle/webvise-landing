@@ -40,7 +40,13 @@ export default async function RequestPage({
 				{t.close}
 			</H1>
 			<p className="mb-6 text-base">{t.consultation}</p>
-			<RequestForm locale={locale} offer={offer} query={query} title={t.cta} />
+			<RequestForm
+				benefit={t.benefit}
+				locale={locale}
+				offer={offer}
+				query={query}
+				title={t.cta}
+			/>
 			<p className="mt-7 text-pretty border-grid-line-strong border-t pt-5 text-base text-muted-foreground">
 				{t.terms}
 			</p>

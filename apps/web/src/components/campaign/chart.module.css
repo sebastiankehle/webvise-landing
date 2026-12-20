@@ -19,7 +19,7 @@
 .chart {
 	--blue: oklch(0.542 0.205 261);
 	--purple: oklch(0.425 0.183 294);
-	--blue-line: light-dark(var(--blue), oklch(0.77 0.13 255));
+
 	--purple-line: light-dark(var(--purple), oklch(0.72 0.157 302));
 	min-width: 0;
 	padding: clamp(1rem, 1.8vw, 1.5rem);
@@ -85,15 +85,8 @@
 	line-height: 1.03;
 	letter-spacing: -0.04em;
 }
-.trend,
 .duration {
 	margin-block: clamp(1.25rem, 6cqi, 2rem) 1rem;
-}
-.lines {
-	display: block;
-	width: 100%;
-	height: clamp(9.75rem, 42cqi, 13.4rem);
-	overflow: visible;
 }
 .ticks {
 	display: flex;
@@ -101,21 +94,6 @@
 	margin-top: 0.7rem;
 	font-size: 0.8125rem;
 	line-height: 1.3;
-}
-.trend .ticks {
-	position: relative;
-	height: 1.3em;
-}
-.trend .ticks span {
-	position: absolute;
-	white-space: nowrap;
-	transform: translateX(-50%);
-}
-.trend .ticks span:first-child {
-	transform: none;
-}
-.trend .ticks span:last-child {
-	transform: translateX(-100%);
 }
 .result {
 	gap: 0.75rem;
@@ -144,12 +122,7 @@
 	height: 58%;
 	stroke-width: 1.75;
 }
-.result strong {
-	margin-left: auto;
-	font-size: clamp(1.625rem, 6.6cqi, 2rem);
-	font-weight: 500;
-	letter-spacing: -0.04em;
-}
+
 .duration {
 	padding-top: 0.35rem;
 }
@@ -189,23 +162,6 @@
 		var(--card) calc(20% - 2px) 20%
 	);
 }
-@media (prefers-reduced-motion: no-preference) {
-	@supports (animation-timeline: view()) {
-		.lines {
-			animation: draw linear both;
-			animation-timeline: view();
-			animation-range: entry 0% entry 75%;
-		}
-	}
-}
-@keyframes draw {
-	from {
-		clip-path: inset(-4px 100% -4px -4px);
-	}
-	to {
-		clip-path: inset(-4px);
-	}
-}
 @container (width < 18rem) {
 	.numbers > div {
 		padding: 0.75rem 0.625rem;
@@ -231,4 +187,59 @@
 		grid-template-columns: 0.8fr 1.2fr;
 		gap: 4rem;
 	}
+}
+
+.site {
+	overflow: hidden;
+	border: 1px solid var(--grid-line-strong);
+	border-radius: 12px;
+}
+.site img {
+	width: 100%;
+	height: auto;
+}
+.finding,
+.sync {
+	display: flex;
+	gap: 0.75rem;
+	align-items: center;
+	margin-top: 1rem;
+	font-size: 0.9375rem;
+	line-height: 1.35;
+}
+.finding svg,
+.sync svg {
+	flex: none;
+	color: var(--brand-readable);
+}
+.finding span {
+	display: block;
+	margin-top: 0.25rem;
+	font-size: 0.875rem;
+	color: var(--muted-foreground);
+}
+.dateChange {
+	display: flex;
+	gap: 4cqi;
+	align-items: center;
+	justify-content: center;
+	padding: 1.1rem 0.5rem;
+	font-size: clamp(1.2rem, 6cqi, 1.9rem);
+	font-weight: 500;
+	letter-spacing: -0.03em;
+	background: var(--muted);
+	border-radius: 12px;
+}
+.dateChange del {
+	color: var(--muted-foreground);
+	text-decoration-thickness: 1px;
+}
+.fork {
+	display: block;
+	width: 100%;
+	height: clamp(2rem, 9cqi, 3.8rem);
+	color: var(--muted-foreground);
+}
+.sync {
+	justify-content: center;
 }

@@ -46,14 +46,14 @@ const constructionCopy = /Bauplan|Baupläne|Grundriss/i;
 const ads = {
 	launch: {
 		content: "lokale_suche",
-		de: "Region gewinnen.",
-		en: "in your area.",
+		de: "Webdesign für",
+		en: "Web design for",
 		scene: { de: "Bauunternehmen bei Berlin", en: "Home builders near Berlin" },
 	},
 	operate: {
 		content: "custom_software",
-		de: "Aufträge zentral",
-		en: "Manage orders",
+		de: "Alle Aufträge",
+		en: "All your orders",
 		scene: { de: "Auftrag 413", en: "Order 413" },
 	},
 	automate: {
@@ -99,7 +99,16 @@ for (const lang of ["de", "en"] as const) {
 					main.locator("input:visible, textarea, select")
 				).toHaveCount(1);
 				await expect(main.locator("input[type=email]")).toBeVisible();
-				await expect(main.locator("#concept")).not.toContainText(discountCopy);
+				await expect(main.locator("#concept h1")).not.toContainText(
+					discountCopy
+				);
+				await expect(main.locator("#request-note")).toContainText(
+					de ? offerTerms : "free"
+				);
+				await expect(main.locator("#request-email")).toHaveAttribute(
+					"aria-describedby",
+					"request-note"
+				);
 				await expect(main.locator("form button")).toHaveText(
 					de ? "Erstgespräch anfragen" : "Request a consultation"
 				);
@@ -155,21 +164,22 @@ for (const lang of ["de", "en"] as const) {
 					)
 				).toHaveCount(0);
 				const totals = chart.locator("dd");
-				if (offer === "automate") {
+				if (offer === "automate" && url === path) {
 					await expect(totals).toHaveText(
 						de ? ["ca. 5 Std.", "< 5 Min."] : ["~5 hours", "< 5 min"]
 					);
 					await expect(chart).toContainText(de ? "Architekt" : "architect");
+				} else if (offer === "launch") {
+					await expect(chart).toContainText("Wildau");
+					await expect(chart).toContainText("August 2026");
+					await expect(chart.locator("img")).toHaveCount(1);
+					await expect(chart).not.toContainText("3%");
 				} else {
-					await expect(totals).toHaveText(
-						offer === "launch" ? ["288", "212"] : ["48", "39"]
+					const target = de ? "21. Mai" : "21 May";
+					await expect(totals).toHaveText([target, target]);
+					await expect(chart.locator("del")).toHaveText(
+						de ? "14. Mai" : "14 May"
 					);
-					await expect(chart.locator("strong")).toHaveText(
-						offer === "launch" ? "15" : "9"
-					);
-					await expect(
-						chart.locator("svg[preserveAspectRatio=none] path[stroke-linecap]")
-					).toHaveCount(2);
 				}
 				const founder = main.locator("#founder");
 				await expect(
@@ -178,6 +188,9 @@ for (const lang of ["de", "en"] as const) {
 				await expect(
 					founder.getByRole("img", { name: "OpenAI Select Partner" })
 				).toBeVisible();
+				await expect(founder).toContainText(
+					de ? "Design & Entwicklung" : "Design & Engineering"
+				);
 				await expect(founder.locator("button,a")).toHaveCount(0);
 				await expect(main.locator("#terms p").first()).toContainText(
 					de ? "Im Erstgespräch" : "On our first call"
@@ -209,11 +222,18 @@ for (const lang of ["de", "en"] as const) {
 					);
 				}
 				if (offer === "automate") {
-					await expect(main.locator("#examples")).toContainText("Vellkeep");
+					if (url === path) {
+						await expect(main.locator("#examples img")).toHaveCount(1);
+						await expect(main.locator("#examples")).toContainText("GAEB");
+						await expect(main).not.toContainText("Slack");
+					} else {
+						await expect(main.locator("#examples")).toContainText("Vellkeep");
+						await expect(main.locator("#examples")).toContainText("Slack");
+						await expect(main.locator("#outcome")).not.toContainText("PDF");
+					}
 					await expect(main.locator("#concept figure")).toContainText(
 						de ? "21. Mai" : "21 May"
 					);
-					await expect(main.locator("#examples")).toContainText("Slack");
 				}
 			}
 
@@ -516,6 +536,80 @@ test("the entire visual story is visible above the consent notice on a first pho
 	}
 	await fresh.close();
 });
+
+for (const lang of ["de", "en"] as const) {
+	const de = lang === "de";
+	const prefix = de ? "" : "/en";
+	const variants = [
+		{
+			offer: "launch",
+			content: "lokale_suche",
+			copy: de ? "lokale Suche" : "local search",
+			item: de ? "Seitenentwurf" : "page design",
+		},
+		{
+			offer: "operate",
+			content: de ? "auftrag_418" : "order_418",
+			copy: de ? "individuelle Auftragssoftware" : "custom order software",
+			item: de ? "Entwurf" : "screen design",
+		},
+		{
+			offer: "automate",
+			content: "pdf_import",
+			copy: de ? "Bestellnummer" : "order numbers",
+			item: de ? "Ablaufplan" : "automation plan",
+		},
+	];
+	for (const { offer, content, copy, item } of variants) {
+		test(`${lang} ${offer} Instagram link keeps the offer and visual clear of consent`, async ({
+			page,
+		}) => {
+			const fresh = await page.context().newPage();
+			await fresh.route("**/api/trpc/**", (route) => route.abort());
+			await fresh.goto(
+				`${prefix}/lp/${offer}?utm_source=instagram&utm_medium=paid_social&utm_campaign=${offer}_${lang}_reel&utm_content=${content}`
+			);
+			const banner = fresh.getByRole("dialog");
+			await expect(banner).toBeVisible();
+			await expect(fresh.locator("#concept p").first()).toContainText(copy);
+			await expect(fresh.locator("#request-note")).toContainText(item);
+			await expect(fresh.locator("#request-note")).toContainText(
+				de ? offerTerms : "free"
+			);
+			await fresh.evaluate(async () => document.fonts.ready);
+			for (const [width, height] of [
+				[390, 844],
+				[375, 812],
+				[360, 670],
+				[320, 568],
+			]) {
+				await fresh.setViewportSize({ width, height });
+				const layout = await fresh.locator("#concept").evaluate((el) => {
+					const bounds = (selector: string) =>
+						el.querySelector(selector)?.getBoundingClientRect();
+					const form = bounds("#request-note");
+					const consent = bounds('[role="dialog"]');
+					const art = Array.from(el.querySelectorAll("figure > div"), (n) =>
+						n.getBoundingClientRect()
+					);
+					if (!(form && consent)) {
+						return false;
+					}
+					return (
+						form.bottom <= consent.top &&
+						form.bottom <= window.innerHeight &&
+						art.every(
+							(r) => r.bottom <= consent.top || r.top >= consent.bottom
+						) &&
+						document.documentElement.scrollWidth === window.innerWidth
+					);
+				});
+				expect(layout, `${lang}/${offer} at ${width} × ${height}`).toBe(true);
+			}
+			await fresh.close();
+		});
+	}
+}
 
 test("a first-time visitor can submit above the cookie notice", async ({
 	page,

@@ -13,6 +13,7 @@ import { CampaignCollage } from "@/components/campaign/launch-demo";
 import { campaignFor } from "@/components/campaign/offers";
 import { Evidence, Examples, Founder } from "@/components/campaign/proof";
 import { RequestButton, RequestForm } from "@/components/campaign/request-form";
+import { ConsentBanner } from "@/components/marketing/consent-banner";
 import { GridContainer } from "@/components/marketing/section-wrapper";
 import { H2, H3 } from "@/components/ui/typography";
 
@@ -30,11 +31,11 @@ export default async function Landing({ params, searchParams }: CampaignProps) {
 	return (
 		<div className="group/funnel">
 			<section
-				className="mx-auto grid max-w-[1232px] items-center gap-y-5 px-6 pt-5 pb-10 md:gap-y-10 md:px-12 md:py-14 lg:grid-cols-[1.14fr_1fr] lg:gap-x-10 lg:py-[clamp(4rem,7vw,7.5rem)] [@media(max-height:610px)]:pt-1 [@media(max-height:780px)]:pt-3"
+				className="mx-auto grid max-w-[1232px] items-center gap-y-4 px-6 pt-5 pb-10 md:grid-cols-[1.14fr_1fr] md:gap-x-7 md:px-8 md:py-14 lg:gap-x-10 lg:px-12 lg:py-[clamp(4rem,7vw,7.5rem)] [@media(max-height:610px)]:pt-1 [@media(max-height:740px)]:gap-y-2 [@media(max-height:780px)]:pt-3"
 				id="concept"
 			>
 				<div className="@container mx-auto w-full min-w-0 max-w-[600px]">
-					<div className="mb-4 flex @max-[20.5rem]:hidden w-fit items-center gap-2 text-base text-muted-foreground [@media(max-height:780px)]:hidden">
+					<div className="mb-4 flex @max-[20.5rem]:hidden w-fit items-center gap-2 text-base text-muted-foreground [@media(max-height:820px)]:hidden">
 						<Image
 							alt=""
 							className="size-7 shrink-0 rounded-full object-cover"
@@ -54,21 +55,23 @@ export default async function Landing({ params, searchParams }: CampaignProps) {
 							{t.detail}
 						</span>
 					</h1>
-					<p className="my-4 max-w-[49ch] text-pretty @min-[30rem]:text-lg text-base text-foreground/80 leading-normal md:my-6 md:leading-relaxed [@media(max-height:780px)]:my-2.5 [@media(max-height:780px)]:leading-normal">
+					<p className="my-4 max-w-[49ch] text-pretty @min-[30rem]:text-lg text-base text-foreground/80 leading-normal md:my-6 md:leading-relaxed [@media(max-height:700px)]:leading-snug [@media(max-height:780px)]:leading-normal [@media(max-height:820px)]:my-2.5">
 						{t.pitch}
 					</p>
 					<RequestForm
+						benefit={t.benefit}
 						inline
 						locale={locale}
 						offer={offer}
 						query={query}
 						title={t.cta}
 					/>
+					<ConsentBanner inline />
 				</div>
 				<CampaignCollage locale={locale} offer={offer} targeted={t.targeted} />
 			</section>
 			<GridContainer className="max-w-[1232px] md:px-12">
-				{!calendar && <CampaignChart locale={locale} offer={offer} />}
+				<CampaignChart calendar={calendar} locale={locale} offer={offer} />
 				{offer === "launch" && <Evidence locale={locale} />}
 				<section
 					className="grid items-start gap-8 border-grid-line-strong border-t pt-12 pb-8 md:pt-16 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16"
@@ -104,8 +107,7 @@ export default async function Landing({ params, searchParams }: CampaignProps) {
 						))}
 					</ol>
 				</section>
-				<Examples locale={locale} offer={offer} />
-				{calendar && <CampaignChart locale={locale} offer={offer} />}
+				<Examples calendar={calendar} locale={locale} offer={offer} />
 				<Founder locale={locale} />
 			</GridContainer>
 			<section

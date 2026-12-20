@@ -1,21 +1,22 @@
 import {
-	ArrowUpRight,
-	CheckCheck,
-	CircleDashed,
+	CalendarDays,
+	Check,
+	ClipboardList,
 	FileCheck2,
 	FileText,
-	Globe,
-	Inbox,
 	Keyboard,
-	Mail,
+	MapPin,
+	PackageCheck,
 	Search,
 } from "lucide-react";
+import Image from "next/image";
 import { useId } from "react";
 import { H2 } from "@/components/ui/typography";
 import type { Language, Offer } from "./campaign";
 import styles from "./chart.module.css";
 
 interface ChartProps {
+	calendar: boolean;
 	locale: Language;
 	offer: Offer;
 }
@@ -87,173 +88,131 @@ export function HeadlineGraphic({ offer }: Pick<ChartProps, "offer">) {
 	);
 }
 
-// Worked examples. Visits are daily totals. Each order count covers one week.
-const visits = [
-	[
-		1, 1, 1, 0, 1, 2, 2, 1, 1, 3, 4, 3, 9, 14, 8, 11, 15, 14, 10, 12, 13, 13,
-		15, 18, 15, 17, 20, 18, 24, 22,
-	],
-	[
-		0, 1, 1, 1, 1, 1, 1, 1, 2, 2, 3, 3, 5, 7, 6, 9, 8, 7, 7, 8, 9, 10, 13, 12,
-		14, 16, 13, 14, 18, 19,
-	],
-];
-const orders = [
-	[
-		4, 5, 4, 8, 7, 9, 13, 12, 10, 19, 17, 14, 18, 16, 23, 26, 32, 28, 26, 31,
-		34, 32, 39, 41, 38, 33, 40, 47, 44, 48,
-	],
-	[
-		3, 4, 6, 5, 7, 8, 7, 10, 13, 12, 15, 16, 14, 18, 19, 24, 22, 25, 28, 26, 25,
-		32, 31, 36, 35, 38, 36, 38, 42, 39,
-	],
-];
-
-function total(values: number[]) {
-	return values.reduce((sum, value) => sum + value, 0);
-}
-
-// A slope reversal must touch the given value, without overshooting it.
-function curve(values: number[], max: number) {
-	const step = 600 / (values.length - 1);
-	const heights = values.map((value) => 200 - (188 * value) / max);
-	const slopes = heights.map((height, i) => {
-		const left = height - (heights[i - 1] ?? height);
-		const right = (heights[i + 1] ?? height) - height;
-		return left * right > 0 ? (2 * left * right) / (left + right) : 0;
-	});
-	let d = `M0 ${heights[0]}`;
-	for (let i = 1; i < heights.length; i++) {
-		const x = i * step;
-		d += ` C${x - (2 * step) / 3} ${heights[i - 1] + slopes[i - 1] / 3}, ${x - step / 3} ${heights[i] - slopes[i] / 3}, ${x} ${heights[i]}`;
-	}
-	return d;
-}
-
-function Trend({ data, labels }: { data: number[][]; labels: string[] }) {
-	const max = Math.max(...data.flat());
-
-	return (
-		<div aria-hidden className={styles.trend}>
-			<svg
-				aria-hidden="true"
-				className={styles.lines}
-				fill="none"
-				preserveAspectRatio="none"
-				viewBox="0 0 600 200"
-			>
-				<path
-					d="M0 50H600 M0 100H600 M0 150H600 M0 200H600"
-					stroke="var(--grid-line-strong)"
-					vectorEffect="non-scaling-stroke"
-				/>
-				{data.map((values, i) => (
-					<path
-						d={curve(values, max)}
-						key={i === 0 ? "primary" : "secondary"}
-						stroke={i === 0 ? "var(--blue-line)" : "var(--purple-line)"}
-						strokeLinecap="round"
-						strokeLinejoin="round"
-						strokeWidth={2.25}
-						vectorEffect="non-scaling-stroke"
-					/>
-				))}
-			</svg>
-			<div className={styles.ticks}>
-				{labels.map((label, i) => (
-					<span
-						key={label}
-						style={{ left: `${([0, 9, 19, 29][i] * 100) / 29}%` }}
-					>
-						{label}
-					</span>
-				))}
-			</div>
-		</div>
-	);
-}
-
-function chartData(offer: Exclude<Offer, "automate">, de: boolean) {
-	if (offer === "launch") {
-		const [first, second] = visits.map(total);
-		const count = first + second;
-		return {
-			data: visits,
-			first,
-			second,
-			title: de ? `Bei ${count} Besuchen` : `For ${count} visits`,
-			names: de ? ["Suche", "Direkt"] : ["Search", "Direct"],
-			timespan: de ? "30 Tage" : "30 days",
-			labels: de
-				? ["1.6.", "10.6.", "20.6.", "30.6."]
-				: ["1 Jun", "10 Jun", "20 Jun", "30 Jun"],
-			icons: [Globe, Search, ArrowUpRight, Mail],
-			result: de
-				? "Anfragen bei einer Quote von 3 %"
-				: "Enquiries at a 3% rate",
-			value: count * 0.03,
-		};
-	}
-	const [first, second] = orders.map((values) => values.at(-1) ?? 0);
-	return {
-		data: orders,
-		first,
-		second,
-		title: de ? "Aufträge dieser Woche" : "This week’s orders",
-		names: de ? ["Eingegangen", "Erledigt"] : ["Received", "Completed"],
-		timespan: de ? "KW 30" : "Week 30",
-		labels: de
-			? ["KW 1", "KW 10", "KW 20", "KW 30"]
-			: ["Wk 1", "Wk 10", "Wk 20", "Wk 30"],
-		icons: [Inbox, Inbox, CheckCheck, CircleDashed],
-		result: de ? "Davon noch offen" : "Still open from this week",
-		value: first - second,
-	};
-}
-
-function ActivityChart({
-	offer,
-	locale,
-}: {
-	offer: Exclude<Offer, "automate">;
-	locale: Language;
-}) {
-	const config = chartData(offer, locale === "de");
-	const { first, second, data } = config;
-	const [Trigger, Primary, Secondary, Result] = config.icons;
-
+function LocalSearch({ locale }: { locale: Language }) {
+	const de = locale === "de";
 	return (
 		<>
 			<figcaption className={styles.caption}>
 				<span>
-					<Trigger aria-hidden size={17} />
-					{config.title}
+					<MapPin aria-hidden size={17} />
+					Märkische Projekt Bau
 				</span>
-				<span>{config.timespan}</span>
+				<span>Wildau</span>
 			</figcaption>
-			<dl className={styles.numbers}>
+			<div className={styles.site}>
+				<Image
+					alt={
+						de
+							? "Projektgalerie mit Standorten und Fotos der Bauvorhaben"
+							: "Project gallery with locations and photographs of completed work"
+					}
+					height={626}
+					sizes="(max-width: 700px) 86vw, 600px"
+					src={`/images/home/services/mpb-projects-${locale}.jpg`}
+					width={1230}
+				/>
+			</div>
+			<div className={styles.finding}>
+				<Search aria-hidden size={20} />
 				<div>
-					<dt>
-						<Primary aria-hidden />
-						{config.names[0]}
-					</dt>
-					<dd>{first}</dd>
+					{de
+						? "Erste Google-Seite für lokale Suchen in Wildau und Zeuthen"
+						: "First page of Google for local searches in Wildau and Zeuthen"}
+					<span>{de ? "Stand August 2026" : "August 2026"}</span>
 				</div>
-				<div>
-					<dt>
-						<Secondary aria-hidden />
-						{config.names[1]}
-					</dt>
-					<dd>{second}</dd>
-				</div>
-			</dl>
-			<Trend data={data} labels={config.labels} />
-			<div className={styles.result}>
-				<span className={styles.app}>
-					<Result aria-hidden />
+			</div>
+		</>
+	);
+}
+
+function Handoff({ de, calendar }: { de: boolean; calendar: boolean }) {
+	const meeting = de
+		? [
+				"Projektstart",
+				"Projektleitung",
+				"Teamkalender",
+				"Nach Freigabe",
+				"Termin bestätigt und eingetragen",
+			]
+		: [
+				"Project launch",
+				"Project lead",
+				"Team calendar",
+				"After approval",
+				"Date confirmed and added",
+			];
+	const order = de
+		? [
+				"Auftrag 418",
+				"Vertrieb",
+				"Lager",
+				"Liefertermin",
+				"Eine Änderung für beide Teams",
+			]
+		: [
+				"Order 418",
+				"Sales",
+				"Warehouse",
+				"Delivery date",
+				"One update reaches both teams",
+			];
+	const [subject, from, to, change, summary] = calendar ? meeting : order;
+	const end = de ? "21. Mai" : "21 May";
+	return (
+		<>
+			<figcaption className={styles.caption}>
+				<span>
+					<CalendarDays aria-hidden size={17} />
+					{subject}
 				</span>
-				<span>{config.result}</span>
-				<strong>{config.value}</strong>
+				<span>{change}</span>
+			</figcaption>
+			<div className={styles.dateChange}>
+				<del>{de ? "14. Mai" : "14 May"}</del>
+				<svg
+					aria-hidden="true"
+					fill="none"
+					height="18"
+					stroke="currentColor"
+					strokeWidth="1.8"
+					viewBox="0 0 42 18"
+					width="36"
+				>
+					<path d="M1 9h38m-8-7 8 7-8 7" />
+				</svg>
+				<span>{end}</span>
+			</div>
+			<svg
+				aria-hidden="true"
+				className={styles.fork}
+				fill="none"
+				preserveAspectRatio="none"
+				stroke="currentColor"
+				strokeWidth="1.6"
+				viewBox="0 0 400 52"
+			>
+				<path
+					d="M200 0v9q0 14-14 14h-77q-12 0-12 13v16M200 0v9q0 14 14 14h77q12 0 12 13v16"
+					vectorEffect="non-scaling-stroke"
+				/>
+			</svg>
+			<dl className={styles.numbers}>
+				{[from, to].map((label, i) => {
+					const Icon = i === 0 ? ClipboardList : PackageCheck;
+					return (
+						<div key={label}>
+							<dt>
+								{calendar ? <CalendarDays aria-hidden /> : <Icon aria-hidden />}
+								{label}
+							</dt>
+							<dd>{end}</dd>
+						</div>
+					);
+				})}
+			</dl>
+			<div className={styles.sync}>
+				<Check aria-hidden size={17} />
+				{summary}
 			</div>
 		</>
 	);
@@ -280,7 +239,7 @@ function ImportTime({ de }: { de: boolean }) {
 				<div>
 					<dt>
 						<FileCheck2 aria-hidden />
-						{de ? "Mit KI" : "With AI"}
+						{de ? "KI-Import" : "AI import"}
 					</dt>
 					<dd>{de ? "< 5 Min." : "< 5 min"}</dd>
 				</div>
@@ -303,45 +262,54 @@ function ImportTime({ de }: { de: boolean }) {
 				</span>
 				<span>
 					{de
-						? "Ein Architekt prüft anschließend jede Position."
-						: "An architect then checks every item."}
+						? "Ein Architekt prüft danach jede Position. Die Prüfzeit ist im Vergleich nicht enthalten."
+						: "An architect then checks each item. The times above exclude that review."}
 				</span>
 			</div>
 		</>
 	);
 }
 
-export function CampaignChart({ offer, locale }: ChartProps) {
+export function CampaignChart({ offer, locale, calendar }: ChartProps) {
 	const de = locale === "de";
 	const [title, copy] = {
 		launch: de
 			? [
-					"Wie viele Besuche werden zu Anfragen?",
-					"Ich richte die Messung vom ersten Besuch bis zur Anfrage ein. So können Sie Suchzugriffe und direkte Besuche vergleichen. Bei 500 Besuchen und einer Anfragequote von 3 % wären das 15 Anfragen.",
+					"Von der lokalen Suche zur Projektanfrage.",
+					"Für Märkische Projekt Bau habe ich die Website nach Orten und Leistungen gegliedert. Bauherren sehen, was die Firma in ihrer Nähe gebaut hat, und können direkt ein Angebot anfragen.",
 				]
 			: [
-					"How many visits turn into enquiries?",
-					"I set up tracking from the first visit to the enquiry so you can compare search traffic with direct visits. At a 3% enquiry rate, 500 visits would bring in 15 enquiries.",
+					"From a local search to a project enquiry.",
+					"I organised the Märkische Projekt Bau website by service and location. Visitors can compare similar projects nearby and contact the builder directly.",
 				],
 		operate: de
 			? [
-					"Was ist noch offen?",
-					"Sind von 48 neuen Aufträgen 39 erledigt, bleiben neun zu prüfen. Ihr Team sieht zu jedem offenen Auftrag, wer ihn bearbeitet und wann die Lieferung fällig ist.",
+					"Ein Auftrag, ein Liefertermin.",
+					"Ein Kunde verschiebt die Lieferung. Der Vertrieb ändert den Termin im Auftrag. Auf der Packliste im Lager erscheint das neue Datum, ohne dass jemand eine zweite Liste pflegen muss.",
 				]
 			: [
-					"Which orders still need attention?",
-					"If your team completes 39 of 48 new orders, nine still need attention. Open orders show who’s responsible and when delivery is due.",
+					"A delivery date both teams can trust.",
+					"A customer reschedules a delivery. Sales changes the date on the order and the warehouse sees it on the packing list. Nobody needs to update a second spreadsheet or call to check.",
 				],
 		automate: de
 			? [
-					"Vom PDF direkt in die Kalkulation.",
-					"Für Märkische Projekt Bau habe ich ein Portal entwickelt, das Leistungsverzeichnisse aus PDF-Dateien für den Import in die Kalkulationssoftware aufbereitet.",
+					"Vom PDF in die Kalkulation.",
+					"Märkische Projekt Bau nutzt mein Portal, um Leistungsverzeichnisse aus PDFs in die Kalkulationssoftware zu übernehmen. Früher tippte ein Architekt jede Position ab.",
 				]
 			: [
 					"From PDF to estimate.",
-					"I built a portal for Märkische Projekt Bau that extracts each item from a PDF bill of quantities and prepares it for import into the company’s estimating software.",
+					"I built a portal for Märkische Projekt Bau that extracts line items from a PDF bill of quantities. The comparison covers the time it takes to enter them into the estimating software.",
 				],
-	}[offer];
+		calendar: de
+			? [
+					"Wer bestätigt den neuen Termin?",
+					"Im Chat verschiebt sich der Projektstart. Die KI findet den Kalendereintrag und legt die Änderung der Projektleitung vor. Erst nach der Bestätigung ändert sich das Datum im Kalender.",
+				]
+			: [
+					"Who approves the new date?",
+					"The team agrees on a new start date in chat. AI finds the calendar entry and sends the change to the project lead. The date only changes once the lead approves it.",
+				],
+	}[calendar ? "calendar" : offer];
 	return (
 		<section
 			aria-labelledby="outcome-title"
@@ -357,11 +325,11 @@ export function CampaignChart({ offer, locale }: ChartProps) {
 				</p>
 			</div>
 			<figure className={styles.chart} data-service={offer}>
-				{offer === "automate" ? (
-					<ImportTime de={de} />
-				) : (
-					<ActivityChart locale={locale} offer={offer} />
+				{offer === "launch" && <LocalSearch locale={locale} />}
+				{(offer === "operate" || calendar) && (
+					<Handoff calendar={calendar} de={de} />
 				)}
+				{offer === "automate" && !calendar && <ImportTime de={de} />}
 			</figure>
 		</section>
 	);
