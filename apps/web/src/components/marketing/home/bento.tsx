@@ -117,6 +117,15 @@ export default async function Bento() {
 					<div className={cn(copy, "max-lg:order-2")}>
 						<h3 className={title}>{te("bullets.5")}</h3>
 						<p className={text}>{te("paragraphs.1")}</p>
+						<MarketingArrowLink
+							className="mt-4 text-base"
+							href={{
+								pathname: "/case-studies/[slug]",
+								params: { slug: "maerkische-projekt-bau" },
+							}}
+						>
+							{te("estimateLink")}
+						</MarketingArrowLink>
 					</div>
 					<div className={cn(frame, "aspect-[16/10]")}>
 						<BentoScene kind="takeoff" />
@@ -156,6 +165,15 @@ export default async function Bento() {
 					</div>
 					<div className={copy}>
 						<h3 className={title}>{te("bullets.4")}</h3>
+						<MarketingArrowLink
+							className="mt-4 text-base"
+							href={{
+								pathname: "/case-studies/[slug]",
+								params: { slug: "finanzierungszertifikat" },
+							}}
+						>
+							{te("applicationLink")}
+						</MarketingArrowLink>
 					</div>
 				</article>
 

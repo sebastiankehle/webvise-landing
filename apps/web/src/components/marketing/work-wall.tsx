@@ -67,7 +67,7 @@ export default function WorkWall({
 						>
 							<span
 								className={cn(
-									"block rounded-[20px] bg-card p-2 shadow-[0_0_0_1px_rgba(14,18,23,0.06),0_24px_48px_-36px_rgba(14,18,23,0.35)] transition-shadow duration-300 group-hover/arrow:shadow-[0_0_0_1px_rgba(14,18,23,0.1),0_32px_64px_-36px_rgba(14,18,23,0.5)] group-focus-visible/arrow:ring-2 group-focus-visible/arrow:ring-ring/70 dark:shadow-[0_0_0_1px_rgba(255,255,255,0.08)]",
+									"block rounded-[20px] bg-card p-2 shadow-[0_0_0_1px_rgba(14,18,23,0.06),0_24px_48px_-36px_rgba(14,18,23,0.35)] transition-shadow duration-200 ease-out group-hover/arrow:shadow-[0_0_0_1px_rgba(14,18,23,0.1),0_32px_64px_-36px_rgba(14,18,23,0.5)] group-focus-visible/arrow:ring-2 group-focus-visible/arrow:ring-ring/70 dark:shadow-[0_0_0_1px_rgba(255,255,255,0.08)]",
 									bento && index === 0 && "lg:flex lg:flex-1 lg:flex-col"
 								)}
 							>
@@ -88,7 +88,7 @@ export default function WorkWall({
 									) : (
 										<Image
 											alt={`${project.client}: ${project.title}`}
-											className="object-cover object-left-top transition-transform duration-700 ease-out group-hover/arrow:scale-[1.015]"
+											className="object-cover object-left-top"
 											fill
 											sizes="(min-width: 768px) 50vw, 100vw"
 											src={project.coverImage}

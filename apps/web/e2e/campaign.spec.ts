@@ -630,7 +630,7 @@ test("launch presents three distinct websites and connects the dated result to i
 });
 
 for (const lang of ["de", "en"]) {
-	test(`the ${lang} site keeps campaign links out of navigation and shares its footer`, async ({
+	test(`the ${lang} site keeps campaigns in the shared footer and service links in navigation`, async ({
 		baseURL,
 		page,
 	}) => {
@@ -642,8 +642,14 @@ for (const lang of ["de", "en"]) {
 			.evaluateAll((links) => links.map((a) => a.getAttribute("href")));
 		for (const path of [home, `${prefix}/services`]) {
 			await page.goto(path);
-			await expect(page.locator('a[href*="/lp/"]')).toHaveCount(0);
+			await expect(
+				page.locator('header a[href*="/lp/"], main a[href*="/lp/"]')
+			).toHaveCount(0);
+			await expect(page.locator('footer a[href*="/lp/"]')).toHaveCount(3);
 			for (const offer of offers) {
+				await expect(
+					page.locator(`footer a[href="${prefix}/lp/${offer}"]`)
+				).toBeVisible();
 				if (path === home) {
 					await expect(
 						page.locator(

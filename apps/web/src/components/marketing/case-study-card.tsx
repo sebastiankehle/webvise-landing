@@ -109,7 +109,7 @@ export function CaseStudyCard({
 						) : (
 							<Image
 								alt={`${caseStudy.client} - ${caseStudy.title}`}
-								className="object-cover object-left-top transition-[filter] duration-500 group-hover:brightness-110"
+								className="object-cover object-left-top"
 								fill
 								preload={priority}
 								sizes={sizes}
@@ -128,7 +128,7 @@ export function CaseStudyCard({
 					</H3>{" "}
 					<Muted className="mt-3 line-clamp-4">{caseStudy.excerpt}</Muted>
 					<div className="mt-auto flex items-center justify-end pt-6">
-						<ArrowRight className="h-4 w-4 text-brand-icon transition-transform duration-300 group-hover:translate-x-1" />
+						<ArrowRight className="h-4 w-4 text-brand-icon transition-transform duration-200 ease-out motion-safe:group-hover:translate-x-1" />
 					</div>
 				</div>
 			</Link>
@@ -189,7 +189,7 @@ export function CaseStudyListCard({
 						</dl>
 					)}
 				</div>
-				<ArrowRight className="h-4 w-4 shrink-0 text-brand-icon transition-transform duration-300 group-hover:translate-x-1" />
+				<ArrowRight className="h-4 w-4 shrink-0 text-brand-icon transition-transform duration-200 ease-out motion-safe:group-hover:translate-x-1" />
 			</Link>
 			{caseStudy.coverImage && (
 				<div className="relative mt-auto min-h-0 flex-1 pl-5 md:pl-6">
@@ -209,7 +209,7 @@ export function CaseStudyListCard({
 						<div className="media-frame relative h-full min-h-[180px] w-full">
 							<Image
 								alt={`${caseStudy.client}: ${caseStudy.title}`}
-								className="object-cover object-left-top transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+								className="object-cover object-left-top"
 								fill
 								preload={priority}
 								sizes={CARD_SIZES}

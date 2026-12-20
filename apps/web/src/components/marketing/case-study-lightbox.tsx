@@ -22,6 +22,7 @@ interface CaseStudyLightboxProps {
 }
 
 const imageDimensions: Record<string, { height: number; width: number }> = {
+	"/images/case-studies/hyyve/fullpage.webp": { height: 8254, width: 1512 },
 	"/images/case-studies/vellkeep/site.webp": { height: 1152, width: 2268 },
 	"/images/case-studies/vellkeep/decision.webp": { height: 1152, width: 2268 },
 	"/images/case-studies/vellkeep/connectors.webp": {
@@ -54,8 +55,12 @@ const imageDimensions: Record<string, { height: number; width: number }> = {
 		height: 9823,
 		width: 1440,
 	},
-	"/images/case-studies/webvise/fullpage-v2.webp": {
-		height: 15_448,
+	"/images/case-studies/webvise/fullpage-de-v3.webp": {
+		height: 14_250,
+		width: 1440,
+	},
+	"/images/case-studies/webvise/fullpage-en-v3.webp": {
+		height: 14_011,
 		width: 1440,
 	},
 	// Screencurve's app views, 1800 × 914 CSS at 2880 px wide, both locales
@@ -77,8 +82,8 @@ export default function CaseStudyLightbox({
 }: CaseStudyLightboxProps) {
 	const t = useTranslations("caseStudies");
 	const dimensions = imageDimensions[src.split("?")[0]] ?? {
-		height: 7150,
-		width: 3024,
+		height: 768,
+		width: 1512,
 	};
 	// A wide screen opens large enough to read; a long page keeps its column
 	const landscape = dimensions.width > dimensions.height;

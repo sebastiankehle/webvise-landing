@@ -26,6 +26,27 @@ describe("case study content module", () => {
 		}
 	});
 
+	it("opens the full website capture in the same language as the cover", () => {
+		for (const locale of LOCALES) {
+			const site = getCaseStudyBySlug("webvise", locale);
+			expect(site?.fullPageImage).toContain(`fullpage-${locale}-`);
+		}
+		expect(getCaseStudyBySlug("morrow", "de")?.fullPageImage).toBe(
+			getCaseStudyBySlug("morrow", "en")?.fullPageImage
+		);
+	});
+
+	it("pairs each gallery screenshot with a caption and alternative text", () => {
+		for (const locale of LOCALES) {
+			for (const study of getCaseStudies(locale)) {
+				if (study.images?.length) {
+					expect(study.imageLabels).toHaveLength(study.images.length);
+					expect(study.imageAlts).toHaveLength(study.images.length);
+				}
+			}
+		}
+	});
+
 	it("preserves the featured collection order", () => {
 		const featured = getFeaturedCaseStudies("en");
 		expect(featured.map((caseStudy) => caseStudy.slug)).toEqual([

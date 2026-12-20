@@ -180,19 +180,34 @@ export default async function Footer({ ctaBanner }: { ctaBanner?: ReactNode }) {
 								</Link>
 							</li>
 						</FooterColumn>
-						<FooterColumn title={t("sections.contact")}>
-							<li>
-								<a className={linkClassName} href={`mailto:${email}`}>
-									{email}
-								</a>
-							</li>
-							<li className="text-foreground/75 text-sm">
-								{t("address.street")}
-							</li>
-							<li className="text-foreground/75 text-sm">
-								{t("address.city")}
-							</li>
-						</FooterColumn>
+						<div className="contents xl:grid xl:content-start xl:gap-6">
+							<FooterColumn title={t("sections.contact")}>
+								<li>
+									<a className={linkClassName} href={`mailto:${email}`}>
+										{email}
+									</a>
+								</li>
+								<li className="text-foreground/75 text-sm">
+									{t("address.street")}
+								</li>
+								<li className="text-foreground/75 text-sm">
+									{t("address.city")}
+								</li>
+							</FooterColumn>
+							<FooterColumn title={t("sections.enquiries")}>
+								{offeringGroups.map(({ key }) => (
+									<li key={key}>
+										<Link
+											className={linkClassName}
+											href={{ pathname: "/lp/[offer]", params: { offer: key } }}
+											prefetch={false}
+										>
+											{t(`enquiries.${key}`)}
+										</Link>
+									</li>
+								))}
+							</FooterColumn>
+						</div>
 					</div>
 				</div>
 

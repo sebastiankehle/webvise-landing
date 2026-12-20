@@ -121,7 +121,7 @@ export default async function IndustryPage({
 								href="/book"
 								location="industry_detail"
 							>
-								{th("hero.cta")}
+								{th("hero.assessment")}
 							</ActionLink>
 						</div>
 						{lead && hasProjectScene(lead.slug) && (
@@ -290,7 +290,7 @@ export default async function IndustryPage({
 									{t("yours.body")}
 								</p>
 								<span className="mt-6 inline-flex min-h-11 items-center gap-1.5 text-base">
-									{th("hero.cta")}
+									{th("hero.assessment")}
 									<ActionArrow />
 								</span>
 							</Link>

@@ -104,7 +104,7 @@ export function CaseStudyImageAction({
 		>
 			{children}
 			{src && (
-				<span className="absolute right-3 bottom-3 grid size-9 place-items-center rounded-sm bg-background text-foreground opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100 group-aria-busy:opacity-100">
+				<span className="absolute right-3 bottom-3 grid size-9 place-items-center rounded-sm bg-background text-foreground opacity-0 pointer-coarse:opacity-100 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100 group-aria-busy:opacity-100">
 					{busy ? (
 						<Loader2 aria-hidden className="size-4 motion-safe:animate-spin" />
 					) : (

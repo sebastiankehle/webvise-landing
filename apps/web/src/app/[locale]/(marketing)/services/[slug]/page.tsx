@@ -404,7 +404,7 @@ async function ServiceOfferingPage({ offering }: { offering: Offering }) {
 							</p>
 							<div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2">
 								<ActionLink arrow href="/book" location="service_detail">
-									{th("hero.cta")}
+									{th("hero.assessment")}
 								</ActionLink>
 								{deck && (
 									<a
