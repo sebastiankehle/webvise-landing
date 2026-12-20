@@ -252,10 +252,6 @@ const tiles: Record<ProjectSceneSlug, Tile[]> = {
 		},
 		{ id: "site", shape: "tall", line: result(1), image: 1 },
 	],
-	morrow: [
-		{ id: "first", shape: "wide", image: 0 },
-		{ id: "second", shape: "tall", image: 1 },
-	],
 	"old-world-labs": [
 		{
 			id: "languages",

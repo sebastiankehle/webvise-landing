@@ -4,8 +4,8 @@ import { ActionArrow, ArrowLink } from "@/components/marketing/action";
 import { SectionHeading } from "@/components/marketing/section-heading";
 import SectionWrapper from "@/components/marketing/section-wrapper";
 import StaggerChildren from "@/components/marketing/stagger-children";
-import { versioned } from "@/data/asset-version";
 import { offeringGroups } from "@/data/offerings";
+import { serviceScreens } from "@/data/service-screens";
 import { Link } from "@/i18n/navigation";
 import { offeringTitle } from "@/lib/offering-content";
 
@@ -22,13 +22,7 @@ export default async function Services() {
 		operate: "bg-[#e4e0fa]",
 		automate: "bg-[#e2eeff]",
 	};
-	const screens = {
-		launch: `/images/home/services/mpb-projects-${locale}.jpg`,
-		operate: versioned(
-			`/images/case-studies/screencurve/ask-the-film-scene${locale === "de" ? "-de" : ""}.webp`
-		),
-		automate: `/images/case-studies/vellkeep/atlas${locale === "de" ? "-de" : ""}.webp`,
-	};
+	const screens = serviceScreens(locale);
 
 	return (
 		<SectionWrapper id="services" surface="alternate">
@@ -45,7 +39,7 @@ export default async function Services() {
 					>
 						<Link
 							className="group/arrow flex flex-1 flex-col rounded-[14px] outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-4"
-							href={{ pathname: "/lp/[offer]", params: { offer: key } }}
+							href={{ pathname: "/services", hash: key }}
 							prefetch={false}
 						>
 							<div

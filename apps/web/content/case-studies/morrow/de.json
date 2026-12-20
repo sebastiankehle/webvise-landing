@@ -1,9 +1,9 @@
 {
   "industry": "KI-Agenten / Unternehmensgedächtnis",
-  "title": "Was gilt, wenn sich Handbuch und Chat widersprechen?",
-  "excerpt": "Morrow legt dem zuständigen Team beide Quellen mit Datum vor. Nach der Klärung können KI-Agenten die freigegebene Antwort samt Belegen abrufen.",
-  "challenge": "Eine Anweisung im Handbuch widerspricht einer späteren Entscheidung im Chat. Bevor ein KI-Agent eine der Fassungen verwendet, muss jemand klären, welche gilt.",
-  "solution": "Morrow legt dem zuständigen Team beide Quellen mit Datum vor. Bis zur Klärung verweist es den Agenten an dieses Team. Danach erhält der Agent die freigegebene Antwort mit den Belegen. Das Protokoll zeigt, wer welche Fassung bestätigt hat.",
+  "title": "Welche Antwort darf die KI dem Kunden geben?",
+  "excerpt": "Im Handbuch steht „am nächsten Werktag“. Der Vertrieb verspricht vier Stunden. In Morrow prüft das Team beide Quellen und legt fest, welche Zusage für wen gilt.",
+  "challenge": "Beide Angaben zu den Antwortzeiten stimmen, aber nur eine gilt für Kunden mit Prioritätsstatus. Eine KI, die bloß die jüngste Nachricht übernimmt, verspricht allen Kunden die kürzere Frist.",
+  "solution": "Ich habe eine Prüfoberfläche entwickelt, die widersprüchliche Aussagen samt Quelle und Datum nebeneinander zeigt. Das zuständige Team kann die Antwort ändern und freigeben. Die API-Vorschau zeigt, was der Agent vor und nach dieser Entscheidung erhält.",
   "metrics": [
     {
       "value": "6",
@@ -15,23 +15,26 @@
     },
     {
       "value": "4",
-      "label": "Prüfstatus je Thema"
+      "label": "Mögliche Status pro Thema"
     },
     {
       "value": "3",
-      "label": "API-Endpunkte für Agenten"
+      "label": "Ansichten der Agenten-API"
     }
   ],
-  "techStack": [
-    "Next.js",
-    "React",
-    "TypeScript",
-    "Tailwind CSS",
-    "shadcn/ui",
-    "Vercel"
-  ],
+  "techStack": ["Next.js", "React", "TypeScript", "Tailwind CSS", "shadcn/ui"],
   "testimonial": null,
   "liveUrlLabel": "Eigenentwicklung",
   "location": "Berlin, Deutschland",
-  "deliveryTime": "1 Woche"
+  "deliveryTime": "1 Woche",
+  "imageLabels": [
+    "Prüfliste und Quellen",
+    "Freigabe einer Antwort",
+    "Auswertung der Prüfungen"
+  ],
+  "imageAlts": [
+    "Morrow zeigt drei Quellen zur Reaktionszeit und einen bearbeitbaren Antwortvorschlag.",
+    "Das Team vergleicht eine Slack-Nachricht mit dem Handbuch und prüft die vorgeschlagene Antwort.",
+    "Die Auswertung zeigt offene und abgeschlossene Prüfungen pro Woche und die beteiligten Quellen."
+  ]
 }

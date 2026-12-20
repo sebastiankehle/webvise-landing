@@ -472,8 +472,8 @@ export default function NavbarShell({
 														<Link
 															className="group/arrow block rounded-[12px] outline-none focus-visible:ring-2 focus-visible:ring-foreground"
 															href={{
-																pathname: "/lp/[offer]",
-																params: { offer: group.key },
+																pathname: "/services",
+																hash: group.key,
 															}}
 															onClick={closeMenus}
 															prefetch={false}
@@ -481,11 +481,7 @@ export default function NavbarShell({
 															<div className="relative aspect-[16/10] overflow-hidden rounded-[12px] bg-foreground/[0.04] shadow-[inset_0_0_0_1px_rgba(14,18,23,0.05)]">
 																<Image
 																	alt=""
-																	className={
-																		group.key === "launch"
-																			? "object-cover object-left"
-																			: "object-cover"
-																	}
+																	className="object-contain"
 																	fill
 																	sizes="340px"
 																	src={group.image}
@@ -732,8 +728,8 @@ export default function NavbarShell({
 										<Link
 											className="grid min-h-12 grid-cols-[5.25rem_1fr] items-center gap-2 py-2 text-base outline-none focus-visible:underline"
 											href={{
-												pathname: "/lp/[offer]",
-												params: { offer: group.key },
+												pathname: "/services",
+												hash: group.key,
 											}}
 											onClick={() => setMobileOpen(false)}
 											prefetch={false}

@@ -217,7 +217,7 @@ for (const lang of ["de", "en"] as const) {
 				}
 			}
 
-			const send = page.locator("form button");
+			const send = page.locator("main form button");
 			await expectPalette(send);
 			await expectPalette(page.locator("#request button"));
 			await page.locator("#request button").click();
@@ -314,7 +314,7 @@ test("single-field requests preserve the typed email across language changes", a
 		await page.locator("header a[lang=de]").click();
 		await expect(page).toHaveURL(path + query);
 		await expect(email).toHaveValue("person@example.org");
-		await expect(page.locator("form input:visible")).toHaveCount(1);
+		await expect(page.locator("main form input:visible")).toHaveCount(1);
 	}
 });
 
@@ -356,15 +356,15 @@ test("only consented, accepted enquiries count and retry preserves email", async
 			],
 		});
 	});
-	const send = page.locator("form button");
+	const send = page.locator("main form button");
 	await email.fill("bad");
 	await send.click();
 	await expect(email).toBeFocused();
-	await expect(page.locator("form [role=alert]")).toBeVisible();
+	await expect(page.locator("main form [role=alert]")).toBeVisible();
 	expect(calls).toHaveLength(0);
 	await email.fill("person@example.org");
 	await send.click();
-	await expect(page.locator("form [role=alert]")).toBeVisible();
+	await expect(page.locator("main form [role=alert]")).toBeVisible();
 	await expect(email).toHaveValue("person@example.org");
 	const properties = { offer: "automate", locale: "en" };
 	expect(events).toEqual([["event", "campaign_request_started", properties]]);
@@ -396,7 +396,7 @@ test("a language switch during delivery keeps the same request and confirmation"
 	});
 	await page.goto("/lp/operate?utm_content=custom_software");
 	await page.locator("#request-email").fill("person@example.org");
-	const button = page.locator("form button");
+	const button = page.locator("main form button");
 	const sent = page.waitForRequest("**/api/trpc/contact.submit**");
 	await button.click();
 	await sent;
@@ -440,7 +440,7 @@ test("an analytics error cannot undo a successful request", async ({
 		});
 	});
 	await page.locator("#request-email").fill("test@example.org");
-	await page.locator("form button").click();
+	await page.locator("main form button").click();
 	await expect(page.locator("#request-sent")).toBeFocused();
 	expect(count).toBe(1);
 });
@@ -464,7 +464,7 @@ test("email and send button remain visible when the keyboard shrinks the viewpor
 	await expect
 		.poll(async () => {
 			const field = await email.boundingBox();
-			const button = await fresh.locator("form button").boundingBox();
+			const button = await fresh.locator("main form button").boundingBox();
 			const header = await fresh.locator("header").boundingBox();
 			const notice = await banner.boundingBox();
 			return !!(
@@ -527,7 +527,7 @@ test("a first-time visitor can submit above the cookie notice", async ({
 		await fresh.goto(path);
 		const banner = fresh.getByRole("dialog");
 		await expect(banner).toBeVisible();
-		const cta = fresh.locator("form button");
+		const cta = fresh.locator("main form button");
 		await expect(cta).toBeInViewport({ ratio: 1 });
 		await expect
 			.poll(async () => {
@@ -573,9 +573,9 @@ test.describe("when scripts are unavailable", () => {
 		page,
 	}) => {
 		await page.goto("/lp/operate/request");
-		await expect(page.locator("form button[type=submit]")).toBeDisabled();
+		await expect(page.locator("main form button[type=submit]")).toBeDisabled();
 		await expect(
-			page.getByRole("link", { name: "mail@webvise.io" })
+			page.locator("main").getByRole("link", { name: "mail@webvise.io" })
 		).toHaveAttribute("href", "mailto:mail@webvise.io");
 	});
 });
@@ -630,19 +630,31 @@ test("launch presents three distinct websites and connects the dated result to i
 });
 
 for (const lang of ["de", "en"]) {
-	test(`the ${lang} site links to all offers, with a working home link on pages and forms`, async ({
+	test(`the ${lang} site keeps campaign links out of navigation and shares its footer`, async ({
 		baseURL,
 		page,
 	}) => {
 		const prefix = lang === "en" ? "/en" : "";
 		const home = prefix || "/";
+		await page.goto(home);
+		const footerLinks = await page
+			.locator("footer a")
+			.evaluateAll((links) => links.map((a) => a.getAttribute("href")));
 		for (const path of [home, `${prefix}/services`]) {
 			await page.goto(path);
+			await expect(page.locator('a[href*="/lp/"]')).toHaveCount(0);
 			for (const offer of offers) {
-				const group = path === home ? `services-${offer}` : offer;
-				const link = page.locator(`#${group} a[href="${prefix}/lp/${offer}"]`);
-				await expect(link).toHaveCount(1);
-				await expect(link).toBeVisible();
+				if (path === home) {
+					await expect(
+						page.locator(
+							`#services-${offer} a[href="${prefix}/services#${offer}"]`
+						)
+					).toBeVisible();
+				} else {
+					await expect(
+						page.locator(`main #${offer} a[href*="/services/"]`)
+					).toHaveCount(5);
+				}
 			}
 		}
 		for (const offer of offers) {
@@ -655,6 +667,12 @@ for (const lang of ["de", "en"]) {
 					},
 				]);
 				await page.goto(`${prefix}/lp/${offer}${suffix}`);
+				await expect(page.locator("footer")).toHaveCount(1);
+				expect(
+					await page
+						.locator("footer a")
+						.evaluateAll((links) => links.map((a) => a.getAttribute("href")))
+				).toEqual(footerLinks);
 				const logo = page.locator("header a:has(svg)");
 				await expect(logo).toHaveAttribute("href", home);
 				await expect(logo).toHaveAccessibleName(
@@ -671,7 +689,7 @@ for (const lang of ["de", "en"]) {
 }
 
 for (const lang of ["de", "en"]) {
-	test(`the ${lang} mobile menu leads straight to each enquiry`, async ({
+	test(`the ${lang} mobile menu opens the matching services section`, async ({
 		page,
 	}) => {
 		const prefix = lang === "en" ? "/en" : "";
@@ -683,11 +701,10 @@ for (const lang of ["de", "en"]) {
 					name: lang === "en" ? "Open menu" : "Menü öffnen",
 				})
 				.click();
-			const href = `${prefix}/lp/${offer}`;
+			const href = `${prefix}/services#${offer}`;
 			await page.locator(`header a[href="${href}"]:visible`).click();
 			await expect(page).toHaveURL(href);
-			await expect(page.locator("#request-email")).toBeInViewport();
-			await expect(page.locator("[data-chat-launcher]")).toHaveCount(0);
+			await expect(page.locator(`main #${offer} h2`)).toBeInViewport();
 		}
 	});
 }

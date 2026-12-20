@@ -37,8 +37,8 @@ export default async function MarketingLayout({
 			<main className="border-grid-line border-x" id="main-content">
 				{children}
 			</main>
+			<Footer ctaBanner={cta} />
 			<SiteNavigation>
-				<Footer ctaBanner={cta} />
 				<ChatWidgetMount />
 			</SiteNavigation>
 		</>

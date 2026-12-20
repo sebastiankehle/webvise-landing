@@ -294,16 +294,3 @@ export function campaignFor(locale: Language, offer: Offer, content?: string) {
 		cta: locale === "de" ? "Erstgespräch anfragen" : "Request a consultation",
 	};
 }
-
-/** Match the section previews to the same artwork on each campaign. */
-export function campaignCover(offer: Offer, locale: string) {
-	const lang = locale === "de" ? "de" : "en";
-	return {
-		launch:
-			lang === "de"
-				? "/images/case-studies/mp-bau-construction/site-hero.webp"
-				: "/images/campaign/site-hero-en.webp",
-		operate: `/images/campaign/orders-${lang}.webp`,
-		automate: "/images/campaign/memory.webp",
-	}[offer];
-}

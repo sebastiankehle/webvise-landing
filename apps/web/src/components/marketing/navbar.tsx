@@ -1,12 +1,11 @@
 import { getLocale, getTranslations } from "next-intl/server";
-
-import { campaignCover } from "@/components/campaign/offers";
 import NavbarShell, {
 	type NavbarServiceGroup,
 } from "@/components/marketing/navbar-shell";
 import { getCaseStudies, getCaseStudyBySlug } from "@/data/case-studies";
 import { industries } from "@/data/industries";
 import { getOfferingTranslationKey, offeringGroups } from "@/data/offerings";
+import { serviceScreens } from "@/data/service-screens";
 
 export default async function Navbar() {
 	const [locale, t, ts, tc, ti] = await Promise.all([
@@ -17,9 +16,10 @@ export default async function Navbar() {
 		getTranslations("industries"),
 	]);
 
+	const images = serviceScreens(locale);
 	const groups: NavbarServiceGroup[] = offeringGroups.map((group) => ({
 		key: group.key,
-		image: campaignCover(group.key, locale),
+		image: images[group.key],
 		title: ts(`groups.${group.key}.title`),
 		line: ts(`groups.${group.key}.line`),
 		items: group.items.map((item) => {

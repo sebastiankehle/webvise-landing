@@ -1,6 +1,4 @@
 import Image from "next/image";
-import { SceneLayer } from "@/components/marketing/scene-player";
-import { HeroLoop } from "./hero-loop";
 import "./hero-wall.css";
 
 /** Artwork shared with the website, order software and automation campaigns. */
@@ -41,11 +39,6 @@ export default function HeroWall({
 							sizes={`(min-width:1080px) ${width}px, (min-width:640px) ${width / 10}vw, ${Math.round(width / 6)}vw`}
 							src={src}
 						/>
-						{name === "memory" && (
-							<SceneLayer>
-								<HeroLoop />
-							</SceneLayer>
-						)}
 					</div>
 				))}
 			</div>

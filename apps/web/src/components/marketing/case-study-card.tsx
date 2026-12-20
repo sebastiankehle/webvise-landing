@@ -31,7 +31,7 @@ type CardCaseStudy = Pick<
 
 /** Website projects whose card shows the site's real first screen. The other
  * projects run their live scene, so a row mixes photographs and interfaces. */
-const SCREEN_FIRST = new Set(["von-platen-coaching"]);
+const SCREEN_FIRST = new Set(["morrow", "von-platen-coaching"]);
 
 export function screenFirst(
 	caseStudy: Pick<CardCaseStudy, "coverImage" | "slug">

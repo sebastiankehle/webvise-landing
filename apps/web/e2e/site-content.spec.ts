@@ -14,7 +14,7 @@ for (const prefix of ["", "/en"]) {
 		for (const area of ["launch", "operate", "automate"]) {
 			const group = main.locator(`#services-${area}`);
 			await expect(
-				group.locator(`a[href="${prefix}/lp/${area}"]`)
+				group.locator(`a[href="${prefix}/services#${area}"]`)
 			).toBeVisible();
 			await expect(group.locator('a[href*="/services/"]')).toHaveCount(5);
 		}
@@ -118,7 +118,7 @@ for (const prefix of ["", "/en"]) {
 				page.locator(`footer a[href="${prefix}/services#${area}"]`)
 			).toBeVisible();
 			await expect(
-				page.locator(`main #${area} figure[data-offer]`).first()
+				page.locator(`main #${area} .group\\/scene`).first()
 			).toBeVisible();
 		}
 		const slug = "client-portals-business-apps";

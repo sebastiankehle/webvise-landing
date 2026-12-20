@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
-
-import { CampaignCollage } from "@/components/campaign/launch-demo";
-import { campaignFor } from "@/components/campaign/offers";
 import { ActionArrow, ArrowLink } from "@/components/marketing/action";
 import Closing from "@/components/marketing/home/closing";
+import ServiceScene from "@/components/marketing/home/scenes/service-scene";
 import SectionWrapper, {
 	ConstructedGrid,
 	GridContainer,
@@ -48,7 +46,7 @@ export async function generateMetadata({
 }
 
 /** Every offering on one page, in its three groups. Each group opens with
- * a project collage and links to the individual services. */
+ * a project scene and links to the individual services. */
 export default async function ServicesPage({
 	params,
 }: {
@@ -106,12 +104,17 @@ export default async function ServicesPage({
 					surface={index % 2 === 0 ? "alternate" : "default"}
 				>
 					<div className="grid gap-x-12 gap-y-10 lg:grid-cols-12 lg:items-start">
-						<div className="max-lg:mx-auto max-lg:w-full max-lg:max-w-md lg:sticky lg:top-28 lg:col-span-5">
-							<CampaignCollage
-								locale={locale === "de" ? "de" : "en"}
-								offer={group.key}
-								targeted={false}
-							/>
+						<div className="lg:sticky lg:top-28 lg:col-span-5">
+							<div className="surface-card p-2">
+								<div className="relative aspect-[4/3] overflow-hidden rounded-[14px] bg-foreground/[0.04]">
+									<ServiceScene
+										kind={group.key}
+										locale={locale === "de" ? "de" : "en"}
+										priority={index === 0}
+										sizes="(min-width:1322px) 486px, (min-width:1024px) 41vw, calc(100vw - 66px)"
+									/>
+								</div>
+							</div>
 						</div>
 						<div className="lg:col-span-6 lg:col-start-7">
 							<p className="text-brand-readable text-sm">
@@ -157,13 +160,6 @@ export default async function ServicesPage({
 									);
 								})}
 							</ul>
-							<ArrowLink
-								className="mt-5 min-h-11"
-								href={{ pathname: "/lp/[offer]", params: { offer: group.key } }}
-								prefetch={false}
-							>
-								{campaignFor(locale === "de" ? "de" : "en", group.key).link}
-							</ArrowLink>
 						</div>
 					</div>
 				</SectionWrapper>

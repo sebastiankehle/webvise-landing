@@ -29,10 +29,10 @@ const imageDimensions: Record<string, { height: number; width: number }> = {
 		width: 2268,
 	},
 	"/images/case-studies/keel/fullpage-v2.webp": { height: 10_738, width: 1440 },
-	"/images/case-studies/morrow/fullpage-v3.webp": {
-		height: 10_182,
-		width: 1440,
-	},
+	"/images/case-studies/morrow/fullpage-v4.webp": { height: 3557, width: 1440 },
+	"/images/case-studies/morrow/inbox-v4.webp": { height: 1152, width: 2268 },
+	"/images/case-studies/morrow/review-v4.webp": { height: 1152, width: 2268 },
+	"/images/case-studies/morrow/activity-v4.webp": { height: 1350, width: 2160 },
 	"/images/case-studies/mp-bau-construction/fullpage.webp": {
 		height: 10_030,
 		width: 1512,
