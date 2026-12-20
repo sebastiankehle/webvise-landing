@@ -3,7 +3,6 @@ import { getLocale, getTranslations } from "next-intl/server";
 
 import { ActionLink } from "@/components/marketing/action";
 import HeroWall from "@/components/marketing/home/hero-wall";
-import { ScenePlayer } from "@/components/marketing/scene-player";
 import { GridContainer } from "@/components/marketing/section-wrapper";
 import { Link } from "@/i18n/navigation";
 
@@ -89,12 +88,9 @@ export default async function Hero() {
 						</span>
 					</div>
 
-					<ScenePlayer
-						className="mx-auto mt-6 max-w-[1030px] md:mt-9"
-						controls="right-[2%] bottom-0 max-sm:top-0 max-sm:bottom-auto max-sm:flex-col"
-					>
+					<div className="mx-auto mt-6 max-w-[1030px] animate-none! md:mt-9">
 						<HeroWall label={t("stage.wall")} locale={locale} />
-					</ScenePlayer>
+					</div>
 				</div>
 			</GridContainer>
 		</section>

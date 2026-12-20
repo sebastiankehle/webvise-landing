@@ -22,6 +22,27 @@ test("the hero artwork keeps its dimensions while the pictures load", async ({
 	expect(sizes.partial).toEqual(sizes.full);
 });
 
+test("the homepage collage stays still and has no playback controls", async ({
+	page,
+}) => {
+	await page.emulateMedia({ reducedMotion: "no-preference" });
+	for (const width of [390, 1440]) {
+		await page.setViewportSize({ width, height: 900 });
+		await page.goto("/");
+		const hero = page.locator("#hero");
+		await expect(hero.locator(".hw-tile:visible")).toHaveCount(
+			width === 390 ? 3 : 5
+		);
+		await expect(hero.locator("video, button")).toHaveCount(0);
+		const motions = await hero
+			.locator(".hw")
+			.evaluate(
+				(wall) => wall.parentElement?.getAnimations({ subtree: true }).length
+			);
+		expect(motions).toBe(0);
+	}
+});
+
 test("the report button keeps its width during submission", async ({
 	page,
 }) => {
