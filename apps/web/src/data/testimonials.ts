@@ -20,8 +20,15 @@ export const testimonialProjects: Record<string, string> = {
 	"Sebastian Kundoch": "maerkische-projekt-bau",
 };
 
-export const HOME_TESTIMONIAL_KEYS = ["3", "6", "4", "5", "1"] as const;
-export const CLOSING_TESTIMONIAL_KEY = "2";
+export const HOME_TESTIMONIAL_KEYS = [
+	"3",
+	"5",
+	"6",
+	"1",
+	"2",
+	"0",
+	"4",
+] as const;
 
 const whitespacePattern = /\s+/;
 

@@ -1,6 +1,8 @@
 import { expect, test } from "@playwright/test";
 
-test("the project wall holds its crop as columns arrive", async ({ page }) => {
+test("the hero artwork keeps its dimensions while the pictures load", async ({
+	page,
+}) => {
 	await page.setViewportSize({ width: 390, height: 844 });
 	await page.emulateMedia({ reducedMotion: "reduce" });
 	await page.goto("/");
@@ -8,7 +10,7 @@ test("the project wall holds its crop as columns arrive", async ({ page }) => {
 		const first = plane.children[0];
 		const measure = () => [first.clientWidth, plane.clientHeight];
 		const full = measure();
-		// Reproduce a partial HTML response without depending on packet timing.
+		// Reproduce a partial HTML response before the last pictures arrive.
 		const rest = Array.from(plane.children).slice(1);
 		for (const column of rest) {
 			column.remove();

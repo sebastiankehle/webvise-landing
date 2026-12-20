@@ -1,0 +1,80 @@
+/* Phones and reduced motion use a native, manually stepped track. */
+.voice-player .voice-play {
+	display: none;
+}
+.voice-slide {
+	width: min(94%, 26rem);
+}
+@media (width >= 48rem) {
+	.voice-track {
+		display: grid;
+		grid-template-rows: auto auto;
+		grid-auto-columns: min(26.5rem, 47%);
+		grid-auto-flow: column;
+	}
+	.voice-slide {
+		width: auto;
+	}
+}
+
+/* Four distinct cards per row, each entering as its neighbour leaves.
+   The fourth card stays outside the crop at the seam. No cloned links. */
+@media (width >= 64rem) and (hover: hover) and (
+		prefers-reduced-motion: no-preference
+	) and (scripting: enabled) {
+	.voice-player:not(:has(.voice-track :focus-visible)):has(
+			.voice-slide:nth-child(8):last-child
+		) {
+		.voice-play {
+			display: flex;
+		}
+		.voice-step {
+			display: none;
+		}
+		.voice-track {
+			grid-template-columns: minmax(0, 1fr);
+			overflow: clip;
+			mask-image: linear-gradient(
+				to right,
+				transparent,
+				black 2rem,
+				black calc(100% - 2rem),
+				transparent
+			);
+		}
+		.voice-slide {
+			grid-row: 1;
+			grid-column: 1;
+			width: max(25.5rem, calc((100% - 2.5rem) / 3));
+			animation: voice-drift 64s linear infinite;
+		}
+		.voice-slide:nth-child(even) {
+			grid-row: 2;
+			animation-direction: reverse;
+		}
+		.voice-slide:nth-child(1),
+		.voice-slide:nth-child(6) {
+			animation-delay: -48s;
+		}
+		.voice-slide:nth-child(3),
+		.voice-slide:nth-child(4) {
+			animation-delay: -32s;
+		}
+		.voice-slide:nth-child(5),
+		.voice-slide:nth-child(2) {
+			animation-delay: -16s;
+		}
+		.voice-track[data-visible="false"] .voice-slide,
+		.voice-track:hover .voice-slide {
+			animation-play-state: paused;
+		}
+	}
+}
+@keyframes voice-drift {
+	from {
+		transform: translateX(calc(300% + 3.75rem));
+	}
+	to {
+		transform: translateX(calc(-100% - 1.25rem));
+	}
+}

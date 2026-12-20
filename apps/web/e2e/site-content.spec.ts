@@ -30,10 +30,56 @@ for (const prefix of ["", "/en"]) {
 		]) {
 			await expect(main.locator(`#${section}`)).toBeVisible();
 		}
-		const authors = main.locator("#voices figcaption, #contact figcaption");
-		await expect(authors).toHaveCount(7);
-		expect(new Set(await authors.allTextContents()).size).toBe(7);
-		await expect(main.locator(`#hero a[href="${prefix}/about"]`)).toBeVisible();
+		const voices = main.locator("#voices");
+		await expect(voices.locator("blockquote")).toHaveCount(8);
+		await expect(voices.locator("figcaption img")).toHaveCount(8);
+		await expect(
+			voices.locator("figcaption > span > span:first-child")
+		).toHaveText([
+			"Joshua Kunisch",
+			"Sebastian Kundoch",
+			"Richard Heinbach",
+			"Anna-Maria von Platen",
+			"Felix von Rautenberg",
+			"Philipp Berger",
+			"Lennart Brauer",
+			"Nick Liverman",
+		]);
+		await expect(voices).not.toContainText("luca");
+		await expect(main.locator("#hero a[href$='/book']")).toHaveText(
+			prefix ? "Book a project review" : "Ersteinschätzung buchen"
+		);
+		const profile = main.locator(`#hero a[href="${prefix}/about"]`);
+		await expect(profile).toBeVisible();
+		await expect(profile).toHaveText(
+			prefix
+				? "Sebastian Kehle · Design & Engineering"
+				: "Sebastian Kehle · Design & Entwicklung"
+		);
+		await expect(main.locator("#hero .hw-tile:visible")).toHaveCount(5);
+	});
+
+	test(`All eight portraits are reachable without automatic motion at ${prefix || "/"}`, async ({
+		page,
+	}) => {
+		await page.setViewportSize({ width: 390, height: 844 });
+		await page.emulateMedia({ reducedMotion: "reduce" });
+		await page.goto(prefix || "/");
+		const slider = page.locator("#voices");
+		const next = slider.getByRole("button", {
+			name: prefix ? "Next testimonial" : "Nächste Stimme",
+		});
+		await slider.evaluate((section) =>
+			section.scrollIntoView({ block: "start", behavior: "instant" })
+		);
+		await expect(slider.locator("figcaption img").first()).toBeInViewport();
+		for (let index = 1; index < 8; index++) {
+			await next.click();
+			await expect(slider.locator("figcaption img").nth(index)).toBeInViewport({
+				ratio: 0.95,
+			});
+		}
+		await expect(next).toBeDisabled();
 	});
 
 	test(`About shows all six contact links on mobile at ${prefix}/about`, async ({

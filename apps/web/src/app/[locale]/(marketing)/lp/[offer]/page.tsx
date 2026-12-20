@@ -44,7 +44,7 @@ export default async function Landing({ params, searchParams }: CampaignProps) {
 						/>
 						Sebastian Kehle · {t.specialty}
 					</div>
-					<h1 className="font-display text-[clamp(1.7rem,10.3cqi,3.8rem)] text-foreground leading-[1.04] tracking-[-0.045em]">
+					<h1 className="font-display text-[clamp(1.625rem,9.3cqi,3.3rem)] text-foreground leading-[1.04] tracking-[-0.045em]">
 						<span className="block">
 							{offer === "launch" && <HeadlineGraphic offer={offer} />}
 							{t.title}

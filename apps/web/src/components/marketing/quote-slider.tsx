@@ -4,6 +4,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 
 import { Button } from "@/components/ui/button";
+import { useInView } from "@/hooks/use-in-view";
 
 /** Client quotes as a row that slides: swipe or scroll it, or step through
  * with the two buttons. A button rests once its end is reached. */
@@ -19,6 +20,7 @@ export function QuoteSlider({
 	previous: string;
 }) {
 	const track = useRef<HTMLUListElement>(null);
+	const visible = useInView(track);
 	const [ends, setEnds] = useState({ end: false, start: true });
 
 	useEffect(() => {
@@ -26,11 +28,15 @@ export function QuoteSlider({
 		if (!el) {
 			return;
 		}
-		const read = () =>
-			setEnds({
-				end: el.scrollLeft + el.clientWidth > el.scrollWidth - 8,
-				start: el.scrollLeft < 8,
-			});
+		const read = () => {
+			const end = el.scrollLeft + el.clientWidth > el.scrollWidth - 8;
+			const start = el.scrollLeft < 8;
+			setEnds((previous) =>
+				previous.end === end && previous.start === start
+					? previous
+					: { end, start }
+			);
+		};
 		read();
 		el.addEventListener("scroll", read, { passive: true });
 		window.addEventListener("resize", read);
@@ -55,9 +61,9 @@ export function QuoteSlider({
 
 	return (
 		<div>
-			<div className="flex items-end justify-between gap-6">
+			<div className="flex items-center justify-between gap-3">
 				<div className="min-w-0">{heading}</div>
-				<div className="flex flex-none gap-2">
+				<div className="voice-step flex flex-none gap-2">
 					<Button
 						aria-label={previous}
 						disabled={ends.start}
@@ -79,7 +85,8 @@ export function QuoteSlider({
 				</div>
 			</div>
 			<ul
-				className="-mx-6 mt-8 flex snap-x snap-mandatory scroll-px-6 gap-5 overflow-x-auto scroll-smooth px-6 pb-2 [scrollbar-width:none] motion-reduce:scroll-auto md:mt-10 [&::-webkit-scrollbar]:hidden"
+				className="voice-track mt-7 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth py-1 [scrollbar-width:none] motion-reduce:scroll-auto md:mt-10 [&::-webkit-scrollbar]:hidden"
+				data-visible={visible}
 				ref={track}
 			>
 				{children}

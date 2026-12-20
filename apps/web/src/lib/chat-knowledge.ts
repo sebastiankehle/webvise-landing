@@ -86,12 +86,14 @@ function quotes(): string {
 	return entries<{
 		author: string;
 		company: string;
+		excerpt?: string;
 		quote: string;
 		role: string;
 	}>(en, "testimonials.items")
-		.map(
-			(item) =>
-				`- "${item.quote}" ${item.author}, ${item.role}, ${item.company}`
+		.map((item) =>
+			item.excerpt
+				? `- "${item.excerpt}" ${item.author}, ${item.role}`
+				: `- "${item.quote}" ${item.author}, ${item.role}, ${item.company}`
 		)
 		.join("\n");
 }

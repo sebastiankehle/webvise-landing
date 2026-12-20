@@ -79,7 +79,7 @@ export default async function HomePage({ params }: { params: LocaleParams }) {
 			<Journal />
 			<Faq />
 			<Safeguards />
-			<Closing withQuote />
+			<Closing withProfile />
 		</>
 	);
 }

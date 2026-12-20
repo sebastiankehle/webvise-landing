@@ -22,10 +22,10 @@ interface Campaign extends Opening {
 const campaigns = {
 	de: {
 		launch: {
-			title: "Mehr Anfragen",
-			detail: "über Ihre Website.",
+			title: "B2B-Websites für",
+			detail: "mehr Anfragen.",
 			pitch:
-				"Ich schreibe, gestalte und entwickle Ihre B2B-Website. Kunden sehen passende Projekte und können direkt ein Angebot anfragen.",
+				"Ich entwickle mit Ihrem Vertrieb die Inhalte und gestalte die Website. Kunden finden passende Referenzen und können direkt ein Angebot anfragen.",
 			consultation:
 				"Im Erstgespräch schauen wir uns eine Leistung an, für die Sie mehr Anfragen möchten. Ich zeige Ihnen, welche Informationen Käufern fehlen und wie ich die Seite aufbauen würde.",
 			ad: {
@@ -63,10 +63,10 @@ const campaigns = {
 				"Gespräch und erster Seitenentwurf sind kostenfrei. Für die Umsetzung erhalten Sie ein separates Angebot.",
 		},
 		operate: {
-			title: "Alle Aufträge",
-			detail: "auf einen Blick.",
+			title: "Aufträge nur",
+			detail: "einmal erfassen.",
 			pitch:
-				"Ich entwickle Software, die Bestellungen aus E‑Mails und Excel zusammenführt. Vertrieb und Lager sehen, was noch offen ist.",
+				"Ich verbinde Postfach und Auftragssoftware. Ändert der Vertrieb einen Liefertermin, sieht das Lager sofort das neue Datum.",
 			consultation:
 				"Im Erstgespräch verfolgen wir einen Auftrag durch Ihr Unternehmen. Ich zeige Ihnen, wo sich Ihre Programme verbinden lassen und wann eine eigene Anwendung sinnvoll ist.",
 			ad: {
@@ -104,8 +104,8 @@ const campaigns = {
 				"Gespräch und erster Entwurf sind kostenfrei. Für Entwicklung und Integration erhalten Sie ein separates Angebot.",
 		},
 		automate: {
-			title: "Dokumente",
-			detail: "mit KI auslesen.",
+			title: "Daten aus PDFs.",
+			detail: "Ohne Abtippen.",
 			pitch:
 				"Ich verbinde Ihr Postfach mit Ihrer Software. KI liest Daten aus PDFs, Ihr Team prüft unklare Angaben vor dem Import.",
 			consultation:
@@ -150,8 +150,8 @@ const campaigns = {
 	},
 	en: {
 		launch: {
-			title: "More enquiries",
-			detail: "from your website.",
+			title: "B2B websites for",
+			detail: "more enquiries.",
 			pitch:
 				"I write, design and build B2B websites that show buyers relevant work and give them a direct way to request a quote.",
 			consultation:
@@ -191,10 +191,10 @@ const campaigns = {
 				"The consultation and first page design are free. I’ll quote separately for the build.",
 		},
 		operate: {
-			title: "All your orders",
-			detail: "in one place.",
+			title: "Enter each",
+			detail: "order once.",
 			pitch:
-				"I build software that brings orders from emails and spreadsheets together. Sales and warehouse teams can see what’s still open.",
+				"I connect your inbox to your order system. When sales changes a delivery date, the warehouse sees the update straight away.",
 			consultation:
 				"On our first call, we’ll walk through one process. I’ll assess whether you can extend your existing software or need a custom application, and what each option would involve.",
 			ad: {
@@ -232,8 +232,8 @@ const campaigns = {
 				"The initial consultation and first screen design are free. I’ll quote separately for development and integration.",
 		},
 		automate: {
-			title: "Extract data",
-			detail: "from PDFs.",
+			title: "Extract PDF data.",
+			detail: "Skip the typing.",
 			pitch:
 				"I connect your inbox to your software. AI reads each line item and flags unclear values for your team to check.",
 			consultation:
