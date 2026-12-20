@@ -227,13 +227,13 @@ export default async function CaseStudyPage({
 									{cs.excerpt}
 								</p>
 							</div>
-							<dl className="grid grid-cols-2 gap-x-6 gap-y-5 lg:col-span-3 lg:col-start-10 lg:grid-cols-1">
+							<dl className="grid grid-cols-1 gap-x-6 gap-y-5 lg:col-span-3 lg:col-start-10 lg:grid-cols-1 min-[400px]:grid-cols-2">
 								{facts.map((fact) => (
 									<div key={fact.label}>
 										<dt className="text-muted-foreground text-sm">
 											{fact.label}
 										</dt>
-										<dd className="mt-1 text-base text-foreground">
+										<dd className="mt-1 hyphens-auto text-base text-foreground [overflow-wrap:anywhere]">
 											{fact.value}
 										</dd>
 									</div>

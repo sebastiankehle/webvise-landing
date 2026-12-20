@@ -68,9 +68,9 @@ export default async function Footer({ ctaBanner }: { ctaBanner?: ReactNode }) {
 		<footer className={marketingSurfaceClassName("inverted")}>
 			{ctaBanner}
 
-			<div className="mx-auto max-w-[1320px] px-6 pt-16 pb-12 md:pt-20">
-				<div className="grid gap-x-6 gap-y-12 lg:grid-cols-12">
-					<div className="lg:col-span-4">
+			<div className="@container/foot mx-auto max-w-[1320px] px-6 pt-16 pb-12 md:pt-20">
+				<div className="grid @min-[61rem]/foot:grid-cols-12 grid-cols-1 gap-x-6 gap-y-12">
+					<div className="@min-[61rem]/foot:col-span-4">
 						<Link
 							className="inline-flex items-center gap-2 py-2 text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring/70 focus-visible:ring-offset-4 focus-visible:ring-offset-background"
 							href="/"
@@ -92,7 +92,7 @@ export default async function Footer({ ctaBanner }: { ctaBanner?: ReactNode }) {
 						/>
 					</div>
 
-					<div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:col-span-8 lg:col-start-5 xl:grid-cols-5">
+					<div className="@min-[61rem]/foot:col-span-8 @min-[61rem]/foot:col-start-5 grid @min-[37rem]/foot:grid-cols-3 @min-[77rem]/foot:grid-cols-5 grid-cols-2 gap-x-6 gap-y-10 hyphens-auto [overflow-wrap:anywhere]">
 						<FooterColumn title={t("sections.services")}>
 							{offeringGroups.map((group) => (
 								<li key={group.key}>
@@ -180,7 +180,7 @@ export default async function Footer({ ctaBanner }: { ctaBanner?: ReactNode }) {
 								</Link>
 							</li>
 						</FooterColumn>
-						<div className="contents xl:grid xl:content-start xl:gap-6">
+						<div className="@min-[77rem]/foot:grid contents @min-[77rem]/foot:content-start @min-[77rem]/foot:gap-6">
 							<FooterColumn title={t("sections.contact")}>
 								<li>
 									<a className={linkClassName} href={`mailto:${email}`}>

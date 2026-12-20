@@ -536,7 +536,7 @@ function Result({
 									{t("result.copyFailed")}
 								</p>
 								<Textarea
-									className="mt-3 min-h-64 text-sm md:text-sm"
+									className="mt-3 min-h-64"
 									onFocus={(e) => e.currentTarget.select()}
 									readOnly
 									value={summary}
@@ -620,7 +620,7 @@ export default function ProjectScopeEstimator({
 			id="project-scope"
 		>
 			<ConstructedGrid variant="section" />
-			<GridContainer width="media">
+			<GridContainer>
 				{result ? (
 					<Result
 						answers={answers}

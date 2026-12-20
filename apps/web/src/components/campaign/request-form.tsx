@@ -261,7 +261,7 @@ export function RequestForm({
 						aria-label={t.email}
 						autoCapitalize="none"
 						autoComplete="email"
-						className="ph-no-capture h-[3.25rem] scroll-mt-24 rounded-sm border-foreground/50 px-4 text-base placeholder:text-muted-foreground focus-visible:border-foreground focus-visible:ring-foreground md:text-base"
+						className="ph-no-capture h-[3.25rem] scroll-mt-24 rounded-sm border-foreground/50 px-4 placeholder:text-muted-foreground"
 						enterKeyHint="send"
 						id="request-email"
 						inputMode="email"
@@ -408,8 +408,8 @@ export function RequestButton({
 				// The sticky shortcut sits inside the page's 5rem scroll padding.
 				// Focusing it must not scroll the form back into view and remove it.
 				className: compact
-					? "h-11 cursor-pointer -scroll-mt-20 px-4"
-					: "h-auto min-h-14 w-full cursor-pointer whitespace-normal px-5 py-3 text-base shadow-[0_6px_14px_-7px_var(--foreground)] focus-visible:ring-foreground sm:text-lg",
+					? "h-11 cursor-pointer -scroll-mt-20 px-4 max-[360px]:gap-1 max-[360px]:px-2.5 max-[360px]:text-sm"
+					: "h-auto min-h-14 w-full min-w-0 cursor-pointer whitespace-normal @max-[19rem]/offer:px-2 px-5 py-3 @min-[36rem]/offer:text-lg text-base shadow-[0_6px_14px_-7px_var(--foreground)] focus-visible:ring-foreground",
 			})}
 			onClick={() => {
 				const input = document.getElementById("request-email");

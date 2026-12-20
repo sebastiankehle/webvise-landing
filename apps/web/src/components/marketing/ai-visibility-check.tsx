@@ -470,14 +470,14 @@ export default function AiVisibilityCheck() {
 			id="ai-visibility-check"
 		>
 			<ConstructedGrid variant="section" />
-			<GridContainer width="media">
+			<GridContainer>
 				{result ? (
 					<Results data={result} onReset={() => show(null)} />
 				) : (
 					<>
 						<div className="grid items-start gap-7 md:grid-cols-2 md:gap-16">
 							<div>
-								<H1>
+								<H1 className="hyphens-auto [overflow-wrap:anywhere]">
 									{t.rich("hero.title", {
 										brand: (chunks) => (
 											<span className="text-brand-readable">{chunks}</span>
@@ -489,7 +489,7 @@ export default function AiVisibilityCheck() {
 
 							<form
 								aria-label={t("form.ariaLabel")}
-								className="grid gap-4 lg:pt-2"
+								className="@container/fields grid gap-4 lg:pt-2"
 								noValidate
 								onSubmit={(e) => {
 									e.preventDefault();
@@ -568,7 +568,7 @@ export default function AiVisibilityCheck() {
 									)}
 								</form.Field>
 
-								<div className="grid grid-cols-2 gap-3">
+								<div className="grid @min-[20.625rem]/fields:grid-cols-2 grid-cols-1 gap-3">
 									<form.Field name="category">
 										{(field) => (
 											<FormItem>

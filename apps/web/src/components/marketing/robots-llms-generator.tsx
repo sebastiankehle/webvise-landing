@@ -38,16 +38,10 @@ import { track } from "@/lib/track";
 import { cn } from "@/lib/utils";
 import { trpcClient } from "@/utils/trpc";
 
-// The site's form controls, as on the health report: 44 px fields with 16 px
-// text. Editor rows use a denser field.
-const fieldClassName =
-	"h-11 rounded-sm bg-background px-3.5 text-base md:text-base";
-const smallFieldClassName =
-	"h-10 rounded-sm bg-background px-3 text-sm md:text-sm";
-const textareaClassName =
-	"rounded-sm bg-background px-3.5 py-2.5 text-base md:text-base";
+const fieldClassName = "bg-background px-3.5";
+const textareaClassName = "bg-background px-3.5 py-2.5";
 const pathsClassName =
-	"min-h-28 rounded-sm bg-background px-3.5 py-2.5 font-mono normal-case text-sm md:text-sm";
+	"min-h-28 bg-background px-3.5 py-2.5 font-mono normal-case";
 const submitClassName = actionVariants({ size: "md", className: "h-11" });
 const quietClassName = actionVariants({ size: "md", variant: "quiet" });
 const ruleClassName = "border-foreground/[0.08]";
@@ -174,7 +168,7 @@ function AccessToggle({
 	const t = useTranslations("robotsLlmsGenerator");
 	const name = useId();
 	return (
-		<fieldset className="inline-flex shrink-0 self-start rounded-sm bg-foreground/[0.06] p-1 sm:self-center">
+		<fieldset className="inline-flex shrink-0 self-start @min-[31rem]/crawlers:self-center rounded-sm bg-foreground/[0.06] p-1">
 			<legend className="sr-only">{label}</legend>
 			{(["allow", "block"] as const).map((option) => {
 				const checked = value === option;
@@ -222,7 +216,7 @@ function CrawlerRow({
 	return (
 		<li
 			className={cn(
-				"flex flex-col gap-3 border-b py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6",
+				"flex @min-[31rem]/crawlers:flex-row flex-col @min-[31rem]/crawlers:items-center @min-[31rem]/crawlers:justify-between @min-[31rem]/crawlers:gap-6 gap-3 border-b py-4",
 				ruleClassName
 			)}
 		>
@@ -370,7 +364,7 @@ function SectionEditor({
 					>
 						<Input
 							aria-label={t("llms.linkTitle")}
-							className={cn(smallFieldClassName, "col-start-1 row-start-1")}
+							className={cn(fieldClassName, "col-start-1 row-start-1")}
 							onChange={(e) => updateLink(link.id, { title: e.target.value })}
 							placeholder={t("llms.linkTitle")}
 							value={link.title}
@@ -378,7 +372,7 @@ function SectionEditor({
 						<Input
 							aria-label={t("llms.linkUrl")}
 							className={cn(
-								smallFieldClassName,
+								fieldClassName,
 								"col-span-2 font-mono normal-case sm:col-span-1 sm:col-start-2 sm:row-start-1"
 							)}
 							onChange={(e) => updateLink(link.id, { url: e.target.value })}
@@ -389,7 +383,7 @@ function SectionEditor({
 						/>
 						<Input
 							aria-label={t("llms.linkNote")}
-							className={cn(smallFieldClassName, "col-span-2 sm:col-start-1")}
+							className={cn(fieldClassName, "col-span-2 sm:col-start-1")}
 							onChange={(e) => updateLink(link.id, { note: e.target.value })}
 							placeholder={t("llms.linkNote")}
 							value={link.note}
@@ -473,7 +467,7 @@ function OutputPanel({
 	}
 
 	return (
-		<div className="lg:sticky lg:top-24 lg:self-start">
+		<div className="@min-[63rem]/editor:sticky @min-[63rem]/editor:top-24 @min-[63rem]/editor:self-start">
 			<div className="surface-card overflow-hidden">
 				<div
 					className={cn(
@@ -484,7 +478,7 @@ function OutputPanel({
 					<span className="font-mono text-foreground text-sm normal-case">
 						{fileName}
 					</span>
-					<div className="flex gap-2">
+					<div className="flex flex-wrap gap-2 max-[380px]:w-full max-[380px]:[&_button]:min-h-11 max-[380px]:[&_button]:flex-1 max-[380px]:[&_button]:px-2">
 						<button
 							className={quietClassName}
 							onClick={handleCopy}
@@ -637,7 +631,7 @@ export default function RobotsLlmsGenerator() {
 				id="robots-llms-generator"
 			>
 				<ConstructedGrid variant="section" />
-				<GridContainer width="media">
+				<GridContainer>
 					<div className="grid items-stretch gap-12 md:grid-cols-2 md:gap-16">
 						<div>
 							<H1>
@@ -722,8 +716,8 @@ export default function RobotsLlmsGenerator() {
 				</GridContainer>
 			</section>
 
-			<SectionWrapper id="robots-txt">
-				<div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,27rem)] lg:gap-12">
+			<SectionWrapper className="@container/editor" id="robots-txt">
+				<div className="grid @min-[63rem]/editor:grid-cols-[minmax(0,1fr)_minmax(0,27rem)] grid-cols-1 @min-[63rem]/editor:gap-12 gap-10">
 					<div>
 						<H2>{t("robots.title")}</H2>
 						<Lead className="mt-4 max-w-[52ch]">{t("robots.subtitle")}</Lead>
@@ -750,7 +744,12 @@ export default function RobotsLlmsGenerator() {
 								<p className={cn("mt-1 max-w-[60ch]", hintClassName)}>
 									{t(`robots.kinds.${kind}.description`)}
 								</p>
-								<ul className={cn("mt-4 border-t", ruleClassName)}>
+								<ul
+									className={cn(
+										"@container/crawlers mt-4 border-t",
+										ruleClassName
+									)}
+								>
 									{GENERATOR_CRAWLERS.filter((c) => c.kind === kind).map(
 										(crawler) => (
 											<CrawlerRow
@@ -809,8 +808,12 @@ export default function RobotsLlmsGenerator() {
 				</div>
 			</SectionWrapper>
 
-			<SectionWrapper id="llms-txt" surface="alternate">
-				<div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,27rem)] lg:gap-12">
+			<SectionWrapper
+				className="@container/editor"
+				id="llms-txt"
+				surface="alternate"
+			>
+				<div className="grid @min-[63rem]/editor:grid-cols-[minmax(0,1fr)_minmax(0,27rem)] grid-cols-1 @min-[63rem]/editor:gap-12 gap-10">
 					<div>
 						<H2>{t("llms.title")}</H2>
 						<Lead className="mt-4 max-w-[52ch]">{t("llms.subtitle")}</Lead>

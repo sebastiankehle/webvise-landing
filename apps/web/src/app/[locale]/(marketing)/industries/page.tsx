@@ -77,7 +77,7 @@ export default async function IndustriesPage({
 						<p className="mt-6 max-w-[58ch] text-foreground text-lg leading-[1.6]">
 							{t("indexLead")}
 						</p>
-						<div className="mt-12 grid gap-5 md:mt-16 md:grid-cols-2 lg:grid-cols-3">
+						<div className="mt-12 grid grid-cols-1 gap-5 md:mt-16 md:grid-cols-2 lg:grid-cols-3">
 							{industries.map((industry, index) => {
 								const project = industry.cover
 									? undefined
@@ -85,7 +85,7 @@ export default async function IndustriesPage({
 								return (
 									// The scene's buttons sit beside the link, over the picture's corner
 									<ScenePlayer
-										className="flex"
+										className="flex min-w-0"
 										controls={
 											project ? projectSceneControls(project.slug, true) : false
 										}
@@ -97,7 +97,7 @@ export default async function IndustriesPage({
 													? `industry-scene-${industry.slug}`
 													: undefined
 											}
-											className="group/arrow flex flex-1 flex-col rounded-[20px] bg-card p-2 shadow-[0_0_0_1px_rgba(14,18,23,0.06),0_24px_48px_-36px_rgba(14,18,23,0.35)] outline-none transition-shadow duration-200 hover:shadow-[0_0_0_1px_rgba(14,18,23,0.1),0_28px_56px_-32px_rgba(14,18,23,0.45)] focus-visible:ring-2 focus-visible:ring-ring/70 dark:shadow-[0_0_0_1px_rgba(255,255,255,0.08)]"
+											className="group/arrow flex min-w-0 flex-1 flex-col rounded-[20px] bg-card p-2 shadow-[0_0_0_1px_rgba(14,18,23,0.06),0_24px_48px_-36px_rgba(14,18,23,0.35)] outline-none transition-shadow duration-200 hover:shadow-[0_0_0_1px_rgba(14,18,23,0.1),0_28px_56px_-32px_rgba(14,18,23,0.45)] focus-visible:ring-2 focus-visible:ring-ring/70 dark:shadow-[0_0_0_1px_rgba(255,255,255,0.08)]"
 											href={{
 												pathname: "/industries/[slug]",
 												params: { slug: industry.slug },

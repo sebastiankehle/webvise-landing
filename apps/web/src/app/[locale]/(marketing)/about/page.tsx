@@ -273,7 +273,7 @@ export default async function AboutPage({ params }: { params: LocaleParams }) {
 									/>
 								</div>
 							</div>
-							<div className="mt-6 flex max-w-[300px] items-center gap-6 lg:ml-auto">
+							<div className="mt-6 flex max-w-[300px] flex-wrap items-center gap-3 lg:ml-auto xl:gap-6">
 								<OpenAiPartnerBadge className="w-[124px]" />
 								<ClaudeCodeBadge />
 							</div>

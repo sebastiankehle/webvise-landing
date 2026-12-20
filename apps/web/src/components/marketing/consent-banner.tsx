@@ -73,6 +73,7 @@ function ConsentNotice({
 			aria-live="polite"
 			className={cn(
 				"motion-reduce:animate-none",
+				!(inline || compact) && "site-consent",
 				inline
 					? "mt-6"
 					: "fixed inset-x-0 bottom-0 z-[45] px-4 pb-4 md:inset-x-auto md:right-6 md:bottom-6 md:left-auto md:w-[380px] md:px-0 md:pb-0",
@@ -96,7 +97,9 @@ function ConsentNotice({
 				)}
 			>
 				{!compact && (
-					<p className="font-medium text-base text-foreground">{t("title")}</p>
+					<p className="font-medium text-base text-foreground [@media(width<30rem)_and_(height<40rem)]:sr-only">
+						{t("title")}
+					</p>
 				)}
 				<p
 					className={cn(
@@ -118,8 +121,8 @@ function ConsentNotice({
 				</p>
 				<div
 					className={cn(
-						"mt-4 grid grid-cols-2 gap-2",
-						compact && "mt-0 [&_button]:min-h-11"
+						"mt-4 grid grid-cols-2 gap-2 [&_button]:min-h-11",
+						compact && "mt-0"
 					)}
 				>
 					<button

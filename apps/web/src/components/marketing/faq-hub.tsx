@@ -4,6 +4,7 @@ import { Plus, Search } from "lucide-react";
 import { useMemo, useState } from "react";
 
 import type { FaqItem } from "@/components/marketing/faq-list";
+import { Input } from "@/components/ui/input";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 
@@ -69,14 +70,15 @@ export default function FaqHub({
 		<div className="grid gap-x-6 gap-y-10 lg:grid-cols-12">
 			<div className="lg:col-span-4">
 				<div className="lg:sticky lg:top-28">
-					<label className="relative block">
+					<label className="relative block" htmlFor="faq-search">
 						<span className="sr-only">{labels.search}</span>
 						<Search
 							aria-hidden="true"
 							className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground"
 						/>
-						<input
-							className="h-11 w-full rounded-sm bg-card pr-3 pl-10 text-base text-foreground shadow-[inset_0_0_0_1px_rgba(14,18,23,0.12)] outline-none transition-shadow placeholder:text-muted-foreground focus-visible:shadow-[inset_0_0_0_2px_var(--ring)] dark:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.14)]"
+						<Input
+							className="pr-3 pl-10"
+							id="faq-search"
 							onChange={(event) => setQuery(event.target.value)}
 							placeholder={labels.search}
 							type="search"

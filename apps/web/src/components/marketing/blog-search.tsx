@@ -2,6 +2,7 @@
 
 import { Search } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { Input } from "@/components/ui/input";
 import { useRouter } from "@/i18n/navigation";
 
 const DEBOUNCE_MS = 300;
@@ -65,8 +66,8 @@ export function BlogSearch({
 				aria-hidden="true"
 				className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground"
 			/>
-			<input
-				className="h-10 w-full rounded-sm bg-card pr-3 pl-10 text-base text-foreground shadow-[inset_0_0_0_1px_rgba(14,18,23,0.12)] outline-none transition-shadow placeholder:text-muted-foreground focus-visible:shadow-[inset_0_0_0_2px_var(--ring)] dark:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.14)]"
+			<Input
+				className="pr-3 pl-10"
 				id="blog-search"
 				name="q"
 				onChange={(event) => {

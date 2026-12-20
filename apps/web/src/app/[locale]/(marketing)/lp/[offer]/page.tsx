@@ -33,7 +33,7 @@ export default async function Landing({ params, searchParams }: CampaignProps) {
 	return (
 		<div className="group/funnel">
 			<section
-				className="mx-auto grid max-w-[1232px] items-center gap-y-6 px-6 pt-5 pb-10 md:grid-cols-[1.14fr_1fr] md:gap-x-7 md:px-8 md:py-14 lg:gap-x-10 lg:px-12 lg:py-[clamp(4rem,7vw,7.5rem)] [@media(max-height:610px)]:pt-1 [@media(max-height:780px)]:pt-3 [@media(max-height:850px)]:gap-y-3"
+				className="mx-auto grid max-w-[1232px] items-center gap-y-6 px-6 pt-5 pb-10 md:grid-cols-[1.14fr_1fr] md:gap-x-7 md:px-12 md:py-14 lg:gap-x-10 lg:py-[clamp(4rem,7vw,7.5rem)] [@media(max-height:610px)]:pt-1 [@media(max-height:780px)]:pt-3 [@media(max-height:850px)]:gap-y-3"
 				id="concept"
 			>
 				<div className="@container mx-auto w-full min-w-0 max-w-[600px]">
@@ -123,15 +123,15 @@ export default async function Landing({ params, searchParams }: CampaignProps) {
 				className="group-has-[#request-sent]/funnel:hidden [@media(scripting:none)]:hidden"
 				id="terms"
 			>
-				<GridContainer className="max-w-[1232px] pb-16 md:px-12 md:pb-24">
-					<div className="relative isolate grid items-center gap-7 overflow-hidden rounded-[20px] bg-brand-surface px-6 py-9 sm:px-10 sm:py-12 lg:grid-cols-[1.4fr_1fr] lg:gap-16 lg:px-16 lg:py-[4.5rem]">
+				<GridContainer className="@container/offer max-w-[1232px] pb-16 md:px-12 md:pb-24">
+					<div className="relative isolate grid @min-[57rem]/offer:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] grid-cols-1 items-center @min-[57rem]/offer:gap-16 gap-7 overflow-hidden rounded-[20px] bg-brand-surface @min-[36rem]/offer:px-10 @min-[57rem]/offer:px-16 px-6 @min-[36rem]/offer:py-12 @min-[57rem]/offer:py-[4.5rem] py-9 [overflow-wrap:anywhere]">
 						<div
 							aria-hidden
 							className="pointer-events-none absolute inset-0 -z-10 opacity-60 [background-image:radial-gradient(var(--brand-border)_1px,transparent_1px)] [background-size:12px_12px] [mask-image:radial-gradient(ellipse_at_top_right,black,transparent_55%)]"
 						/>
 						<div>
 							<H2
-								className="max-w-[24ch] text-balance tracking-[-.035em]"
+								className="max-w-[24ch] hyphens-auto text-balance tracking-[-.035em]"
 								id="invite"
 							>
 								{t.close}
@@ -141,7 +141,7 @@ export default async function Landing({ params, searchParams }: CampaignProps) {
 							</p>
 						</div>
 						<div
-							className="w-full max-w-[25rem] lg:justify-self-end"
+							className="w-full min-w-0 max-w-[25rem] @min-[57rem]/offer:justify-self-end"
 							id="request"
 						>
 							<RequestButton title={t.cta} />

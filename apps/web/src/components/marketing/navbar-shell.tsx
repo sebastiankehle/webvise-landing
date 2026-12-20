@@ -784,7 +784,7 @@ export default function NavbarShell({
 						>
 							{labels.bookCall}
 						</ActionLink>
-						<div className="mt-6 flex items-center justify-between">
+						<div className="mt-6 flex flex-wrap items-center justify-between gap-y-3 max-[475px]:flex-col max-[475px]:items-start">
 							<div className="flex items-center gap-2">
 								{socials.map((social) => (
 									<SocialIconButton

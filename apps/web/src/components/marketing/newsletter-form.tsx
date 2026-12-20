@@ -60,17 +60,20 @@ function SubscribeForm({
 
 	if (status === "success") {
 		return (
-			<Muted className="fade-in slide-in-from-bottom-1 flex min-h-10 pointer-coarse:min-h-11 animate-in items-center text-sm text-success duration-300 ease-out motion-reduce:animate-none">
+			<Muted className="fade-in slide-in-from-bottom-1 flex min-h-11 animate-in items-center text-sm text-success duration-300 ease-out motion-reduce:animate-none">
 				{success}
 			</Muted>
 		);
 	}
 
 	return (
-		<form className="flex flex-wrap gap-2" onSubmit={handleSubscribe}>
+		<form
+			className="@container flex flex-wrap gap-2"
+			onSubmit={handleSubscribe}
+		>
 			<Input
 				aria-label={placeholder}
-				className="h-10 pointer-coarse:h-11 min-w-0 flex-1 rounded-sm pointer-coarse:text-base text-sm"
+				className="flex-1 @max-[19rem]:basis-full"
 				onChange={(e) => setEmail(e.target.value)}
 				placeholder={placeholder}
 				required
@@ -78,7 +81,7 @@ function SubscribeForm({
 				value={email}
 			/>
 			<Button
-				className="h-10 pointer-coarse:h-11 rounded-sm px-4 text-sm"
+				className="h-11 @max-[19rem]:w-full px-4 text-sm"
 				disabled={status === "loading"}
 				size="sm"
 				type="submit"
