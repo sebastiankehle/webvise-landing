@@ -25,14 +25,15 @@ export default async function CampaignLayout({
 	const de = locale === "de";
 	return (
 		<div className="flex flex-col">
-			<header className="sticky top-0 z-30 border-grid-line border-b bg-background">
-				<GridContainer className="flex h-[56px] max-w-[1232px] items-center justify-between md:px-12 lg:h-[72px]">
+			{/* The site header sits outside the one-pixel borders of main. */}
+			<header className="sticky top-0 z-30 -mx-px border-grid-line border-b bg-background">
+				<GridContainer className="flex h-16 items-center justify-between lg:h-[72px]">
 					<CampaignSiteLink
 						aria-label={de ? "webvise Startseite" : "webvise home"}
 						className="inline-flex min-h-11 items-center rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2"
 						href="/"
 					>
-						<Logo className="h-[17px] md:h-[20px]" />
+						<Logo animated className="h-[17px] w-auto" />
 					</CampaignSiteLink>
 					<div
 						className="group/actions flex items-center gap-4"
