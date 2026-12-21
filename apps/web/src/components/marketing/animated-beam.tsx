@@ -7,6 +7,7 @@ import { Playback } from "@/components/stageshow/kit/playback";
 import { useInView } from "@/hooks/use-in-view";
 
 export interface AnimatedBeamProps {
+	bendAtEnd?: boolean;
 	className?: string;
 	containerRef: RefObject<HTMLElement | null>;
 	curvature?: number;
@@ -27,6 +28,7 @@ export interface AnimatedBeamProps {
 }
 
 export function AnimatedBeam({
+	bendAtEnd = false,
 	className,
 	containerRef,
 	fromRef,
@@ -50,25 +52,19 @@ export function AnimatedBeam({
 	const [pathD, setPathD] = useState("");
 	const [svgDimensions, setSvgDimensions] = useState({ width: 0, height: 0 });
 
-	const [reduced, setReduced] = useState(false);
 	const inView = useInView(containerRef);
-	const { paused } = useContext(Playback);
+	const { mode, paused } = useContext(Playback);
 
 	useEffect(() => {
-		const query = window.matchMedia("(prefers-reduced-motion: reduce)");
-		setReduced(query.matches);
-		const onChange = (event: MediaQueryListEvent) => setReduced(event.matches);
-		query.addEventListener("change", onChange);
-		return () => query.removeEventListener("change", onChange);
-	}, []);
-
-	useEffect(() => {
+		if (mode === "still") {
+			return;
+		}
 		if (inView && !paused) {
 			svgRef.current?.unpauseAnimations();
 		} else {
 			svgRef.current?.pauseAnimations();
 		}
-	}, [inView, paused, reduced]);
+	}, [inView, paused, mode]);
 
 	const x1Values = reverse ? "90%;-10%" : "10%;110%";
 	const x2Values = reverse ? "100%;0%" : "0%;100%";
@@ -93,7 +89,7 @@ export function AnimatedBeam({
 				const endY =
 					rectB.top - containerRect.top + rectB.height / 2 + endYOffset;
 
-				const controlY = startY - curvature;
+				const controlY = (bendAtEnd ? endY : startY) - curvature;
 				const d = `M ${startX},${startY} Q ${(startX + endX) / 2},${controlY} ${endX},${endY}`;
 				setPathD(d);
 			}
@@ -117,6 +113,7 @@ export function AnimatedBeam({
 		fromRef,
 		toRef,
 		curvature,
+		bendAtEnd,
 		startXOffset,
 		startYOffset,
 		endXOffset,
@@ -129,6 +126,7 @@ export function AnimatedBeam({
 			className={`pointer-events-none absolute top-0 left-0 transform-gpu ${className ?? ""}`}
 			fill="none"
 			height={svgDimensions.height}
+			key={mode}
 			ref={svgRef}
 			role="img"
 			viewBox={`0 0 ${svgDimensions.width} ${svgDimensions.height}`}
@@ -142,21 +140,40 @@ export function AnimatedBeam({
 				strokeOpacity={pathOpacity}
 				strokeWidth={pathWidth}
 			/>
-			<path
-				d={pathD}
-				stroke={`url(#${id})`}
-				strokeLinecap="round"
-				strokeOpacity="1"
-				strokeWidth={pathWidth}
-			/>
-			<defs>
-				<linearGradient
-					className="transform-gpu"
-					gradientUnits="userSpaceOnUse"
-					id={id}
+			{mode === "once" && (
+				<path
+					d={pathD}
+					pathLength={1}
+					stroke={gradientStartColor}
+					strokeDasharray="0.16 1"
+					strokeDashoffset="0.17"
+					strokeLinecap="round"
+					strokeWidth={2}
 				>
-					{!reduced && (
-						<>
+					<animate
+						attributeName="stroke-dashoffset"
+						begin={`${delay}s`}
+						dur={`${duration}s`}
+						from="0.17"
+						to="-1"
+					/>
+				</path>
+			)}
+			{mode === "full" && (
+				<>
+					<path
+						d={pathD}
+						stroke={`url(#${id})`}
+						strokeLinecap="round"
+						strokeOpacity="1"
+						strokeWidth={pathWidth}
+					/>
+					<defs>
+						<linearGradient
+							className="transform-gpu"
+							gradientUnits="userSpaceOnUse"
+							id={id}
+						>
 							<animate
 								attributeName="x1"
 								begin={`${delay}s`}
@@ -171,14 +188,19 @@ export function AnimatedBeam({
 								repeatCount="indefinite"
 								values={x2Values}
 							/>
-						</>
-					)}
-					<stop stopColor={gradientStartColor} stopOpacity="0" />
-					<stop stopColor={gradientStartColor} />
-					<stop offset="32.5%" stopColor={gradientStopColor} />
-					<stop offset="100%" stopColor={gradientStopColor} stopOpacity="0" />
-				</linearGradient>
-			</defs>
+
+							<stop stopColor={gradientStartColor} stopOpacity="0" />
+							<stop stopColor={gradientStartColor} />
+							<stop offset="32.5%" stopColor={gradientStopColor} />
+							<stop
+								offset="100%"
+								stopColor={gradientStopColor}
+								stopOpacity="0"
+							/>
+						</linearGradient>
+					</defs>
+				</>
+			)}
 		</svg>
 	);
 }
