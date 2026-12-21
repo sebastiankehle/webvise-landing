@@ -34,9 +34,11 @@ export default function GlobalError({
 						"system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
 				}}
 			>
-				<h1 style={{ margin: 0, fontSize: 28 }}>Etwas ist schiefgelaufen.</h1>
+				<h1 style={{ margin: 0, fontSize: 28 }}>
+					Die Seite konnte nicht geladen werden.
+				</h1>
 				<p lang="en" style={{ margin: 0, fontSize: 18, color: "#444" }}>
-					Something went wrong.
+					This page couldn’t load.
 				</p>
 				<div style={{ display: "flex", gap: 12, marginTop: 20 }}>
 					<button

@@ -1,11 +1,11 @@
 import { getLocale, getTranslations } from "next-intl/server";
-
 import NavbarShell, {
 	type NavbarServiceGroup,
 } from "@/components/marketing/navbar-shell";
 import { getCaseStudies, getCaseStudyBySlug } from "@/data/case-studies";
 import { industries } from "@/data/industries";
 import { getOfferingTranslationKey, offeringGroups } from "@/data/offerings";
+import { serviceScreens } from "@/data/service-screens";
 
 export default async function Navbar() {
 	const [locale, t, ts, tc, ti] = await Promise.all([
@@ -16,13 +16,10 @@ export default async function Navbar() {
 		getTranslations("industries"),
 	]);
 
+	const images = serviceScreens(locale);
 	const groups: NavbarServiceGroup[] = offeringGroups.map((group) => ({
 		key: group.key,
-		// Each group's scene, as the picture it ends on
-		image:
-			group.key === "launch"
-				? `/images/home/services/menu-launch-${locale === "de" ? "de" : "en"}.webp`
-				: `/images/home/services/menu-${group.key}.webp`,
+		image: images[group.key],
 		title: ts(`groups.${group.key}.title`),
 		line: ts(`groups.${group.key}.line`),
 		items: group.items.map((item) => {
@@ -54,7 +51,11 @@ export default async function Navbar() {
 			industries={industries.map((industry) => {
 				const proof = getCaseStudyBySlug(industry.proof[0], locale);
 				return {
-					image: proof?.menuImage ?? proof?.cardImage ?? proof?.coverImage,
+					image:
+						industry.cover ??
+						proof?.menuImage ??
+						proof?.cardImage ??
+						proof?.coverImage,
 					line: ti(`items.${industry.slug}.title`),
 					name: ti(`items.${industry.slug}.name`),
 					slug: industry.slug,

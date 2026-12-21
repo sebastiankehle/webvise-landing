@@ -6,36 +6,10 @@ import { DisplayH2 } from "@/components/ui/typography";
 
 import "./problem-statement.css";
 
-function ScrollFillHeading({ text }: { text: string }) {
-	const chars = Array.from(text).map((char, index) => ({
-		char,
-		index,
-		key: `${text.slice(0, index)}${char}`,
-	}));
-
-	return (
-		<DisplayH2 className="max-w-none md:text-[2.5rem] md:leading-[1.12]">
-			{chars.map(({ char, index, key }) => (
-				<span
-					className="scroll-fill-char"
-					key={key}
-					style={
-						{
-							"--i": index,
-							"--n": chars.length,
-						} as CSSProperties
-					}
-				>
-					{char}
-				</span>
-			))}
-		</DisplayH2>
-	);
-}
-
 const row =
 	"flex items-center gap-1.5 border-foreground/[0.07] border-b py-[3px] md:py-[6px]";
-const tiny = "text-[0.5rem] leading-none md:text-[0.625rem]";
+const tiny =
+	"text-[0.5625rem] leading-none sm:text-[0.625rem] lg:text-[0.6875rem]";
 
 type Translate = (key: string) => string;
 
@@ -49,7 +23,7 @@ function pieces(
 		{
 			key: "sheets",
 			turn: -5,
-			// A sheet with a broken cell where a figure should be
+			// The delivery date in the sheet conflicts with the inbox
 			picture: (
 				<div
 					className={`grid h-full grid-cols-[1.2fr_1fr_1.2fr] grid-rows-4 gap-px overflow-hidden rounded-[6px] bg-foreground/10 md:grid-cols-[1.25fr_1fr_1.1fr_0.8fr] ${tiny}`}
@@ -64,14 +38,14 @@ function pieces(
 					))}
 					{[0, 1, 2].map((line) =>
 						cols.map((col) => {
-							const broken = line === 1 && col === 2;
+							const disputed = line === 1 && col === 2;
 							return (
 								<span
 									className={`items-center truncate bg-card px-1 ${col === 3 ? "hidden md:flex" : "flex"} ${
-										broken
+										disputed
 											? "font-medium text-brand shadow-[inset_0_0_0_1.5px_var(--brand)]"
 											: "text-foreground/65"
-									} ${col === 2 && !broken ? "justify-end tabular-nums" : ""}`}
+									} ${col === 2 && !disputed ? "justify-end tabular-nums" : ""}`}
 									key={`${line}-${col}`}
 								>
 									{t(`sketch.sheet.rows.${line}.${col}`)}
@@ -169,8 +143,10 @@ export default async function ProblemStatement() {
 	const t = await getTranslations("problemStatement");
 
 	return (
-		<SectionWrapper className="md:py-28" id="problem" surface="alternate">
-			<ScrollFillHeading text={`${t("known")} ${t("pain")}`} />
+		<SectionWrapper className="md:py-28" id="problem">
+			<DisplayH2 className="max-w-none md:text-[2.5rem] md:leading-[1.12]">
+				{t("known")} <span className="text-foreground/75">{t("pain")}</span>
+			</DisplayH2>
 			<ul className="mx-auto mt-12 grid max-w-[1040px] grid-cols-2 gap-x-4 gap-y-8 md:mt-16 md:grid-cols-4 md:gap-x-5">
 				{pieces((key) => t(key)).map((piece, place) => (
 					<li
@@ -182,16 +158,13 @@ export default async function ProblemStatement() {
 							className="aspect-[16/11] rounded-[12px] bg-card p-3 ps-piece shadow-[0_0_0_1px_rgba(14,18,23,0.07),0_18px_30px_-22px_rgba(14,18,23,0.45)] dark:shadow-[0_0_0_1px_rgba(255,255,255,0.08)]"
 							style={
 								{
-									"--dx": `calc(${1.5 - place} * (100% + 20px))`,
-									"--dx-small": `calc(${0.5 - (place % 2)} * (100% + 16px))`,
-									"--dy-small": `calc(${0.5 - Math.floor(place / 2)} * (100% + 60px))`,
 									"--r": `${piece.turn}deg`,
 								} as CSSProperties
 							}
 						>
 							{piece.picture}
 						</div>
-						<p className="mt-4 ps-label text-center text-base text-muted-foreground">
+						<p className="mt-4 text-center text-base text-muted-foreground">
 							{t(`places.${piece.key}`)}
 						</p>
 					</li>

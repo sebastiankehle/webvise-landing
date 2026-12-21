@@ -17,7 +17,10 @@ export default function BentoScene({ kind }: { kind: keyof typeof scenes }) {
 	const Scene = scenes[kind];
 	const names = useTranslations("scenes.names");
 	return (
-		<ScenePlayer className="absolute inset-0">
+		<ScenePlayer
+			className="absolute inset-0"
+			mobile={kind === "takeoff" ? "once" : "still"}
+		>
 			<div aria-label={names(kind)} className="absolute inset-0" role="img">
 				<SceneLayer>
 					<WhenNear>

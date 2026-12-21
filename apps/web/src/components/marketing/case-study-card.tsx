@@ -31,7 +31,7 @@ type CardCaseStudy = Pick<
 
 /** Website projects whose card shows the site's real first screen. The other
  * projects run their live scene, so a row mixes photographs and interfaces. */
-const SCREEN_FIRST = new Set(["von-platen-coaching"]);
+const SCREEN_FIRST = new Set(["morrow", "von-platen-coaching"]);
 
 export function screenFirst(
 	caseStudy: Pick<CardCaseStudy, "coverImage" | "slug">
@@ -62,15 +62,17 @@ export function CaseStudyCard({
 	className,
 	priority = false,
 	sizes = CARD_SIZES,
+	still,
 }: {
 	caseStudy: CardCaseStudy;
 	className?: string;
 	priority?: boolean;
 	sizes?: string;
+	still?: string;
 }) {
-	const screen = screenFirst(caseStudy);
+	const screen = Boolean(still) || screenFirst(caseStudy);
 	const image = screen
-		? (caseStudy.coverImage ?? caseStudy.cardImage)
+		? (still ?? caseStudy.coverImage ?? caseStudy.cardImage)
 		: (caseStudy.cardImage ?? caseStudy.coverImage);
 	// A live scene describes the link instead of opening its name
 	const sceneSlug =
@@ -107,7 +109,7 @@ export function CaseStudyCard({
 						) : (
 							<Image
 								alt={`${caseStudy.client} - ${caseStudy.title}`}
-								className="object-cover object-left-top transition-[filter] duration-500 group-hover:brightness-110"
+								className="object-cover object-left-top"
 								fill
 								preload={priority}
 								sizes={sizes}
@@ -121,10 +123,12 @@ export function CaseStudyCard({
 					<Caption className="block text-brand-readable">
 						{caseStudy.industry}
 					</Caption>{" "}
-					<H3 className="mt-3">{caseStudy.title}</H3>{" "}
+					<H3 className="mt-3 hyphens-auto [overflow-wrap:anywhere]">
+						{caseStudy.title}
+					</H3>{" "}
 					<Muted className="mt-3 line-clamp-4">{caseStudy.excerpt}</Muted>
 					<div className="mt-auto flex items-center justify-end pt-6">
-						<ArrowRight className="h-4 w-4 text-brand-icon transition-transform duration-300 group-hover:translate-x-1" />
+						<ArrowRight className="h-4 w-4 text-brand-icon transition-transform duration-200 ease-out motion-safe:group-hover:translate-x-1" />
 					</div>
 				</div>
 			</Link>
@@ -185,7 +189,7 @@ export function CaseStudyListCard({
 						</dl>
 					)}
 				</div>
-				<ArrowRight className="h-4 w-4 shrink-0 text-brand-icon transition-transform duration-300 group-hover:translate-x-1" />
+				<ArrowRight className="h-4 w-4 shrink-0 text-brand-icon transition-transform duration-200 ease-out motion-safe:group-hover:translate-x-1" />
 			</Link>
 			{caseStudy.coverImage && (
 				<div className="relative mt-auto min-h-0 flex-1 pl-5 md:pl-6">
@@ -205,7 +209,7 @@ export function CaseStudyListCard({
 						<div className="media-frame relative h-full min-h-[180px] w-full">
 							<Image
 								alt={`${caseStudy.client}: ${caseStudy.title}`}
-								className="object-cover object-left-top transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+								className="object-cover object-left-top"
 								fill
 								preload={priority}
 								sizes={CARD_SIZES}

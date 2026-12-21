@@ -15,11 +15,14 @@ export default function CaseStudyHeroImage({
 }: CaseStudyHeroImageProps) {
 	const t = useTranslations("caseStudies");
 	const clickable = !!fullPageImage;
+	const ratio = src.startsWith("/images/case-studies/morrow/")
+		? "aspect-[1512/768]"
+		: "aspect-[4/3] sm:aspect-[1512/768]";
 
 	return (
 		<CaseStudyImageAction
 			alt={alt}
-			className={`group relative block aspect-[4/3] w-full overflow-hidden rounded-[10px] bg-card outline-none focus-visible:ring-2 focus-visible:ring-ring/70 focus-visible:ring-offset-4 focus-visible:ring-offset-background sm:aspect-[1512/768] ${clickable ? "cursor-zoom-in" : "cursor-default"}`}
+			className={`group relative block w-full overflow-hidden rounded-[10px] bg-card outline-none focus-visible:ring-2 focus-visible:ring-ring/70 focus-visible:ring-offset-4 focus-visible:ring-offset-background ${ratio} ${clickable ? "cursor-zoom-in" : "cursor-default"}`}
 			label={clickable ? t("expandImage") : undefined}
 			src={fullPageImage}
 		>

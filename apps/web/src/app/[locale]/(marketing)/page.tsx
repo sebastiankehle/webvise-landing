@@ -66,20 +66,20 @@ export default async function HomePage({ params }: { params: LocaleParams }) {
 		<>
 			<JsonLd data={jsonLd} />
 			<Hero />
-			<ProblemStatement />
-			<Work />
-			<Metrics />
 			<Services />
+			<Work />
+			<Voices />
+			<ProblemStatement />
+			<Systems />
+			<Metrics />
 			<MidCta />
 			<Process />
 			<Comparison />
-			<Voices />
 			<Bento />
-			<Systems />
 			<Journal />
 			<Faq />
 			<Safeguards />
-			<Closing />
+			<Closing withProfile />
 		</>
 	);
 }

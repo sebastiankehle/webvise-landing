@@ -29,10 +29,9 @@ export default function BookCall() {
 	return (
 		<section
 			aria-label={t("calendar.title")}
-			className="surface-card p-6 md:p-10"
+			className="surface-card p-2 md:p-5"
 		>
-			<p className="text-base text-foreground/75">{t("calendar.subtitle")}</p>
-			<div className="mt-7 min-h-[620px] overflow-hidden rounded-[10px] bg-card">
+			<div className="min-h-[620px] overflow-hidden rounded-[10px] bg-card">
 				<Cal
 					calLink={CAL_LINK}
 					config={{

@@ -22,7 +22,7 @@ export default async function Journal() {
 		<SectionWrapper id="blog">
 			<SectionHeading
 				action={<ArrowLink href="/blog">{tb("viewAll")}</ArrowLink>}
-				title={tb("title")}
+				title={tb("journalTitle")}
 			/>
 			<StaggerChildren className="mt-8 md:mt-12">
 				<ul>

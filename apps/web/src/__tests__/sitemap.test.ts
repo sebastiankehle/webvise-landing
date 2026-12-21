@@ -12,6 +12,11 @@ vi.mock("next-intl/middleware", () => ({
 const entries = sitemap();
 
 describe("sitemap", () => {
+	it("excludes campaign pages and their forms", () => {
+		expect(
+			entries.some(({ url }) => new URL(url).pathname.includes("/lp/"))
+		).toBe(false);
+	});
 	it("lists only www URLs", () => {
 		for (const entry of entries) {
 			expect(entry.url.startsWith("https://www.webvise.io")).toBe(true);

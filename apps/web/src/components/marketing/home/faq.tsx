@@ -4,11 +4,9 @@ import { ArrowLink } from "@/components/marketing/action";
 import { FaqList } from "@/components/marketing/faq-list";
 import SectionWrapper from "@/components/marketing/section-wrapper";
 import StaggerChildren from "@/components/marketing/stagger-children";
-import { H2, Lead } from "@/components/ui/typography";
+import { H2 } from "@/components/ui/typography";
 
-/** Keys into `faq.items`: timeline, price, code ownership, who does the
- * work, support after launch. */
-const questionKeys = ["0", "2", "3", "5", "9", "7"] as const;
+const questionKeys = ["2", "0", "6", "9", "3", "7"] as const;
 
 export default async function Faq() {
 	const tf = await getTranslations("faq");
@@ -19,7 +17,6 @@ export default async function Faq() {
 				<div className="lg:col-span-4">
 					<div className="lg:sticky lg:top-28">
 						<H2>{tf("title")}</H2>
-						<Lead className="mt-4">{tf("subtitle")}</Lead>
 						<ArrowLink className="mt-5" href="/faq">
 							{tf("hub.linkAll")}
 						</ArrowLink>

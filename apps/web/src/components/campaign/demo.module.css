@@ -1,0 +1,384 @@
+.collage {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	align-items: center;
+	width: min(100%, 520px);
+	padding: 3% 2.5% 4%;
+	margin: 0 auto;
+	pointer-events: none;
+	isolation: isolate;
+}
+.collage > div {
+	position: relative;
+	width: 97%;
+	container-type: inline-size;
+	overflow: hidden;
+	background: var(--card);
+	border-radius: clamp(8px, 1vw, 14px);
+	box-shadow:
+		0 0 0 1px var(--grid-line-strong),
+		0 4px 8px var(--grid-line),
+		0 18px 34px -10px var(--grid-line-strong);
+}
+.collage > div:first-child {
+	transform: rotate(-6deg);
+}
+.collage > div:nth-child(2) {
+	grid-row: 1;
+	grid-column: 1 / -1;
+	justify-self: center;
+	width: 80%;
+	margin-bottom: -5%;
+	transform: rotate(2deg);
+}
+.collage > div:not(:nth-child(2)) {
+	z-index: 1;
+}
+.collage > div:last-child {
+	justify-self: end;
+	transform: rotate(6deg) translateY(8%);
+}
+
+.collage[data-offer="launch"] > div:nth-child(2) {
+	width: 92%;
+}
+.collage > :where(div) > img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+@media (min-width: 64rem) {
+	.collage {
+		margin-block: -4%;
+	}
+}
+.collage .inbox,
+.collage .calendar {
+	display: grid;
+	place-items: center;
+	aspect-ratio: 10 / 7;
+	color: #733809;
+	background: #fff0d9;
+}
+.collage .inbox {
+	gap: 5%;
+	align-content: center;
+	color: #182d55;
+	background: #eef3ff;
+}
+.inbox > div,
+.inbox > span {
+	display: flex;
+	gap: 3cqw;
+	align-items: center;
+	font-size: 8cqw;
+	font-weight: 500;
+	line-height: 1.3;
+}
+.inbox img,
+.inbox svg {
+	width: 11cqw;
+	height: 11cqw;
+}
+.inbox > span {
+	padding: 4cqw 6cqw;
+	font-size: 7.1cqw;
+	background: white;
+	border-radius: 4cqw;
+	box-shadow: 0 1.4cqw 4cqw #10372120;
+}
+.inbox svg {
+	color: #12624b;
+}
+
+.event svg {
+	width: 8cqw;
+	height: 8cqw;
+}
+.month {
+	width: 86%;
+	padding: 4cqw;
+	font-size: clamp(11px, 6cqw, 22px);
+	font-weight: 500;
+	letter-spacing: -0.02em;
+	background: white;
+	border-radius: 4cqw;
+	box-shadow: 0 1.4cqw 4cqw #10372120;
+}
+.date,
+.event {
+	display: flex;
+	gap: 3cqw;
+	align-items: center;
+}
+.date img {
+	width: 9cqw;
+	height: 9cqw;
+}
+.week {
+	display: grid;
+	grid-template-columns: repeat(7, 1fr);
+	margin: 4cqw 0;
+	font-size: clamp(10px, 5.6cqw, 20px);
+	font-variant-numeric: tabular-nums;
+	line-height: 10cqw;
+	text-align: center;
+}
+.week span:nth-child(4) {
+	color: white;
+	background: #89410a;
+	border-radius: 100%;
+}
+.event {
+	justify-content: center;
+	padding: 2.4cqw;
+	background: #fff0d9;
+	border-radius: 2cqw;
+}
+
+/* The first screen after an ad uses the same scene as the creative. */
+.scene {
+	position: relative;
+	width: min(100%, 520px);
+	aspect-ratio: 1.41;
+	margin: 0 auto;
+	container-type: inline-size;
+	color: oklch(0.18 0.012 250);
+	pointer-events: none;
+	isolation: isolate;
+}
+@media (width < 48rem) {
+	.scene {
+		max-width: clamp(15rem, calc(62svh - 14.5rem), 32.5rem);
+	}
+}
+.scene > div {
+	position: absolute;
+	font-size: clamp(0.875rem, 4.7cqw, 1.5rem);
+	font-weight: 500;
+	line-height: 1.15;
+	letter-spacing: -0.03em;
+}
+.browser,
+.enquiry,
+.search,
+.messages span,
+.knot,
+.meeting {
+	overflow: hidden;
+	background: white;
+	border-radius: 3cqw;
+	box-shadow:
+		0 12px 33px #14212c1c,
+		0 1px 5px #14212c10,
+		0 0 0 1px #14212c0b;
+}
+.browser {
+	top: 17%;
+	left: 4%;
+	width: 92%;
+	transform: rotate(2.4deg);
+}
+.chrome {
+	display: flex;
+	gap: 0.8cqw;
+	padding: 1.8cqw 2cqw;
+}
+.chrome i {
+	width: 1.35cqw;
+	height: 1.35cqw;
+	background: #f1655d;
+	border-radius: 50%;
+}
+.chrome i:nth-child(2) {
+	background: #ffc149;
+}
+.chrome i:nth-child(3) {
+	background: #5fc366;
+}
+.search,
+.meeting,
+.messages span {
+	display: flex;
+	gap: 3cqw;
+	align-items: center;
+	padding: 3cqw 4cqw;
+}
+.search {
+	top: 4%;
+	left: 12%;
+	border-radius: 99px;
+	transform: rotate(-4deg);
+}
+.search svg,
+.messages svg {
+	width: 5cqw;
+	height: 5cqw;
+}
+
+.order,
+.entry {
+	display: grid;
+	border-radius: 4cqw;
+	box-shadow:
+		0 12px 30px -6px #102e3033,
+		0 1px 5px #14212c12,
+		0 0 0 1px #14212c0d;
+}
+.order {
+	top: 7%;
+	left: 6%;
+	gap: 4cqw;
+	align-content: start;
+	width: 87%;
+	height: 62%;
+	padding: 5cqw 6cqw;
+	color: white;
+	background: linear-gradient(130deg, #052e29, #105641);
+	transform: rotate(-3deg);
+}
+.order > div,
+.entry span,
+.entry strong {
+	display: flex;
+	gap: 2.1cqw;
+	align-items: center;
+}
+.order > div {
+	font-size: 4cqw;
+	color: #ccf6db;
+}
+.order > span {
+	padding-top: 3cqw;
+	font-size: 5.1cqw;
+	border-top: 1px solid #ffffff3d;
+}
+.order svg,
+.entry svg {
+	width: 5cqw;
+	height: 5cqw;
+	stroke-width: 1.75;
+}
+.entry {
+	bottom: 6%;
+	left: 11%;
+	gap: 2.4cqw;
+	width: 38%;
+	padding: 4cqw;
+	color: #182d55;
+	background: linear-gradient(125deg, #fff, #edf3ff);
+	transform: rotate(-5deg);
+}
+.entry:last-child {
+	right: 10%;
+	bottom: 4%;
+	left: auto;
+	color: #123e34;
+	background: linear-gradient(135deg, #fff, #e3f7ea);
+	transform: rotate(5deg);
+}
+.entry span {
+	font-size: 4.15cqw;
+}
+.entry strong {
+	padding: 2cqw;
+	font-size: 4.6cqw;
+	font-weight: 500;
+	background: white;
+	border-radius: 2cqw;
+	box-shadow: 0 1.4cqw 4cqw #10372112;
+}
+.entry strong svg {
+	color: #116842;
+}
+.knot {
+	top: 12%;
+	left: 15%;
+	width: 70%;
+}
+.messages {
+	top: 3%;
+	left: 6%;
+	display: grid;
+	justify-items: start;
+	transform: rotate(-4deg);
+}
+.messages span {
+	border-radius: 4cqw 4cqw 4cqw 0.8cqw;
+}
+.messages span + span {
+	gap: 1.4cqw;
+	margin-top: -2cqw;
+	margin-left: 26cqw;
+	color: white;
+	background: #4c3eb0;
+	border-radius: 4cqw 4cqw 0.8cqw 4cqw;
+}
+.meeting {
+	right: 5%;
+	bottom: 4%;
+	transform: rotate(4deg);
+}
+.meeting img {
+	width: 6cqw;
+	height: auto;
+}
+
+.enquiry {
+	display: flex;
+	gap: 2.5cqw;
+	align-items: center;
+	padding: 2.75cqw 3.5cqw;
+}
+.enquiry {
+	right: 4%;
+	bottom: 1%;
+	transform: rotate(-3deg);
+}
+.enquiry > span {
+	display: grid;
+	place-items: center;
+	width: 9cqw;
+	height: 9cqw;
+	color: white;
+	background: linear-gradient(150deg, #68b8ff, #1f65dd);
+	border-radius: 2.25cqw;
+}
+.enquiry svg {
+	width: 5.5cqw;
+	height: 5.5cqw;
+}
+.enquiry > div > div {
+	margin-top: 0.5cqw;
+	font-size: 0.88em;
+	font-weight: 400;
+	color: #475465;
+}
+/* Keep the two details in the same visual field as the main document. */
+@media (width < 48rem) {
+	.collage {
+		max-width: clamp(15.5rem, calc(80svh - 25rem), 30rem);
+		padding-block: 0 3%;
+	}
+	.collage > div:nth-child(2) {
+		width: 76%;
+		margin-bottom: -11%;
+	}
+
+	.collage[data-offer="launch"] > div:nth-child(2) {
+		width: 90%;
+	}
+	.collage > div:last-child {
+		transform: rotate(5deg);
+	}
+	.collage > div:first-child {
+		transform: rotate(-5deg);
+	}
+}
+
+@media (width < 48rem) and (height < 780px) {
+	.collage,
+	.scene {
+		max-width: 24rem;
+	}
+}

@@ -1,0 +1,36 @@
+.art {
+	position: absolute;
+	inset: 0;
+	font-variant-numeric: tabular-nums;
+	color: var(--foreground);
+	pointer-events: none;
+	user-select: none;
+	background: color-mix(in oklch, var(--accent) 84%, var(--border));
+}
+
+.art::before {
+	position: absolute;
+	inset: 5.5% 4% -12% 0;
+	content: "";
+	background: var(--card);
+	box-shadow:
+		0 1px 3px var(--grid-line-strong),
+		0 6px 24px var(--grid-line);
+}
+
+.drawing {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	color: color-mix(in oklab, var(--foreground) 70%, var(--border));
+}
+
+.drawing text {
+	font-size: 14px;
+	font-weight: 500;
+	fill: var(--foreground);
+	stroke: var(--card);
+	stroke-width: 7px;
+	paint-order: stroke;
+}

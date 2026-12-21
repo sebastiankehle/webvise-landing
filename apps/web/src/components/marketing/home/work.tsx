@@ -29,7 +29,6 @@ export default async function Work() {
 		<SectionWrapper hatch id="case-studies" surface="inverted">
 			<SectionHeading
 				action={<ArrowLink href="/case-studies">{t("viewAll")}</ArrowLink>}
-				description={t("subtitle")}
 				title={t("title")}
 			/>
 			{/* Six projects as a bento: one large, two beside it, three below */}

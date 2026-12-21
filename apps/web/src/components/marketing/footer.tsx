@@ -1,4 +1,4 @@
-import { getLocale, getTranslations } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 
 import Logo from "@/components/logo";
@@ -19,7 +19,6 @@ import { industries } from "@/data/industries";
 import { offeringGroups } from "@/data/offerings";
 import { socials } from "@/data/socials";
 import { Link } from "@/i18n/navigation";
-import { homepageSectionHref } from "@/lib/homepage-section-href";
 
 const linkClassName =
 	"inline-block text-foreground/75 text-sm outline-none transition-colors duration-150 hover:text-foreground focus-visible:text-foreground focus-visible:underline focus-visible:underline-offset-4 pointer-coarse:py-2";
@@ -52,8 +51,7 @@ function FooterColumn({
 }
 
 export default async function Footer({ ctaBanner }: { ctaBanner?: ReactNode }) {
-	const [locale, t, tn, tb, ts, th, ti, tt] = await Promise.all([
-		getLocale(),
+	const [t, tn, tb, ts, th, ti, tt] = await Promise.all([
 		getTranslations("footer"),
 		getTranslations("nav"),
 		getTranslations("blog.newsletter"),
@@ -70,9 +68,9 @@ export default async function Footer({ ctaBanner }: { ctaBanner?: ReactNode }) {
 		<footer className={marketingSurfaceClassName("inverted")}>
 			{ctaBanner}
 
-			<div className="mx-auto max-w-[1320px] px-6 pt-16 pb-12 md:pt-20">
-				<div className="grid gap-x-6 gap-y-12 lg:grid-cols-12">
-					<div className="lg:col-span-4">
+			<div className="@container/foot mx-auto max-w-[1320px] px-6 pt-16 pb-12 md:pt-20">
+				<div className="grid @min-[61rem]/foot:grid-cols-12 grid-cols-1 gap-x-6 gap-y-12">
+					<div className="@min-[61rem]/foot:col-span-4">
 						<Link
 							className="inline-flex items-center gap-2 py-2 text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring/70 focus-visible:ring-offset-4 focus-visible:ring-offset-background"
 							href="/"
@@ -85,29 +83,29 @@ export default async function Footer({ ctaBanner }: { ctaBanner?: ReactNode }) {
 						<p className="mt-1 text-foreground/75 text-sm leading-6">
 							{t("locations")}
 						</p>
-						<div className="mt-6 max-w-[320px]">
-							<p className="text-muted-foreground text-sm">{tb("divider")}</p>
-							<div className="mt-3">
-								<NewsletterForm
-									buttonLabel={tb("button")}
-									error={tb("error")}
-									placeholder={tb("placeholder")}
-									success={tb("success")}
-								/>
-							</div>
-						</div>
+						<NewsletterForm
+							buttonLabel={tb("button")}
+							error={tb("error")}
+							placeholder={tb("placeholder")}
+							success={tb("success")}
+							title={tb("divider")}
+						/>
 					</div>
 
-					<div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:col-span-8 lg:col-start-5 xl:grid-cols-5">
+					<div className="@min-[61rem]/foot:col-span-8 @min-[61rem]/foot:col-start-5 grid @min-[37rem]/foot:grid-cols-3 @min-[77rem]/foot:grid-cols-5 grid-cols-2 gap-x-6 gap-y-10 hyphens-auto [overflow-wrap:anywhere]">
 						<FooterColumn title={t("sections.services")}>
 							{offeringGroups.map((group) => (
 								<li key={group.key}>
-									<a
+									<Link
 										className={linkClassName}
-										href={homepageSectionHref(`services-${group.key}`, locale)}
+										href={{
+											pathname: "/services",
+											hash: group.key,
+										}}
+										prefetch={false}
 									>
-										{ts(`groups.${group.key}.title`)}
-									</a>
+										{ts(`groups.${group.key}.line`)}
+									</Link>
 								</li>
 							))}
 							<li>
@@ -182,19 +180,34 @@ export default async function Footer({ ctaBanner }: { ctaBanner?: ReactNode }) {
 								</Link>
 							</li>
 						</FooterColumn>
-						<FooterColumn title={t("sections.contact")}>
-							<li>
-								<a className={linkClassName} href={`mailto:${email}`}>
-									{email}
-								</a>
-							</li>
-							<li className="text-foreground/75 text-sm">
-								{t("address.street")}
-							</li>
-							<li className="text-foreground/75 text-sm">
-								{t("address.city")}
-							</li>
-						</FooterColumn>
+						<div className="@min-[77rem]/foot:grid contents @min-[77rem]/foot:content-start @min-[77rem]/foot:gap-6">
+							<FooterColumn title={t("sections.contact")}>
+								<li>
+									<a className={linkClassName} href={`mailto:${email}`}>
+										{email}
+									</a>
+								</li>
+								<li className="text-foreground/75 text-sm">
+									{t("address.street")}
+								</li>
+								<li className="text-foreground/75 text-sm">
+									{t("address.city")}
+								</li>
+							</FooterColumn>
+							<FooterColumn title={t("sections.enquiries")}>
+								{offeringGroups.map(({ key }) => (
+									<li key={key}>
+										<Link
+											className={linkClassName}
+											href={{ pathname: "/lp/[offer]", params: { offer: key } }}
+											prefetch={false}
+										>
+											{t(`enquiries.${key}`)}
+										</Link>
+									</li>
+								))}
+							</FooterColumn>
+						</div>
 					</div>
 				</div>
 

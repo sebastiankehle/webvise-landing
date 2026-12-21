@@ -4,19 +4,19 @@
   "services": ["company-brain-memory-systems", "agentic-workflow-automation"],
   "date": "2026-05-22",
   "deliveryTime": "1 week",
-  "coverImage": "/images/case-studies/morrow/hero-v3.webp",
+  "coverImage": "/images/case-studies/morrow/hero-v5.webp",
   "images": [
-    "/images/case-studies/morrow/dashboard-v3.webp",
-    "/images/case-studies/morrow/graph-v3.webp",
-    "/images/case-studies/morrow/resolve-v3.webp"
+    "/images/case-studies/morrow/inbox-v5.webp",
+    "/images/case-studies/morrow/review-v5.webp",
+    "/images/case-studies/morrow/activity-v5.webp"
   ],
-  "fullPageImage": "/images/case-studies/morrow/fullpage-v3.webp",
+  "fullPageImage": "/images/case-studies/morrow/fullpage-v5.webp",
   "location": "Berlin, Germany",
   "liveUrlLabel": "Built in-house",
-  "title": "Morrow: reviewed company memory for AI agents",
-  "excerpt": "Morrow gives AI agents one reviewed answer to questions about how a company works. It reads Slack, Linear, GitHub, Notion, call transcripts and support tickets, finds where they contradict each other and asks the team that owns the topic which version is right. Agents get only approved answers, each with the sources behind it.",
-  "challenge": "A company's rules live in Slack threads, calls, tickets, docs and pull requests, and these sources drift apart. One thread says priority accounts get a reply within four hours. The terms in Notion still say next business day. An agent that searches finds both. It then asks a person or passes one version on as fact. Nobody owns the answer, and nobody knows which sources are out of date.",
-  "solution": "Morrow connects to six kinds of source: Slack, Linear, GitHub, Notion, call transcripts and support tickets. It reads them and links every decision to the message, document or commit it came from. Each source carries the time of its last sync, so Morrow can tell when a claim is stale. Morrow then flags sources that contradict each other, rules that are out of date and topics that nobody owns. Each one becomes a review task with the evidence attached. The team that owns the topic, for example Ops or Security, picks the right version and approves it. Until then, an agent that asks about the topic gets no answer and is sent to that team. An approved answer becomes a skill file that tells an agent when to use the answer and what evidence it needs. Agents fetch answers and skill files through an API or as an MCP tool, and every response states its review status and its sources. If an agent asks a question that has no reviewed answer, Morrow adds it to the review queue. An audit trail records who approved or changed what.",
+  "title": "What can an AI agent promise a customer?",
+  "excerpt": "The handbook says next business day. Sales promises four hours. In Morrow, the team checks both sources and decides which customers qualify for the shorter wait.",
+  "challenge": "Both response times are correct, but only priority accounts qualify for a four-hour reply. An agent that follows the latest message could promise that turnaround to everyone.",
+  "solution": "I built a review inbox that puts each instruction next to its source and date. The owner can edit the proposed answer and approve it. An API preview shows exactly what an agent would receive before and after that decision.",
   "metrics": [
     {
       "value": "6",
@@ -32,16 +32,19 @@
     },
     {
       "value": "3",
-      "label": "API endpoints for agents"
+      "label": "Agent API previews"
     }
   ],
-  "techStack": [
-    "Next.js",
-    "React",
-    "TypeScript",
-    "Tailwind CSS",
-    "shadcn/ui",
-    "Vercel"
+  "techStack": ["Next.js", "React", "TypeScript", "Tailwind CSS", "shadcn/ui"],
+  "testimonial": null,
+  "imageLabels": [
+    "Review inbox and sources",
+    "Answer approval",
+    "Review activity"
   ],
-  "testimonial": null
+  "imageAlts": [
+    "Morrow shows three sources for the response time and an editable draft.",
+    "The reviewer compares a Slack message with the handbook before approving the proposed answer.",
+    "Weekly review volume and open topics by source in the dark theme."
+  ]
 }

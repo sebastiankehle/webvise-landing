@@ -4,7 +4,11 @@ import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 
 import JsonLd from "@/components/json-ld";
-import { ActionArrow, ActionLink } from "@/components/marketing/action";
+import {
+	ActionArrow,
+	ActionLink,
+	ArrowLink,
+} from "@/components/marketing/action";
 import { CaseStudyCard } from "@/components/marketing/case-study-card";
 import { FaqList } from "@/components/marketing/faq-list";
 import { FilmStillsNote } from "@/components/marketing/film-credits";
@@ -17,17 +21,22 @@ import {
 } from "@/components/marketing/home/scenes/project-scene-slugs";
 import ReportDownloadForm from "@/components/marketing/report-download-form";
 import { ScenePlayer } from "@/components/marketing/scene-player";
+import { SectionHeading } from "@/components/marketing/section-heading";
 import SectionWrapper, {
 	ConstructedGrid,
 	GridContainer,
 } from "@/components/marketing/section-wrapper";
+import {
+	ImportComparison,
+	servicePicture,
+} from "@/components/marketing/service-illustrations";
 import StaggerChildren from "@/components/marketing/stagger-children";
-import { H1, H2, H3 } from "@/components/ui/typography";
+import { H1, H2, H3, inlineLinkClassName } from "@/components/ui/typography";
+import { getBlogPostBySlug } from "@/data/blog";
 import {
 	type CaseStudy,
 	getCaseStudies,
 	getCaseStudyBySlug,
-	getFeaturedCaseStudies,
 } from "@/data/case-studies";
 import { getDeckBySlug } from "@/data/decks";
 import {
@@ -35,6 +44,7 @@ import {
 	getOfferingProof,
 	getRelatedOfferings,
 	type Offering,
+	offeringArticles,
 	offerings,
 } from "@/data/offerings";
 import { Link } from "@/i18n/navigation";
@@ -126,14 +136,180 @@ export default async function ServicePage({
 
 /** The two proof screens with their alt texts: the service's own screens,
  * or the case study's first two pictures with the case study's alts. */
-function proofScreens(shots: string[] | undefined, caseStudy?: CaseStudy) {
+function proofScreens(
+	shots: (string | number)[] | undefined,
+	caseStudy?: CaseStudy
+) {
 	const generic = caseStudy ? `${caseStudy.client}: ${caseStudy.title}` : "";
-	if (shots) {
-		return shots.map((src) => ({ alt: generic, src }));
+	return (shots ?? [0, 1]).flatMap((shot) => {
+		if (typeof shot === "string") {
+			return [{ alt: generic, src: shot }];
+		}
+		const src = caseStudy?.images?.[shot];
+		return src ? [{ alt: caseStudy?.imageAlts?.[shot] ?? generic, src }] : [];
+	});
+}
+
+function ProjectScreens({
+	offering,
+	proofCaseStudy,
+	t,
+	label,
+}: {
+	offering: Offering;
+	proofCaseStudy: CaseStudy;
+	t: (key: string) => string;
+	label: string;
+}) {
+	const proof = getOfferingProof(offering);
+	const slug = offering.slug;
+	const proofShots = proofScreens(proof?.shots, proofCaseStudy);
+	if (!proofShots.length) {
+		return null;
 	}
-	return (caseStudy?.images ?? [])
-		.slice(0, 2)
-		.map((src, i) => ({ alt: caseStudy?.imageAlts?.[i] ?? generic, src }));
+	return (
+		<>
+			<Link
+				className="group/arrow mt-12 block outline-none md:mt-16"
+				href={{
+					pathname: "/case-studies/[slug]",
+					params: { slug: proofCaseStudy.slug },
+				}}
+			>
+				<div className="grid gap-5 md:grid-cols-2">
+					{slug === "ai-automation" && <ImportComparison t={t} />}
+					{slug === "ai-consulting" && (
+						<div className="aspect-[16/10] overflow-hidden rounded-[20px]">
+							{servicePicture("ai-automation", t)}
+						</div>
+					)}
+					{slug === "ai-chatbots" && (
+						<span className="grid aspect-[16/10] place-content-center gap-[5%] rounded-[20px] bg-[#193146] text-white [container-type:inline-size]">
+							<span className="text-[4.3cqw]">{t("visual.chatTopics")}</span>
+							<span className="w-fit rounded-[2cqw] rounded-br-none bg-white px-[3cqw] py-[2cqw] text-[#193146] text-[3.7cqw]">
+								{t("visual.turnkey")}
+							</span>
+							<span className="w-fit rounded-[2cqw] rounded-br-none bg-white px-[3cqw] py-[2cqw] text-[#193146] text-[3.7cqw]">
+								{t("visual.training")}
+							</span>
+						</span>
+					)}
+					{proofShots.map((shot) => (
+						<span
+							className="block rounded-[20px] bg-card p-2 shadow-[0_0_0_1px_rgba(14,18,23,0.06),0_24px_48px_-36px_rgba(14,18,23,0.35)] dark:shadow-[0_0_0_1px_rgba(255,255,255,0.08)]"
+							key={shot.src}
+						>
+							<span
+								className="relative block aspect-[16/10] overflow-hidden rounded-[14px] bg-foreground/[0.04]"
+								style={{ aspectRatio: proof?.shotAspect }}
+							>
+								<Image
+									alt={shot.alt}
+									className="object-cover object-left-top"
+									fill
+									sizes="(min-width: 768px) 50vw, 100vw"
+									src={shot.src}
+								/>
+							</span>
+						</span>
+					))}
+				</div>
+				<span className="mt-4 inline-flex items-center gap-1.5 text-base text-foreground group-focus-visible/arrow:underline group-focus-visible/arrow:underline-offset-4">
+					{proofCaseStudy.client}
+					<span className="text-muted-foreground">{label}</span>
+					<ActionArrow />
+				</span>
+			</Link>
+			<FilmStillsNote className="mt-3" slug={proofCaseStudy.slug} />
+		</>
+	);
+}
+
+function ServicePreview({
+	offering,
+	proofCaseStudy,
+	t,
+}: {
+	offering: Offering;
+	proofCaseStudy?: CaseStudy;
+	t: (key: string) => string;
+}) {
+	const picture = servicePicture(offering.slug, t);
+	const proof = getOfferingProof(offering);
+	if (!(proof && proofCaseStudy)) {
+		return (
+			picture && (
+				<div className="relative aspect-[16/10] overflow-hidden rounded-[20px] lg:col-span-6">
+					{picture}
+				</div>
+			)
+		);
+	}
+	const proofScene = liveSceneSlug(
+		proofCaseStudy,
+		proof.still || Boolean(picture)
+	);
+	return (
+		<ScenePlayer
+			className="lg:col-span-6"
+			controls={
+				Boolean(proofScene) && projectSceneControls(proofCaseStudy.slug, true)
+			}
+		>
+			<Link
+				aria-describedby={proofScene && `proof-scene-${proofScene}`}
+				className="group/arrow block outline-none"
+				href={{
+					pathname: "/case-studies/[slug]",
+					params: { slug: proofCaseStudy.slug },
+				}}
+			>
+				<div className="rounded-[20px] bg-card p-2 shadow-[0_0_0_1px_rgba(14,18,23,0.06),0_24px_48px_-36px_rgba(14,18,23,0.35)] ring-ring/70 ring-offset-4 ring-offset-background group-focus-visible/arrow:ring-2 dark:shadow-[0_0_0_1px_rgba(255,255,255,0.08)]">
+					<div className="relative aspect-[16/10] overflow-hidden rounded-[14px] bg-foreground/[0.04]">
+						{picture ??
+							(proofScene ? (
+								<ProjectScene
+									inLink
+									opening={
+										proofCaseStudy.cardImage ??
+										proofCaseStudy.coverImage ??
+										proof.image ??
+										""
+									}
+									priority
+									sizes="(min-width: 1024px) 620px, 100vw"
+									slug={proofScene}
+								/>
+							) : (
+								<Image
+									alt={`${proofCaseStudy.client}: ${proofCaseStudy.title}`}
+									className={cn(
+										"object-cover object-left-top",
+										proof.imageClassName
+									)}
+									fill
+									priority
+									quality={90}
+									sizes="(min-width: 1024px) 620px, 100vw"
+									src={proof.image ?? proofCaseStudy.coverImage ?? ""}
+								/>
+							))}
+					</div>
+				</div>
+				<div className="mt-4 flex flex-wrap items-center justify-between gap-x-8 gap-y-1 px-2 text-base">
+					<span className="text-foreground">{proofCaseStudy.client}</span>{" "}
+					<span className="inline-flex items-center gap-1.5 font-medium text-foreground">
+						{t("proofCta")}
+						<ActionArrow />
+					</span>
+				</div>
+			</Link>
+			<ProjectSceneDescription
+				id={`proof-scene-${proofScene}`}
+				slug={proofScene}
+			/>
+		</ScenePlayer>
+	);
 }
 
 async function ServiceOfferingPage({ offering }: { offering: Offering }) {
@@ -148,26 +324,12 @@ async function ServiceOfferingPage({ offering }: { offering: Offering }) {
 		getLocale(),
 	]);
 	const deck = getDeckBySlug(slug);
+	const guide = offeringArticles[slug];
+	const article = guide && getBlogPostBySlug(guide, locale);
 	const proof = getOfferingProof(offering);
-	const proofCaseStudy = getCaseStudyBySlug(proof.caseStudySlug, locale);
-	const proofScene = liveSceneSlug(proofCaseStudy, proof.still);
-	const proofShots = proofScreens(proof.shots, proofCaseStudy);
-	const relatedOfferings = getRelatedOfferings(slug);
-	// Projects that used this offering first, then other featured work. The
-	// project already shown as proof is left out.
-	const relatedWork = [
-		...getCaseStudies(locale, { kind: "client" }).filter((caseStudy) =>
-			caseStudy.services.includes(slug)
-		),
-		...getFeaturedCaseStudies(locale),
-	]
-		.filter(
-			(caseStudy, index, all) =>
-				caseStudy.slug !== proof.caseStudySlug &&
-				all.findIndex((other) => other.slug === caseStudy.slug) === index
-		)
-		.slice(0, 3);
-	const detail = offeringDetail(offering, t, tc, td);
+	const proofCaseStudy =
+		proof && getCaseStudyBySlug(proof.caseStudySlug, locale);
+	const detail = offeringDetail(offering, t, tc);
 
 	const serviceUrl = localizedUrl(`/services/${slug}`, locale);
 	const faqEntries =
@@ -244,98 +406,34 @@ async function ServiceOfferingPage({ offering }: { offering: Offering }) {
 							<p className="mt-6 max-w-[54ch] text-foreground text-lg leading-[1.6]">
 								{detail.description}
 							</p>
-							<ActionLink
-								arrow
-								className="mt-8"
-								href="/book"
-								location="service_detail"
-							>
-								{th("hero.cta")}
-							</ActionLink>
-							<dl className="mt-10 grid grid-cols-2 gap-x-8 gap-y-5">
-								{detail.summaryItems.map((item) => (
-									<div key={item.label}>
-										<dt className="text-muted-foreground text-sm">
-											{item.label}
-										</dt>
-										<dd className="mt-1 text-base text-foreground">
-											{item.value}
-										</dd>
-									</div>
-								))}
-							</dl>
+							<div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2">
+								<ActionLink arrow href="/book" location="service_detail">
+									{th("hero.assessment")}
+								</ActionLink>
+								{deck && (
+									<a
+										className={cn(
+											inlineLinkClassName,
+											"inline-flex min-h-11 items-center text-base"
+										)}
+										href="#service-deck"
+									>
+										{tg("sectionTitle")}
+									</a>
+								)}
+							</div>
+							{detail.timeline && (
+								<p className="mt-4 text-muted-foreground text-sm">
+									{td("timelineLabel")} · {detail.timeline}
+								</p>
+							)}
 						</div>
 
-						{/* The proof project, as its live scene in a frame */}
-						{proofCaseStudy && (
-							// The scene's buttons sit beside the link, over the picture's corner
-							<ScenePlayer
-								className="lg:col-span-6"
-								controls={
-									!proof.still &&
-									projectSceneControls(proofCaseStudy.slug, true)
-								}
-							>
-								<Link
-									aria-describedby={proofScene && `proof-scene-${proofScene}`}
-									className="group/arrow block outline-none"
-									href={{
-										pathname: "/case-studies/[slug]",
-										params: { slug: proofCaseStudy.slug },
-									}}
-								>
-									<div className="rounded-[20px] bg-card p-2 shadow-[0_0_0_1px_rgba(14,18,23,0.06),0_24px_48px_-36px_rgba(14,18,23,0.35)] ring-ring/70 ring-offset-4 ring-offset-background group-focus-visible/arrow:ring-2 dark:shadow-[0_0_0_1px_rgba(255,255,255,0.08)]">
-										<div className="relative aspect-[16/10] overflow-hidden rounded-[14px] bg-foreground/[0.04]">
-											{proofScene ? (
-												<ProjectScene
-													inLink
-													opening={
-														proofCaseStudy.cardImage ??
-														proofCaseStudy.coverImage ??
-														proof.image ??
-														""
-													}
-													priority
-													sizes="(min-width: 1024px) 620px, 100vw"
-													slug={proofScene}
-												/>
-											) : (
-												<Image
-													alt={`${proofCaseStudy.client}: ${proofCaseStudy.title}`}
-													className={cn(
-														"object-cover object-left-top",
-														proof.imageClassName
-													)}
-													fill
-													priority
-													quality={90}
-													sizes="(min-width: 1024px) 620px, 100vw"
-													src={proof.image ?? proofCaseStudy.coverImage ?? ""}
-												/>
-											)}
-										</div>
-									</div>
-									<div className="mt-4 flex flex-wrap items-center justify-between gap-x-8 gap-y-1 px-2 text-base">
-										<span className="text-foreground">
-											{td(
-												proofCaseStudy.kind === "concept"
-													? "conceptStudyLabel"
-													: "recentProjectLabel",
-												{ client: proofCaseStudy.client }
-											)}
-										</span>{" "}
-										<span className="inline-flex items-center gap-1.5 font-medium text-foreground">
-											{td("proofCta")}
-											<ActionArrow />
-										</span>
-									</div>
-								</Link>
-								<ProjectSceneDescription
-									id={`proof-scene-${proofScene}`}
-									slug={proofScene}
-								/>
-							</ScenePlayer>
-						)}
+						<ServicePreview
+							offering={offering}
+							proofCaseStudy={proofCaseStudy}
+							t={td}
+						/>
 					</div>
 				</GridContainer>
 			</section>
@@ -357,12 +455,7 @@ async function ServiceOfferingPage({ offering }: { offering: Offering }) {
 					</>
 				)}
 				{detail.outcomeItems.length > 0 && (
-					<div
-						className={cn(
-							"grid gap-x-6 gap-y-10 lg:grid-cols-12",
-							detail.painPoints.length > 0 && "mt-16 md:mt-24"
-						)}
-					>
+					<div className="mt-16 grid gap-x-6 gap-y-10 first:mt-0 md:mt-24 lg:grid-cols-12">
 						<H2 className="lg:col-span-4">{td("changeTitle")}</H2>
 						<StaggerChildren className="lg:col-span-7 lg:col-start-6">
 							<ol className="border-foreground/[0.08] border-t">
@@ -401,58 +494,36 @@ async function ServiceOfferingPage({ offering }: { offering: Offering }) {
 						</p>
 					</div>
 				</StaggerChildren>
-				{/* Two real screens of the project that backs this page */}
-				{proofCaseStudy && proofShots.length > 0 && (
-					<Link
-						className="group/arrow mt-12 block outline-none md:mt-16"
-						href={{
-							pathname: "/case-studies/[slug]",
-							params: { slug: proofCaseStudy.slug },
-						}}
-					>
-						<span className="grid gap-5 md:grid-cols-2">
-							{proofShots.map((shot) => (
-								<span
-									className="block rounded-[20px] bg-card p-2 shadow-[0_0_0_1px_rgba(14,18,23,0.06),0_24px_48px_-36px_rgba(14,18,23,0.35)] dark:shadow-[0_0_0_1px_rgba(255,255,255,0.08)]"
-									key={shot.src}
-								>
-									<span
-										className="relative block aspect-[16/10] overflow-hidden rounded-[14px] bg-foreground/[0.04]"
-										style={{ aspectRatio: proof.shotAspect }}
-									>
-										<Image
-											alt={shot.alt}
-											className="object-cover object-left-top"
-											fill
-											sizes="(min-width: 768px) 50vw, 100vw"
-											src={shot.src}
-										/>
-									</span>
-								</span>
-							))}
-						</span>
-						<span className="mt-4 inline-flex items-center gap-1.5 text-base text-foreground group-focus-visible/arrow:underline group-focus-visible/arrow:underline-offset-4">
-							{proofCaseStudy.client}
-							<span className="text-muted-foreground">{th("stage.link")}</span>
-							<ActionArrow />
-						</span>
-					</Link>
-				)}
-				{proofCaseStudy && proofShots.length > 0 && (
-					<FilmStillsNote className="mt-3" slug={proofCaseStudy.slug} />
+				{proofCaseStudy && (
+					<ProjectScreens
+						label={th("stage.link")}
+						offering={offering}
+						proofCaseStudy={proofCaseStudy}
+						t={td}
+					/>
 				)}
 			</SectionWrapper>
 
 			<SectionWrapper id="features" surface="alternate">
-				<H2>{td("includedTitle")}</H2>
-				<StaggerChildren className="mt-10 md:mt-14">
-					<div className="grid gap-x-10 gap-y-12 md:grid-cols-2 lg:gap-x-14">
-						<div>
-							<H3>{td("featuresTitle")}</H3>
-							<ul className="mt-5 border-foreground/[0.08] border-t">
-								{detail.featureItems.map((item) => (
+				<div className="grid gap-x-10 gap-y-12 md:grid-cols-2 lg:gap-x-16">
+					{[
+						{
+							id: "capabilities",
+							title: td("featuresTitle"),
+							items: detail.featureItems,
+						},
+						{
+							id: "deliverables",
+							title: td("includedTitle"),
+							items: detail.deliverableItems,
+						},
+					].map(({ id, title, items }) => (
+						<div id={id} key={id}>
+							<H2>{title}</H2>
+							<ul className="mt-6 border-foreground/[0.08] border-t">
+								{items.map((item) => (
 									<li
-										className="border-foreground/[0.08] border-b py-3.5 text-base text-foreground leading-[1.6]"
+										className="border-foreground/[0.08] border-b py-3.5 text-base text-foreground leading-[1.55]"
 										key={item}
 									>
 										{item}
@@ -460,21 +531,8 @@ async function ServiceOfferingPage({ offering }: { offering: Offering }) {
 								))}
 							</ul>
 						</div>
-						<div id="deliverables">
-							<H3>{td("deliverablesTitle")}</H3>
-							<ul className="mt-5 border-foreground/[0.08] border-t">
-								{detail.deliverableItems.map((item) => (
-									<li
-										className="border-foreground/[0.08] border-b py-3.5 text-base text-foreground leading-[1.6]"
-										key={item}
-									>
-										{item}
-									</li>
-								))}
-							</ul>
-						</div>
-					</div>
-				</StaggerChildren>
+					))}
+				</div>
 			</SectionWrapper>
 
 			{deck && (
@@ -501,7 +559,29 @@ async function ServiceOfferingPage({ offering }: { offering: Offering }) {
 				<SectionWrapper id="faq" surface={deck ? "alternate" : "default"}>
 					<div className="grid gap-x-6 gap-y-10 lg:grid-cols-12">
 						<div className="lg:col-span-4">
-							<H2 className="lg:sticky lg:top-28">{td("faqTitle")}</H2>
+							<div className="lg:sticky lg:top-28">
+								<H2>{td("faqTitle")}</H2>
+								{article ? (
+									<div className="mt-8 max-w-sm">
+										<p className="mb-2 text-muted-foreground text-sm">
+											{td("readMore")}
+										</p>
+										<ArrowLink
+											className="leading-relaxed"
+											href={{
+												pathname: "/blog/[slug]",
+												params: { slug: article.slug },
+											}}
+										>
+											{article.title}
+										</ArrowLink>
+									</div>
+								) : (
+									<ArrowLink className="mt-6" href="/tools/project-scope">
+										{td("planLink")}
+									</ArrowLink>
+								)}
+							</div>
 						</div>
 						<StaggerChildren className="lg:col-span-7 lg:col-start-6">
 							<FaqList items={detail.faqItems} />
@@ -509,16 +589,70 @@ async function ServiceOfferingPage({ offering }: { offering: Offering }) {
 					</div>
 				</SectionWrapper>
 			)}
+			<RelatedSections shownProject={proofCaseStudy?.slug} slug={slug} />
+		</>
+	);
+}
 
+// Show the part of the project the visitor is reading about.
+function relatedScreen(service: string, project: CaseStudy) {
+	if (service === "landing-pages") {
+		return (
+			project.images?.find((src) => src.includes("/site-hero.")) ??
+			project.coverImage
+		);
+	}
+	if (service === "internal-tools-dashboards") {
+		return project.images?.find((src) => src.includes("/admin-"));
+	}
+	return;
+}
+
+async function RelatedSections({
+	slug,
+	shownProject,
+}: {
+	slug: string;
+	shownProject?: string;
+}) {
+	const [t, tc, td, projects, nav, locale] = await Promise.all([
+		getTranslations("services"),
+		getTranslations("customSystems"),
+		getTranslations("serviceDetail"),
+		getTranslations("caseStudies"),
+		getTranslations("nav"),
+		getLocale(),
+	]);
+	const relatedOfferings = getRelatedOfferings(slug);
+	const relatedWork = getCaseStudies(locale).filter(
+		(project) =>
+			project.slug !== shownProject && project.services.includes(slug)
+	);
+
+	return (
+		<>
 			{relatedWork.length > 0 && (
-				<SectionWrapper
-					id="related-work"
-					surface={deck ? "default" : "alternate"}
-				>
-					<H2>{td("relatedWorkTitle")}</H2>
-					<StaggerChildren className="mt-10 grid gap-5 md:mt-14 md:grid-cols-2 lg:grid-cols-3">
+				<SectionWrapper id="related-work">
+					<SectionHeading
+						action={
+							<ArrowLink href="/case-studies">{projects("viewAll")}</ArrowLink>
+						}
+						title={td("relatedWorkTitle")}
+					/>
+					<StaggerChildren
+						className={cn(
+							"mt-10 grid gap-5 md:mt-14 md:grid-cols-2",
+							relatedWork.length >= 3 &&
+								relatedWork.length !== 4 &&
+								"lg:grid-cols-3"
+						)}
+					>
 						{relatedWork.map((caseStudy) => (
-							<CaseStudyCard caseStudy={caseStudy} key={caseStudy.slug} />
+							<CaseStudyCard
+								caseStudy={caseStudy}
+								key={caseStudy.slug}
+								still={relatedScreen(slug, caseStudy)}
+							/>
 						))}
 					</StaggerChildren>
 				</SectionWrapper>
@@ -527,9 +661,12 @@ async function ServiceOfferingPage({ offering }: { offering: Offering }) {
 			{relatedOfferings.length > 0 && (
 				<SectionWrapper
 					id="related-offerings"
-					surface={deck ? "alternate" : "default"}
+					surface={relatedWork.length ? "alternate" : "default"}
 				>
-					<H2>{td("relatedOfferingsTitle")}</H2>
+					<SectionHeading
+						action={<ArrowLink href="/services">{nav("menuAll")}</ArrowLink>}
+						title={td("relatedOfferingsTitle")}
+					/>
 					<ul className="mt-8 md:mt-12">
 						{relatedOfferings.map((related) => (
 							<li key={related.slug}>
@@ -553,6 +690,11 @@ async function ServiceOfferingPage({ offering }: { offering: Offering }) {
 							</li>
 						))}
 					</ul>
+					{!relatedWork.length && (
+						<ArrowLink className="mt-8" href="/case-studies">
+							{projects("viewAll")}
+						</ArrowLink>
+					)}
 				</SectionWrapper>
 			)}
 		</>

@@ -40,7 +40,8 @@ export function BlogNewsletterCard({
 				) : (
 					<form className="mt-8 flex flex-col gap-3" onSubmit={handleSubscribe}>
 						<Input
-							className="h-9 px-2.5 text-xs md:text-xs"
+							aria-label={placeholder}
+							className="px-3.5"
 							onChange={(e) => setEmail(e.target.value)}
 							placeholder={placeholder}
 							required
@@ -48,7 +49,7 @@ export function BlogNewsletterCard({
 							value={email}
 						/>
 						<Button
-							className="self-start"
+							className="h-11 w-full"
 							disabled={status === "loading"}
 							size="lg"
 							type="submit"

@@ -4,7 +4,7 @@ export interface CustomSystem {
 	faqCount: number;
 	moduleCount: number;
 	outcomeCount: number;
-	proof: {
+	proof?: {
 		caseStudySlug: string;
 		/** The picture for a still proof, or the stand-in before a live scene
 		 * loads when the project has no card picture. */
@@ -29,9 +29,13 @@ export const customSystems: CustomSystem[] = [
 		outcomeCount: 4,
 		faqCount: 3,
 		proof: {
-			caseStudySlug: "screencurve",
-			// Screencurve's views are 1512:768, as the case study's gallery
-			shotAspect: "1512 / 768",
+			caseStudySlug: "relay",
+			image: "/images/case-studies/relay/view-3.webp",
+			still: true,
+			shots: [
+				"/images/case-studies/relay/view-1.webp",
+				"/images/case-studies/relay/view-2.webp",
+			],
 		},
 	},
 	{
@@ -43,9 +47,11 @@ export const customSystems: CustomSystem[] = [
 		outcomeCount: 4,
 		faqCount: 3,
 		proof: {
-			caseStudySlug: "rautenberg-pitch-engine",
-			image:
-				"/images/case-studies/rautenberg-pitch-engine/pipeline.webp?v=20261111-eagle-obsidian",
+			caseStudySlug: "keel",
+			shots: [
+				"/images/case-studies/keel/view-2.webp",
+				"/images/case-studies/keel/view-3.webp",
+			],
 		},
 	},
 	{
@@ -57,9 +63,11 @@ export const customSystems: CustomSystem[] = [
 		outcomeCount: 4,
 		faqCount: 3,
 		proof: {
-			caseStudySlug: "rautenberg-pitch-engine",
-			image:
-				"/images/case-studies/rautenberg-pitch-engine/vault-structure.webp?v=20261111-eagle-obsidian",
+			caseStudySlug: "vellkeep",
+			shots: [
+				"/images/case-studies/vellkeep/decision.webp",
+				"/images/case-studies/vellkeep/connectors.webp",
+			],
 		},
 	},
 	{
@@ -88,10 +96,6 @@ export const customSystems: CustomSystem[] = [
 		moduleCount: 6,
 		outcomeCount: 4,
 		faqCount: 3,
-		proof: {
-			caseStudySlug: "finanzierungszertifikat",
-			image: "/images/case-studies/ohyp-fintech/form-step-v2.webp",
-		},
 	},
 	{
 		slug: "website-to-app-upgrades",
@@ -102,8 +106,13 @@ export const customSystems: CustomSystem[] = [
 		outcomeCount: 4,
 		faqCount: 3,
 		proof: {
-			caseStudySlug: "maerkische-projekt-bau",
-			image: "/images/case-studies/mp-bau-construction/chatbot.webp?v=065b54f",
+			caseStudySlug: "finanzierungszertifikat",
+			image: "/images/case-studies/ohyp-fintech/form-step-v2.webp",
+			still: true,
+			shots: [
+				"/images/case-studies/ohyp-fintech/landing-v2.webp",
+				"/images/case-studies/ohyp-fintech/admin-dashboard-v2.webp",
+			],
 		},
 	},
 ];

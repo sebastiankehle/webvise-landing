@@ -335,7 +335,7 @@ export default function ChatWidget({
 								autoCapitalize="off"
 								autoComplete="one-time-code"
 								autoCorrect="off"
-								className="h-9 flex-1 border-transparent bg-transparent px-1 text-base focus-visible:border-transparent focus-visible:ring-0 md:h-8 md:text-sm dark:bg-transparent"
+								className="h-11 flex-1 bg-transparent px-3 dark:bg-transparent"
 								data-1p-ignore="true"
 								data-form-type="other"
 								data-lpignore="true"

@@ -89,7 +89,6 @@ const scenes: Record<ProjectSceneSlug, Entry> = {
 		),
 	},
 	"maerkische-projekt-bau": { live: () => <MpbChatScene />, name: "mpbChat" },
-	morrow: { plain: sheet },
 	"old-world-labs": {
 		name: "owlPage",
 		plain: (_opening, sizes, priority) => (

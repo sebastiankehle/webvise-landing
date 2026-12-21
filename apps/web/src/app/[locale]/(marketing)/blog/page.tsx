@@ -241,10 +241,11 @@ export default async function BlogPage({
 					{totalPages > 1 && (
 						<nav
 							aria-label={t("pagination.label")}
-							className="mt-12 flex items-center justify-between gap-3 md:mt-16"
+							className="mt-12 grid grid-cols-2 items-center gap-3 sm:flex sm:justify-between md:mt-16"
 						>
 							{page > 1 ? (
 								<Button
+									className="max-sm:h-11 max-sm:text-sm"
 									render={
 										<Link
 											href={{
@@ -260,26 +261,23 @@ export default async function BlogPage({
 									variant="outline"
 								>
 									<ChevronLeft data-icon="inline-start" />
-									<span className="hidden sm:inline">
-										{t("pagination.previous")}
-									</span>
+									<span>{t("pagination.previous")}</span>
 								</Button>
 							) : (
 								<Button
 									aria-hidden="true"
+									className="max-sm:h-11 max-sm:text-sm"
 									disabled
 									size="sm"
 									tabIndex={-1}
 									variant="outline"
 								>
 									<ChevronLeft data-icon="inline-start" />
-									<span className="hidden sm:inline">
-										{t("pagination.previous")}
-									</span>
+									<span>{t("pagination.previous")}</span>
 								</Button>
 							)}
 
-							<ol className="flex items-center gap-1.5">
+							<ol className="col-span-2 row-start-1 flex flex-wrap items-center justify-center gap-1 sm:gap-1.5">
 								{pageItems.map((item, idx) =>
 									item === "ellipsis" ? (
 										<li
@@ -294,6 +292,7 @@ export default async function BlogPage({
 										<li key={item}>
 											<Button
 												aria-current={item === page ? "page" : undefined}
+												className="max-sm:size-9"
 												render={
 													<Link
 														href={{
@@ -317,6 +316,7 @@ export default async function BlogPage({
 
 							{page < totalPages ? (
 								<Button
+									className="max-sm:h-11 max-sm:text-sm"
 									render={
 										<Link
 											href={{
@@ -328,22 +328,19 @@ export default async function BlogPage({
 									size="sm"
 									variant="outline"
 								>
-									<span className="hidden sm:inline">
-										{t("pagination.next")}
-									</span>
+									<span>{t("pagination.next")}</span>
 									<ChevronRight data-icon="inline-end" />
 								</Button>
 							) : (
 								<Button
 									aria-hidden="true"
+									className="max-sm:h-11 max-sm:text-sm"
 									disabled
 									size="sm"
 									tabIndex={-1}
 									variant="outline"
 								>
-									<span className="hidden sm:inline">
-										{t("pagination.next")}
-									</span>
+									<span>{t("pagination.next")}</span>
 									<ChevronRight data-icon="inline-end" />
 								</Button>
 							)}

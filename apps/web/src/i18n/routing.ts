@@ -27,6 +27,8 @@ export const routing = defineRouting({
 		"/tools/project-scope": "/tools/project-scope",
 		"/about": "/about",
 		"/book": "/book",
+		"/lp/[offer]": "/lp/[offer]",
+		"/lp/[offer]/request": "/lp/[offer]/request",
 		"/privacy": {
 			en: "/privacy",
 			de: "/datenschutz",

@@ -42,7 +42,10 @@ export default function ServiceScene({
 	const opening = openings[kind];
 	const names = useTranslations("scenes.names");
 	return (
-		<ScenePlayer className="absolute inset-0">
+		<ScenePlayer
+			className="absolute inset-0"
+			mobile={kind === "launch" ? "once" : "still"}
+		>
 			<div
 				aria-label={names(kind)}
 				className="group/scene absolute inset-0"

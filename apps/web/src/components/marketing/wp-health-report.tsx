@@ -592,7 +592,7 @@ export default function WpHealthReport() {
 			id="wp-health-report"
 		>
 			<ConstructedGrid variant="section" />
-			<GridContainer width="media">
+			<GridContainer>
 				{phase === "form" && (
 					<>
 						<div className="grid items-stretch gap-12 md:grid-cols-2 md:gap-16">

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
-import { ScenePlayer } from "@/components/marketing/scene-player";
+import { ArrowLink } from "@/components/marketing/action";
 import { SectionHeading } from "@/components/marketing/section-heading";
 import SectionWrapper from "@/components/marketing/section-wrapper";
 import StaggerChildren from "@/components/marketing/stagger-children";
@@ -28,13 +28,12 @@ const TRACKS = [
 	{ left: 22, width: 54, mark: 62 },
 	{ left: 48, width: 52, mark: 88 },
 ];
-// Monitoring after launch: a day of traffic, drawn twice for a seamless run.
+// Monitoring after launch: one day of traffic.
 const TRAFFIC = [
 	42, 55, 48, 63, 58, 70, 66, 78, 72, 84, 76, 90, 82, 68, 74, 60,
 ];
 
-/** A small scene per step, built only from what the step's own text says.
- * Each one keeps playing quietly once the steps are in view. */
+/** One illustration for each stage of the project. */
 function StepSketch({
 	callFacts,
 	step,
@@ -45,12 +44,11 @@ function StepSketch({
 	you: string;
 }) {
 	const sketches: Record<StepKey, ReactNode> = {
-		// The first call, by video, with Sebastian: the two take turns
-		// speaking, and the level shows who is talking
+		// A video call with Sebastian
 		discovery: (
 			<div className="flex w-full flex-col items-center gap-2.5 px-3">
 				<div className="flex items-center gap-3">
-					<span className="pc-speaker pc-speaker-a relative size-9 rounded-full">
+					<span className="relative size-9 rounded-full ring-1 ring-brand ring-offset-2 ring-offset-card">
 						<Image
 							alt=""
 							className="rounded-full object-cover"
@@ -62,13 +60,13 @@ function StepSketch({
 					<span className="flex h-6 items-center gap-[3px]">
 						{[0, 1, 2, 3, 4, 5, 6].map((level) => (
 							<i
-								className="pc-level block h-full w-[3px] rounded-full bg-brand"
+								className="block h-full w-[3px] rounded-full bg-brand"
 								key={level}
-								style={{ ["--i" as string]: level }}
+								style={{ height: `${[22, 45, 68, 34, 79, 56, 28][level]}%` }}
 							/>
 						))}
 					</span>
-					<span className="pc-speaker pc-speaker-b grid size-9 place-items-center rounded-full bg-foreground/[0.08] font-medium text-[0.6875rem] text-foreground/70">
+					<span className="grid size-9 place-items-center rounded-full bg-foreground/[0.08] font-medium text-[0.6875rem] text-foreground/70">
 						{you}
 					</span>
 				</div>
@@ -81,40 +79,31 @@ function StepSketch({
 				</div>
 			</div>
 		),
-		// A roadmap: today's line moves across it, the work fills in behind
-		// it, and each milestone lights up as the line reaches it
+		// Planned work and milestones
 		planning: (
 			<div className="w-full px-4">
-				<div className="pc-plan relative grid gap-2.5">
-					{TRACKS.map((track, index) => (
+				<div className="relative grid gap-2.5">
+					{TRACKS.map((track) => (
 						<div className="relative h-1.5" key={track.left}>
 							<span
 								className={`${bar} absolute inset-0 bg-foreground/[0.07]`}
 							/>
 							<span
-								className={`${bar} absolute top-0 bg-foreground/20`}
-								style={{ left: `${track.left}%`, width: `${track.width}%` }}
-							/>
-							<span
-								className={`${bar} pc-done pc-done-${index} absolute top-0 bg-foreground/65`}
+								className={`${bar} pc-done absolute top-0 bg-foreground/65`}
 								style={{ left: `${track.left}%`, width: `${track.width}%` }}
 							/>
 							<span
 								className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2"
 								style={{ left: `${track.mark}%` }}
 							>
-								<span
-									className={`pc-mile pc-mile-${index} block size-2.5 rotate-45`}
-								/>
+								<span className="block size-2.5 rotate-45 bg-brand" />
 							</span>
 						</div>
 					))}
-					<span className="pc-now absolute -top-2 -bottom-2 left-0 w-px bg-brand" />
 				</div>
 			</div>
 		),
-		// Daily deployments: the newest preview builds, goes live and
-		// joins the ones before it
+		// Preview builds
 		execution: (
 			<div className="grid w-full gap-1.5 px-3">
 				{[3, 2, 1].map((number) => (
@@ -124,7 +113,7 @@ function StepSketch({
 					>
 						{number === 3 ? (
 							<>
-								<span className="pc-deploy-dot relative size-1.5 shrink-0 rounded-full" />
+								<span className="relative size-1.5 shrink-0 rounded-full bg-success" />
 								<span
 									className={`${bar} relative w-[64%] overflow-hidden bg-foreground/10`}
 								>
@@ -132,9 +121,7 @@ function StepSketch({
 										className={`${bar} pc-deploy-fill absolute inset-0 bg-foreground/35`}
 									/>
 								</span>
-								<span className="pc-deploy-live text-[0.625rem] text-success">
-									live
-								</span>
+								<span className="text-[0.625rem] text-success">live</span>
 							</>
 						) : (
 							<>
@@ -152,7 +139,7 @@ function StepSketch({
 				))}
 			</div>
 		),
-		// The checks before launch: each ring fills, then ticks
+		// Checks before launch
 		optimization: (
 			<div className="flex items-center justify-center gap-2.5">
 				{[0, 1, 2, 3].map((ring) => (
@@ -172,7 +159,7 @@ function StepSketch({
 							strokeWidth="2.5"
 						/>
 						<circle
-							className={`pc-ring pc-ring-${ring}`}
+							className="pc-ring"
 							cx="18"
 							cy="18"
 							fill="none"
@@ -184,7 +171,7 @@ function StepSketch({
 							transform="rotate(-90 18 18)"
 						/>
 						<path
-							className={`pc-tick pc-tick-${ring}`}
+							className="pc-tick"
 							d="M12.5 18.5l3.8 3.8 7.4-8"
 							fill="none"
 							pathLength={1}
@@ -197,23 +184,19 @@ function StepSketch({
 				))}
 			</div>
 		),
-		// Live, and watched afterwards: the traffic runs past like a monitor
+		// Monitoring after launch
 		launch: (
 			<div className="flex w-full flex-col items-center gap-3 px-4">
 				<span className={`${chip} flex items-center gap-1.5 font-medium`}>
-					<span className="relative flex size-2">
-						<span className="absolute inset-0 animate-ping rounded-full bg-success/60 motion-reduce:animate-none" />
-						<span className="relative size-2 rounded-full bg-success" />
-					</span>
+					<span className="size-2 rounded-full bg-success" />
 					Live
 				</span>
 				<div className="relative h-6 w-full overflow-hidden">
-					<div className="pc-traffic flex h-full w-[200%] items-end gap-[3px]">
-						{[...TRAFFIC, ...TRAFFIC].map((height, index) => (
+					<div className="flex h-full w-full items-end gap-[3px]">
+						{TRAFFIC.map((height) => (
 							<span
 								className="flex-1 rounded-[2px] bg-success/45"
-								// biome-ignore lint/suspicious/noArrayIndexKey: the same bars twice, for the loop
-								key={index}
+								key={height}
 								style={{ height: `${height}%` }}
 							/>
 						))}
@@ -242,40 +225,38 @@ export default async function Process() {
 
 	return (
 		<SectionWrapper id="process">
-			<SectionHeading description={t("subtitle")} title={t("title")} />
-			{/* The order is carried by the list itself and by the line that
-			    draws through the steps once they come into view. */}
-			{/* The sketches loop while in view: the buttons sit above them, in
-			    the gap under the description (mt-12 keeps them clear of it) */}
-			<ScenePlayer className="mt-12 md:mt-14" controls="-top-11 right-0">
-				<StaggerChildren className="process-steps" trackVisibility>
-					<ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-						{stepKeys.map((key, index) => (
-							<li
-								className="flex flex-col rounded-[20px] bg-card p-2 shadow-[0_0_0_1px_rgba(14,18,23,0.06),0_24px_48px_-36px_rgba(14,18,23,0.35)] last:sm:col-span-2 last:lg:col-span-1 dark:shadow-[0_0_0_1px_rgba(255,255,255,0.08)]"
-								key={key}
-								style={{ ["--step" as string]: index }}
-							>
-								<StepSketch callFacts={callFacts} step={key} you={t("you")} />
-								<div className="px-3 pt-4 pb-3">
-									<span
-										aria-hidden="true"
-										className="block h-0.5 overflow-hidden rounded-full bg-foreground/10"
-									>
-										<span className="process-step-line block h-full origin-left bg-brand" />
-									</span>
-									<h3 className="mt-4 font-display text-foreground text-lg leading-snug">
-										{t(`steps.${key}.title`)}
-									</h3>
-									<p className="mt-1.5 text-muted-foreground text-sm leading-6">
-										{t(`steps.${key}.description`)}
-									</p>
-								</div>
-							</li>
-						))}
-					</ol>
-				</StaggerChildren>
-			</ScenePlayer>
+			<SectionHeading
+				action={<ArrowLink href="/about">{t("about")}</ArrowLink>}
+				description={t("subtitle")}
+				title={t("title")}
+			/>
+			<StaggerChildren className="process-steps mt-10 md:mt-14">
+				<ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+					{stepKeys.map((key, index) => (
+						<li
+							className="flex flex-col rounded-[20px] bg-card p-2 shadow-[0_0_0_1px_rgba(14,18,23,0.06),0_24px_48px_-36px_rgba(14,18,23,0.35)] last:sm:col-span-2 last:lg:col-span-1 dark:shadow-[0_0_0_1px_rgba(255,255,255,0.08)]"
+							key={key}
+							style={{ ["--step" as string]: index }}
+						>
+							<StepSketch callFacts={callFacts} step={key} you={t("you")} />
+							<div className="px-3 pt-4 pb-3">
+								<span
+									aria-hidden="true"
+									className="block h-0.5 overflow-hidden rounded-full bg-foreground/10"
+								>
+									<span className="process-step-line block h-full origin-left bg-brand" />
+								</span>
+								<h3 className="mt-4 font-display text-foreground text-lg leading-snug">
+									{t(`steps.${key}.title`)}
+								</h3>
+								<p className="mt-1.5 text-muted-foreground text-sm leading-6">
+									{t(`steps.${key}.description`)}
+								</p>
+							</div>
+						</li>
+					))}
+				</ol>
+			</StaggerChildren>
 		</SectionWrapper>
 	);
 }

@@ -8,9 +8,17 @@ import { getCaseStudies } from "@/data/case-studies";
 
 /** Six real project screens, the picture behind every banner. Screencurve's
  * show film stills, which the banner has no room to credit. */
-export function bannerCovers(locale: string) {
-	return getCaseStudies(locale)
-		.filter((project) => project.slug !== FILM_CREDITS_SLUG)
+export function bannerCovers(locale: string, offer?: string | null) {
+	const projects = getCaseStudies(locale).filter(
+		(project) => project.slug !== FILM_CREDITS_SLUG
+	);
+	if (offer) {
+		projects.sort(
+			(a, b) =>
+				Number(b.services.includes(offer)) - Number(a.services.includes(offer))
+		);
+	}
+	return projects
 		.flatMap((project) => (project.coverImage ? [project.coverImage] : []))
 		.slice(0, 6);
 }

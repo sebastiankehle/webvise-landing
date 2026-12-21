@@ -1,0 +1,134 @@
+.art {
+	--ss-font: var(--theme-font-sans);
+	position: absolute;
+	inset: 0;
+	container-type: inline-size;
+	overflow: hidden;
+	font-variant-numeric: tabular-nums;
+	color: oklch(0.18 0.012 250);
+}
+
+.title {
+	font-size: 5.6cqw;
+	font-weight: 500;
+	letter-spacing: -0.03em;
+}
+
+/* One pivot below the crop spreads all eight numbered corners. */
+.pitch {
+	background: linear-gradient(
+		130deg,
+		oklch(0.965 0.006 245),
+		oklch(0.9 0.014 245)
+	);
+}
+.sheet {
+	position: absolute;
+	top: 16%;
+	left: 43.7%;
+	width: 42%;
+	height: 115%;
+	padding: 3.2cqw 1.65cqw;
+	font-size: 3.1cqw;
+	line-height: 1;
+	color: oklch(0.42 0.014 250);
+	background: linear-gradient(112deg, white, oklch(0.94 0.006 245) 50%);
+	border-radius: 0.6cqw;
+	box-shadow:
+		0 0 0 1px var(--ss-line),
+		-0.55cqw 1.2cqw 3cqw oklch(0.18 0.012 250 / 18%);
+	transform-origin: 50% 91cqw;
+}
+.sheet:nth-child(8) {
+	padding-inline: 4cqw;
+	color: inherit;
+	background: white;
+}
+.sheet:nth-child(8)::before {
+	position: absolute;
+	top: 0;
+	right: 4cqw;
+	width: 4.7cqw;
+	height: 8.6cqw;
+	content: "";
+	background: var(--brand);
+	clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 77%, 0 100%);
+}
+.sheet .title {
+	margin: 5cqw 0 3cqw;
+}
+.lines {
+	height: 9cqw;
+	margin-top: 3.6cqw;
+	background: repeating-linear-gradient(
+		oklch(0.75 0.014 245) 0 0.65cqw,
+		transparent 0.65cqw 2.6cqw
+	);
+	clip-path: polygon(
+		0 0,
+		95% 0,
+		95% 20%,
+		100% 20%,
+		100% 47%,
+		81% 47%,
+		81% 75%,
+		55% 75%,
+		55% 100%,
+		0 100%
+	);
+}
+.lines + .lines {
+	width: 88%;
+}
+.lines:last-child {
+	width: 96%;
+}
+.sheet:nth-child(8) .lines {
+	background: repeating-linear-gradient(
+		oklch(0.58 0.014 245) 0 0.65cqw,
+		transparent 0.65cqw 2.6cqw
+	);
+}
+.sheet .title + .lines::after {
+	position: relative;
+	top: 1.75cqw;
+	left: 3cqw;
+	display: block;
+	width: 90%;
+	height: 2.3cqw;
+	content: "";
+	background: var(--brand);
+	opacity: 0.52;
+	rotate: -1deg;
+}
+.note {
+	position: absolute;
+	bottom: 11%;
+	left: 6.5%;
+	padding: 2.7cqw 3.8cqw 2.7cqw 13cqw;
+	font-size: 4cqw;
+	font-weight: 500;
+	letter-spacing: -0.02em;
+	background:
+		white url("/images/case-studies/vellkeep/obsidian.svg") 3.3cqw center /
+		6.7cqw auto no-repeat;
+	border-radius: var(--ss-radius-lg);
+	box-shadow: var(--ss-shadow-satellite);
+}
+.note span {
+	display: block;
+	margin-top: 0.45cqw;
+	font-size: 3cqw;
+	font-weight: 400;
+	color: oklch(0.48 0.014 250);
+}
+@container (width < 380px) {
+	.sheet {
+		padding-inline: 1.35cqw;
+		font-size: 3.8cqw;
+		letter-spacing: -0.03em;
+	}
+	.note span {
+		font-size: 3.7cqw;
+	}
+}
