@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { REPORTS } from "@webvise-app/api/reports";
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
+import { getBlogPostBySlug } from "@/data/blog";
 import { serviceDecks } from "@/data/decks";
 import { services } from "@/data/services";
 import { customSystems } from "@/data/systems";
@@ -149,7 +150,7 @@ describe("report files exist", () => {
 	}
 });
 
-describe("blog posts match the block schema", () => {
+describe("blog posts match the block schema and use the local keyword", () => {
 	for (const { locale, slug } of postFiles) {
 		it(`${slug}/${locale}`, () => {
 			const data = JSON.parse(
@@ -157,6 +158,7 @@ describe("blog posts match the block schema", () => {
 			);
 			const result = postSchema.safeParse(data);
 			expect(result.error?.issues ?? []).toEqual([]);
+			expect(getBlogPostBySlug(slug, locale)?.keyword).toBe(data.keyword);
 		});
 	}
 });
