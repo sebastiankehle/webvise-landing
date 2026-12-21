@@ -43,6 +43,7 @@ interface PostFile {
 interface LocaleContent {
 	blocks: Block[];
 	excerpt: string;
+	keyword?: string;
 	metaDescription?: string;
 
 	tags?: string[];
@@ -148,7 +149,7 @@ function toPost(slug: string, locale: string): BlogPost | null {
 		date: meta.date,
 		updated: meta.updated,
 		readingTime: meta.readingTime,
-		keyword: meta.keyword,
+		keyword: content.keyword ?? meta.keyword,
 		title: content.title,
 		excerpt: content.excerpt,
 		metaDescription: content.metaDescription,
