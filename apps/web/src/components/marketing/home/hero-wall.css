@@ -1,106 +1,76 @@
-/* The wall of project screens on the first screen: one flat plane, turned a
-   few degrees, its columns drifting against each other. No perspective, so
-   no frame is stretched. */
+/* Reserve the full composition before any of the pictures load. */
 .hw {
-	--hw-gap: 0.75rem;
-}
-/* The five tracks must exist while the browser is still parsing the
-   first column. Each track holds nine 2:1 and nine 16:10 tiles. */
-.hw-plane {
-	gap: var(--hw-gap);
-	width: 250%;
 	container-type: inline-size;
-	transform: translate(-50%, -50%) rotate(-7deg);
 }
-.hw-col,
-.hw-pair {
-	gap: var(--hw-gap);
+.hw-plane {
+	position: relative;
+	aspect-ratio: 100 / 30;
+	isolation: isolate;
 }
-.hw-plane > .hw-col {
-	--tile-width: calc((100cqw - 4 * var(--hw-gap)) / 5);
-	height: calc(10.125 * var(--tile-width) + 17 * var(--hw-gap));
+.hw-tile {
+	position: absolute;
+	aspect-ratio: 10 / 7;
+	overflow: hidden;
+	border-radius: clamp(8px, 1.65cqw, 18px);
+	box-shadow:
+		0 0 0 1px var(--grid-line-strong),
+		0 3px 6px -2px var(--grid-line-strong),
+		0 18px 34px -15px rgba(14, 18, 23, 0.35);
+	rotate: var(--tilt, 0deg);
 }
-.hw-up {
-	animation: hw-up var(--hw-seconds) linear infinite;
+.hw-site {
+	--tilt: -6deg;
+	top: 12%;
+	left: 2%;
+	width: 37%;
+	aspect-ratio: 120 / 61;
 }
-.hw-down {
-	animation: hw-down var(--hw-seconds) linear infinite;
+.hw-orders {
+	--tilt: 6deg;
+	top: 9%;
+	right: 2%;
+	width: 31%;
 }
-
-/* A column holds its set three times. One set, plus the gap after it, is a
-   third of the column: moving by that much lands on an identical picture. */
-@keyframes hw-up {
-	from {
-		transform: translateY(0);
-	}
-	to {
-		transform: translateY(calc(-33.3333% - var(--hw-gap) / 3));
-	}
+.hw-memory {
+	top: 3%;
+	left: 32%;
+	width: 36%;
 }
-@keyframes hw-down {
-	from {
-		transform: translateY(calc(-33.3333% - var(--hw-gap) / 3));
-	}
-	to {
-		transform: translateY(0);
-	}
+.hw-plan {
+	--tilt: 5deg;
+	bottom: 0;
+	left: 13%;
+	width: 19%;
 }
-
-/* A long page inside its frame scrolls the way a visitor scrolls it: four
-   stretches with a pause after each, a longer look at the end, then a quick
-   return to the top. The ease applies to every stretch. */
-.hw-page {
-	animation: hw-page 15s cubic-bezier(0.45, 0, 0.2, 1) var(--hw-page-delay)
-		infinite;
+.hw-portal {
+	--tilt: -5deg;
+	right: 13%;
+	bottom: 0;
+	width: 18%;
 }
-@keyframes hw-page {
-	0%,
-	10% {
-		transform: translateY(0);
-	}
-	16%,
-	26% {
-		transform: translateY(calc(var(--hw-page-to) * 0.25));
-	}
-	32%,
-	42% {
-		transform: translateY(calc(var(--hw-page-to) * 0.5));
-	}
-	48%,
-	58% {
-		transform: translateY(calc(var(--hw-page-to) * 0.75));
-	}
-	64%,
-	80% {
-		transform: translateY(var(--hw-page-to));
-	}
-	88%,
-	100% {
-		transform: translateY(0);
-	}
-}
-
-/* On phones the outer two columns never intersect the crop, even at
-   the tilted corners. Keep the tracks in place without fetching their tiles. */
-@media (width < 640px) {
-	.hw-plane > :is(:first-child, :last-child) > * {
-		display: none;
-	}
-}
-
-@media (min-width: 640px) {
-	.hw {
-		--hw-gap: 1.125rem;
-	}
+@media (width < 40rem) {
 	.hw-plane {
-		width: 138%;
+		aspect-ratio: 100 / 65;
 	}
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.hw-up,
-	.hw-down,
-	.hw-page {
-		animation: none;
+	.hw-memory {
+		top: 0;
+		left: 24%;
+		width: 52%;
+	}
+	.hw-site {
+		top: 51%;
+		left: 0;
+		z-index: 1;
+		width: 51%;
+	}
+	.hw-orders {
+		top: 49%;
+		right: 2%;
+		z-index: 1;
+		width: 43%;
+	}
+	.hw-plan,
+	.hw-portal {
+		display: none;
 	}
 }

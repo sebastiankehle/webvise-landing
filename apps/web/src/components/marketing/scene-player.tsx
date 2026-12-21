@@ -2,7 +2,14 @@
 
 import { Pause, Play, RotateCcw } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { Fragment, type ReactNode, useContext, useRef, useState } from "react";
+import {
+	Fragment,
+	type ReactNode,
+	useContext,
+	useEffect,
+	useRef,
+	useState,
+} from "react";
 
 import { Playback } from "@/components/stageshow/kit/playback";
 import { cn } from "@/lib/utils";
@@ -20,25 +27,46 @@ const button =
  * where the scenes' windows, pinned top left, leave margin; `controls`
  * places them elsewhere (false: none, for a card whose picture holds
  * still). A host whose scene sits inside a link wraps the link, so the
- * buttons stay out of it. Under reduced motion the scenes are stills
- * already, and without JavaScript the buttons could do nothing: both hide
- * them.
+ * buttons stay out of it. On small or touch screens show the finished
+ * picture unless the illustration has a short, self-contained sequence.
  */
 export function ScenePlayer({
 	children,
 	className,
 	controls = "top-3 right-3",
+	mobile = "still",
 }: {
 	children: ReactNode;
 	className?: string;
 	controls?: string | false;
+	mobile?: "once" | "still";
 }) {
 	const t = useTranslations("scenes");
-	const [paused, setPaused] = useState(false);
+	const [manualPause, setManualPause] = useState(false);
+	const [mode, setMode] = useState<"still" | "once" | "full">("still");
+	useEffect(() => {
+		const desktop = window.matchMedia("(min-width: 48rem) and (hover: hover)");
+		const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+		const sync = () => {
+			if (reduced.matches) {
+				setMode("still");
+				return;
+			}
+			setMode(desktop.matches ? "full" : mobile);
+		};
+		sync();
+		desktop.addEventListener("change", sync);
+		reduced.addEventListener("change", sync);
+		return () => {
+			desktop.removeEventListener("change", sync);
+			reduced.removeEventListener("change", sync);
+		};
+	}, [mobile]);
+	const paused = manualPause || mode === "still";
 	const [run, setRun] = useState(0);
 	const root = useRef<HTMLDivElement>(null);
 	const restart = () => {
-		setPaused(false);
+		setManualPause(false);
 		setRun((r) => r + 1);
 		for (const animation of root.current?.getAnimations({ subtree: true }) ??
 			[]) {
@@ -52,24 +80,24 @@ export function ScenePlayer({
 		}
 	};
 	return (
-		<Playback.Provider value={{ paused, run }}>
+		<Playback.Provider value={{ paused, run, mode }}>
 			<div
-				className={cn("relative", className)}
+				className={cn("group/player relative", className)}
 				data-scene-paused={paused || undefined}
 				ref={root}
 			>
 				{children}
-				{controls !== false && (
+				{mode === "full" && controls !== false && (
 					<div
 						className={cn(
-							"pointer-events-none absolute z-20 flex gap-1.5 motion-reduce:hidden [@media(scripting:none)]:hidden",
+							"pointer-events-none absolute z-20 flex gap-1.5 group-has-[.scene-still]/player:hidden",
 							controls
 						)}
 					>
 						<button
 							aria-label={paused ? t("play") : t("pause")}
 							className={button}
-							onClick={() => setPaused((p) => !p)}
+							onClick={() => setManualPause((p) => !p)}
 							title={paused ? t("play") : t("pause")}
 							type="button"
 						>

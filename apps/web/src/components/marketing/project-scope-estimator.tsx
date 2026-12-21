@@ -441,9 +441,6 @@ function Result({
 						<p className="mt-4 max-w-[52ch] text-base text-muted-foreground leading-[1.6]">
 							{t(`bands.${result.band}.description`)}
 						</p>
-						<p className="mt-4 max-w-[52ch] text-base text-foreground leading-[1.6]">
-							{t("result.priceFloor")}
-						</p>
 					</div>
 					<BandMeter
 						labels={BANDS.map((band) => t(`bands.${band}.title`))}
@@ -539,7 +536,7 @@ function Result({
 									{t("result.copyFailed")}
 								</p>
 								<Textarea
-									className="mt-3 min-h-64 text-sm md:text-sm"
+									className="mt-3 min-h-64"
 									onFocus={(e) => e.currentTarget.select()}
 									readOnly
 									value={summary}
@@ -623,7 +620,7 @@ export default function ProjectScopeEstimator({
 			id="project-scope"
 		>
 			<ConstructedGrid variant="section" />
-			<GridContainer width="media">
+			<GridContainer>
 				{result ? (
 					<Result
 						answers={answers}

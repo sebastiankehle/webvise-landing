@@ -832,3 +832,35 @@ button.surface-card:hover,
 [data-scene-paused] *::after {
 	animation-play-state: paused !important;
 }
+
+/* Keep the booking action clear on short phones without changing consent choices. */
+@media (width < 30rem) and (height < 40rem) {
+	.site-consent > div {
+		padding: 0.75rem 0.875rem;
+	}
+	.site-consent > div > p {
+		margin-top: 0;
+		line-height: 1.35;
+	}
+	.site-consent > div > div {
+		margin-top: 0.625rem;
+	}
+}
+
+/* Below the desktop menu breakpoint, reserve the space beside the menu toggle
+   for chat so that the button cannot cover links or the end of a line. */
+@media (width < 64rem) {
+	[data-chat-launcher] {
+		top: 0.625rem;
+		right: 4.5rem;
+		bottom: auto;
+		z-index: 50;
+		width: 2.75rem;
+		height: 2.75rem;
+		box-shadow: none;
+	}
+
+	[data-chat-launcher][inert] {
+		visibility: hidden;
+	}
+}

@@ -1,5 +1,6 @@
 "use client";
 
+import { useSelectedLayoutSegments } from "next/navigation";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -18,6 +19,29 @@ interface NewsletterFormProps {
 }
 
 export function NewsletterForm({
+	title,
+	...props
+}: NewsletterFormProps & { title: string }) {
+	const [segment, detail] = useSelectedLayoutSegments();
+	if (
+		segment === "unsubscribe" ||
+		segment === "newsletter-confirmed" ||
+		segment === "book" ||
+		(segment === "blog" && detail)
+	) {
+		return null;
+	}
+	return (
+		<div className="mt-6 max-w-[320px]">
+			<p className="text-muted-foreground text-sm">{title}</p>
+			<div className="mt-3">
+				<SubscribeForm {...props} />
+			</div>
+		</div>
+	);
+}
+
+function SubscribeForm({
 	placeholder,
 	buttonLabel,
 	success,
@@ -36,17 +60,20 @@ export function NewsletterForm({
 
 	if (status === "success") {
 		return (
-			<Muted className="fade-in slide-in-from-bottom-1 flex min-h-10 pointer-coarse:min-h-11 animate-in items-center text-sm text-success duration-300 ease-out motion-reduce:animate-none">
+			<Muted className="fade-in slide-in-from-bottom-1 flex min-h-11 animate-in items-center text-sm text-success duration-300 ease-out motion-reduce:animate-none">
 				{success}
 			</Muted>
 		);
 	}
 
 	return (
-		<form className="flex flex-wrap gap-2" onSubmit={handleSubscribe}>
+		<form
+			className="@container flex flex-wrap gap-2"
+			onSubmit={handleSubscribe}
+		>
 			<Input
 				aria-label={placeholder}
-				className="h-10 pointer-coarse:h-11 min-w-0 flex-1 rounded-sm pointer-coarse:text-base text-sm"
+				className="flex-1 @max-[19rem]:basis-full"
 				onChange={(e) => setEmail(e.target.value)}
 				placeholder={placeholder}
 				required
@@ -54,7 +81,7 @@ export function NewsletterForm({
 				value={email}
 			/>
 			<Button
-				className="h-10 pointer-coarse:h-11 rounded-sm px-4 text-sm"
+				className="h-11 @max-[19rem]:w-full px-4 text-sm"
 				disabled={status === "loading"}
 				size="sm"
 				type="submit"

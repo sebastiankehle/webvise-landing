@@ -1,9 +1,10 @@
 "use client";
 
-import { type ReactNode, type Ref, useRef } from "react";
+import { type ReactNode, type Ref, useContext, useRef } from "react";
 
 import { Mark } from "@/components/logo";
 import { AnimatedBeam } from "@/components/marketing/animated-beam";
+import { Playback } from "@/components/stageshow/kit/playback";
 import { cn } from "@/lib/utils";
 
 import { MARKS, SlackColorMark } from "./project-hyyve";
@@ -44,7 +45,7 @@ function System({
 		<div
 			className={cn(
 				node,
-				"h-9 rounded-full px-3.5 text-[#e9edf1] text-sm sm:h-10 sm:px-4 sm:text-base"
+				"h-9 whitespace-nowrap rounded-full px-2.5 text-[#e9edf1] text-sm sm:h-10 sm:px-4 sm:text-base"
 			)}
 			ref={ref}
 		>
@@ -54,6 +55,7 @@ function System({
 }
 
 export default function SystemsBeam({ internal }: { internal: string }) {
+	const once = useContext(Playback).mode === "once";
 	const container = useRef<HTMLDivElement>(null);
 	const hub = useRef<HTMLDivElement>(null);
 	const l0 = useRef<HTMLDivElement>(null);
@@ -68,15 +70,20 @@ export default function SystemsBeam({ internal }: { internal: string }) {
 	const r4 = useRef<HTMLDivElement>(null);
 	const left = [l1, l2, l3, l4];
 	const right = [r0, r1, r2, r3];
-	const beam = { pathColor: "#3a424c", pathOpacity: 0.6, pathWidth: 1.5 };
+	const beam = {
+		pathColor: "#3a424c",
+		pathOpacity: 0.85,
+		pathWidth: 1.5,
+		duration: once ? 1.2 : 3.5,
+	};
 
 	return (
 		<div
 			aria-hidden="true"
-			className="absolute inset-0 flex items-center justify-between px-5 sm:px-14 lg:px-28"
+			className="absolute inset-0 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center px-5 max-[25rem]:px-3 sm:px-14 lg:px-28"
 			ref={container}
 		>
-			<div className="flex flex-col gap-4 sm:gap-5">
+			<div className="flex flex-col gap-4 justify-self-start sm:gap-5">
 				<Tool ref={l0}>
 					<SlackColorMark className="size-5" />
 				</Tool>
@@ -93,14 +100,14 @@ export default function SystemsBeam({ internal }: { internal: string }) {
 			<div
 				className={cn(
 					node,
-					"size-16 rounded-[18px] sm:size-20 sm:rounded-[22px]"
+					"size-16 rounded-[18px] max-[23.75rem]:size-14 sm:size-20 sm:rounded-[22px]"
 				)}
 				ref={hub}
 			>
-				<Mark className="w-10 text-white sm:w-13" />
+				<Mark className="w-10 text-white max-[23.75rem]:w-9 sm:w-13" />
 			</div>
 
-			<div className="flex flex-col items-start gap-4 sm:gap-5">
+			<div className="flex flex-col items-end gap-5 justify-self-end sm:items-start sm:gap-6">
 				{SYSTEMS.map((name, index) => (
 					<System key={name} ref={right[index]}>
 						{name}
@@ -113,8 +120,7 @@ export default function SystemsBeam({ internal }: { internal: string }) {
 				<AnimatedBeam
 					{...beam}
 					containerRef={container}
-					delay={index * 0.5}
-					duration={3.5}
+					delay={index * (once ? 0.18 : 0.5)}
 					fromRef={from}
 					// biome-ignore lint/suspicious/noArrayIndexKey: a fixed list of beams
 					key={`in-${index}`}
@@ -124,9 +130,9 @@ export default function SystemsBeam({ internal }: { internal: string }) {
 			{[...right, r4].map((to, index) => (
 				<AnimatedBeam
 					{...beam}
+					bendAtEnd
 					containerRef={container}
-					delay={0.25 + index * 0.5}
-					duration={3.5}
+					delay={once ? 1.2 + index * 0.18 : 0.25 + index * 0.5}
 					fromRef={hub}
 					// biome-ignore lint/suspicious/noArrayIndexKey: a fixed list of beams
 					key={`out-${index}`}

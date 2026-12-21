@@ -3,11 +3,8 @@ import { getLocale, getTranslations } from "next-intl/server";
 
 import { ActionLink } from "@/components/marketing/action";
 import HeroWall from "@/components/marketing/home/hero-wall";
-import { ScenePlayer } from "@/components/marketing/scene-player";
 import { GridContainer } from "@/components/marketing/section-wrapper";
-
-// Credentials first, then the track record.
-const factKeys = ["3", "0"] as const;
+import { Link } from "@/i18n/navigation";
 
 export default async function Hero() {
 	const t = await getTranslations("home");
@@ -15,7 +12,7 @@ export default async function Hero() {
 
 	return (
 		<section
-			className="relative overflow-hidden pt-14 pb-16 md:pt-24 md:pb-24"
+			className="relative overflow-hidden pt-8 pb-10 md:pt-12 md:pb-14"
 			id="hero"
 		>
 			<div
@@ -33,10 +30,9 @@ export default async function Hero() {
 			<GridContainer>
 				{/* CSS-only entrance: the first screen never waits for script */}
 				<div className="stagger-visible">
-					<h1 className="mx-auto max-w-[70rem] text-balance text-center font-display text-[2.125rem] text-foreground leading-[1.06] tracking-[-0.04em] sm:text-5xl lg:text-[4rem] lg:leading-[1.04] xl:text-[4.5rem]">
-						{t("hero.titleLead")}
-						<br />
-						<span className="text-foreground/45">
+					<h1 className="-mx-3 max-w-[70rem] text-balance text-center font-display text-[clamp(1.3rem,6.4vw,2.875rem)] text-foreground leading-[1.1] tracking-[-0.04em] sm:mx-auto sm:text-[clamp(2.125rem,4.7vw,3.25rem)] lg:leading-[1.06]">
+						<span className="sm:block">{t("hero.titleLead")}</span>{" "}
+						<span className="text-foreground/70 sm:block">
 							{t.rich("hero.titleRest", {
 								nb: (chunks) => (
 									<span className="whitespace-nowrap">{chunks}</span>
@@ -44,63 +40,56 @@ export default async function Hero() {
 							})}
 						</span>
 					</h1>
-					<p className="mx-auto mt-6 max-w-[58ch] text-balance text-center text-[1.0625rem] text-foreground/65 leading-[1.6] lg:text-lg">
+					<p className="mx-auto mt-4 max-w-[60ch] text-balance text-center text-base text-foreground/75 leading-normal lg:text-[1.0625rem]">
 						{t("hero.subtitle")}
 					</p>
-					<div className="mt-9 flex flex-wrap items-center justify-center gap-3">
+					<div className="mt-5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 sm:gap-x-5">
 						<ActionLink
 							arrow
-							className="h-11 px-5 text-[0.9375rem] shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_10px_24px_-12px_rgba(14,18,23,0.7)]"
+							className="h-11 px-3 text-[0.9375rem] shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_10px_24px_-12px_rgba(14,18,23,0.7)] max-[365px]:px-2 max-[365px]:text-sm sm:px-5"
 							href="/book"
 							location="hero"
 							variant="ink"
 						>
-							{t("hero.cta")}
+							{t("hero.assessment")}
 						</ActionLink>
 						<ActionLink
-							className="h-11 bg-card px-5 text-[0.9375rem] shadow-[0_0_0_1px_rgba(14,18,23,0.09),0_2px_6px_-2px_rgba(14,18,23,0.14)] hover:bg-card/70 dark:shadow-[0_0_0_1px_rgba(255,255,255,0.1)]"
+							className="h-11 bg-transparent px-0 text-[0.9375rem] hover:bg-transparent hover:underline max-[410px]:text-sm"
 							href="/case-studies"
 							location="hero_secondary"
 							variant="quiet"
 						>
-							{t("hero.secondary")}
+							<span className="max-[389px]:hidden">{t("hero.secondary")}</span>
+							<span className="min-[390px]:hidden">
+								{t("hero.shortProjects")}
+							</span>
 						</ActionLink>
 					</div>
-					<ul className="mt-7 flex flex-col items-center gap-1.5 text-foreground/55 text-sm lg:flex-row lg:justify-center lg:gap-0">
-						{/* One quiet line: the person first, then the proof */}
-						<li className="flex items-center gap-2 whitespace-nowrap text-foreground/75">
+					<div className="mt-3 flex flex-col items-center justify-center text-center text-sm sm:gap-x-5 md:flex-row">
+						<Link
+							className="inline-flex min-h-11 items-center gap-2 rounded-sm text-foreground/80 underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-foreground max-[365px]:-mx-3"
+							href="/about"
+						>
 							<Image
 								alt=""
-								className="size-6 shrink-0 rounded-full object-cover"
-								height={24}
+								className="size-7 rounded-full object-cover"
+								height={28}
 								src="/images/founder.jpeg"
-								width={24}
+								width={28}
 							/>
 							{t("hero.direct")}
-						</li>
-						{factKeys.map((key) => (
-							<li className="flex items-center" key={key}>
-								<span
-									aria-hidden="true"
-									className="mx-2.5 hidden text-foreground/25 lg:inline"
-								>
-									·
-								</span>
-								<span className="text-balance text-center lg:whitespace-nowrap">
-									{t.rich(`hero.facts.${key}`, {
-										nb: (chunks) => (
-											<span className="whitespace-nowrap">{chunks}</span>
-										),
-									})}
-								</span>
-							</li>
-						))}
-					</ul>
+						</Link>
+						<span className="text-balance text-muted-foreground">
+							{t.rich("hero.facts.3", {
+								nb: (chunks) => (
+									<span className="whitespace-nowrap">{chunks}</span>
+								),
+							})}
+						</span>
+					</div>
 
-					<div className="relative mx-auto mt-12 max-w-[1180px] md:mt-16">
-						<ScenePlayer>
-							<HeroWall label={t("stage.wall")} locale={locale} />
-						</ScenePlayer>
+					<div className="mx-auto mt-6 max-w-[1030px] animate-none! md:mt-9">
+						<HeroWall label={t("stage.wall")} locale={locale} />
 					</div>
 				</div>
 			</GridContainer>

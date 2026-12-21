@@ -89,18 +89,45 @@ test("chat keeps the text if the Markdown renderer fails to load", async ({
 
 for (const [path, width, asset] of [
 	["/case-studies", 1280, "screencurve-de.webp"],
-	["/industries", 768, "fullpage.webp"],
+	["/industries", 768, "admin-portal.webp"],
+	["/industries", 768, "assembly-v2.webp"],
 	["/industries", 1440, "screencurve-de.webp"],
 	["/case-studies/keel", 1440, "view-2.webp"],
-	["/unsubscribe", 1440, "landing-v2.webp"],
+	["/decks/ai-consulting", 1440, "landing-v2.webp"],
 ] as const) {
 	test(`${path} discovers ${asset} immediately at ${width}px`, async ({
 		page,
 	}) => {
 		await page.setViewportSize({ width, height: 900 });
 		await page.goto(path);
-		const image = page.locator(`img[src*="${asset}"]`).first();
+		// The same screen can also occur in the closed navigation menu.
+		const image = page
+			.locator(`main img[src*="${asset}"], footer img[src*="${asset}"]`)
+			.first();
 		await expect(image).toBeAttached();
 		await expect(image).not.toHaveAttribute("loading", "lazy");
 	});
 }
+
+for (const path of ["/unsubscribe", "/newsletter-confirmed"]) {
+	test(`${path} keeps newsletter decisions separate from project enquiries`, async ({
+		page,
+	}) => {
+		await page.goto(`${path}?success=true`);
+		await expect(page.locator("main h1")).toHaveText(
+			path === "/unsubscribe" ? "Sie sind abgemeldet" : "Sie sind angemeldet"
+		);
+		await expect(page.locator('main a[href="/book"]')).toHaveCount(0);
+		await expect(page.locator('footer input[type="email"]')).toHaveCount(0);
+		await expect(
+			page.locator('footer img[src*="landing-v2.webp"]')
+		).toHaveCount(0);
+	});
+}
+
+test("a missing confirmation link never reports a successful signup", async ({
+	page,
+}) => {
+	await page.goto("/newsletter-confirmed");
+	await expect(page.locator("main h1")).toHaveText("Anmeldung nicht bestätigt");
+});

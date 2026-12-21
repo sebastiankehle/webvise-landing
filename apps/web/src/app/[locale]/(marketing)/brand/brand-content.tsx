@@ -211,7 +211,7 @@ export default function BrandContent() {
 				>
 					{PARTS.map((key, i) => (
 						<li
-							className="surface-card flex flex-col p-6 md:p-8"
+							className="@container surface-card flex min-w-0 flex-col p-6 md:p-8"
 							key={key}
 							style={{ "--card": i } as CSSProperties}
 						>
@@ -220,13 +220,13 @@ export default function BrandContent() {
 							<dl className="mt-4 border-grid-line border-t text-sm leading-6">
 								{KEY_ROWS.map((row) => (
 									<div
-										className="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-3 border-grid-line border-b py-3 last:border-b-0 last:pb-0"
+										className="grid @min-[16rem]:grid-cols-[5.5rem_minmax(0,1fr)] grid-cols-1 @min-[16rem]:gap-3 gap-1 border-grid-line border-b py-3 last:border-b-0 last:pb-0"
 										key={row}
 									>
 										<dt className="text-muted-foreground">
 											{t(`sections.meaning.key.${row}`)}
 										</dt>
-										<dd className="text-foreground">
+										<dd className="hyphens-auto text-foreground [overflow-wrap:anywhere]">
 											{t(`parts.${key}.${row}`)}
 										</dd>
 									</div>

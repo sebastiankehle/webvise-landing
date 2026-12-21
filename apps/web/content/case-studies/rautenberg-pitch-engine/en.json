@@ -11,6 +11,7 @@
   "cardImage": "/images/home/work/rautenberg.webp",
   "coverImage": "/images/case-studies/rautenberg-pitch-engine/hero.webp?v=20261111-eagle-obsidian",
   "images": [
+    "/images/home/work/menu-rautenberg-en.webp",
     "/images/case-studies/rautenberg-pitch-engine/vault-structure.webp?v=20261111-eagle-obsidian",
     "/images/case-studies/rautenberg-pitch-engine/pipeline.webp?v=20261111-eagle-obsidian",
     "/images/case-studies/rautenberg-pitch-engine/docx-output.webp?v=20261111-eagle-obsidian"
@@ -18,15 +19,27 @@
   "fullPageImage": "/images/case-studies/rautenberg-pitch-engine/fullpage.webp?v=20261111-eagle-obsidian",
   "location": "Hamburg, Germany",
   "deliveryTime": "2 weeks",
-  "title": "A Claude Code Research Studio for a Documentary Producer",
+  "imageLabels": [
+    "Research and Word export",
+    "The research archive",
+    "Links between sources",
+    "Exploring a single note"
+  ],
+  "imageAlts": [
+    "The workflow runs from checking sources and experts to exporting the pitch document.",
+    "The Obsidian file tree separates documents, conversations and processed notes.",
+    "The graph shows links between entries across the archive.",
+    "The graph highlights the links around one selected note."
+  ],
+  "title": "From a research archive to a first documentary pitch",
   "liveUrlLabel": "Private Repository",
-  "excerpt": "A private AI research and writing studio for a documentary producer pitching to Germany's largest public broadcasters. Hieronymus Vault combines an Obsidian-native knowledge base, a versioned stylometric corpus, custom Claude Code skills, and a multi-agent fan-out architecture. Idea to broadcaster-ready DOCX in under three hours. In his voice. Every claim source-traced.",
+  "excerpt": "A documentary producer searches past research, checks sources and creates a first draft in his own voice and Word template in under three hours.",
   "signature": {
     "title": "The system writes in the producer's own voice",
     "body": "8 of his earlier pitches were reverse-engineered into a voice corpus the model writes inside. Research agents work in parallel on sources, expert casting and gaps in the channel portfolio, and the finished exposé renders as a DOCX in the publisher's corporate design. Every external edit flows back into the vault and sharpens the corpus."
   },
-  "challenge": "A single documentary commission runs to six or seven figures and rides on a fifteen-page exposé delivered to a commissioning editor in precisely the right register. Documentary producers ship dozens of these every year. Each one demands deep historical research across continents, channel-portfolio gap analysis, expert casting, and writing in a voice the commissioning editors recognize at once. The work is creative; the substrate is engineering. Deterministic typography, claim traceability, voice fidelity under generation, and zero off-tone drift across hundreds of pages. One brittle output loses the commission. The client needed a system that multiplied his throughput without flattening his voice or his standards.",
-  "solution": "The answer was Hieronymus Vault: a Claude Code-orchestrated research studio around a single Obsidian vault that doubles as knowledge base, stylometric corpus, and append-only audit trail. Schema-validated YAML frontmatter across nine typed entity classes makes every note machine-navigable without a database layer. A semantic index sits over the vault's notes, sources, expert profiles, and archive entries to support cross-topic recall without leaving the orchestration loop. Eight of his existing pitches were reverse-engineered into a versioned voice corpus the model writes inside. A custom /zdfinfo-format skill loads that voice and dispatches parallel research sub-agents (document-specialist, scientist, executor, explore) across sources, expert casting, and channel-portfolio gap analysis. Each sub-agent runs in an isolated context window so research strands never bleed; synthesis happens at the main agent. An autonomous monitoring layer polls broadcaster commissioning portals, archival releases, and news feeds every thirty minutes around the clock. Final exposés render to broadcaster-ready DOCX in the publisher's corporate identity through python-docx templates with deterministic typography. A co-author roundtrip ingests every external edit back into the vault, diffs it against the previous draft, and feeds the stylistic delta into the voice corpus, so the system tunes itself per cycle.",
+  "challenge": "For each pitch, the producer reviews a broadcaster’s past programming, finds experts and checks historical claims. The text needs to sound like him and fit the publisher’s template. Each new idea used to mean starting the research again.",
+  "solution": "I connected an Obsidian research archive to Claude Code. The system searches earlier research, finds experts and checks broadcasters’ schedules. Eight previous pitches guide the writing. The producer receives a Word draft in the publisher’s layout and can check claims against the linked sources.",
   "results": [
     "One Obsidian vault as knowledge base, voice corpus and audit trail",
     "Custom Claude Code skills for the broadcaster's pitch format",
@@ -42,15 +55,15 @@
     },
     {
       "value": "10",
-      "label": "Pipeline phases orchestrated"
+      "label": "Steps per pitch"
     },
     {
       "value": "8",
-      "label": "Pitches in voice corpus"
+      "label": "Previous pitches used as writing references"
     },
     {
       "value": "24/7",
-      "label": "Autonomous broadcaster monitoring"
+      "label": "Monitoring for new calls for proposals"
     }
   ],
   "techStack": [

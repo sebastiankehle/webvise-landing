@@ -4,6 +4,12 @@ import createMiddleware from "next-intl/middleware";
 import { routing } from "./i18n/routing";
 
 const intlMiddleware = createMiddleware(routing);
+// A shared ad must always open in the language of its link.
+const campaignMiddleware = createMiddleware({
+	...routing,
+	localeDetection: false,
+	localeCookie: false,
+});
 
 /** Locales removed 2026-08 (WEB-127). 410 without redirect per data-based
  * decision on the ticket: no residual traffic, no external links. */
@@ -113,6 +119,9 @@ export default function proxy(request: NextRequest) {
 		const url = request.nextUrl.clone();
 		url.pathname = pathname.replace(OLD_GERMAN_PREFIX, "") || "/";
 		return NextResponse.redirect(url, 308);
+	}
+	if (pathname.startsWith("/lp/") || pathname.startsWith("/en/lp/")) {
+		return campaignMiddleware(request);
 	}
 	preferEnglishOverGerman(request);
 	const response = intlMiddleware(request);

@@ -293,23 +293,23 @@ function ProjectsPicture({ projects }: { projects: ResultProject[] }) {
 	const [active, setActive] = useState(0);
 	const ref = useRef<HTMLDivElement>(null);
 	const inView = useInView(ref, { threshold: 0.3 });
-	const { paused } = useContext(Playback);
+	const { mode, paused } = useContext(Playback);
+	const once = mode === "once";
 
 	useEffect(() => {
-		if (
-			!inView ||
-			paused ||
-			projects.length < 2 ||
-			window.matchMedia("(prefers-reduced-motion: reduce)").matches
-		) {
+		if (!inView || paused || projects.length < 2) {
 			return;
 		}
-		const timer = window.setInterval(
+		// Two quick changes on a phone, then leave the last project in view.
+		if (once && active >= Math.min(2, projects.length - 1)) {
+			return;
+		}
+		const timer = window.setTimeout(
 			() => setActive((current) => (current + 1) % projects.length),
-			2800
+			once ? 1600 : 2800
 		);
-		return () => window.clearInterval(timer);
-	}, [projects.length, inView, paused]);
+		return () => window.clearTimeout(timer);
+	}, [active, projects.length, inView, once, paused]);
 
 	return (
 		<div
@@ -622,7 +622,7 @@ export default function ResultsTiles({
 	const stage: Record<ResultKind, string> = {
 		lighthouse: "items-stretch p-2.5 md:flex-1 md:p-3.5",
 		weeks: "h-32 items-center md:h-40",
-		projects: "h-32 items-start pt-3 md:h-40 md:pt-4",
+		projects: "h-44 items-start pt-3 max-[22.5rem]:h-40 md:h-40 md:pt-4",
 		raised: "h-24 w-[46%] flex-none items-center md:h-40 md:w-auto",
 		users: "h-24 w-[46%] flex-none items-center md:h-40 md:w-auto",
 	};
@@ -630,7 +630,8 @@ export default function ResultsTiles({
 	const scale: Record<ResultKind, string> = {
 		lighthouse: "",
 		weeks: "scale-[0.56] md:scale-[0.6] xl:scale-[0.76]",
-		projects: "origin-top scale-[0.48] md:scale-[0.54] xl:scale-[0.7]",
+		projects:
+			"origin-top scale-[0.48] max-[22.5rem]:scale-[0.4] md:scale-[0.54] xl:scale-[0.7]",
 		raised: "scale-[0.46] md:scale-100 lg:scale-75 xl:scale-[0.94]",
 		users: "scale-[0.46] md:scale-100 lg:scale-75 xl:scale-[0.94]",
 	};
@@ -653,10 +654,12 @@ export default function ResultsTiles({
 					key={item.kind}
 				>
 					{/* The picture: the thing the figure counts, drawn in detail. The
-					    projects step through on their own, so that one is a scene:
-					    named, with pause and restart buttons */}
+					    projects step through on their own, so that one is a named scene */}
 					{item.kind === "projects" ? (
-						<ScenePlayer controls="right-2 bottom-2">
+						<ScenePlayer
+							controls={projects.length > 1 && "right-2 bottom-2"}
+							mobile="once"
+						>
 							<div
 								aria-label={names("results")}
 								className={cn(

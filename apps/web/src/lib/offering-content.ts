@@ -48,8 +48,7 @@ export function offeringTagline(
 export function offeringDetail(
 	offering: Offering,
 	t: Translate,
-	tc: Translate,
-	td: Translate
+	tc: Translate
 ) {
 	const key = getOfferingTranslationKey(offering);
 	return offering.kind === "service"
@@ -79,16 +78,7 @@ export function offeringDetail(
 				),
 				schemaDescription: t(`${key}.description`),
 				schemaTitle: t(`${key}.title`),
-				summaryItems: [
-					{
-						label: td("pricingLabel"),
-						value: t(`${key}.price`),
-					},
-					{
-						label: td("timelineLabel"),
-						value: t(`${key}.timeline`),
-					},
-				],
+				timeline: t(`${key}.timeline`),
 				title: t(`${key}.title`),
 			}
 		: {
@@ -117,16 +107,7 @@ export function offeringDetail(
 				})),
 				schemaDescription: tc(`items.${key}.description`),
 				schemaTitle: tc(`items.${key}.title`),
-				summaryItems: [
-					{
-						label: td("pricingLabel"),
-						value: td("estimatedAfterDiscovery"),
-					},
-					{
-						label: td("timelineLabel"),
-						value: td("plannedAfterDiscovery"),
-					},
-				],
+				timeline: null,
 				title: tc(`items.${key}.title`),
 			};
 }

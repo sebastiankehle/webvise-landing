@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
-
 import JsonLd from "@/components/json-ld";
 import FaqHub, { type FaqTopic } from "@/components/marketing/faq-hub";
 import Closing from "@/components/marketing/home/closing";
@@ -129,7 +128,7 @@ export default async function FaqPage({ params }: { params: LocaleParams }) {
 									{ key: "general", title: tf("hub.general") },
 									...offeringGroups.map((group) => ({
 										key: group.key,
-										title: ts(`groups.${group.key}.title`),
+										title: ts(`groups.${group.key}.line`),
 									})),
 								]}
 								labels={{

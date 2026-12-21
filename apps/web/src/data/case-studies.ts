@@ -131,6 +131,7 @@ const localizedCaseStudyFileSchema = caseStudyContentSchema
 		cardImage: z.string().min(1).optional(),
 		coverImage: z.string().min(1).optional(),
 		deliveryTime: z.string().min(1).optional(),
+		fullPageImage: z.string().min(1).optional(),
 		images: z.array(z.string().min(1)).optional(),
 		industry: z.string().min(1).optional(),
 		location: z.string().min(1).optional(),
@@ -308,7 +309,7 @@ function toCaseStudy(slug: string, locale: string): CaseStudy | null {
 		imageAlts: content.imageAlts ? [...content.imageAlts] : undefined,
 		imageLabels: content.imageLabels ? [...content.imageLabels] : undefined,
 		shareImageAlt: content.shareImageAlt,
-		fullPageImage: enFile.fullPageImage,
+		fullPageImage: localeFile?.fullPageImage ?? enFile.fullPageImage,
 		location: localeFile?.location ?? enFile.location,
 		deliveryTime: localeFile?.deliveryTime ?? enFile.deliveryTime,
 		liveUrl: enFile.liveUrl,
@@ -375,7 +376,15 @@ export function getRelatedCaseStudies(
 	locale: string,
 	limit = 2
 ): CaseStudy[] {
-	return getCaseStudies(locale)
-		.filter((caseStudy) => caseStudy.slug !== slug)
+	const projects = getCaseStudies(locale);
+	const services = new Set(
+		projects.find((project) => project.slug === slug)?.services
+	);
+	const shared = (project: CaseStudy) =>
+		project.services.filter((service) => services.has(service)).length;
+	// Keep the editorial order when two projects have the same overlap.
+	return projects
+		.filter((project) => project.slug !== slug)
+		.sort((a, b) => shared(b) - shared(a))
 		.slice(0, Math.max(0, limit));
 }

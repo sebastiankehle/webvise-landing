@@ -18,6 +18,7 @@ import { IntentLink } from "@/components/marketing/intent-link";
 import LanguageSwitcher from "@/components/marketing/language-switcher";
 import { SocialIconButton } from "@/components/marketing/social-icon-button";
 import ThemeSwitcher from "@/components/marketing/theme-switcher";
+import type { OfferingGroupKey } from "@/data/offerings";
 import { socials } from "@/data/socials";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
@@ -48,7 +49,7 @@ const MENU_HOME = {
 export interface NavbarServiceGroup {
 	image: string;
 	items: { slug: string; title: string }[];
-	key: string;
+	key: OfferingGroupKey;
 	line: string;
 	title: string;
 }
@@ -88,7 +89,7 @@ const panelLinkClassName =
 	"text-foreground underline decoration-foreground/30 underline-offset-4 outline-none transition-colors hover:decoration-foreground focus-visible:decoration-foreground";
 
 const mobileLinkClassName =
-	"block py-3 font-display text-[1.75rem] text-foreground leading-tight tracking-[-0.03em] outline-none focus-visible:underline";
+	"block py-3 font-display text-[1.75rem] text-foreground leading-tight tracking-[-0.03em] outline-none focus-visible:underline [@media(max-height:700px)]:py-2 [@media(max-height:700px)]:text-2xl";
 
 function Wordmark({
 	label,
@@ -468,22 +469,35 @@ export default function NavbarShell({
 											<div className="grid grid-cols-3 gap-x-3 p-3">
 												{groups.map((group) => (
 													<div key={group.key}>
-														<div className="relative aspect-[4/3] overflow-hidden rounded-[12px] bg-foreground/[0.04] shadow-[inset_0_0_0_1px_rgba(14,18,23,0.05)]">
-															<Image
-																alt=""
-																className="object-cover"
-																fill
-																sizes="340px"
-																src={group.image}
-															/>
-														</div>
-														<div className="px-2 pt-4 pb-1">
-															<p className="font-medium text-base text-foreground">
-																{group.title}
-															</p>
-															<p className="mt-0.5 text-muted-foreground text-sm leading-6">
-																{group.line}
-															</p>
+														<Link
+															className="group/arrow block rounded-[12px] outline-none focus-visible:ring-2 focus-visible:ring-foreground"
+															href={{
+																pathname: "/services",
+																hash: group.key,
+															}}
+															onClick={closeMenus}
+															prefetch={false}
+														>
+															<div className="relative aspect-[16/10] overflow-hidden rounded-[12px] bg-foreground/[0.04] shadow-[inset_0_0_0_1px_rgba(14,18,23,0.05)]">
+																<Image
+																	alt=""
+																	className="object-contain"
+																	fill
+																	sizes="340px"
+																	src={group.image}
+																/>
+															</div>
+															<div className="px-2 pt-3">
+																<p className="flex items-center justify-between text-brand-readable text-sm">
+																	{group.title}
+																	<ActionArrow />
+																</p>
+																<p className="mt-1 font-medium text-base text-foreground">
+																	{group.line}
+																</p>
+															</div>
+														</Link>
+														<div className="px-2 pb-1">
 															<ul className="mt-3">
 																{group.items.map((item) => (
 																	<li key={item.slug}>
@@ -686,7 +700,7 @@ export default function NavbarShell({
 			>
 				<nav
 					aria-label={labels.mobile}
-					className="flex min-h-full flex-col px-6 pt-4 pb-8"
+					className="flex min-h-full flex-col px-6 pt-4 pb-8 [@media(max-height:700px)]:pt-1"
 				>
 					<ul>
 						<li>
@@ -708,6 +722,26 @@ export default function NavbarShell({
 							>
 								{labels.services}
 							</Link>
+							<ul className="mb-2 divide-y divide-foreground/[0.08]">
+								{groups.map((group) => (
+									<li key={group.key}>
+										<Link
+											className="grid min-h-12 grid-cols-[5.25rem_1fr] items-center gap-2 py-2 text-base outline-none focus-visible:underline"
+											href={{
+												pathname: "/services",
+												hash: group.key,
+											}}
+											onClick={() => setMobileOpen(false)}
+											prefetch={false}
+										>
+											<span className="text-muted-foreground text-sm">
+												{group.title}
+											</span>
+											<span>{group.line}</span>
+										</Link>
+									</li>
+								))}
+							</ul>
 						</li>
 						<li>
 							<Link
@@ -741,7 +775,7 @@ export default function NavbarShell({
 						</li>
 					</ul>
 
-					<div className="mt-auto pt-10">
+					<div className="mt-auto pt-10 [@media(max-height:700px)]:pt-3">
 						<ActionLink
 							className="w-full"
 							href="/book"
@@ -750,7 +784,7 @@ export default function NavbarShell({
 						>
 							{labels.bookCall}
 						</ActionLink>
-						<div className="mt-6 flex items-center justify-between">
+						<div className="mt-6 flex flex-wrap items-center justify-between gap-y-3 max-[475px]:flex-col max-[475px]:items-start">
 							<div className="flex items-center gap-2">
 								{socials.map((social) => (
 									<SocialIconButton

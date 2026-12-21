@@ -2,19 +2,13 @@ import { AlertTriangle, MailX } from "lucide-react";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
+import { ArrowLink } from "@/components/marketing/action";
 import {
 	ConstructedGrid,
 	GridContainer,
 } from "@/components/marketing/section-wrapper";
 import { Button } from "@/components/ui/button";
-import {
-	Body,
-	H1,
-	InlineLink,
-	inlineLinkClassName,
-	Muted,
-} from "@/components/ui/typography";
-import { Link } from "@/i18n/navigation";
+import { Body, H1, InlineLink } from "@/components/ui/typography";
 import { type LocaleParams, pinLocale } from "@/i18n/static-locale";
 
 export async function generateMetadata({
@@ -41,7 +35,7 @@ export default async function UnsubscribePage({
 	await pinLocale(params);
 	const query = await searchParams;
 	const needsConfirmation = !!query.token && !query.success && !query.error;
-	const isSuccess = !!query.success && !query.error;
+	const isSuccess = query.success === "true" && !query.error;
 	const t = await getTranslations("unsubscribe");
 	let content: ReactNode;
 
@@ -75,12 +69,9 @@ export default async function UnsubscribePage({
 				<Body className="mt-4 text-muted-foreground">
 					{t("successDescription")}
 				</Body>
-				<Muted className="mt-8">
-					{t("projectPrompt")}{" "}
-					<Link className={inlineLinkClassName} href="/book">
-						{t("cta")}
-					</Link>
-				</Muted>
+				<ArrowLink className="mt-6" href="/blog">
+					{t("read")}
+				</ArrowLink>
 			</>
 		);
 	} else {

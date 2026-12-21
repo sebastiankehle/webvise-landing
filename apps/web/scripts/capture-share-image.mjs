@@ -14,9 +14,7 @@ const out = fileURLToPath(
 	new URL("../public/images/home/share.jpg", import.meta.url)
 );
 
-// The hero alone: its headline, the header's lockup above it and the top of
-// the wall below. The wall's box is shorter than on the page, so its centre,
-// the frames picked to stand in view, falls inside the picture.
+// Capture the same headline and campaign artwork with the site lockup.
 const style = `
 	html, body { overflow: hidden !important; }
 	nextjs-portal { display: none !important; }
@@ -27,12 +25,11 @@ const style = `
 	#hero .stagger-visible > div:last-child > :not(:first-child),
 	#hero button { display: none !important; }
 	#hero h1 {
-		font-size: 60px !important;
+		font-size: 52px !important;
 		line-height: 1.04 !important;
-		padding-top: 118px;
+		padding-top: 106px;
 	}
-	#hero .stagger-visible > div:last-child { margin-top: 48px !important; }
-	#hero .hw { aspect-ratio: auto !important; height: 420px; }
+	#hero .stagger-visible > div:last-child { margin-top: 44px !important; }
 	.share-brand {
 		position: absolute; top: 46px; left: 0; right: 0;
 		display: flex; justify-content: center;
@@ -43,7 +40,7 @@ const browser = await chromium.launch();
 const page = await browser.newPage({
 	viewport: { width: 1200, height: 630 },
 	deviceScaleFactor: 2,
-	// Holds the wall still where it starts
+	// Capture the artwork in its settled position
 	reducedMotion: "reduce",
 	colorScheme: "light",
 });

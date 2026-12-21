@@ -4,6 +4,7 @@ import { REPORTS } from "@webvise-app/api/reports";
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
 import { serviceDecks } from "@/data/decks";
+import { offeringArticles, offerings } from "@/data/offerings";
 import { services } from "@/data/services";
 import { customSystems } from "@/data/systems";
 
@@ -59,6 +60,16 @@ const postFiles = readdirSync(BLOG_DIR).flatMap((slug) =>
 		existsSync(join(BLOG_DIR, slug, `${locale}.json`))
 	).map((locale) => ({ locale, slug }))
 );
+
+it("links each guide to a service and a published article in both languages", () => {
+	const slugs = new Set(offerings.map((item) => item.slug));
+	for (const [service, article] of Object.entries(offeringArticles)) {
+		expect(slugs.has(service)).toBe(true);
+		for (const locale of LOCALES) {
+			expect(postFiles).toContainEqual({ locale, slug: article });
+		}
+	}
+});
 
 describe("service copy matches its counts", () => {
 	for (const locale of LOCALES) {

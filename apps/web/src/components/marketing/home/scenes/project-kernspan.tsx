@@ -171,7 +171,7 @@ export default function KernspanDamper({
 			/>
 			<canvas
 				className={`absolute inset-0 size-full transition-opacity duration-500 ${
-					live ? "opacity-100" : "opacity-0"
+					live ? "opacity-100" : "scene-still opacity-0"
 				}`}
 				ref={canvas}
 			/>

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
-
 import { ActionArrow } from "@/components/marketing/action";
 import Closing from "@/components/marketing/home/closing";
 import { IntentLink } from "@/components/marketing/intent-link";
@@ -8,9 +7,8 @@ import {
 	ConstructedGrid,
 	GridContainer,
 } from "@/components/marketing/section-wrapper";
-import { H1, H3, inlineLinkClassName } from "@/components/ui/typography";
+import { H1, H3 } from "@/components/ui/typography";
 import { freeTools } from "@/data/free-tools";
-import { Link } from "@/i18n/navigation";
 import { type LocaleParams, pinLocale } from "@/i18n/static-locale";
 import { generateAlternates, localizedUrl, shareImage } from "@/lib/seo";
 
@@ -43,10 +41,7 @@ export async function generateMetadata({
 /** Every free tool on the site, one card each. */
 export default async function ToolsPage({ params }: { params: LocaleParams }) {
 	await pinLocale(params);
-	const [t, tn] = await Promise.all([
-		getTranslations("freeTools"),
-		getTranslations("nav"),
-	]);
+	const t = await getTranslations("freeTools");
 
 	return (
 		<>
@@ -81,17 +76,10 @@ export default async function ToolsPage({ params }: { params: LocaleParams }) {
 								</IntentLink>
 							))}
 						</div>
-						<p className="mt-10 max-w-[62ch] text-base text-muted-foreground leading-[1.6]">
-							<span className="text-foreground">{t("other.title")}</span>{" "}
-							{t("other.body")}{" "}
-							<Link className={inlineLinkClassName} href="/book">
-								{tn("menuPromptCta")}
-							</Link>
-						</p>
 					</div>
 				</GridContainer>
 			</section>
-			<Closing />
+			<Closing description={t("other.body")} title={t("other.title")} />
 		</>
 	);
 }

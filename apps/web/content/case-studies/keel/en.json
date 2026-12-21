@@ -1,7 +1,11 @@
 {
   "client": "Keel",
   "industry": "AI Agents / Agent Infrastructure",
-  "services": ["full-stack-applications", "mvp-development"],
+  "services": [
+    "full-stack-applications",
+    "mvp-development",
+    "agentic-workflow-automation"
+  ],
   "date": "2026-06-04",
   "deliveryTime": "1 week",
   "coverImage": "/images/case-studies/keel/hero-v2.webp",
@@ -13,10 +17,20 @@
   "fullPageImage": "/images/case-studies/keel/fullpage-v2.webp",
   "location": "Berlin, Germany",
   "liveUrlLabel": "Built in-house",
-  "title": "Keel: one guarded endpoint that lets AI agents use a SaaS product",
-  "excerpt": "Keel makes a SaaS product usable by AI agents. It reads the product's API, interface and docs, turns every operation into a typed tool on a hosted MCP server and puts one endpoint in front of them. Every call runs inside scopes and limits, a write that trips a guardrail waits for a person's approval, and each call leaves a trace that can be replayed.",
-  "challenge": "SaaS products are built for people. A button, a form or a help article works for someone who can see and click. An AI agent needs the same action as a typed tool it can plan with, and an API alone does not give it that. The agent still cannot tell which calls are safe or whose permission it acts with. One API key gives it all rights or none, and a call without a record cannot be reviewed or repeated. Teams close the gap with hand-written glue code for each integration, and that code falls behind whenever the product changes.",
-  "solution": "Keel works in a loop of five steps. First it maps the product. It reads the API, the interface and the docs and finds every operation, such as creating an invoice. Then it generates a typed tool for each operation, with a name, a description, an input schema and the scopes it needs, and hosts all tools on an MCP server. When the product changes, Keel maps and generates again, so the tools match the product. Next it guards each tool. An agent holds only the scopes it was granted, and Keel blocks any call outside them. Rate and spend limits apply to each tool. A write that trips a guardrail, such as an invoice above a set amount, is held until a person approves or denies it. Keel then publishes one endpoint and docs written for agents. Agents sign in once and call the tools over MCP, and a company's own services call the same tools over REST. Last, Keel records every call with its inputs, scope and outcome. A team can replay a call and see who made it and who approved it. Connectors bring in the products a team already runs, such as Stripe, Salesforce, Intercom, Linear, Slack and GitHub.",
+  "imageLabels": [
+    "Reviewing an invoice",
+    "Following a request",
+    "Connecting the API"
+  ],
+  "imageAlts": [
+    "Keel holds an invoice request for approval and shows the amount and the limit it exceeds.",
+    "The product page walks through the stages of an agent request.",
+    "A code sample shows the API request and its response."
+  ],
+  "title": "When an AI agent needs approval",
+  "excerpt": "An agent can create invoices up to a set amount. Keel puts larger requests on hold so the team can review them and see who authorised each one.",
+  "challenge": "An AI agent may need to create an invoice. The product team needs to decide how much it can invoice on its own and who approves larger amounts.",
+  "solution": "Keel reads the application’s API and documentation and makes its functions available as tools for AI agents. The team sets permissions and spending limits for each tool. An invoice over the limit waits for approval. A log records who started the action and who approved it.",
   "metrics": [
     {
       "value": "5",

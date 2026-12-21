@@ -2,7 +2,13 @@ import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages, getTranslations } from "next-intl/server";
 import { type LocaleParams, pinLocale } from "@/i18n/static-locale";
-import { generateAlternates, localizedUrl, shareImage } from "@/lib/seo";
+import {
+	generateAlternates,
+	localizedUrl,
+	shareImage,
+	shareTitle,
+	tabTitle,
+} from "@/lib/seo";
 import MediaContent from "./media-content";
 import { MediaHero } from "./media-hero";
 
@@ -20,12 +26,12 @@ export async function generateMetadata({
 	const description = t("description");
 
 	return {
-		title,
+		title: tabTitle(title),
 		description,
 		robots: { index: false, follow: false },
 		alternates: generateAlternates("/media", locale),
 		openGraph: {
-			title: `${title} | webvise`,
+			title: shareTitle(title),
 			description,
 			siteName: "webvise",
 			url: localizedUrl("/media", locale),

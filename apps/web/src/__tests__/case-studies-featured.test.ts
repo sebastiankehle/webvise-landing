@@ -26,6 +26,27 @@ describe("case study content module", () => {
 		}
 	});
 
+	it("opens the full website capture in the same language as the cover", () => {
+		for (const locale of LOCALES) {
+			const site = getCaseStudyBySlug("webvise", locale);
+			expect(site?.fullPageImage).toContain(`fullpage-${locale}-`);
+		}
+		expect(getCaseStudyBySlug("morrow", "de")?.fullPageImage).toBe(
+			getCaseStudyBySlug("morrow", "en")?.fullPageImage
+		);
+	});
+
+	it("pairs each gallery screenshot with a caption and alternative text", () => {
+		for (const locale of LOCALES) {
+			for (const study of getCaseStudies(locale)) {
+				if (study.images?.length) {
+					expect(study.imageLabels).toHaveLength(study.images.length);
+					expect(study.imageAlts).toHaveLength(study.images.length);
+				}
+			}
+		}
+	});
+
 	it("preserves the featured collection order", () => {
 		const featured = getFeaturedCaseStudies("en");
 		expect(featured.map((caseStudy) => caseStudy.slug)).toEqual([
@@ -73,12 +94,23 @@ describe("case study content module", () => {
 		expect(relay?.industry).toEqual("KI-Agenten / Service Operations");
 	});
 
-	it("returns related studies in the same sorted order without the current slug", () => {
-		const related = getRelatedCaseStudies("relay", "en", 2);
-		const expected = getCaseStudies("en")
-			.filter((caseStudy) => caseStudy.slug !== "relay")
-			.slice(0, 2);
-
-		expect(related).toEqual(expected);
+	it("prefers shared services, keeping editorial order for ties", () => {
+		for (const locale of ["de", "en"]) {
+			const studies = getCaseStudies(locale);
+			for (const current of studies) {
+				const related = getRelatedCaseStudies(current.slug, locale, 3);
+				expect(related).toHaveLength(3);
+				expect(related).not.toContainEqual(current);
+				const candidates = studies.filter((item) => item.slug !== current.slug);
+				const scores = candidates.map(
+					(item) =>
+						item.services.filter((service) =>
+							current.services.includes(service)
+						).length
+				);
+				const best = candidates[scores.indexOf(Math.max(...scores))];
+				expect(related[0]).toEqual(best);
+			}
+		}
 	});
 });
