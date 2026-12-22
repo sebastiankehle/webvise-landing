@@ -26,6 +26,10 @@ const nextConfig: NextConfig = {
 		// 16.4.6). Remove this flag on the first stable release with #101477,
 		// once `pnpm --filter web e2e` passes without it.
 		optimisticRouting: false,
+		// Vercel restores this cache from the release before. On 2026-12-23 it
+		// brought back an older index.css, and the live site lost rules that the
+		// code had.
+		turbopackFileSystemCacheForBuild: false,
 	},
 	// The confirm route reads blog content at request time to pick the
 	// topic-specific welcome email; without this the files are not bundled.

@@ -14,33 +14,45 @@ test("the homepage hero keeps its height before its pictures arrive", async ({
 	expect([await height(390), await height(1440)]).toEqual(full);
 });
 
-test("the homepage collage comes to rest and has no playback controls", async ({
+test("the homepage wall moves without controls and stands still on request", async ({
 	page,
 }) => {
-	await page.emulateMedia({ reducedMotion: "no-preference" });
 	for (const width of [390, 1440]) {
 		await page.setViewportSize({ width, height: 900 });
-		await page.goto("/");
-		const hero = page.locator("#hero");
-		await expect(hero.locator(".hw-tile:visible")).toHaveCount(27);
-		await expect(hero.locator("video, button")).toHaveCount(0);
-		// The rows arrive once. After that they move only with the scroll
-		await expect
-			.poll(() =>
-				hero
-					.locator(".hw")
-					.evaluate(
-						(wall) =>
-							wall.parentElement
-								?.getAnimations({ subtree: true })
-								.filter(
-									(motion) =>
-										motion.playState === "running" &&
-										motion.timeline === document.timeline
-								).length
-					)
-			)
-			.toBe(0);
+		for (const reducedMotion of ["no-preference", "reduce"] as const) {
+			await page.emulateMedia({ reducedMotion });
+			await page.goto("/");
+			const wall = page.locator("#hero .hw");
+			await expect(wall.locator(".hw-tile:visible")).toHaveCount(56);
+			await expect(page.locator("#hero").locator("video, button")).toHaveCount(
+				0
+			);
+			// The best work stands in the middle, with and without motion
+			for (const name of ["mpb-phone-de", "memory", "screencurve-de"]) {
+				expect(
+					await wall.evaluate((node, part) => {
+						const box = node.getBoundingClientRect();
+						return [...node.querySelectorAll(`img[src*="${part}"]`)].some(
+							(img) => {
+								const frame = img.closest(".hw-tile")?.getBoundingClientRect();
+								return (
+									frame &&
+									frame.bottom > box.top + 40 &&
+									frame.top < box.bottom - 40 &&
+									frame.right > box.left + 40 &&
+									frame.left < box.right - 40
+								);
+							}
+						);
+					}, name)
+				).toBe(true);
+			}
+			const moving = await wall.evaluate(
+				(node) => node.getAnimations({ subtree: true }).length
+			);
+			// Five columns, and the 12 long pages in each of the two sets
+			expect(moving).toBe(reducedMotion === "reduce" ? 0 : 29);
+		}
 	}
 });
 
