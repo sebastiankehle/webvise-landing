@@ -220,7 +220,9 @@ for (const lang of ["de", "en"] as const) {
 				await expect(
 					founder.getByRole("img", { name: "OpenAI Select Partner" })
 				).toBeVisible();
-				await expect(founder).toContainText("Design Engineer");
+				await expect(founder).toContainText(
+					de ? "Design & Entwicklung" : "Design & Engineering"
+				);
 				await expect(founder.locator("button,a")).toHaveCount(0);
 				await expect(main.locator("#terms p").first()).toContainText(
 					de ? "Im Erstgespräch" : "On our first call"
