@@ -138,7 +138,7 @@ export function LogoStage({ labels }: { labels: LogoStageLabels }) {
 						</Option>
 					))}
 				</Segmented>
-				<div className="inline-flex h-9 items-center rounded-full border border-foreground/15 p-0.5 text-sm">
+				<div className="inline-flex h-9 pointer-coarse:h-[3.125rem] items-center rounded-full border border-foreground/15 p-0.5 text-sm">
 					<Option
 						onClick={() => setShowSpace((value) => !value)}
 						selected={showSpace}

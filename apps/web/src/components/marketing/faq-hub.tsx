@@ -19,7 +19,7 @@ export interface FaqTopic {
 }
 
 const chip =
-	"inline-flex h-9 items-center rounded-sm px-3 text-sm outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-ring/70";
+	"inline-flex min-h-9 pointer-coarse:min-h-11 items-center rounded-sm px-3 text-sm outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-ring/70";
 
 /** Every question on the site in one place: type to search, or pick a group. */
 export default function FaqHub({

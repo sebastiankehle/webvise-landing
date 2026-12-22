@@ -100,6 +100,7 @@ export function RequestForm({
 	const started = useRef(false);
 	const delivery = useRef<Delivery | null>(null);
 	const sent = status === "sent";
+	const error = useRef<HTMLParagraphElement>(null);
 	const pending = status === "pending";
 
 	const follow = useCallback((request: Delivery) => {
@@ -155,6 +156,12 @@ export function RequestForm({
 		viewport.addEventListener("resize", keepFieldVisible);
 		return () => viewport.removeEventListener("resize", keepFieldVisible);
 	}, []);
+
+	useLayoutEffect(() => {
+		if (status === "invalid" || status === "error" || status === "limit") {
+			error.current?.scrollIntoView({ block: "nearest", behavior: "instant" });
+		}
+	}, [status]);
 
 	function report(
 		event: "campaign_request_started" | "campaign_request_submitted"
@@ -261,7 +268,7 @@ export function RequestForm({
 						aria-label={t.email}
 						autoCapitalize="none"
 						autoComplete="email"
-						className="ph-no-capture h-[3.25rem] scroll-mt-24 rounded-sm border-foreground/50 px-4 placeholder:text-muted-foreground"
+						className="ph-no-capture h-[3.25rem] scroll-mt-2 rounded-sm border-foreground/50 px-4 placeholder:text-muted-foreground"
 						enterKeyHint="send"
 						id="request-email"
 						inputMode="email"
@@ -314,8 +321,9 @@ export function RequestForm({
 				</div>
 				{problem && (
 					<p
-						className="mt-2 text-pretty text-center"
+						className="mt-2 scroll-mb-2 text-pretty text-center text-destructive text-sm"
 						id="request-error"
+						ref={error}
 						role="alert"
 					>
 						{problem}

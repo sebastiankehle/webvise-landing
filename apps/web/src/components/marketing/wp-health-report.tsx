@@ -714,7 +714,7 @@ export default function WpHealthReport() {
 							{(isSubmitting) =>
 								isSubmitting ? (
 									<div className="mt-12 flex flex-col items-center gap-3">
-										<div className="h-6 w-6 animate-spin rounded-full border-2 border-brand border-t-transparent" />
+										<div className="h-6 w-6 rounded-full border-2 border-brand border-t-transparent motion-safe:animate-spin" />
 										<Muted>{t("loading")}</Muted>
 									</div>
 								) : null

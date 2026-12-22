@@ -95,7 +95,7 @@ export default function LanguageSwitcher({
 				<a
 					aria-current={locale === loc ? "true" : undefined}
 					className={cn(
-						"inline-flex h-[1.875rem] items-center rounded-full px-3 font-medium outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-ring/70",
+						"relative inline-flex h-[1.875rem] items-center rounded-full px-3 font-medium outline-none transition-colors duration-150 pointer-coarse:before:absolute pointer-coarse:before:inset-x-0 pointer-coarse:before:-inset-y-[7px] focus-visible:ring-2 focus-visible:ring-ring/70",
 						locale === loc
 							? "bg-card text-foreground shadow-[0_0_0_1px_rgba(14,18,23,0.08),0_1px_2px_rgba(14,18,23,0.12)] dark:shadow-[0_0_0_1px_rgba(255,255,255,0.12)]"
 							: "text-muted-foreground hover:text-foreground"

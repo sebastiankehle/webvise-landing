@@ -3,7 +3,12 @@
 import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport } from "ai";
 import { MessageCircle, Send, X } from "lucide-react";
-import { AnimatePresence, motion } from "motion/react";
+import {
+	AnimatePresence,
+	MotionConfig,
+	motion,
+	useReducedMotion,
+} from "motion/react";
 import { useTranslations } from "next-intl";
 import {
 	lazy,
@@ -48,9 +53,9 @@ function ChatLink(props: React.AnchorHTMLAttributes<HTMLAnchorElement>) {
 const suggestedQuestionKeys = ["services", "mvp", "stack", "timeline"];
 
 function useIsMobile() {
-	const [mobile, setMobile] = useState(() => window.innerWidth < 768);
+	const [mobile, setMobile] = useState(() => window.innerWidth < 1024);
 	useEffect(() => {
-		const check = () => setMobile(window.innerWidth < 768);
+		const check = () => setMobile(window.innerWidth < 1024);
 		check();
 		window.addEventListener("resize", check);
 		return () => window.removeEventListener("resize", check);
@@ -72,6 +77,7 @@ export default function ChatWidget({
 	const triggerRef = useRef<HTMLButtonElement>(null);
 	const titleId = useId();
 	const isMobile = useIsMobile();
+	const reduce = useReducedMotion();
 
 	const { messages, sendMessage, status } = useChat({
 		transport: new DefaultChatTransport({
@@ -91,14 +97,19 @@ export default function ChatWidget({
 
 	// biome-ignore lint/correctness/useExhaustiveDependencies: deps are intentional scroll triggers
 	useEffect(() => {
-		messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-	}, [messages.length, isStreaming, isThinking]);
+		if (messages.length) {
+			messagesEndRef.current?.scrollIntoView({
+				behavior: reduce ? "instant" : "smooth",
+			});
+		}
+	}, [messages.length, isStreaming, isThinking, reduce]);
 
 	useEffect(() => {
 		if (open) {
-			inputRef.current?.focus();
+			const target = isMobile ? panelRef : inputRef;
+			target.current?.focus({ preventScroll: true });
 		}
-	}, [open]);
+	}, [open, isMobile]);
 
 	// biome-ignore lint/correctness/useExhaustiveDependencies: runs once on mount
 	useEffect(() => {
@@ -120,6 +131,26 @@ export default function ChatWidget({
 		}
 
 		const onKeyDown = (event: KeyboardEvent) => {
+			if (event.key === "Tab" && panelRef.current) {
+				const controls = Array.from(
+					panelRef.current.querySelectorAll<HTMLElement>(
+						"button:not(:disabled), input, a[href]"
+					)
+				);
+				const first = controls[0];
+				const last = controls.at(-1);
+				if (
+					event.shiftKey &&
+					(document.activeElement === first ||
+						document.activeElement === panelRef.current)
+				) {
+					event.preventDefault();
+					last?.focus();
+				} else if (!event.shiftKey && document.activeElement === last) {
+					event.preventDefault();
+					first?.focus();
+				}
+			}
 			if (event.key === "Escape") {
 				closeChat();
 			}
@@ -172,19 +203,22 @@ export default function ChatWidget({
 		if (!vv) {
 			return;
 		}
+		const panel = panelRef.current;
 		syncViewport();
 		vv.addEventListener("resize", syncViewport);
 		vv.addEventListener("scroll", syncViewport);
 		return () => {
 			vv.removeEventListener("resize", syncViewport);
 			vv.removeEventListener("scroll", syncViewport);
+			panel?.style.removeProperty("top");
+			panel?.style.removeProperty("height");
 		};
 	}, [open, isMobile, syncViewport]);
 
 	const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
 		e.preventDefault();
 		const text = input.trim();
-		if (!text || isStreaming) {
+		if (!text || isStreaming || isThinking) {
 			return;
 		}
 		track("chat_message_sent");
@@ -199,7 +233,7 @@ export default function ChatWidget({
 	};
 
 	return (
-		<>
+		<MotionConfig reducedMotion="user">
 			<AnimatePresence>
 				{open && (
 					<motion.div
@@ -207,9 +241,9 @@ export default function ChatWidget({
 						aria-labelledby={titleId}
 						aria-modal="true"
 						className={cn(
-							"fixed z-50 flex flex-col overflow-hidden bg-card shadow-[0_0_0_1px_rgba(14,18,23,0.08),0_32px_64px_-24px_rgba(14,18,23,0.4),0_12px_24px_-16px_rgba(14,18,23,0.2)] md:rounded-[20px] dark:shadow-[0_0_0_1px_rgba(255,255,255,0.1)]",
+							"fixed z-50 flex flex-col overflow-hidden bg-card shadow-[0_0_0_1px_rgba(14,18,23,0.08),0_32px_64px_-24px_rgba(14,18,23,0.4),0_12px_24px_-16px_rgba(14,18,23,0.2)] outline-none lg:rounded-[20px] dark:shadow-[0_0_0_1px_rgba(255,255,255,0.1)]",
 							"inset-0 h-dvh",
-							"md:inset-auto md:right-6 md:bottom-24 md:h-[min(560px,80svh)] md:w-[400px]"
+							"lg:inset-auto lg:right-6 lg:bottom-24 lg:h-[min(560px,80svh)] lg:w-[400px]"
 						)}
 						data-ai-disclosure="direct-interaction"
 						data-ai-system="chatbot"
@@ -219,9 +253,10 @@ export default function ChatWidget({
 						initial={{ opacity: 0, y: 12, scale: 0.97 }}
 						ref={panelRef}
 						role="dialog"
+						tabIndex={-1}
 						transition={{ duration: 0.2, ease: [0.25, 0.1, 0.25, 1] }}
 					>
-						<div className="flex items-center justify-between border-foreground/[0.07] border-b px-5 py-4">
+						<div className="flex shrink-0 items-center justify-between border-foreground/[0.07] border-b px-5 py-2 lg:py-4">
 							<div className="flex items-center gap-2.5">
 								<Mark className="w-6 shrink-0" />
 								<div>
@@ -236,6 +271,7 @@ export default function ChatWidget({
 							</div>
 							<Button
 								aria-label={t("close")}
+								className="size-11"
 								onClick={closeChat}
 								size="icon"
 								type="button"
@@ -246,7 +282,7 @@ export default function ChatWidget({
 						</div>
 
 						<div
-							className="border-foreground/[0.07] border-b bg-foreground/[0.025] px-5 py-2"
+							className="shrink-0 border-foreground/[0.07] border-b bg-foreground/[0.025] px-5 py-2"
 							data-ai-disclosure="true"
 							role="note"
 						>
@@ -255,9 +291,9 @@ export default function ChatWidget({
 							</Caption>
 						</div>
 
-						<div className="flex-1 space-y-3 overflow-y-auto px-5 py-5">
+						<div className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain px-5 py-4 [overflow-wrap:anywhere]">
 							{messages.length === 0 ? (
-								<div className="flex h-full flex-col justify-end gap-3">
+								<div className="flex min-h-full flex-col justify-end gap-3">
 									<Caption className="text-center">{t("intro")}</Caption>
 									<div className="flex flex-wrap justify-center gap-1.5">
 										{suggestedQuestionKeys.map((key) => {
@@ -265,6 +301,7 @@ export default function ChatWidget({
 
 											return (
 												<Button
+													className="h-auto min-h-11 max-w-full whitespace-normal px-3 py-2 text-sm leading-5"
 													key={key}
 													onClick={() => handleSuggestion(question)}
 													size="xs"
@@ -313,9 +350,9 @@ export default function ChatWidget({
 							)}
 							{isThinking && (
 								<div className="mr-auto flex items-center gap-1.5 rounded-[14px] rounded-bl-[4px] bg-foreground/[0.05] px-3.5 py-3">
-									<span className="h-1.5 w-1.5 animate-pulse rounded-full bg-muted-foreground/50" />
-									<span className="h-1.5 w-1.5 animate-pulse rounded-full bg-muted-foreground/50 [animation-delay:150ms]" />
-									<span className="h-1.5 w-1.5 animate-pulse rounded-full bg-muted-foreground/50 [animation-delay:300ms]" />
+									<span className="h-1.5 w-1.5 rounded-full bg-muted-foreground/50 motion-safe:animate-pulse" />
+									<span className="h-1.5 w-1.5 rounded-full bg-muted-foreground/50 [animation-delay:150ms] motion-safe:animate-pulse" />
+									<span className="h-1.5 w-1.5 rounded-full bg-muted-foreground/50 [animation-delay:300ms] motion-safe:animate-pulse" />
 								</div>
 							)}
 							{status === "error" && (
@@ -328,12 +365,13 @@ export default function ChatWidget({
 
 						<form
 							autoComplete="off"
-							className="flex items-center gap-2 border-foreground/[0.07] border-t px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
+							className="flex shrink-0 items-center gap-2 border-foreground/[0.07] border-t px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
 							onSubmit={handleSubmit}
 						>
 							<Input
+								aria-label={t("placeholder")}
 								autoCapitalize="off"
-								autoComplete="one-time-code"
+								autoComplete="off"
 								autoCorrect="off"
 								className="h-11 flex-1 bg-transparent px-3 dark:bg-transparent"
 								data-1p-ignore="true"
@@ -355,7 +393,8 @@ export default function ChatWidget({
 							/>
 							<Button
 								aria-label={t("send")}
-								disabled={!input.trim() || isStreaming}
+								className="size-11"
+								disabled={!input.trim() || isStreaming || isThinking}
 								size="icon"
 								type="submit"
 								variant="brand"
@@ -373,7 +412,7 @@ export default function ChatWidget({
 				aria-label={open ? t("close") : t("open")}
 				className={cn(
 					"fixed right-6 bottom-6 z-40 size-13 rounded-full shadow-[0_12px_28px_-10px_rgba(14,18,23,0.6)] [html[data-launcher-aside]_&]:pointer-events-none [html[data-launcher-aside]_&]:opacity-0",
-					open && "max-md:hidden"
+					open && "max-lg:hidden"
 				)}
 				data-chat-launcher
 				data-marketing-floating="true"
@@ -415,6 +454,6 @@ export default function ChatWidget({
 					)}
 				</AnimatePresence>
 			</Button>
-		</>
+		</MotionConfig>
 	);
 }

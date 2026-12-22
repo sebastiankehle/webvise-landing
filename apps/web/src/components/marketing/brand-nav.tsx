@@ -68,7 +68,12 @@ export function BrandNav({
 			link.offsetLeft < scrollLeft ||
 			link.offsetLeft + link.offsetWidth > scrollLeft + clientWidth
 		) {
-			list.scrollTo({ left: link.offsetLeft - 24, behavior: "smooth" });
+			list.scrollTo({
+				left: link.offsetLeft - 24,
+				behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+					? "instant"
+					: "smooth",
+			});
 		}
 	}, [active]);
 

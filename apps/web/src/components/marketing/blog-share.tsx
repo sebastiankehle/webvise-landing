@@ -20,7 +20,8 @@ export default function BlogShare({
 	withBorder?: boolean;
 }) {
 	const t = useTranslations("blog");
-	const [copied, setCopied] = useState(false);
+	const [state, setState] = useState<"idle" | "copied" | "manual">("idle");
+	const copied = state === "copied";
 	const timerRef = useRef<ReturnType<typeof setTimeout>>(null);
 
 	useEffect(
@@ -35,13 +36,16 @@ export default function BlogShare({
 	const copyLink = useCallback(async () => {
 		try {
 			await navigator.clipboard.writeText(url);
-			setCopied(true);
+			setState("copied");
 			if (timerRef.current) {
 				clearTimeout(timerRef.current);
 			}
-			timerRef.current = setTimeout(() => setCopied(false), 2000);
+			timerRef.current = setTimeout(() => setState("idle"), 2000);
 		} catch {
-			// Clipboard API unavailable or denied
+			if (timerRef.current) {
+				clearTimeout(timerRef.current);
+			}
+			setState("manual");
 		}
 	}, [url]);
 
@@ -53,12 +57,12 @@ export default function BlogShare({
 				className
 			)}
 		>
-			<div>
+			<div className="min-w-0">
 				<Caption className="block">{t("shareArticle")}</Caption>
-				<div className="mt-1 flex items-center gap-1.5">
+				<div className="mt-1 flex flex-wrap items-center gap-1.5">
 					<Button
 						aria-label={t("shareOnX")}
-						className="border-0 hover:border-0 hover:bg-transparent"
+						className="pointer-coarse:size-11 border-0 hover:border-0 hover:bg-transparent"
 						onClick={() =>
 							window.open(
 								`https://x.com/intent/tweet?url=${encodeURIComponent(url)}&text=${encodeURIComponent(title)}`,
@@ -81,7 +85,7 @@ export default function BlogShare({
 					</Button>
 					<Button
 						aria-label={t("shareOnLinkedIn")}
-						className="border-0 hover:border-0 hover:bg-transparent"
+						className="pointer-coarse:size-11 border-0 hover:border-0 hover:bg-transparent"
 						onClick={() =>
 							window.open(
 								`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`,
@@ -104,6 +108,7 @@ export default function BlogShare({
 					</Button>
 					<Button
 						aria-label={t("copyLink")}
+						className="pointer-coarse:min-h-11"
 						onClick={copyLink}
 						size="sm"
 						type="button"
@@ -115,12 +120,23 @@ export default function BlogShare({
 							<Copy className="fade-in zoom-in-50 h-3.5 w-3.5 animate-in duration-150 motion-reduce:animate-none" />
 						)}
 						<Caption
-							className="fade-in animate-in text-current duration-150"
+							className="fade-in animate-in text-current duration-150 motion-reduce:animate-none"
 							key={copied ? "copied" : "copy"}
 						>
 							{copied ? t("linkCopied") : t("copyLink")}
 						</Caption>
 					</Button>
+				</div>
+				<div className="text-sm" role="status">
+					{copied && <span className="sr-only">{t("linkCopied")}</span>}
+					{state === "manual" && (
+						<p className="mt-2 max-w-[32ch]">
+							{t("copyManually")}
+							<span className="mt-1 block select-all text-foreground [overflow-wrap:anywhere]">
+								{url}
+							</span>
+						</p>
+					)}
 				</div>
 			</div>
 		</div>

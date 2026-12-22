@@ -33,7 +33,7 @@ const assistants = [
 ];
 const factKeys = ["0", "1"];
 const chipClassName =
-	"inline-flex h-9 items-center gap-1.5 rounded-sm px-3 text-sm";
+	"inline-flex h-9 pointer-coarse:h-11 items-center gap-1.5 rounded-sm px-3 text-sm";
 
 function FooterColumn({
 	children,
@@ -237,10 +237,10 @@ export default async function Footer({ ctaBanner }: { ctaBanner?: ReactNode }) {
 							))}
 						</ul>
 					</div>
-					<ul className="flex flex-wrap gap-2">
+					<ul className="flex flex-wrap gap-x-5 gap-y-1 text-foreground/75 text-sm md:gap-2 md:text-foreground">
 						{factKeys.map((key) => (
 							<li
-								className={`${chipClassName} text-foreground/75 ring-1 ring-foreground/15 ring-inset`}
+								className="md:inline-flex md:h-9 md:items-center md:rounded-sm md:px-3 md:text-foreground/75 md:ring-1 md:ring-foreground/15 md:ring-inset"
 								key={key}
 							>
 								{th(`facts.${key}`)}
@@ -272,25 +272,25 @@ export default async function Footer({ ctaBanner }: { ctaBanner?: ReactNode }) {
 					<p>{t("legal.copyright", { year })}</p>
 					<div className="flex flex-wrap gap-x-6 gap-y-2">
 						<Link
-							className="pointer-coarse:py-2 outline-none transition-colors duration-150 hover:text-foreground focus-visible:text-foreground"
+							className="pointer-coarse:py-3 outline-none transition-colors duration-150 hover:text-foreground focus-visible:text-foreground"
 							href="/privacy"
 						>
 							{t("legal.privacy")}
 						</Link>
 						<Link
-							className="pointer-coarse:py-2 outline-none transition-colors duration-150 hover:text-foreground focus-visible:text-foreground"
+							className="pointer-coarse:py-3 outline-none transition-colors duration-150 hover:text-foreground focus-visible:text-foreground"
 							href="/terms"
 						>
 							{t("legal.terms")}
 						</Link>
 						<Link
-							className="pointer-coarse:py-2 outline-none transition-colors duration-150 hover:text-foreground focus-visible:text-foreground"
+							className="pointer-coarse:py-3 outline-none transition-colors duration-150 hover:text-foreground focus-visible:text-foreground"
 							href="/imprint"
 						>
 							{t("legal.imprint")}
 						</Link>
 						<Link
-							className="pointer-coarse:py-2 outline-none transition-colors duration-150 hover:text-foreground focus-visible:text-foreground"
+							className="pointer-coarse:py-3 outline-none transition-colors duration-150 hover:text-foreground focus-visible:text-foreground"
 							href={{
 								pathname: "/case-studies/[slug]",
 								params: { slug: FILM_CREDITS_SLUG },

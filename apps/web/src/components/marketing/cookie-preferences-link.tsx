@@ -2,24 +2,16 @@
 
 import { useTranslations } from "next-intl";
 
-import { clearAnalyticsStorage, clearConsent } from "@/lib/consent";
-import { loadedPostHog } from "@/lib/posthog-client";
+import { OPEN_CONSENT } from "@/lib/consent";
 
 export function CookiePreferencesLink() {
 	const t = useTranslations("consent");
 
-	function handleClick(e: React.MouseEvent<HTMLButtonElement>) {
-		e.preventDefault();
-		loadedPostHog()?.reset();
-		clearConsent();
-		clearAnalyticsStorage();
-		window.location.reload();
-	}
-
 	return (
 		<button
-			className="cursor-pointer bg-transparent p-0 text-muted-foreground text-sm outline-none transition-colors duration-150 hover:text-foreground focus-visible:text-foreground"
-			onClick={handleClick}
+			aria-haspopup="dialog"
+			className="pointer-coarse:min-h-11 cursor-pointer bg-transparent p-0 text-muted-foreground text-sm outline-none transition-colors duration-150 hover:text-foreground focus-visible:text-foreground focus-visible:underline"
+			onClick={() => window.dispatchEvent(new Event(OPEN_CONSENT))}
 			type="button"
 		>
 			{t("preferencesLink")}

@@ -107,4 +107,136 @@ for (const lang of ["de", "en"]) {
 			).toBeGreaterThanOrEqual(12);
 		}
 	});
+
+	test(`${lang} the funnel keeps an email draft when reopening cookie choices`, async ({
+		page,
+	}) => {
+		await page.setViewportSize({ width: 320, height: 568 });
+		for (const offer of ["launch", "operate", "automate"]) {
+			await page.goto(`${prefix}/lp/${offer}`);
+			const email = page.locator("#request-email");
+			await email.fill("draft@example.org");
+			await page.locator("footer button[aria-haspopup=dialog]").tap();
+			const notice = page.getByRole("dialog");
+			await expect(notice).toBeInViewport({ ratio: 0.99 });
+			await notice.getByRole("button").first().tap();
+			await expect(notice).toBeHidden();
+			await expect(email).toHaveValue("draft@example.org");
+			await page.locator("#request button").tap();
+			await expect(email).toBeFocused();
+			await page.setViewportSize({ width: 320, height: 300 });
+			await email.fill("invalid");
+			await page.locator("main form button[type=submit]").tap();
+			await expect(page.locator("#request-error")).toBeInViewport({
+				ratio: 0.99,
+			});
+			await expect(email).toBeInViewport({ ratio: 0.99 });
+			await page.setViewportSize({ width: 320, height: 568 });
+		}
+	});
 }
+test("the chat stays usable with a short keyboard viewport and after rotation", async ({
+	page,
+}) => {
+	await page.setViewportSize({ width: 320, height: 568 });
+	await page.goto("/en");
+	const launcher = page.locator("[data-chat-launcher]");
+	await launcher.tap();
+	const panel = page.locator("#webvise-chat-widget");
+	await expect(panel).toBeFocused();
+	const controls = panel.getByRole("button");
+	await page.setViewportSize({ width: 320, height: 280 });
+	for (const index of [4, 1]) {
+		const item = controls.nth(index);
+		await item.scrollIntoViewIfNeeded();
+		await item.tap({ trial: true });
+	}
+	await page.setViewportSize({ width: 844, height: 390 });
+	await expect(launcher).toBeHidden();
+	await expect(panel).toHaveCSS("width", "844px");
+	await controls.first().tap();
+	await expect(panel).toBeHidden();
+	await expect(launcher).toBeVisible();
+});
+
+test("gallery enlargement makes a phone screenshot readable and resets on close", async ({
+	page,
+}) => {
+	await page.setViewportSize({ width: 375, height: 812 });
+	await page.goto("/en/case-studies/morrow");
+	const tile = page.locator("main button.cursor-zoom-in").last();
+	await tile.tap();
+	const dialog = page.getByRole("dialog");
+	const photo = dialog.locator("img");
+	const zoom = dialog.getByRole("button", { name: "Expand image" });
+	await zoom.tap();
+	await expect
+		.poll(() => photo.evaluate((image) => image.clientWidth))
+		.toBeGreaterThan(750);
+	await page.locator('[data-slot="dialog-close"]').tap();
+	await tile.tap();
+	await expect(zoom).toBeVisible();
+	await expect
+		.poll(() => photo.evaluate((image) => image.clientWidth))
+		.toBeLessThanOrEqual(375);
+});
+
+test("blocked clipboard leaves a selectable link on the article", async ({
+	page,
+}) => {
+	await page.setViewportSize({ width: 320, height: 568 });
+	await page.addInitScript(() =>
+		Object.defineProperty(navigator, "clipboard", { value: undefined })
+	);
+	await page.goto("/en/blog/agents-md-production-template");
+	await page.getByRole("button", { name: "Copy link", exact: true }).tap();
+	const manual = page.locator("main [role=status] span.select-all");
+	await expect(manual).toContainText("/en/blog/agents-md-production-template");
+	await expect(manual).toHaveCSS("user-select", "all");
+});
+
+test("the next estimator question starts below the mobile header", async ({
+	page,
+}) => {
+	await page.setViewportSize({ width: 320, height: 568 });
+	await page.goto("/tools/project-scope");
+	const form = page.locator("#project-scope form");
+	await form.locator("label").first().tap();
+	await form.locator("button[type=submit]").tap();
+	const heading = page.locator("#scope-question-size");
+	await expect(heading).toBeFocused();
+	await expect(heading).toBeInViewport({ ratio: 1 });
+	await expect
+		.poll(() => heading.evaluate((n) => n.getBoundingClientRect().top))
+		.toBeGreaterThanOrEqual(64);
+});
+
+test("testimonial arrows visit each card in both directions on a narrow phone", async ({
+	page,
+}) => {
+	await page.setViewportSize({ width: 320, height: 680 });
+	await page.goto("/");
+	const voices = page.locator("#voices");
+	const controls = voices.locator(".voice-step button");
+	const slides = voices.locator(".voice-slide");
+	const length = await slides.count();
+	await expect(controls.first()).toBeDisabled();
+	for (const direction of [1, -1]) {
+		const arrow = direction === 1 ? controls.last() : controls.first();
+		for (let i = 1; i < length; i++) {
+			await arrow.tap();
+			const slide = slides.nth(direction === 1 ? i : length - 1 - i);
+			await expect
+				.poll(() =>
+					slide.evaluate((el) =>
+						Math.abs(
+							el.getBoundingClientRect().left -
+								(el.parentElement?.getBoundingClientRect().left ?? 0)
+						)
+					)
+				)
+				.toBeLessThan(20);
+		}
+		await expect(arrow).toBeDisabled();
+	}
+});

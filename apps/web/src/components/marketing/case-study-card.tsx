@@ -166,7 +166,7 @@ export function CaseStudyListCard({
 					<Caption className="block text-brand-readable">
 						{caseStudy.client} &middot; {caseStudy.industry}
 					</Caption>
-					<H3 className="mt-1.5 line-clamp-2 text-lg leading-snug lg:in-[[data-lead]:first-child]:mt-3 lg:in-[[data-lead]:first-child]:line-clamp-none lg:in-[[data-lead]:first-child]:text-[1.75rem] lg:in-[[data-lead]:first-child]:leading-[1.15] lg:in-[[data-lead]:first-child]:tracking-[-0.028em]">
+					<H3 className="mt-1.5 hyphens-auto text-lg leading-snug [overflow-wrap:anywhere] md:line-clamp-2 lg:in-[[data-lead]:first-child]:mt-3 lg:in-[[data-lead]:first-child]:line-clamp-none lg:in-[[data-lead]:first-child]:text-[1.75rem] lg:in-[[data-lead]:first-child]:leading-[1.15] lg:in-[[data-lead]:first-child]:tracking-[-0.028em]">
 						{caseStudy.title}
 					</H3>
 					<Muted className="mt-2 line-clamp-2 lg:in-[[data-lead]:first-child]:mt-5 lg:in-[[data-lead]:first-child]:line-clamp-none">
