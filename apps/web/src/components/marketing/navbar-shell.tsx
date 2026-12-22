@@ -16,6 +16,7 @@ import Logo from "@/components/logo";
 import { ActionArrow, ActionLink } from "@/components/marketing/action";
 import { IntentLink } from "@/components/marketing/intent-link";
 import LanguageSwitcher from "@/components/marketing/language-switcher";
+import PageShot from "@/components/marketing/page-shot";
 import { SocialIconButton } from "@/components/marketing/social-icon-button";
 import ThemeSwitcher from "@/components/marketing/theme-switcher";
 import type { OfferingGroupKey } from "@/data/offerings";
@@ -23,16 +24,20 @@ import { socials } from "@/data/socials";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 
-export interface NavbarIndustry {
+/** A picture in a menu. `page` marks a website's first screen. */
+interface MenuPicture {
 	image?: string;
+	page?: boolean;
+}
+
+export interface NavbarIndustry extends MenuPicture {
 	line: string;
 	name: string;
 	slug: string;
 }
 
-export interface NavbarProject {
+export interface NavbarProject extends MenuPicture {
 	client: string;
-	image?: string;
 	slug: string;
 	subtitle?: string;
 }
@@ -83,7 +88,7 @@ const navLinkClassName =
 const panelItemClassName =
 	"block rounded-[12px] px-3 py-2.5 outline-none transition-colors duration-150 hover:bg-foreground/[0.05] focus-visible:bg-foreground/[0.05] data-[active=true]:bg-foreground/[0.05]";
 const panelPreviewClassName =
-	"relative aspect-[16/10] w-full self-center overflow-hidden rounded-[14px] bg-foreground/[0.04] ring-1 ring-foreground/[0.07]";
+	"relative aspect-[16/10] w-full self-center overflow-hidden rounded-[14px] bg-[#dce4ec] ring-1 ring-foreground/[0.07] dark:bg-[#29323c]";
 
 const panelLinkClassName =
 	"text-foreground underline decoration-foreground/30 underline-offset-4 outline-none transition-colors hover:decoration-foreground focus-visible:decoration-foreground";
@@ -110,20 +115,29 @@ function Wordmark({
 	);
 }
 
-/** The artwork is composed for 16:10. Keep its frame independent of the
- * height of either list, including when a translated label wraps. */
-function MenuPreview({ image }: { image?: string }) {
+/** The frame is 16:10, independent of the height of either list, including
+ * when a translated label wraps. Artwork composed for it fills it, a page
+ * stands in it as a whole window. */
+function MenuPreview({ image, page }: MenuPicture) {
 	return (
 		<div className={panelPreviewClassName}>
 			{image && (
-				<Image
-					alt=""
-					className="fade-in animate-in object-cover object-top duration-200 ease-out motion-reduce:animate-none"
-					fill
+				<div
+					className="fade-in absolute inset-0 animate-in duration-200 ease-out motion-reduce:animate-none"
 					key={image}
-					sizes="420px"
-					src={image}
-				/>
+				>
+					{page ? (
+						<PageShot alt="" sizes="370px" src={image} />
+					) : (
+						<Image
+							alt=""
+							className="object-cover object-top"
+							fill
+							sizes="420px"
+							src={image}
+						/>
+					)}
+				</div>
 			)}
 		</div>
 	);
@@ -265,9 +279,14 @@ export default function NavbarShell({
 		return () => document.removeEventListener("focusin", onFocusIn);
 	}, [openMenu, closeMenus]);
 
-	// Any navigation closes both menus.
-	// biome-ignore lint/correctness/useExhaustiveDependencies: pathname is the trigger
+	// Any navigation closes both menus. The first render is none: closing then
+	// would undo a tap made while the page was still starting.
+	const shownPath = useRef(pathname);
 	useEffect(() => {
+		if (shownPath.current === pathname) {
+			return;
+		}
+		shownPath.current = pathname;
 		closeMenus();
 		setMobileOpen(false);
 	}, [pathname, closeMenus]);
@@ -479,13 +498,21 @@ export default function NavbarShell({
 															prefetch={false}
 														>
 															<div className="relative aspect-[16/10] overflow-hidden rounded-[12px] bg-foreground/[0.04] shadow-[inset_0_0_0_1px_rgba(14,18,23,0.05)]">
-																<Image
-																	alt=""
-																	className="object-contain"
-																	fill
-																	sizes="340px"
-																	src={group.image}
-																/>
+																{group.key === "automate" ? (
+																	<Image
+																		alt=""
+																		className="object-cover"
+																		fill
+																		sizes="340px"
+																		src={group.image}
+																	/>
+																) : (
+																	<PageShot
+																		alt=""
+																		sizes="300px"
+																		src={group.image}
+																	/>
+																)}
 															</div>
 															<div className="px-2 pt-3">
 																<p className="flex items-center justify-between text-brand-readable text-sm">
@@ -547,11 +574,9 @@ export default function NavbarShell({
 													))}
 												</div>
 												<MenuPreview
-													image={
-														industries.find(
-															(industry) => industry.slug === previewIndustry
-														)?.image
-													}
+													{...industries.find(
+														(industry) => industry.slug === previewIndustry
+													)}
 												/>
 											</div>
 										)}
@@ -617,11 +642,9 @@ export default function NavbarShell({
 													</ul>
 												</div>
 												<MenuPreview
-													image={
-														projects.find(
-															(project) => project.slug === previewProject
-														)?.image
-													}
+													{...projects.find(
+														(project) => project.slug === previewProject
+													)}
 												/>
 											</div>
 										)}

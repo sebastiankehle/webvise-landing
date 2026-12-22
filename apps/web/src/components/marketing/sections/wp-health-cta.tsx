@@ -17,7 +17,7 @@ export default async function WpHealthCta() {
 
 	return (
 		<SectionWrapper hideOnMobile id="wp-health">
-			<div className="grid gap-x-6 gap-y-10 lg:grid-cols-12 lg:items-center">
+			<div className="grid gap-x-5 gap-y-10 lg:grid-cols-12 lg:items-center">
 				<div className="lg:col-span-5">
 					<H2 className="max-w-[16ch]">{t("title")}</H2>
 					<Lead className="mt-5 max-w-[46ch]">{t("description")}</Lead>

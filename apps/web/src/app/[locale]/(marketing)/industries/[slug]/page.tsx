@@ -8,7 +8,10 @@ import {
 	ActionLink,
 	ArrowLink,
 } from "@/components/marketing/action";
-import { CaseStudyCard } from "@/components/marketing/case-study-card";
+import {
+	CaseStudyCard,
+	HALF_ROW_SIZES,
+} from "@/components/marketing/case-study-card";
 import {
 	FILM_CREDITS_SLUG,
 	FilmStillsNote,
@@ -146,7 +149,7 @@ export default async function IndustryPage({
 
 			<SectionWrapper id="problems" surface="alternate">
 				<H2>{t("problemsTitle")}</H2>
-				<StaggerChildren className="mt-10 grid gap-x-10 gap-y-10 md:mt-14 md:grid-cols-3 lg:gap-x-14">
+				<StaggerChildren className="mt-10 grid gap-x-5 gap-y-10 md:mt-14 md:grid-cols-3 md:*:pr-8">
 					{items.map((item) => (
 						<div key={item}>
 							<H3 className="text-xl leading-snug">
@@ -161,7 +164,7 @@ export default async function IndustryPage({
 			</SectionWrapper>
 
 			<SectionWrapper id="builds">
-				<div className="grid gap-x-6 gap-y-10 lg:grid-cols-12">
+				<div className="grid gap-x-5 gap-y-10 lg:grid-cols-12">
 					<div className="lg:col-span-5">
 						<div className="lg:sticky lg:top-28">
 							<H2>{t("buildsTitle")}</H2>
@@ -231,7 +234,7 @@ export default async function IndustryPage({
 
 			{voice?.testimonial && (
 				<SectionWrapper id="voice" surface="alternate">
-					<figure className="mx-auto flex max-w-[52rem] flex-col gap-8">
+					<figure className="flex max-w-[52rem] flex-col gap-8">
 						<blockquote className="font-display text-2xl text-foreground leading-[1.35] md:text-3xl">
 							{voice.testimonial.quote}
 						</blockquote>
@@ -259,7 +262,11 @@ export default async function IndustryPage({
 						}
 					>
 						{projects.map((project) => (
-							<CaseStudyCard caseStudy={project} key={project.slug} />
+							<CaseStudyCard
+								caseStudy={project}
+								key={project.slug}
+								sizes={projects.length > 3 ? HALF_ROW_SIZES : undefined}
+							/>
 						))}
 						{projects.length === 2 && (
 							<Link

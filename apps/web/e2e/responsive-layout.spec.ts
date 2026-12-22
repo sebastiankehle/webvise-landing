@@ -25,9 +25,13 @@ for (const lang of ["de", "en"]) {
 			name: lang === "de" ? "Menü öffnen" : "Open menu",
 		});
 		await expect(chat).toBeVisible();
+		// In the corner at the bottom, not in the header
 		expect(
-			await chat.evaluate((el) => el.getBoundingClientRect().bottom)
-		).toBeLessThanOrEqual(64);
+			await chat.evaluate((el) => {
+				const { bottom, right } = el.getBoundingClientRect();
+				return [innerHeight - bottom, document.body.clientWidth - right];
+			})
+		).toEqual([16, 16]);
 		await menu.click();
 		const languages = page.locator("#lang-mobile");
 		await expect(languages.locator("a")).toHaveCount(2);

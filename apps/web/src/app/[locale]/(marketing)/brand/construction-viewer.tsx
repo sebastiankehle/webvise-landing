@@ -632,7 +632,7 @@ export function ConstructionViewer({
 				<PlateDrawing label={current?.figure ?? ""} plate={active} />
 			</Tile>
 			<div aria-live="polite" className="brand-pop mt-6" key={active}>
-				<div className="grid gap-3 lg:grid-cols-12 lg:gap-x-6">
+				<div className="grid gap-3 lg:grid-cols-12 lg:gap-x-5">
 					<H3 className="lg:col-span-5">{current?.title}</H3>
 					<p className="max-w-[60ch] text-muted-foreground text-sm leading-6 lg:col-span-6 lg:col-start-7">
 						{current?.text}

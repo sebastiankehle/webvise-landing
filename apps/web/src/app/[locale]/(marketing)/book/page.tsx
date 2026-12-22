@@ -88,7 +88,7 @@ export default async function BookPage({ params }: { params: LocaleParams }) {
 			</SectionWrapper>
 			<Voices />
 			<SectionWrapper id="questions">
-				<div className="grid gap-x-6 gap-y-12 lg:grid-cols-12">
+				<div className="grid gap-x-5 gap-y-12 lg:grid-cols-12">
 					<div className="lg:col-span-4">
 						<div className="lg:sticky lg:top-28">
 							<H2>{t("direct.title")}</H2>
@@ -114,7 +114,7 @@ export default async function BookPage({ params }: { params: LocaleParams }) {
 							</ul>
 						</div>
 					</div>
-					<StaggerChildren className="lg:col-span-7 lg:col-start-6">
+					<StaggerChildren className="lg:col-span-8 lg:col-start-5">
 						<FaqList
 							items={questionKeys.map((key) => ({
 								question: tf(`items.${key}.question`),

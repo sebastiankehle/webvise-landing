@@ -60,13 +60,17 @@ export default async function Bento() {
 
 	return (
 		<>
-			{/* One part, and the code that moves it */}
+			{/* A product that explains itself */}
 			<CraftStage
-				codeNote={th("damper.codeNote")}
 				id="engineer-led"
 				parts={parts}
+				path={th("damper.path")}
+				steps={["0", "1", "2"].map((key) => ({
+					text: th(`damper.steps.${key}.text`),
+					title: th(`damper.steps.${key}.title`),
+				}))}
 			>
-				<H2>{te("title")}</H2>
+				<H2>{th("damper.title")}</H2>
 				<p className="mt-5 text-lg leading-[1.6] opacity-85">
 					{th("damper.description")}
 				</p>

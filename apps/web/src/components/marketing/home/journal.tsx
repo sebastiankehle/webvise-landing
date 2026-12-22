@@ -29,7 +29,7 @@ export default async function Journal() {
 					{posts.map((post) => (
 						<li key={post.slug}>
 							<Link
-								className="group/arrow -mx-4 grid gap-x-6 gap-y-1 rounded-[10px] px-4 py-5 outline-none transition-colors duration-150 hover:bg-card focus-visible:bg-card md:grid-cols-12 md:items-baseline md:py-6"
+								className="group/arrow -mx-4 grid gap-x-5 gap-y-1 rounded-[10px] px-4 py-5 outline-none transition-colors duration-150 hover:bg-card focus-visible:bg-card md:grid-cols-12 md:items-baseline md:py-6"
 								href={{ pathname: "/blog/[slug]", params: { slug: post.slug } }}
 							>
 								<time

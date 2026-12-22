@@ -1,0 +1,110 @@
+/* Numbers, so that an edge can travel. In percent of the card's width. */
+@property --mh-shell {
+	syntax: "<number>";
+	inherits: true;
+	initial-value: 100;
+}
+@property --mh-built {
+	syntax: "<number>";
+	inherits: true;
+	initial-value: 100;
+}
+.mh {
+	position: absolute;
+	inset: 0;
+	container-type: size;
+	overflow: hidden;
+	color: #1b3857;
+	background: #f3f6f9;
+	transition:
+		--mh-shell 1.5s cubic-bezier(0.77, 0, 0.175, 1),
+		--mh-built 1.5s cubic-bezier(0.77, 0, 0.175, 1) 0.5s;
+}
+.mh[data-seen] {
+	--mh-shell: 33.33;
+	--mh-built: 66.67;
+}
+.mh-view {
+	position: absolute;
+	inset: 0;
+}
+.mh-shell {
+	--x: var(--mh-shell);
+}
+.mh-built {
+	--x: var(--mh-built);
+}
+.mh-shell,
+.mh-built {
+	clip-path: inset(0 0 0 calc(var(--x) * 1% - 0.5px));
+}
+/* Behind the names the picture turns to paper */
+.mh-shell::before,
+.mh-built::before {
+	position: absolute;
+	inset: 0 0 auto;
+	z-index: 1;
+	height: 4rem;
+	content: "";
+	background: linear-gradient(rgb(243 246 249 / 0.92), rgb(243 246 249 / 0));
+}
+/* The line an edge draws */
+.mh-shell::after,
+.mh-built::after {
+	position: absolute;
+	inset: 0 auto 0 calc(var(--x) * 1% - 0.5px);
+	width: 1px;
+	content: "";
+	background: currentColor;
+}
+/* What stands at an edge. A view that moves over a name covers it. */
+.mh-name {
+	position: absolute;
+	top: 12px;
+	left: calc(var(--x, 0) * 1% + 14px);
+	z-index: 1;
+	font-size: 0.8125rem;
+	font-weight: 500;
+	line-height: 1.25rem;
+	white-space: nowrap;
+}
+/* A handle on each edge, inside the card even when its edge is not. It lies
+   above a link stretched over the card. */
+.mh-knob {
+	--shell-at: clamp(28px, var(--mh-shell) * 1cqw, 100cqw - 28px);
+	--built-at: clamp(28px, var(--mh-built) * 1cqw, 100cqw - 28px);
+	--apart: calc(var(--built-at) - var(--shell-at));
+
+	position: absolute;
+	top: 50%;
+	left: var(--shell-at);
+	z-index: 2;
+	margin: -22px;
+	touch-action: pan-y;
+	opacity: 0;
+	transition: opacity 0.3s ease 1.6s;
+}
+.mh-knob + .mh-knob {
+	left: var(--built-at);
+}
+.mh[data-seen] .mh-knob {
+	opacity: 1;
+}
+.mh[data-live] {
+	transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+	.mh,
+	.mh-knob {
+		transition: none;
+	}
+}
+@media (scripting: none) {
+	.mh {
+		--mh-shell: 33.33;
+		--mh-built: 66.67;
+	}
+	.mh-knob {
+		display: none;
+	}
+}

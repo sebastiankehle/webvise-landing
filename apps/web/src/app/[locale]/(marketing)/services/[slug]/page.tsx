@@ -9,7 +9,10 @@ import {
 	ActionLink,
 	ArrowLink,
 } from "@/components/marketing/action";
-import { CaseStudyCard } from "@/components/marketing/case-study-card";
+import {
+	CaseStudyCard,
+	HALF_ROW_SIZES,
+} from "@/components/marketing/case-study-card";
 import { FaqList } from "@/components/marketing/faq-list";
 import {
 	FILM_CREDITS_SLUG,
@@ -189,13 +192,10 @@ function ProjectScreens({
 							className="block rounded-[20px] bg-card p-2 shadow-[0_0_0_1px_rgba(14,18,23,0.06),0_24px_48px_-36px_rgba(14,18,23,0.35)] dark:shadow-[0_0_0_1px_rgba(255,255,255,0.08)]"
 							key={shot.src}
 						>
-							<span
-								className="relative block aspect-[16/10] overflow-hidden rounded-[14px] bg-foreground/[0.04]"
-								style={{ aspectRatio: proof?.shotAspect }}
-							>
+							<span className="relative block aspect-page overflow-hidden rounded-[14px] bg-foreground/[0.04]">
 								<Image
 									alt={shot.alt}
-									className="object-cover object-left-top"
+									className="object-cover object-top"
 									fill
 									sizes="(min-width: 768px) 50vw, 100vw"
 									src={shot.src}
@@ -422,7 +422,7 @@ async function ServiceOfferingPage({ offering }: { offering: Offering }) {
 				{detail.painPoints.length > 0 && (
 					<>
 						<H2>{td("fitTitle")}</H2>
-						<StaggerChildren className="mt-10 grid gap-x-10 gap-y-10 md:mt-14 md:grid-cols-3 lg:gap-x-14">
+						<StaggerChildren className="mt-10 grid gap-x-5 gap-y-10 md:mt-14 md:grid-cols-3 md:*:pr-8">
 							{detail.painPoints.map((item) => (
 								<div key={item.heading}>
 									<H3>{item.heading}</H3>
@@ -435,9 +435,9 @@ async function ServiceOfferingPage({ offering }: { offering: Offering }) {
 					</>
 				)}
 				{detail.outcomeItems.length > 0 && (
-					<div className="mt-16 grid gap-x-6 gap-y-10 first:mt-0 md:mt-24 lg:grid-cols-12">
+					<div className="mt-16 grid gap-x-5 gap-y-10 first:mt-0 md:mt-24 lg:grid-cols-12">
 						<H2 className="lg:col-span-4">{td("changeTitle")}</H2>
-						<StaggerChildren className="lg:col-span-7 lg:col-start-6">
+						<StaggerChildren className="lg:col-span-8 lg:col-start-5">
 							<ol className="border-foreground/[0.08] border-t">
 								{detail.outcomeItems.map((item, index) => (
 									<li
@@ -460,7 +460,7 @@ async function ServiceOfferingPage({ offering }: { offering: Offering }) {
 			</SectionWrapper>
 
 			<SectionWrapper id="approach">
-				<StaggerChildren className="grid gap-x-6 gap-y-12 md:grid-cols-2 lg:grid-cols-12">
+				<StaggerChildren className="grid gap-x-5 gap-y-12 md:grid-cols-2 lg:grid-cols-12">
 					<div className="lg:col-span-5">
 						<H2>{td("approachTitle")}</H2>
 						<p className="mt-5 text-foreground text-lg leading-[1.6]">
@@ -485,7 +485,7 @@ async function ServiceOfferingPage({ offering }: { offering: Offering }) {
 			</SectionWrapper>
 
 			<SectionWrapper id="features" surface="alternate">
-				<div className="grid gap-x-10 gap-y-12 md:grid-cols-2 lg:gap-x-16">
+				<div className="grid gap-x-5 gap-y-12 md:grid-cols-2">
 					{[
 						{
 							id: "capabilities",
@@ -517,7 +517,7 @@ async function ServiceOfferingPage({ offering }: { offering: Offering }) {
 
 			{deck && (
 				<SectionWrapper id="service-deck">
-					<div className="grid gap-x-6 gap-y-10 lg:grid-cols-12 lg:items-center">
+					<div className="grid gap-x-5 gap-y-10 lg:grid-cols-12 lg:items-center">
 						<div className="lg:col-span-5">
 							<H2>{tg("sectionTitle")}</H2>
 							<p className="mt-5 max-w-[48ch] text-foreground text-lg leading-[1.6]">
@@ -537,7 +537,7 @@ async function ServiceOfferingPage({ offering }: { offering: Offering }) {
 
 			{detail.faqItems.length > 0 && (
 				<SectionWrapper id="faq" surface={deck ? "alternate" : "default"}>
-					<div className="grid gap-x-6 gap-y-10 lg:grid-cols-12">
+					<div className="grid gap-x-5 gap-y-10 lg:grid-cols-12">
 						<div className="lg:col-span-4">
 							<div className="lg:sticky lg:top-28">
 								<H2>{td("faqTitle")}</H2>
@@ -563,7 +563,7 @@ async function ServiceOfferingPage({ offering }: { offering: Offering }) {
 								)}
 							</div>
 						</div>
-						<StaggerChildren className="lg:col-span-7 lg:col-start-6">
+						<StaggerChildren className="lg:col-span-8 lg:col-start-5">
 							<FaqList items={detail.faqItems} />
 						</StaggerChildren>
 					</div>
@@ -639,6 +639,7 @@ async function RelatedSections({
 							<CaseStudyCard
 								caseStudy={caseStudy}
 								key={caseStudy.slug}
+								sizes={relatedWork.length % 3 ? HALF_ROW_SIZES : undefined}
 								still={relatedScreen(slug, caseStudy)}
 							/>
 						))}
@@ -659,7 +660,7 @@ async function RelatedSections({
 						{relatedOfferings.map((related) => (
 							<li key={related.slug}>
 								<Link
-									className="group/arrow -mx-4 grid gap-x-6 gap-y-1 rounded-[10px] px-4 py-5 outline-none transition-colors duration-150 hover:bg-card focus-visible:bg-card md:grid-cols-12 md:items-baseline md:py-6"
+									className="group/arrow -mx-4 grid gap-x-5 gap-y-1 rounded-[10px] px-4 py-5 outline-none transition-colors duration-150 hover:bg-card focus-visible:bg-card md:grid-cols-12 md:items-baseline md:py-6"
 									href={{
 										pathname: "/services/[slug]",
 										params: { slug: related.slug },

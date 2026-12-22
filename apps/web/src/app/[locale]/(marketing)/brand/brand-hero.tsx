@@ -28,7 +28,7 @@ export function BrandHero() {
 			id="top"
 			surface="inverted"
 		>
-			<div className="grid gap-10 lg:grid-cols-12 lg:gap-x-6">
+			<div className="grid gap-10 lg:grid-cols-12 lg:gap-x-5">
 				<div className="lg:col-span-7">
 					<H1>{t("title")}</H1>
 					<Lead className="mt-4 max-w-[52ch]">{t("lead")}</Lead>

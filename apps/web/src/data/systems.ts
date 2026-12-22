@@ -10,8 +10,6 @@ export interface CustomSystem {
 		 * loads when the project has no card picture. */
 		image?: string;
 		shots?: string[];
-		/** The screens' shape, when it is not 16:10 (CSS aspect-ratio). */
-		shotAspect?: string;
 		still?: boolean;
 		imageClassName?: string;
 	};

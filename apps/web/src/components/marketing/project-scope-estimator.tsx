@@ -654,7 +654,7 @@ export default function ProjectScopeEstimator({
 					/>
 				) : (
 					<>
-						<div className="grid gap-12 md:grid-cols-2 md:gap-16">
+						<div className="grid gap-12 md:grid-cols-2 md:gap-x-5 md:*:first:pr-8">
 							<div>
 								<H1>
 									{t.rich("hero.title", {

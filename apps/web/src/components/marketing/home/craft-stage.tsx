@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 
-import { CRAFT_SOURCE } from "./craft-source";
 import type { DamperFrame, DamperStage } from "./scenes/kernspan/damper-stage";
 import "./craft-stage.css";
 
@@ -13,6 +12,9 @@ const STILL = "/images/case-studies/kernspan/damper-lit-3.webp";
 const DESKTOP = 1024;
 /** A point of the journey where the part stands apart. */
 const APART = 0.5;
+/** Where each step under the copy starts, as a share of the held scroll: the
+ * part whole, the part open, the part closed again. */
+const STEPS = [0, 0.2, 0.72];
 /** How dark the ground still is where dark text starts to read better on it
  * than light text. */
 const FLIP = 0.76;
@@ -34,8 +36,6 @@ const CALLOUTS = [
 const GAP = 1.1;
 /** Pixels a label keeps from the edge of the picture. */
 const EDGE = 16;
-
-const degrees = (radians: number) => Math.round((radians * 180) / Math.PI);
 
 /** Resolves once the page has not scrolled for a moment, or `el` is half a
  * window away. Building the part blocks a slow phone long enough to make a
@@ -110,24 +110,27 @@ function place(
 
 /** One part, drawn by the page's own code. The page holds the stage in the
  * window, and the scroll position is the only input while it does: ground,
- * part, labels and the values beside the lines all belong to that one point.
- * Three.js loads with the first scroll,
- * so the part is there before the stage is. Without WebGL the still stands
+ * part, labels and the step that is lit all belong to that one point. Three.js
+ * loads with the first scroll, so the part is there before the stage is. Without WebGL the still stands
  * in, and under reduced motion the part stands apart without moving. */
 export default function CraftStage({
 	children,
-	codeNote,
 	first = false,
 	id,
 	parts,
+	path,
+	steps,
 }: {
 	children: ReactNode;
-	codeNote: string;
 	/** The stage opens the page, so its picture loads right away. */
 	first?: boolean;
 	id: string;
 	/** What each labelled part is called in this language. */
 	parts: Record<string, string>;
+	/** Names the three steps as a whole. */
+	path: string;
+	/** What a buyer gets out of the part while it turns, opens and closes. */
+	steps: { text: string; title: string }[];
 }) {
 	const track = useRef<HTMLElement>(null);
 	const hold = useRef<HTMLDivElement>(null);
@@ -147,11 +150,7 @@ export default function CraftStage({
 		const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 		const slot = (name: string) =>
 			el.querySelector<HTMLElement>(`[data-slot="${name}"]`);
-		const out = CRAFT_SOURCE.map(({ value }) => ({
-			line: slot(value)?.parentElement,
-			node: slot(value),
-			value,
-		}));
+		const rows = [...el.querySelectorAll<HTMLElement>("[data-step]")];
 		const labels: Label[] = CALLOUTS.map(({ part, side }) => {
 			const node = slot(`part-${part}`);
 			const text = node?.querySelector<HTMLElement>("span");
@@ -165,22 +164,18 @@ export default function CraftStage({
 			};
 		});
 		const onFrame = (frame: DamperFrame) => {
-			const { dark, explode, ground, journey, roll, rotation } = frame;
-			const under = journey > 0 && journey < 1;
-			// What each line holds now, and whether it is moving something
-			const now: Record<string, [text: string, moves: boolean]> = {
-				explode: [explode.toFixed(3), explode > 0 && explode < 1],
-				ground: [ground, dark > 0 && dark < 1],
-				held: [journey.toFixed(3), under],
-				roll: [`${degrees(roll)}°`, true],
-				y: [`${degrees(rotation[1])}°`, under],
-			};
-			for (const { line, node, value } of out) {
-				const [text, moves] = now[value];
-				if (node && node.textContent !== text) {
-					node.textContent = text;
+			const { dark, ground, journey } = frame;
+			for (const [index, row] of rows.entries()) {
+				const from = STEPS[index];
+				const to = STEPS[index + 1] ?? 1;
+				const done = Math.max(0, Math.min(1, (journey - from) / (to - from)));
+				row.style.setProperty("--done", done.toFixed(3));
+				row.dataset.step = "now";
+				if (journey < from) {
+					row.dataset.step = "ahead";
+				} else if (done === 1) {
+					row.dataset.step = "done";
 				}
-				line?.toggleAttribute("data-on", moves);
 			}
 			section.style.setProperty("--ground", ground);
 			section.style.setProperty("--dark", dark.toFixed(3));
@@ -281,23 +276,19 @@ export default function CraftStage({
 							</span>
 						))}
 					</div>
-					<figure className="cs-code">
-						<figcaption>{codeNote}</figcaption>
-						<pre>
-							<code>
-								{CRAFT_SOURCE.map(({ code, value }) => (
-									<span className="cs-line" key={code}>
-										<span>{code}</span>
-										<span
-											aria-hidden="true"
-											className="cs-value"
-											data-slot={value}
-										/>
+					<div className="cs-path">
+						<p>{path}</p>
+						<ol>
+							{steps.map(({ text, title }, index) => (
+								<li data-step={index === 0 ? "now" : "ahead"} key={title}>
+									<i aria-hidden="true" />
+									<span>
+										<strong>{title}</strong> {text}
 									</span>
-								))}
-							</code>
-						</pre>
-					</figure>
+								</li>
+							))}
+						</ol>
+					</div>
 				</div>
 			</div>
 		</section>

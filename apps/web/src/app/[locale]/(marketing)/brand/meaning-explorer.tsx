@@ -331,7 +331,7 @@ export function MeaningExplorer({
 	const current = readings.find((reading) => reading.key === active);
 
 	return (
-		<div className="grid gap-8 lg:grid-cols-12 lg:gap-x-6">
+		<div className="grid gap-8 lg:grid-cols-12 lg:gap-x-5">
 			{/* On phones the drawing sticks under the section bar, so a reading
 			    chosen further down still shows its measure */}
 			<Tile

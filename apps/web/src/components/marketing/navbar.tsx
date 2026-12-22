@@ -39,7 +39,8 @@ export default async function Navbar() {
 		const subtitleKey = `menuProjects.${project.slug}`;
 		return {
 			client: project.client,
-			image: project.menuImage ?? project.cardImage ?? project.coverImage,
+			image: project.menuImage ?? project.coverImage,
+			page: !project.menuImage,
 			slug: project.slug,
 			subtitle: t.has(subtitleKey) ? t(subtitleKey) : undefined,
 		};
@@ -50,12 +51,10 @@ export default async function Navbar() {
 			groups={groups}
 			industries={industries.map((industry) => {
 				const proof = getCaseStudyBySlug(industry.proof[0], locale);
+				const cover = industryCover(industry, locale);
 				return {
-					image:
-						industryCover(industry, locale) ??
-						proof?.menuImage ??
-						proof?.cardImage ??
-						proof?.coverImage,
+					image: cover ?? proof?.menuImage ?? proof?.coverImage,
+					page: Boolean(cover) || !proof?.menuImage,
 					line: ti(`items.${industry.slug}.title`),
 					name: ti(`items.${industry.slug}.name`),
 					slug: industry.slug,

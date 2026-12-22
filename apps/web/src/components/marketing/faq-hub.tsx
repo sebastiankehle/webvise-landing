@@ -67,7 +67,7 @@ export default function FaqHub({
 	}, [group, query, topics]);
 
 	return (
-		<div className="grid gap-x-6 gap-y-10 lg:grid-cols-12">
+		<div className="grid gap-x-5 gap-y-10 lg:grid-cols-12">
 			<div className="lg:col-span-4">
 				<div className="lg:sticky lg:top-28">
 					<label className="relative block" htmlFor="faq-search">
@@ -119,7 +119,7 @@ export default function FaqHub({
 				</div>
 			</div>
 
-			<div aria-live="polite" className="lg:col-span-7 lg:col-start-6">
+			<div aria-live="polite" className="lg:col-span-8 lg:col-start-5">
 				{shown.length === 0 ? (
 					<p className="text-base text-foreground/75 leading-[1.6]">
 						{labels.empty}{" "}

@@ -44,7 +44,7 @@ export default function CaseStudyGallery({
 						<CaseStudyImageAction
 							alt={alts?.[index] ?? alt}
 							className={cn(
-								"group relative aspect-[16/10] w-full cursor-zoom-in overflow-hidden rounded-[14px] bg-card outline-none ring-1 ring-foreground/10 focus-visible:ring-2 focus-visible:ring-ring/70 focus-visible:ring-offset-4 focus-visible:ring-offset-background",
+								"group relative aspect-page w-full cursor-zoom-in overflow-hidden rounded-[14px] bg-card outline-none ring-1 ring-foreground/10 focus-visible:ring-2 focus-visible:ring-ring/70 focus-visible:ring-offset-4 focus-visible:ring-offset-background",
 								wide && "md:aspect-[2/1]"
 							)}
 							label={`${t("expandImage")}: ${label}`}
@@ -52,7 +52,7 @@ export default function CaseStudyGallery({
 						>
 							<Image
 								alt={label}
-								className="object-cover object-left-top"
+								className="object-cover object-top"
 								decoding="async"
 								fill
 								loading="lazy"

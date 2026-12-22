@@ -69,7 +69,7 @@ export default async function Footer({ ctaBanner }: { ctaBanner?: ReactNode }) {
 			{ctaBanner}
 
 			<div className="@container/foot mx-auto max-w-[1320px] px-6 pt-16 pb-12 md:pt-20">
-				<div className="grid @min-[61rem]/foot:grid-cols-12 grid-cols-1 gap-x-6 gap-y-12">
+				<div className="grid @min-[61rem]/foot:grid-cols-12 grid-cols-1 gap-x-5 gap-y-12">
 					<div className="@min-[61rem]/foot:col-span-4">
 						<Link
 							className="inline-flex items-center gap-2 py-2 text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring/70 focus-visible:ring-offset-4 focus-visible:ring-offset-background"
@@ -268,7 +268,7 @@ export default async function Footer({ ctaBanner }: { ctaBanner?: ReactNode }) {
 					</div>
 				</div>
 
-				<div className="mt-8 flex flex-col gap-4 text-muted-foreground text-sm md:flex-row md:items-center md:justify-between md:pr-20 min-[1500px]:pr-0">
+				<div className="mt-8 flex flex-col gap-4 text-muted-foreground text-sm md:flex-row md:items-center md:justify-between md:pr-20 min-[90rem]:pr-0">
 					<p>{t("legal.copyright", { year })}</p>
 					<div className="flex flex-wrap gap-x-6 gap-y-2">
 						<Link

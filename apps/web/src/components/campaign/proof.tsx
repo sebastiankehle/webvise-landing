@@ -28,7 +28,7 @@ export function Evidence({ locale, local }: Pick<Props, "locale" | "local">) {
 			className={
 				local
 					? "mb-12 lg:mb-20 [&_figure]:mx-auto [&_figure]:max-w-[48rem]"
-					: "mb-12 grid gap-6 lg:mb-20 lg:grid-cols-2"
+					: "mb-12 grid gap-5 lg:mb-20 lg:grid-cols-2"
 			}
 			id="evidence"
 		>
@@ -107,7 +107,7 @@ function TeamSoftware({ de }: { de: boolean }) {
 			<H2 className="text-balance tracking-[-.035em]">
 				{de ? "Welche Arbeit im Alltag entfällt" : "Where teams save a step"}
 			</H2>
-			<div className="mt-7 grid gap-9 md:grid-cols-2 md:gap-6">
+			<div className="mt-7 grid gap-9 md:grid-cols-2 md:gap-5">
 				{projects.map(
 					({ title, brand, ground, src, width, height, alt, copy }) => (
 						<figure key={brand}>
@@ -151,7 +151,7 @@ function Estimate({ de }: { de: boolean }) {
 			className="grid gap-8 border-grid-line-strong border-t py-12 md:gap-10 md:py-16"
 			id="examples"
 		>
-			<div className="grid items-center gap-8 lg:grid-cols-[5fr_7fr] lg:gap-16">
+			<div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-x-5">
 				<div>
 					<H2 className="max-w-[22ch] text-balance tracking-[-.035em]">
 						{de
@@ -202,7 +202,7 @@ export function Examples({ locale, offer, calendar, local }: Props) {
 	if (local) {
 		return (
 			<figure
-				className="grid items-center gap-8 border-grid-line-strong border-t py-12 md:grid-cols-[5fr_7fr] md:gap-16 md:py-16"
+				className="grid items-center gap-8 border-grid-line-strong border-t py-12 md:grid-cols-2 md:gap-x-10 md:py-16 lg:gap-x-5"
 				id="examples"
 			>
 				<figcaption>
@@ -326,7 +326,7 @@ export function Founder({ locale, offer, calendar }: Omit<Props, "local">) {
 			className="border-grid-line-strong border-t py-12 md:py-16"
 			id="founder"
 		>
-			<div className="grid grid-cols-[auto_1fr] items-center gap-x-5 gap-y-6 md:grid-cols-[5fr_7fr] md:gap-x-16 md:gap-y-5">
+			<div className="grid grid-cols-[auto_1fr] items-center gap-x-5 gap-y-6 md:grid-cols-2 md:gap-x-10 md:gap-y-5 lg:gap-x-5">
 				<Image
 					alt="Sebastian Kehle"
 					className="size-[clamp(72px,23vw,120px)] rounded-[14px] object-cover md:row-span-3 md:aspect-square md:h-auto md:w-full md:max-w-[20rem] md:rounded-[24px]"

@@ -150,9 +150,9 @@ export default async function BlogPage({
 			<section className="relative pt-12 pb-20 md:pt-20 md:pb-28">
 				<ConstructedGrid variant="page" />
 				<GridContainer>
-					<div className="grid gap-x-6 gap-y-6 lg:grid-cols-12 lg:items-end">
+					<div className="grid gap-x-5 gap-y-6 lg:grid-cols-12 lg:items-end">
 						<H1 className="lg:col-span-6">{t("title")}</H1>
-						<p className="max-w-[52ch] text-foreground text-lg leading-[1.6] lg:col-span-5 lg:col-start-8">
+						<p className="max-w-[52ch] text-foreground text-lg leading-[1.6] lg:col-span-4 lg:col-start-9">
 							{t("subtitle")}
 						</p>
 					</div>
@@ -206,7 +206,7 @@ export default async function BlogPage({
 						{paginatedPosts.map((post) => (
 							<li key={post.slug}>
 								<Link
-									className="group/arrow -mx-4 grid gap-x-6 gap-y-1.5 rounded-[10px] px-4 py-6 outline-none transition-colors duration-150 hover:bg-card focus-visible:bg-card md:grid-cols-12 md:items-baseline"
+									className="group/arrow -mx-4 grid gap-x-5 gap-y-1.5 rounded-[10px] px-4 py-6 outline-none transition-colors duration-150 hover:bg-card focus-visible:bg-card md:grid-cols-12 md:items-baseline"
 									href={`/blog/${post.slug}` as "/blog"}
 								>
 									<time

@@ -73,7 +73,7 @@ export function CtaBanner({
 					<div className="absolute -inset-x-[6%] top-2 grid -rotate-6 grid-cols-2 gap-3 md:-top-[12%] md:-right-[14%] md:left-0 md:gap-5">
 						{covers.map((cover, index) => (
 							<span
-								className="relative aspect-[16/10] overflow-hidden rounded-[10px] shadow-[0_0_0_1px_rgba(255,255,255,0.1)] md:rounded-[14px]"
+								className="relative aspect-page overflow-hidden rounded-[10px] shadow-[0_0_0_1px_rgba(255,255,255,0.1)] md:rounded-[14px]"
 								key={cover}
 							>
 								<Image

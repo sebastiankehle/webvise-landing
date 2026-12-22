@@ -6,10 +6,8 @@ import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 
 /** The case study whose pictures show stills from a CC BY short film, and
- * the anchor of its credits on its page. Wherever else a still shows, a
- * caption names the film and links here: under the home page's wall of
- * screens, under a service page's screens and on every card of the project.
- * The footer links here too. */
+ * the anchor of its credits on its page. The footer of every page links here,
+ * and a service page names the film under its screens. */
 export const FILM_CREDITS_SLUG = "screencurve";
 export const FILM_CREDITS_ID = "film-credits";
 

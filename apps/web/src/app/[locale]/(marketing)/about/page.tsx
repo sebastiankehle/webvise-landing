@@ -216,7 +216,7 @@ export default async function AboutPage({ params }: { params: LocaleParams }) {
 				<ConstructedGrid variant="page" />
 				<GridContainer>
 					{/* CSS-only entrance: the first screen never waits for script */}
-					<div className="stagger-visible grid gap-x-6 gap-y-10 lg:grid-cols-12">
+					<div className="stagger-visible grid gap-x-5 gap-y-10 lg:grid-cols-12">
 						<div className="lg:col-span-7">
 							<H1>
 								<span className="mb-5 block font-sans text-base text-muted-foreground leading-normal tracking-normal">
@@ -275,7 +275,7 @@ export default async function AboutPage({ params }: { params: LocaleParams }) {
 					</div>
 
 					{/* The work so far, in the four approved numbers */}
-					<dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-7 border-foreground/[0.08] border-y py-7 md:mt-14 md:grid-cols-4">
+					<dl className="mt-10 grid grid-cols-2 gap-x-5 gap-y-7 border-foreground/[0.08] border-y py-7 md:mt-14 md:grid-cols-4">
 						{facts.map((key) => (
 							<div className="flex flex-col-reverse justify-end" key={key}>
 								<dt className="mt-2.5 text-muted-foreground text-sm leading-5">
@@ -291,14 +291,14 @@ export default async function AboutPage({ params }: { params: LocaleParams }) {
 			</section>
 
 			<SectionWrapper id="background" surface="alternate">
-				<div className="grid gap-x-6 gap-y-8 lg:grid-cols-12">
+				<div className="grid gap-x-5 gap-y-8 lg:grid-cols-12">
 					<H2 className="lg:col-span-4">{t("bio.title")}</H2>
 					<StaggerChildren className="lg:col-span-8">
 						{/* The first paragraph leads; the rest reads in two columns */}
 						<p className="max-w-[62ch] text-foreground text-lg leading-[1.6]">
 							{t("bio.paragraphs.0")}
 						</p>
-						<div className="mt-8 gap-x-10 md:columns-2">
+						<div className="mt-8 gap-x-5 md:columns-2 md:*:pr-5">
 							{Array.from({ length: bioCount - 1 }, (_, i) => {
 								const key = `bio.paragraphs.${i + 1}`;
 								return (
@@ -333,9 +333,9 @@ export default async function AboutPage({ params }: { params: LocaleParams }) {
 				<StaggerChildren className="career relative isolate mt-10 md:mt-14">
 					<div
 						aria-hidden="true"
-						className="hidden pb-3 lg:grid lg:grid-cols-12 lg:gap-x-6"
+						className="hidden pb-3 lg:grid lg:grid-cols-12 lg:gap-x-5"
 					>
-						<div className="relative col-span-6 col-start-6 h-4">
+						<div className="relative col-span-7 col-start-5 h-4">
 							{ticks.map((year) => (
 								<span
 									className="absolute top-0 -translate-x-1/2 text-muted-foreground text-xs tabular-nums"
@@ -359,8 +359,8 @@ export default async function AboutPage({ params }: { params: LocaleParams }) {
 								key={`${company}-${role}-${period}`}
 								open={i === 0 || undefined}
 							>
-								<summary className="grid cursor-pointer list-none grid-cols-[1fr_auto] items-center gap-x-6 outline-none focus-visible:bg-foreground/[0.04] lg:grid-cols-12 [&::-webkit-details-marker]:hidden">
-									<div className="pt-5 pb-3 lg:col-span-5 lg:py-5">
+								<summary className="grid cursor-pointer list-none grid-cols-[1fr_auto] items-center gap-x-5 outline-none focus-visible:bg-foreground/[0.04] lg:grid-cols-12 [&::-webkit-details-marker]:hidden">
+									<div className="pt-5 pb-3 lg:col-span-4 lg:py-5">
 										<H3>
 											{role}, {company}
 										</H3>
@@ -372,7 +372,7 @@ export default async function AboutPage({ params }: { params: LocaleParams }) {
 										aria-hidden="true"
 										className="size-4 flex-none text-foreground/45 transition-transform duration-200 group-open/q:rotate-45 lg:order-last lg:justify-self-end"
 									/>
-									<div className="relative col-span-2 mb-5 h-2 lg:col-span-6 lg:mb-0 lg:h-auto lg:self-stretch">
+									<div className="relative col-span-2 mb-5 h-2 lg:col-span-7 lg:mb-0 lg:h-auto lg:self-stretch">
 										<span className="absolute inset-x-0 inset-y-0 my-auto h-px bg-foreground/[0.08] lg:hidden" />
 										<span
 											className={cn(
@@ -389,7 +389,7 @@ export default async function AboutPage({ params }: { params: LocaleParams }) {
 										/>
 									</div>
 								</summary>
-								<p className="max-w-[62ch] pb-6 text-base text-foreground/80 leading-[1.6] lg:w-5/12 lg:pr-6">
+								<p className="max-w-[62ch] pb-6 text-base text-foreground/80 leading-[1.6] lg:w-1/3 lg:pr-6">
 									{t(`experience.items.${i}.description`)}
 								</p>
 							</details>
@@ -398,10 +398,10 @@ export default async function AboutPage({ params }: { params: LocaleParams }) {
 					{/* The year lines, drawn once behind all rows */}
 					<div
 						aria-hidden="true"
-						className="pointer-events-none absolute inset-x-0 top-7 bottom-0 -z-10 hidden lg:grid lg:grid-cols-12 lg:gap-x-6"
+						className="pointer-events-none absolute inset-x-0 top-7 bottom-0 -z-10 hidden lg:grid lg:grid-cols-12 lg:gap-x-5"
 					>
 						<div
-							className="career-track col-span-6 col-start-6"
+							className="career-track col-span-7 col-start-5"
 							style={{ "--career-years": careerYears } as CSSProperties}
 						/>
 					</div>

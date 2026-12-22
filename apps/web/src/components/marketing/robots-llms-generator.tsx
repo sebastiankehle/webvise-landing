@@ -632,7 +632,7 @@ export default function RobotsLlmsGenerator() {
 			>
 				<ConstructedGrid variant="section" />
 				<GridContainer>
-					<div className="grid items-stretch gap-12 md:grid-cols-2 md:gap-16">
+					<div className="grid items-stretch gap-12 md:grid-cols-2 md:gap-x-5 md:*:first:pr-8">
 						<div>
 							<H1>
 								{t.rich("hero.title", {
@@ -717,7 +717,7 @@ export default function RobotsLlmsGenerator() {
 			</section>
 
 			<SectionWrapper className="@container/editor" id="robots-txt">
-				<div className="grid @min-[63rem]/editor:grid-cols-[minmax(0,1fr)_minmax(0,27rem)] grid-cols-1 @min-[63rem]/editor:gap-12 gap-10">
+				<div className="grid @min-[63rem]/editor:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] grid-cols-1 gap-x-5 gap-y-10">
 					<div>
 						<H2>{t("robots.title")}</H2>
 						<Lead className="mt-4 max-w-[52ch]">{t("robots.subtitle")}</Lead>
@@ -813,7 +813,7 @@ export default function RobotsLlmsGenerator() {
 				id="llms-txt"
 				surface="alternate"
 			>
-				<div className="grid @min-[63rem]/editor:grid-cols-[minmax(0,1fr)_minmax(0,27rem)] grid-cols-1 @min-[63rem]/editor:gap-12 gap-10">
+				<div className="grid @min-[63rem]/editor:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] grid-cols-1 gap-x-5 gap-y-10">
 					<div>
 						<H2>{t("llms.title")}</H2>
 						<Lead className="mt-4 max-w-[52ch]">{t("llms.subtitle")}</Lead>

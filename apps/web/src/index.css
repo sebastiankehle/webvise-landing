@@ -269,6 +269,8 @@
 }
 
 @theme inline {
+	/* The shape of the site's page screenshots */
+	--aspect-page: 1.967;
 	--font-sans: var(--theme-font-sans);
 	--font-display: var(--theme-font-display);
 	--font-mono: var(--font-geist-mono, ui-monospace), ui-monospace, monospace;
@@ -883,17 +885,14 @@ button.surface-card:hover,
 	}
 }
 
-/* Below the desktop menu breakpoint, reserve the space beside the menu toggle
-   for chat so that the button cannot cover links or the end of a line. */
+/* The chat button floats in the corner a thumb reaches, clear of the phone's
+   home bar. An open menu hides it. */
 @media (width < 64rem) {
 	[data-chat-launcher] {
-		top: 0.625rem;
-		right: 4.5rem;
-		bottom: auto;
-		z-index: 50;
-		width: 2.75rem;
-		height: 2.75rem;
-		box-shadow: none;
+		right: 1rem;
+		bottom: calc(1rem + env(safe-area-inset-bottom));
+		width: 3rem;
+		height: 3rem;
 	}
 
 	[data-chat-launcher][inert] {

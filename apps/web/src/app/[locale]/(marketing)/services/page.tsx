@@ -103,7 +103,7 @@ export default async function ServicesPage({
 					key={group.key}
 					surface={index % 2 === 0 ? "alternate" : "default"}
 				>
-					<div className="grid gap-x-12 gap-y-10 lg:grid-cols-12 lg:items-start">
+					<div className="grid gap-x-5 gap-y-10 lg:grid-cols-12 lg:items-start">
 						<div className="lg:sticky lg:top-28 lg:col-span-6">
 							<HeroArt
 								card
