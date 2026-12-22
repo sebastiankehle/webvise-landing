@@ -591,7 +591,7 @@ function fullRows(count: number) {
 function relatedScreen(service: string, project: CaseStudy) {
 	if (service === "landing-pages") {
 		return (
-			project.images?.find((src) => src.includes("/site-hero.")) ??
+			project.images?.find((src) => src.includes("/site-hero-")) ??
 			project.coverImage
 		);
 	}

@@ -68,9 +68,7 @@ export const services: Service[] = [
 		faqCount: 5,
 		proof: {
 			caseStudySlug: "maerkische-projekt-bau",
-			shots: [
-				"/images/case-studies/mp-bau-construction/chatbot.webp?v=065b54f",
-			],
+			shots: ["/images/case-studies/mp-bau-construction/chatbot-v2.webp"],
 		},
 	},
 	{
@@ -85,7 +83,6 @@ export const services: Service[] = [
 			caseStudySlug: "maerkische-projekt-bau",
 			// A migration is judged by the site that came out of it: its real
 			// first screen and two of its pages, not the internal portal.
-			image: "/images/case-studies/mp-bau-construction/site-hero.webp",
 			shots: [1, 2],
 			still: true,
 		},

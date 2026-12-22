@@ -213,22 +213,22 @@ export function Examples({ locale, offer, calendar, local }: Props) {
 					</H2>
 					<p className="mt-4 max-w-[48ch] text-pretty text-foreground/80 leading-relaxed md:text-lg">
 						{de
-							? "Auf der Seite für Wildau sehen Bauherren, was Märkische Projekt Bau vor Ort anbietet. Direkt unter den Leistungen können sie ihr eigenes Vorhaben anfragen."
-							: "I built a page for Märkische Projekt Bau in Wildau. People can check which services the company offers locally and enquire about a project without hunting for a contact page."}
+							? "Auf der Seite für Wildau sehen Bauherren, wie nah der Firmensitz liegt und was Märkische Projekt Bau vor Ort baut. Ihr eigenes Vorhaben können sie gleich oben anfragen."
+							: "I built a page for Märkische Projekt Bau in Wildau. People see how close the office is and what the company builds there. They can enquire about their own project right at the top."}
 					</p>
 				</figcaption>
 				<div className="rounded-2xl bg-muted p-5 sm:p-8">
 					<Image
 						alt={
 							de
-								? "Website von Märkische Projekt Bau mit Leistungen und Anfrage für Wildau"
-								: "Märkische Projekt Bau website showing local services and the enquiry link for Wildau"
+								? "Website von Märkische Projekt Bau mit Anfrage und Entfernungskarte für Wildau"
+								: "Märkische Projekt Bau website with the enquiry button and a map of distances around Wildau"
 						}
 						className="mx-auto w-full max-w-[480px] rounded-xl shadow-lg"
-						height={de ? 901 : 878}
+						height={2360}
 						sizes="(max-width:480px) 80vw,480px"
-						src={`/images/campaign/wildau-${locale}.jpg`}
-						width={810}
+						src={`/images/campaign/wildau-${locale}-v2.jpg`}
+						width={1620}
 					/>
 				</div>
 			</figure>

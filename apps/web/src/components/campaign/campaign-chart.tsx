@@ -108,10 +108,10 @@ function LocalSearch({ locale }: { locale: Language }) {
 							? "Firmenvorstellung auf der Website von Märkische Projekt Bau"
 							: "Company introduction on the Märkische Projekt Bau website"
 					}
-					height={626}
+					height={1252}
 					sizes="(max-width: 700px) 86vw, 600px"
-					src={`/images/home/services/mpb-office-${locale}.jpg`}
-					width={1230}
+					src={`/images/home/services/mpb-office-${locale}-v2.jpg`}
+					width={2460}
 				/>
 			</div>
 			<div className={styles.finding}>

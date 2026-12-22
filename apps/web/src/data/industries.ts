@@ -78,7 +78,10 @@ export const industries: Industry[] = [
 	},
 	{
 		slug: "local-business",
-		cover: "/images/case-studies/mp-bau-construction/site-hero.webp",
+		cover: {
+			de: "/images/case-studies/mp-bau-construction/site-hero-de-v2.webp",
+			en: "/images/case-studies/mp-bau-construction/site-hero-en-v2.webp",
+		},
 		proof: ["von-platen-coaching", "maerkische-projekt-bau", "kernspan"],
 		services: ["seo-geo", "landing-pages", "wordpress-migration"],
 		windows: [
