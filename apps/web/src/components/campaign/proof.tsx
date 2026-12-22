@@ -340,7 +340,7 @@ export function Founder({ locale, offer, calendar }: Omit<Props, "local">) {
 						Sebastian Kehle
 					</H2>
 					<p className="mt-1 text-base text-muted-foreground">
-						Design Engineer
+						{de ? "Design & Entwicklung" : "Design & Engineering"}
 					</p>
 				</div>
 				<div className="col-span-2 max-w-[52ch] space-y-3 text-pretty text-base text-foreground/80 leading-relaxed md:col-span-1 md:text-lg">

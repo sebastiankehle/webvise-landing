@@ -51,7 +51,11 @@ for (const prefix of ["", "/en"]) {
 		);
 		const profile = main.locator(`#hero a[href="${prefix}/about"]`);
 		await expect(profile).toBeVisible();
-		await expect(profile).toHaveText("Sebastian Kehle · Design Engineer");
+		await expect(profile).toHaveText(
+			prefix
+				? "Sebastian Kehle · Design & Engineering"
+				: "Sebastian Kehle · Design & Entwicklung"
+		);
 		await expect(main.locator("#hero .hw-tile:visible")).toHaveCount(7);
 		for (const [area, project] of [
 			["launch", "mpb-office"],
