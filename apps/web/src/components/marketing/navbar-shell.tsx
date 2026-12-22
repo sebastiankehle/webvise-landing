@@ -279,9 +279,14 @@ export default function NavbarShell({
 		return () => document.removeEventListener("focusin", onFocusIn);
 	}, [openMenu, closeMenus]);
 
-	// Any navigation closes both menus.
-	// biome-ignore lint/correctness/useExhaustiveDependencies: pathname is the trigger
+	// Any navigation closes both menus. The first render is none: closing then
+	// would undo a tap made while the page was still starting.
+	const shownPath = useRef(pathname);
 	useEffect(() => {
+		if (shownPath.current === pathname) {
+			return;
+		}
+		shownPath.current = pathname;
 		closeMenus();
 		setMobileOpen(false);
 	}, [pathname, closeMenus]);
