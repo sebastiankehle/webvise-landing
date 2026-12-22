@@ -60,13 +60,13 @@ const imageDimensions: Record<string, { height: number; width: number }> = {
 		height: 9832,
 		width: 1440,
 	},
-	"/images/case-studies/webvise/fullpage-de-v12.webp": {
-		height: 15_899,
-		width: 1714,
+	"/images/case-studies/webvise/fullpage-de-v13.webp": {
+		height: 16_200,
+		width: 1680,
 	},
-	"/images/case-studies/webvise/fullpage-en-v12.webp": {
-		height: 15_680,
-		width: 1714,
+	"/images/case-studies/webvise/fullpage-en-v13.webp": {
+		height: 16_200,
+		width: 1712,
 	},
 	// Screencurve's app views, 1800 × 914 CSS at 2880 px wide, both locales
 	...Object.fromEntries(

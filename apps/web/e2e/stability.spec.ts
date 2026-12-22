@@ -1,25 +1,17 @@
 import { expect, test } from "@playwright/test";
 
-test("the hero artwork keeps its dimensions while the pictures load", async ({
+test("the homepage hero keeps its height before its pictures arrive", async ({
 	page,
 }) => {
-	await page.setViewportSize({ width: 390, height: 844 });
 	await page.emulateMedia({ reducedMotion: "reduce" });
-	await page.goto("/");
-	const sizes = await page.locator(".hw-plane").evaluate((plane) => {
-		const first = plane.children[0];
-		const measure = () => [first.clientWidth, plane.clientHeight];
-		const full = measure();
-		// Reproduce a partial HTML response before the last pictures arrive.
-		const rest = Array.from(plane.children).slice(1);
-		for (const column of rest) {
-			column.remove();
-		}
-		const partial = measure();
-		plane.append(...rest);
-		return { full, partial };
-	});
-	expect(sizes.partial).toEqual(sizes.full);
+	const height = async (width: number) => {
+		await page.setViewportSize({ width, height: 844 });
+		await page.goto("/");
+		return page.locator("#hero").evaluate((hero) => hero.clientHeight);
+	};
+	const full = [await height(390), await height(1440)];
+	await page.route("**/_next/image**", (route) => route.abort());
+	expect([await height(390), await height(1440)]).toEqual(full);
 });
 
 test("the homepage collage comes to rest and has no playback controls", async ({
@@ -30,11 +22,9 @@ test("the homepage collage comes to rest and has no playback controls", async ({
 		await page.setViewportSize({ width, height: 900 });
 		await page.goto("/");
 		const hero = page.locator("#hero");
-		await expect(hero.locator(".hw-tile:visible")).toHaveCount(
-			width === 390 ? 5 : 7
-		);
+		await expect(hero.locator(".hw-tile:visible")).toHaveCount(27);
 		await expect(hero.locator("video, button")).toHaveCount(0);
-		// The tiles arrive once; nothing in the hero moves after that
+		// The rows arrive once. After that they move only with the scroll
 		await expect
 			.poll(() =>
 				hero
@@ -43,11 +33,43 @@ test("the homepage collage comes to rest and has no playback controls", async ({
 						(wall) =>
 							wall.parentElement
 								?.getAnimations({ subtree: true })
-								.filter((motion) => motion.playState === "running").length
+								.filter(
+									(motion) =>
+										motion.playState === "running" &&
+										motion.timeline === document.timeline
+								).length
 					)
 			)
 			.toBe(0);
 	}
+});
+
+test("the house in the selected work is a slider and still a link", async ({
+	page,
+}) => {
+	await page.setViewportSize({ width: 1440, height: 1000 });
+	await page.goto("/");
+	const house = page.locator(".mh").first();
+	await house.scrollIntoViewIfNeeded();
+	const knob = house.locator(".mh-knob").last();
+	await expect(knob).toHaveCSS("opacity", "1");
+	const edge = () =>
+		house.evaluate((node) =>
+			Number(getComputedStyle(node).getPropertyValue("--mh-built"))
+		);
+	await expect.poll(edge).toBe(66.67);
+	const box = await knob.boundingBox();
+	if (!box) {
+		throw new Error("Missing handle");
+	}
+	await page.mouse.move(box.x + 20, box.y + 20);
+	await page.mouse.down();
+	await page.mouse.move(box.x + 180, box.y + 20, { steps: 5 });
+	await page.mouse.up();
+	expect(await edge()).toBeGreaterThan(75);
+	await expect(page).toHaveURL("/");
+	await house.click({ position: { x: 20, y: 40 } });
+	await expect(page).toHaveURL("/case-studies/maerkische-projekt-bau");
 });
 
 test("mobile illustrations finish without controls and center the webvise mark", async ({

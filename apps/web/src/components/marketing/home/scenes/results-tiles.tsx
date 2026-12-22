@@ -416,7 +416,7 @@ function ProjectsPicture({ projects }: { projects: ResultProject[] }) {
 						)}
 						fill
 						key={project.host}
-						sizes="420px"
+						sizes="580px"
 						src={project.src}
 					/>
 				))}
@@ -606,18 +606,18 @@ export default function ResultsTiles({
 		}
 	};
 	// The bento: Google's panel stands tall on the left. Beside it the launch
-	// and the projects stack wide, the two client figures narrow. A tablet sets
+	// and the projects stack, then the two client figures. A tablet sets
 	// two columns; a phone stacks the tiles and lays the two charts flat beside
 	// their figures.
 	const tile: Record<ResultKind, string> = {
 		lighthouse:
-			"flex-col md:row-span-2 lg:col-span-9 lg:col-start-1 lg:row-start-1",
-		weeks: "flex-col lg:col-span-9 lg:col-start-10 lg:row-start-1",
-		projects: "flex-col lg:col-span-9 lg:col-start-10 lg:row-start-2",
+			"flex-col md:row-span-2 lg:col-span-8 lg:col-start-1 lg:row-start-1",
+		weeks: "flex-col lg:col-span-8 lg:col-start-9 lg:row-start-1",
+		projects: "flex-col lg:col-span-8 lg:col-start-9 lg:row-start-2",
 		raised:
-			"flex-row-reverse md:flex-col lg:col-span-6 lg:col-start-19 lg:row-start-1",
+			"flex-row-reverse md:flex-col lg:col-span-8 lg:col-start-17 lg:row-start-1",
 		users:
-			"flex-row-reverse md:flex-col lg:col-span-6 lg:col-start-19 lg:row-start-2",
+			"flex-row-reverse md:flex-col lg:col-span-8 lg:col-start-17 lg:row-start-2",
 	};
 	const stage: Record<ResultKind, string> = {
 		lighthouse: "items-stretch p-2.5 md:flex-1 md:p-3.5",
@@ -629,9 +629,9 @@ export default function ResultsTiles({
 	// Each picture is drawn once and scaled to the stage it stands on.
 	const scale: Record<ResultKind, string> = {
 		lighthouse: "",
-		weeks: "scale-[0.56] md:scale-[0.6] xl:scale-[0.76]",
+		weeks: "scale-[0.56] md:scale-[0.6] lg:scale-[0.55] xl:scale-[0.7]",
 		projects:
-			"origin-top scale-[0.48] max-[22.5rem]:scale-[0.4] md:scale-[0.54] xl:scale-[0.7]",
+			"origin-top scale-[0.48] max-[22.5rem]:scale-[0.4] md:scale-[0.54] lg:scale-[0.47] xl:scale-[0.62]",
 		raised: "scale-[0.46] md:scale-100 lg:scale-75 xl:scale-[0.94]",
 		users: "scale-[0.46] md:scale-100 lg:scale-75 xl:scale-[0.94]",
 	};

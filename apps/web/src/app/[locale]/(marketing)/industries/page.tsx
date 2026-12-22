@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { getLocale, getTranslations } from "next-intl/server";
 
 import { ActionArrow, ArrowLink } from "@/components/marketing/action";
@@ -11,6 +10,7 @@ import {
 	hasProjectScene,
 	projectSceneControls,
 } from "@/components/marketing/home/scenes/project-scene-slugs";
+import PageShot from "@/components/marketing/page-shot";
 import { ScenePlayer } from "@/components/marketing/scene-player";
 import {
 	ConstructedGrid,
@@ -106,10 +106,8 @@ export default async function IndustriesPage({
 										>
 											<div className="relative aspect-[16/10] overflow-hidden rounded-[14px] bg-foreground/[0.04]">
 												{cover && (
-													<Image
+													<PageShot
 														alt=""
-														className="object-cover object-top"
-														fill
 														preload={index < 3}
 														sizes="(min-width:1024px) 396px, (min-width:768px) 44vw, 95vw"
 														src={cover}

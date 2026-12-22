@@ -27,7 +27,7 @@ export default async function Closing({
 
 	return (
 		<SectionWrapper className="overflow-hidden" id="contact" surface="inverted">
-			<StaggerChildren className="grid items-center gap-x-6 gap-y-14 md:grid-cols-12">
+			<StaggerChildren className="grid items-center gap-x-5 gap-y-14 md:grid-cols-12">
 				<div className="relative z-10 max-w-[34rem] md:col-span-7 lg:col-span-6">
 					<H2>{title ?? tc("title")}</H2>
 					<p className="mt-5 max-w-[48ch] text-foreground/80 text-lg leading-[1.6]">

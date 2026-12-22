@@ -69,7 +69,7 @@ export default function MediaContent({ tagline }: { tagline: Tagline }) {
 			</GuideSection>
 
 			<SectionWrapper id="questions">
-				<div className="grid gap-6 lg:grid-cols-12 lg:gap-x-6">
+				<div className="grid gap-6 lg:grid-cols-12 lg:gap-x-5">
 					<H2 className="lg:col-span-5">{t("sections.closing.title")}</H2>
 					<div className="lg:col-span-6 lg:col-start-7 lg:pt-2">
 						<Body className="max-w-[60ch] text-foreground/75">

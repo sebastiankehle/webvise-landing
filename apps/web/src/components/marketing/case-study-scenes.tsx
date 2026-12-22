@@ -354,7 +354,7 @@ const shapes: Record<Tile["shape"], string> = {
 	full: "aspect-[358/268] bg-[#0f1214] @[600px]:aspect-[1164/592]",
 	// No min-height here: with an aspect ratio it turns into a min-width
 	// (340px tall is 453px wide at 4:3) and pushes the tile off a phone screen
-	tall: "aspect-[4/3]",
+	tall: "aspect-[4/3] md:aspect-[16/10]",
 	wide: "aspect-[16/10]",
 };
 
@@ -628,10 +628,7 @@ export default function CaseStudyScenes({
 					<div
 						className={cn(
 							"grid grid-cols-1 gap-x-5 gap-y-8",
-							!lone &&
-								(flipped
-									? "md:grid-cols-[1.3333fr_1.6fr]"
-									: "md:grid-cols-[1.6fr_1.3333fr]")
+							!lone && "md:grid-cols-2"
 						)}
 						key={row[0].id}
 					>

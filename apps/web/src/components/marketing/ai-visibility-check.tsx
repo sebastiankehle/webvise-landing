@@ -475,7 +475,7 @@ export default function AiVisibilityCheck() {
 					<Results data={result} onReset={() => show(null)} />
 				) : (
 					<>
-						<div className="grid items-start gap-7 md:grid-cols-2 md:gap-16">
+						<div className="grid items-start gap-7 md:grid-cols-2 md:gap-x-5 md:*:first:pr-8">
 							<div>
 								<H1 className="hyphens-auto [overflow-wrap:anywhere]">
 									{t.rich("hero.title", {

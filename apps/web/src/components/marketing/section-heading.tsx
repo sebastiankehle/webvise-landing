@@ -17,14 +17,9 @@ export function SectionHeading({
 }) {
 	if (description) {
 		return (
-			<div
-				className={cn(
-					"grid gap-x-10 gap-y-5 lg:grid-cols-[0.78fr_1.22fr] lg:items-end",
-					className
-				)}
-			>
-				<H2 className="max-w-[660px]">{title}</H2>
-				<div className="max-w-[560px] lg:justify-self-end">
+			<div className={cn("grid gap-5 lg:grid-cols-3 lg:items-end", className)}>
+				<H2 className="max-w-[660px] lg:col-span-2">{title}</H2>
+				<div className="max-w-[560px]">
 					<Lead>{description}</Lead>
 					{action && <div className="mt-5">{action}</div>}
 				</div>

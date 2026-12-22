@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
-import { CaseStudyListCard } from "@/components/marketing/case-study-card";
+import {
+	CaseStudyListCard,
+	LEAD_SIZES,
+} from "@/components/marketing/case-study-card";
 import CaseStudyFilter from "@/components/marketing/case-study-filter";
 import SectionWrapper, {
 	ConstructedGrid,
@@ -66,11 +69,11 @@ export default async function CaseStudiesPage({
 			<section className="section-inverted relative bg-background pt-16 pb-12 md:pt-24 md:pb-16">
 				<ConstructedGrid hatch variant="page" />
 				<GridContainer>
-					<div className="grid gap-10 lg:grid-cols-[0.78fr_1.22fr] lg:items-end">
-						<div className="max-w-[660px]">
+					<div className="grid gap-x-5 gap-y-10 lg:grid-cols-3 lg:items-end">
+						<div className="max-w-[660px] lg:col-span-2">
 							<H1>{t("title")}</H1>
 						</div>
-						<div className="max-w-[560px] lg:justify-self-end">
+						<div className="max-w-[560px]">
 							<Lead>{t("subtitle")}</Lead>
 						</div>
 					</div>
@@ -94,7 +97,11 @@ export default async function CaseStudiesPage({
 					items={projects.map((caseStudy, index) => ({
 						slug: caseStudy.slug,
 						node: (
-							<CaseStudyListCard caseStudy={caseStudy} priority={index < 3} />
+							<CaseStudyListCard
+								caseStudy={caseStudy}
+								priority={index < 3}
+								sizes={index === 0 ? LEAD_SIZES : undefined}
+							/>
 						),
 					}))}
 					label={ti("label")}

@@ -7,9 +7,10 @@ export interface World {
 	ink?: "light";
 }
 
-/** How a project's page is set: a colour of its own where the product's look
- * carries one, which of its screens stand in the opening, and what the gallery still shows after that. Numbers count the
- * project's pictures. */
+/** How a project's page is set: which of its screens stand in the opening, and
+ * what the gallery still shows after that. Numbers count the project's
+ * pictures. Every project stands on the site's own ground, so none sets a
+ * colour. */
 interface ProjectWorld extends World {
 	gallery: number[];
 	/** The two windows behind and before the main one, and the main one's
@@ -24,7 +25,6 @@ const projectWorlds: Partial<Record<string, ProjectWorld>> = {
 	},
 	hyyve: {
 		gallery: [0, 1],
-		ground: "#dcf0eb",
 		windows: { back: 1, front: 0 },
 	},
 	keel: {
@@ -57,12 +57,10 @@ const projectWorlds: Partial<Record<string, ProjectWorld>> = {
 	},
 	screencurve: {
 		gallery: [1, 2],
-		ground: "#dedbfb",
 		windows: { back: 0, front: 2 },
 	},
 	vellkeep: {
 		gallery: [1, 2],
-		ground: "#c9dcff",
 		windows: { back: 2, front: 1 },
 	},
 	"von-platen-coaching": {

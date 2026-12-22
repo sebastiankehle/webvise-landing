@@ -8,14 +8,23 @@ import {
 	hasProjectScene,
 	projectSceneControls,
 } from "@/components/marketing/home/scenes/project-scene-slugs";
+import PageShot from "@/components/marketing/page-shot";
 import { ScenePlayer } from "@/components/marketing/scene-player";
 import { Caption, H3, Muted } from "@/components/ui/typography";
 import type { CaseStudy } from "@/data/case-studies";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 
+/** Cards two to a row, for `sizes`. */
+export const HALF_ROW_SIZES =
+	"(min-width: 1322px) 626px, (min-width: 768px) calc(50vw - 35px), calc(100vw - 50px)";
+
 const CARD_SIZES =
 	"(min-width: 1322px) 412px, (min-width: 1024px) calc(33.34vw - 30px), (min-width: 768px) calc(50vw - 35px), calc(100vw - 50px)";
+
+/** The first card of the overview runs over the whole row, text beside it. */
+export const LEAD_SIZES =
+	"(min-width: 1322px) 842px, (min-width: 1024px) calc(66.67vw - 40px), (min-width: 768px) calc(50vw - 35px), calc(100vw - 50px)";
 
 type CardCaseStudy = Pick<
 	CaseStudy,
@@ -98,7 +107,7 @@ export function CaseStudyCard({
 			>
 				{image && (
 					<div className="media-frame relative aspect-[16/10] w-full bg-foreground/[0.04]">
-						{sceneSlug ? (
+						{sceneSlug && (
 							<ProjectScene
 								inLink
 								opening={image}
@@ -106,16 +115,26 @@ export function CaseStudyCard({
 								sizes={sizes}
 								slug={sceneSlug}
 							/>
-						) : (
-							<Image
-								alt={`${caseStudy.client} - ${caseStudy.title}`}
-								className="object-cover object-left-top"
-								fill
-								preload={priority}
-								sizes={sizes}
-								src={image}
-							/>
 						)}
+						{!sceneSlug &&
+							// Artwork fills the frame, a page stands in it as a window
+							(image === caseStudy.cardImage ? (
+								<Image
+									alt={`${caseStudy.client} - ${caseStudy.title}`}
+									className="object-cover"
+									fill
+									preload={priority}
+									sizes={sizes}
+									src={image}
+								/>
+							) : (
+								<PageShot
+									alt={`${caseStudy.client} - ${caseStudy.title}`}
+									preload={priority}
+									sizes={sizes}
+									src={image}
+								/>
+							))}
 					</div>
 				)}
 				<div className="flex flex-1 flex-col p-6 md:p-7">
@@ -149,14 +168,16 @@ export function CaseStudyCard({
 export function CaseStudyListCard({
 	caseStudy,
 	priority = false,
+	sizes = CARD_SIZES,
 }: {
 	caseStudy: CardCaseStudy;
 	priority?: boolean;
+	sizes?: string;
 }) {
 	return (
-		<div className="surface-card group relative flex min-h-[340px] flex-col overflow-hidden has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-ring/50 md:min-h-0 lg:in-[[data-lead]:first-child]:grid lg:in-[[data-lead]:first-child]:grid-cols-[5fr_8fr]">
+		<div className="surface-card group relative flex min-h-[340px] flex-col overflow-hidden has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-ring/50 md:min-h-0 lg:in-[[data-lead]:first-child]:grid lg:in-[[data-lead]:first-child]:grid-cols-[calc((100%-2.5rem)/3)_1fr]">
 			<Link
-				className="flex items-start justify-between gap-4 p-5 outline-none after:absolute after:inset-0 after:z-[1] md:p-6 md:pb-4 lg:in-[[data-lead]:first-child]:p-10 lg:in-[[data-lead]:first-child]:pr-4"
+				className="flex items-start justify-between gap-4 p-5 outline-none after:absolute after:inset-0 after:z-[1] md:p-6 md:pb-4 lg:in-[[data-lead]:first-child]:p-8 lg:in-[[data-lead]:first-child]:pr-3"
 				href={{
 					pathname: "/case-studies/[slug]",
 					params: { slug: caseStudy.slug },
@@ -194,7 +215,7 @@ export function CaseStudyListCard({
 				<ArrowRight className="h-4 w-4 shrink-0 text-brand-icon transition-transform duration-200 ease-out motion-safe:group-hover:translate-x-1" />
 			</Link>
 			{caseStudy.coverImage && (
-				<div className="relative mt-auto min-h-0 flex-1 pl-5 md:pl-6 lg:in-[[data-lead]:first-child]:pt-10">
+				<div className="relative mt-auto pl-5 md:pl-6 lg:in-[[data-lead]:first-child]:pt-10 lg:in-[[data-lead]:first-child]:pl-5">
 					{hasProjectScene(caseStudy.slug) && !screenFirst(caseStudy) ? (
 						<ScenePlayer
 							className="media-frame aspect-[16/10] w-full bg-foreground/[0.04]"
@@ -203,18 +224,16 @@ export function CaseStudyListCard({
 							<ProjectScene
 								opening={caseStudy.cardImage ?? caseStudy.coverImage}
 								priority={priority}
-								sizes={CARD_SIZES}
+								sizes={sizes}
 								slug={caseStudy.slug}
 							/>
 						</ScenePlayer>
 					) : (
-						<div className="media-frame relative h-full min-h-[180px] w-full">
-							<Image
+						<div className="media-frame relative aspect-[16/10] w-full">
+							<PageShot
 								alt={`${caseStudy.client}: ${caseStudy.title}`}
-								className="object-cover object-left-top"
-								fill
 								preload={priority}
-								sizes={CARD_SIZES}
+								sizes={sizes}
 								src={caseStudy.coverImage}
 							/>
 						</div>

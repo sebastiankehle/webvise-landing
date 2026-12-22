@@ -147,7 +147,7 @@ export default async function ProblemStatement() {
 			<DisplayH2 className="max-w-none md:text-[2.5rem] md:leading-[1.12]">
 				{t("known")} <span className="text-foreground/75">{t("pain")}</span>
 			</DisplayH2>
-			<ul className="mx-auto mt-12 grid max-w-[1040px] grid-cols-2 gap-x-4 gap-y-8 md:mt-16 md:grid-cols-4 md:gap-x-5">
+			<ul className="mt-12 grid grid-cols-2 gap-x-4 gap-y-8 md:mt-16 md:grid-cols-4 md:gap-x-5">
 				{pieces((key) => t(key)).map((piece, place) => (
 					<li
 						className={place % 2 ? "mt-4 md:mt-5" : undefined}

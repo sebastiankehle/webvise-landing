@@ -1,128 +1,89 @@
-/* Reserve the full composition before any of the pictures load. */
+/* `--row` is a row's height and `--gap` the space between pictures, both in
+   hundredths of the stage's width, so the wall keeps its shape at any size. */
 .hw {
-	container-type: inline-size;
-}
-.hw-plane {
+	--row: 16;
+	--gap: 1.4;
+
 	position: relative;
-	aspect-ratio: 100 / 31;
+	aspect-ratio: 1272 / 600;
+	container-type: inline-size;
+	overflow: hidden;
+	background: #0b0f14;
+	border-radius: 24px;
 	isolation: isolate;
 }
-/* `--x` and `--y` are the card's centre, in hundredths of the plane's width,
-   so the entrance knows how far each card is from the middle one. */
-.hw-tile {
+.hw-plane {
 	position: absolute;
-	top: calc(var(--y) * 1cqw);
-	left: calc(var(--x) * 1cqw);
-	width: calc(var(--w) * 1cqw);
-	aspect-ratio: 10 / 7;
-	overflow: hidden;
-	border-radius: clamp(8px, 1.45cqw, 18px);
-	box-shadow:
-		0 0 0 1px var(--grid-line-strong),
-		0 3px 6px -2px var(--grid-line-strong),
-		0 22px 40px -18px rgba(14, 18, 23, 0.4);
-	rotate: var(--tilt, 0deg);
-	translate: -50% -50%;
-	animation: hw-deal 900ms cubic-bezier(0.23, 1, 0.32, 1) var(--wait, 0ms)
-		backwards;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	gap: calc(var(--gap) * 1cqw);
+	align-items: center;
+	justify-content: center;
+	rotate: -6deg;
 }
-@keyframes hw-deal {
+.hw-row {
+	--from: -14cqw;
+	--drift: 5cqw;
+
+	display: flex;
+	flex: none;
+	gap: calc(var(--gap) * 1cqw);
+	height: calc(var(--row) * 1cqw);
+	animation: hw-arrive 1200ms cubic-bezier(0.23, 1, 0.32, 1) backwards;
+}
+.hw-row:nth-child(even) {
+	--from: 14cqw;
+	--drift: -5cqw;
+}
+.hw-tile {
+	position: relative;
+	flex: none;
+	height: 100%;
+	overflow: hidden;
+	background: rgb(255 255 255 / 0.06);
+	border-radius: clamp(8px, 1.1cqw, 14px);
+}
+.hw-tile::after {
+	position: absolute;
+	inset: 0;
+	content: "";
+	border-radius: inherit;
+	box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12);
+}
+@keyframes hw-arrive {
 	from {
-		translate: calc(-50% + (50 - var(--x)) * 1cqw)
-			calc(-50% + (15 - var(--y)) * 1cqw);
-		rotate: 0deg;
-		scale: 0.9;
+		translate: var(--from);
 	}
 }
-.hw-booking {
-	--w: 21;
-	--x: 4.5;
-	--y: 15.4;
-	--tilt: -9deg;
-	--wait: 140ms;
+@keyframes hw-drift {
+	to {
+		transform: translateX(var(--drift));
+	}
 }
-.hw-route {
-	--w: 21;
-	--x: 95.5;
-	--y: 15.4;
-	--tilt: 9deg;
-	--wait: 140ms;
-}
-.hw-site {
-	--w: 32;
-	--x: 23;
-	--y: 13.6;
-	--tilt: -5deg;
-	--wait: 70ms;
-	aspect-ratio: 120 / 61;
-}
-.hw-orders {
-	--w: 26;
-	--x: 77.6;
-	--y: 13.2;
-	--tilt: 5deg;
-	--wait: 70ms;
-}
-/* On top, so every other card comes out from behind it. */
-.hw-memory {
-	--w: 30;
-	--x: 50;
-	--y: 12;
-	z-index: 1;
-}
-.hw-plan {
-	--w: 16;
-	--x: 22;
-	--y: 25.4;
-	--tilt: 4deg;
-	--wait: 200ms;
-}
-.hw-portal {
-	--w: 16;
-	--x: 78;
-	--y: 25.4;
-	--tilt: -4deg;
-	--wait: 200ms;
+/* Scrolling moves the rows on, against each other. */
+@supports (animation-timeline: scroll()) {
+	.hw-row {
+		animation:
+			hw-arrive 1200ms cubic-bezier(0.23, 1, 0.32, 1) backwards,
+			hw-drift linear both;
+		animation-timeline: auto, scroll(root);
+		animation-range:
+			normal,
+			0 100vh;
+	}
 }
 @media (width < 40rem) {
-	.hw-plane {
-		aspect-ratio: 100 / 84;
-	}
-	.hw-memory {
-		--w: 60;
-		--y: 22;
-	}
-	.hw-booking {
-		--w: 40;
-		--x: 18;
-		--y: 29;
-		--tilt: -8deg;
-	}
-	.hw-route {
-		--w: 40;
-		--x: 82;
-		--y: 29;
-		--tilt: 8deg;
-	}
-	.hw-site {
-		--w: 55;
-		--x: 27;
-		--y: 63;
-		--tilt: -4deg;
-	}
-	.hw-orders {
-		--w: 46;
-		--x: 76;
-		--y: 62;
-		--tilt: 4deg;
-	}
-	.hw-plan,
-	.hw-portal {
-		display: none;
+	.hw {
+		--row: 30;
+		--gap: 2.6;
+
+		aspect-ratio: 358 / 380;
+		border-radius: 20px;
 	}
 }
 @media (prefers-reduced-motion: reduce) {
-	.hw-tile {
+	.hw-row {
 		animation: none;
 	}
 }

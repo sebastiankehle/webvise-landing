@@ -77,7 +77,7 @@ export default async function ProjectScopePage({
 				/>
 			</NextIntlClientProvider>
 			<SectionWrapper id="no-price" surface="alternate">
-				<div className="grid gap-x-6 gap-y-10 lg:grid-cols-12 lg:items-center">
+				<div className="grid gap-x-5 gap-y-10 lg:grid-cols-12 lg:items-center">
 					<div className="lg:col-span-5">
 						<H2>{t("about.title")}</H2>
 						<p className="mt-4 max-w-[46ch] text-lg text-muted-foreground leading-[1.6]">

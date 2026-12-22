@@ -18,7 +18,7 @@ export function GuideSection({
 }) {
 	return (
 		<SectionWrapper className="scroll-mt-12" id={id}>
-			<div className="grid gap-5 lg:grid-cols-12 lg:gap-x-6">
+			<div className="grid gap-5 lg:grid-cols-12 lg:gap-x-5">
 				<H2 className="lg:col-span-5">{title}</H2>
 				<div className="max-w-[60ch] space-y-4 lg:col-span-6 lg:col-start-7 lg:pt-2">
 					{paragraphs.map((text) => (

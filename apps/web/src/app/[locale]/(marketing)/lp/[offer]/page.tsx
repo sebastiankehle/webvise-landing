@@ -35,7 +35,7 @@ export default async function Landing({ params, searchParams }: CampaignProps) {
 	return (
 		<div className="group/funnel">
 			<section
-				className="grid items-center gap-y-6 px-6 pt-5 pb-10 md:grid-cols-[1fr_1.15fr] md:gap-x-8 md:py-6 lg:gap-x-14 lg:pl-[max(1.5rem,calc((100%-79.5rem)/2))] max-md:[@media(max-height:610px)]:pt-1 max-md:[@media(max-height:780px)]:pt-3 max-md:[@media(max-height:850px)]:gap-y-3"
+				className="grid items-center gap-y-6 px-6 pt-5 pb-10 md:grid-cols-[1fr_1.15fr] md:gap-x-8 md:py-6 lg:gap-x-14 lg:pl-[max(1.5rem,calc((100%-79.5rem)/2))] min-[82.5rem]:grid-cols-[36.875rem_1fr] max-md:[@media(max-height:610px)]:pt-1 max-md:[@media(max-height:780px)]:pt-3 max-md:[@media(max-height:850px)]:gap-y-3"
 				id="concept"
 			>
 				<div className="@container w-full min-w-0 max-w-[600px] max-md:mx-auto">
@@ -78,7 +78,7 @@ export default async function Landing({ params, searchParams }: CampaignProps) {
 				<CampaignChart calendar={calendar} locale={locale} offer={offer} />
 				{offer === "launch" && <Evidence local={local} locale={locale} />}
 				<section
-					className="grid items-start gap-8 border-grid-line-strong border-t py-12 md:py-16 lg:grid-cols-[5fr_7fr] lg:gap-16"
+					className="grid items-start gap-8 border-grid-line-strong border-t py-12 md:py-16 lg:grid-cols-2 lg:gap-x-5"
 					id="process"
 				>
 					<div>

@@ -502,7 +502,7 @@ export default async function BlogPostPage({
 			</section>
 
 			<SectionWrapper className="pt-6 md:pt-14" id="content">
-				<div className="grid min-w-0 items-start gap-12 lg:grid-cols-[minmax(0,42rem)_min(24rem,40%)] lg:gap-14">
+				<div className="grid min-w-0 items-start gap-x-5 gap-y-12 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
 					<article className="w-full min-w-0 max-w-full [overflow-wrap:anywhere] md:max-w-2xl">
 						{(() => {
 							const keys = getBlockKeys(post.blocks);

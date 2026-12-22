@@ -36,25 +36,29 @@ for (const [path, first, second] of [
 			throw new Error("The first handle has no box");
 		}
 		const y = box.y + box.height / 2;
-		const width = page.viewportSize()?.width ?? 0;
+		const frame = await handles.first().locator("xpath=../..").boundingBox();
+		if (!frame) {
+			throw new Error("The house has no box");
+		}
+		const right = frame.x + frame.width;
 		await page.mouse.move(box.x + box.width / 2, y);
 		await page.mouse.down();
-		await page.mouse.move(width - 1, y, { steps: 4 });
+		await page.mouse.move(right - 1, y, { steps: 4 });
 		await page.mouse.up();
 		// A handle is a little smaller while it is held
 		expect(Math.abs((await left(1)) - (await left(0)))).toBeLessThan(3);
 		await handles.nth(1).hover();
 		await page.mouse.down();
-		await page.mouse.move(1, y, { steps: 4 });
+		await page.mouse.move(frame.x + 1, y, { steps: 4 });
 		await page.mouse.up();
-		expect(await left(1)).toBeLessThan(60);
-		expect(await left(0)).toBeLessThan(60);
+		expect(await left(1)).toBeLessThan(frame.x + 60);
+		expect(await left(0)).toBeLessThan(frame.x + 60);
 
 		const edge = page.getByRole("slider", { name: second });
 		await edge.focus();
 		await edge.press("End");
-		await expect.poll(() => left(1)).toBeGreaterThan(width - 80);
-		expect(await left(0)).toBeLessThan(60);
+		await expect.poll(() => left(1)).toBeGreaterThan(right - 80);
+		expect(await left(0)).toBeLessThan(frame.x + 60);
 		await expect(page.getByRole("slider", { name: first })).toBeAttached();
 	});
 }

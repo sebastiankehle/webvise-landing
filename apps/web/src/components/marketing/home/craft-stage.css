@@ -5,25 +5,12 @@
 	--stage: calc(100svh - var(--header));
 	--ground: #1f262d;
 	--foreground: #eef2f5;
-	--dark: 1;
-	/* Halfway between the grounds orange fades into them, so the values take the
-	   text's colour there and come back orange. */
-	--value: color-mix(
-		in oklab,
-		var(--foreground) min(100%, (1 - var(--dark)) * 420%),
-		#ff8918
-	);
 
 	color: var(--foreground);
 	background: var(--ground);
 }
 .cs-track[data-ground="paper"] {
 	--foreground: #12181e;
-	--value: color-mix(
-		in oklab,
-		var(--foreground) min(100%, var(--dark) * 160%),
-		#b45309
-	);
 }
 .cs-copy {
 	display: flex;
@@ -38,10 +25,10 @@
 	height: var(--stage);
 	overflow: hidden;
 }
-/* The area the part keeps to: above the code, or beside copy and code. */
+/* The area the part keeps to: above the steps, or beside copy and steps. */
 .cs-part {
 	position: absolute;
-	inset: 0 0 11.5rem;
+	inset: 0 0 9.5rem;
 }
 .cs-canvas {
 	position: absolute;
@@ -60,42 +47,6 @@
 .cs-track[data-mode="live"] .cs-still {
 	opacity: 0;
 }
-.cs-code {
-	position: absolute;
-	right: 24px;
-	bottom: 28px;
-	left: 24px;
-	max-width: 440px;
-	font-size: min(12px, 3.05vw);
-}
-.cs-code figcaption {
-	margin-bottom: 8px;
-	font-size: 14px;
-	opacity: 0.75;
-}
-.cs-code pre {
-	overflow: hidden;
-	line-height: 1.75;
-}
-.cs-code code {
-	font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-}
-/* A line stands back until it moves something. */
-.cs-line {
-	display: flex;
-	justify-content: space-between;
-	white-space: pre;
-	opacity: 0.62;
-	transition: opacity 150ms ease;
-}
-.cs-line[data-on] {
-	opacity: 1;
-}
-.cs-value {
-	font-variant-numeric: tabular-nums;
-	color: var(--value);
-}
-
 /* A label hangs off its part on a leader line, like on a drawing sheet. */
 .cs-label {
 	position: absolute;
@@ -132,15 +83,71 @@
 	position: absolute;
 }
 
-/* A phone on its side has no room below the part, so the code stands beside
+/* What a buyer gets out of the part, step by step. A phone shows the current
+   step under three bars, clear of the chat button. */
+.cs-path {
+	position: absolute;
+	right: 24px;
+	bottom: 24px;
+	left: 24px;
+	max-width: 440px;
+	font-size: 16px;
+	line-height: 1.5;
+}
+.cs-path > p {
+	margin-bottom: 12px;
+	font-size: 14px;
+	opacity: 0.75;
+}
+.cs-path ol {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 12px 6px;
+}
+.cs-path li {
+	display: contents;
+}
+.cs-path i {
+	position: relative;
+	grid-row: 1;
+	height: 2px;
+	overflow: hidden;
+	background: color-mix(in oklab, currentColor 22%, transparent);
+	border-radius: 1px;
+}
+.cs-path i::after {
+	position: absolute;
+	inset: 0;
+	content: "";
+	background: #ff8918;
+	transform: scaleX(var(--done, 0));
+	transform-origin: 0 50%;
+}
+.cs-path li > span {
+	display: block;
+	grid-area: 2 / 1 / auto / -1;
+	min-height: 4.5rem;
+	padding-right: 72px;
+	opacity: 0;
+	transition: opacity 200ms ease;
+}
+.cs-path strong {
+	display: block;
+	font-weight: 500;
+}
+.cs-path li[data-step="now"] > span,
+.cs-path li[data-step="done"]:last-child > span {
+	opacity: 1;
+}
+
+/* A phone on its side has no room below the part, so the steps stand beside
    it. */
 @media (width < 64rem) and (height < 32rem) {
 	.cs-part {
 		inset: 0 0 0 20.5rem;
 	}
-	.cs-code {
+	.cs-path {
 		width: 18.5rem;
-		font-size: 11px;
 	}
 }
 /* Copy and stage share one window and are held together. */
@@ -176,12 +183,35 @@
 		inset: 0;
 		left: calc(var(--side) + 504px);
 	}
-	.cs-code {
+	.cs-path {
 		right: auto;
 		bottom: clamp(28px, 6svh, 64px);
 		left: calc(var(--side) + 24px);
 		width: 440px;
-		font-size: 13px;
+	}
+}
+/* All three steps in a list, each lit from its turn on. A lower window has
+   room for the current one only. */
+@media (width >= 64rem) and (height >= 48rem) {
+	.cs-path ol {
+		display: block;
+	}
+	.cs-path li {
+		display: block;
+	}
+	.cs-path i {
+		display: block;
+		height: 1px;
+	}
+	.cs-path li > span {
+		display: grid;
+		grid-template-columns: 7rem 1fr;
+		min-height: 0;
+		padding: 12px 0;
+		opacity: 1;
+	}
+	.cs-path li[data-step="ahead"] > span {
+		opacity: 0.62;
 	}
 }
 
@@ -202,13 +232,46 @@
 	}
 }
 
-/* Nothing moves without WebGL or under reduced motion, so no lines claim
-   to move it. */
-.cs-track[data-mode="still"] .cs-code {
-	display: none;
+/* Nothing moves without WebGL or under reduced motion, so every step is
+   there to read at once. */
+.cs-track[data-mode="still"] .cs-path ol {
+	display: block;
+}
+.cs-track[data-mode="still"] .cs-path li > span {
+	min-height: 0;
+	opacity: 1;
 }
 @media (prefers-reduced-motion: reduce) {
-	.cs-code figcaption {
-		display: none;
+	.cs-track .cs-path ol {
+		display: block;
+	}
+	.cs-track .cs-path li > span {
+		min-height: 0;
+		opacity: 1;
+	}
+}
+@media (width < 64rem) and (height >= 32rem) {
+	.cs-track[data-mode="still"] .cs-part {
+		bottom: 19rem;
+	}
+}
+@media (prefers-reduced-motion: reduce) and (width < 64rem) and (
+		height >= 32rem
+	) {
+	.cs-track .cs-part {
+		bottom: 19rem;
+	}
+}
+/* The stage is not held then, so it may be taller than a low window. */
+@media (width >= 64rem) and (height < 48rem) {
+	.cs-track[data-mode="still"] {
+		--stage: 42rem;
+	}
+}
+@media (prefers-reduced-motion: reduce) and (width >= 64rem) and (
+		height < 48rem
+	) {
+	.cs-track {
+		--stage: 42rem;
 	}
 }

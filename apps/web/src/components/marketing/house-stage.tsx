@@ -1,10 +1,10 @@
 "use client";
 
-import { MoveHorizontal } from "lucide-react";
 import { getImageProps } from "next/image";
 import { useTranslations } from "next-intl";
 import { type FocusEvent, type PointerEvent, useEffect, useRef } from "react";
 
+import HouseGrip from "./house-grip";
 import styles from "./house-stage.module.css";
 
 const PICTURES = "/images/case-studies/mp-bau-construction/hero";
@@ -13,7 +13,7 @@ const PICTURES = "/images/case-studies/mp-bau-construction/hero";
 const EDGES = ["--house-shell", "--house-built"] as const;
 /** From this distance on a touch is a drag, not a tap or a scroll. */
 const SLOP = 5;
-/** So far from the window's sides a pointer already uncovers a whole view. */
+/** So far from the frame's sides a pointer already uncovers a whole view. */
 const SIDE = 12;
 
 const picture = (name: string, sizes: string) => {
@@ -26,16 +26,16 @@ const picture = (name: string, sizes: string) => {
 	return { src, srcSet };
 };
 
-/** The house from the client's viewpoint, all of it on a wide screen and the
- * visible part on a phone. */
+/** The house from the client's viewpoint, its whole sheet on a wide screen and
+ * the visible part on a phone. */
 function View({ name }: { name: "house" | "shell" }) {
-	const wide = "max(100vw, min(125vw, 128rem))";
+	const wide = "(min-width: 1322px) 2068px, (min-width: 1024px) 160vw, 222vw";
 	return (
 		<picture>
 			<source
-				media="(max-width: 767px)"
-				sizes="107vw"
-				srcSet={picture(`${name}-mobile`, "107vw").srcSet}
+				media="(max-width: 639px)"
+				sizes="110vw"
+				srcSet={picture(`${name}-mobile`, "110vw").srcSet}
 			/>
 			<img
 				alt=""
@@ -52,7 +52,8 @@ function View({ name }: { name: "house" | "shell" }) {
 }
 
 /** The opening of the Märkische Projekt Bau website: a drawing, the shell and
- * the finished house from one viewpoint, with two edges between them. The
+ * the finished house from one viewpoint, in three equal parts with two edges
+ * between them. The
  * edges travel to their places once the picture is in view. From the first
  * touch on they belong to the visitor, and one pushes the other. */
 export default function HouseStage() {
@@ -91,16 +92,14 @@ export default function HouseStage() {
 		];
 	};
 
-	/** Put one edge at `x` in the window. It takes the other one along. */
+	/** Put one edge at `x` percent. It takes the other one along. */
 	const move = (index: number, x: number) => {
 		const node = stage.current;
 		if (!node) {
 			return;
 		}
 		const at = placed.current ?? edges(node);
-		const { left, width } = node.getBoundingClientRect();
-		const inside = Math.max(0, Math.min(window.innerWidth, x));
-		const to = ((inside - left) / width) * 100;
+		const to = Math.max(0, Math.min(100, x));
 		placed.current =
 			index === 0 ? [to, Math.max(at[1], to)] : [Math.min(at[0], to), to];
 		node.dataset.live = "";
@@ -110,8 +109,9 @@ export default function HouseStage() {
 	};
 
 	const follow = (index: number, x: number) => {
-		const width = window.innerWidth;
-		move(index, ((x - SIDE) / (width - 2 * SIDE)) * width);
+		const { left = 0, width = 1 } =
+			stage.current?.getBoundingClientRect() ?? {};
+		move(index, ((x - left - SIDE) / (width - 2 * SIDE)) * 100);
 	};
 
 	const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
@@ -161,67 +161,71 @@ export default function HouseStage() {
 		}
 	};
 
-	/** The keyboard counts in percent of the window. */
 	const sync = (index: number) => (event: FocusEvent<HTMLInputElement>) => {
 		const node = stage.current;
 		if (node) {
-			const { left, width } = node.getBoundingClientRect();
-			const x = left + (edges(node)[index] / 100) * width;
-			event.currentTarget.value = String((x / window.innerWidth) * 100);
+			event.currentTarget.value = String(edges(node)[index]);
 		}
 	};
 
 	return (
-		<div
-			className={styles.stage}
-			onPointerCancel={release}
-			onPointerDown={onPointerDown}
-			onPointerMove={onPointerMove}
-			onPointerUp={release}
-			ref={stage}
-		>
-			<div className={styles.plan}>
-				{/* biome-ignore lint/performance/noImgElement: a drawing needs no image optimization */}
-				<img
-					alt={t("alt")}
-					draggable={false}
-					height={3000}
-					loading="lazy"
-					src={`${PICTURES}/plan.svg`}
-					width={5000}
-				/>
-				<span className={styles.name}>{t("plan")}</span>
-			</div>
-			<div className={styles.shell}>
-				<View name="shell" />
-				<span className={styles.name}>{t("shell")}</span>
-			</div>
-			<div className={styles.built}>
-				<View name="house" />
-				<span className={styles.name}>{t("built")}</span>
-			</div>
-			{[t("moveShell"), t("moveBuilt")].map((label, index) => (
-				<div className={styles.edge} key={label}>
-					<input
-						aria-label={label}
-						className="sr-only"
-						defaultValue={50}
-						max={100}
-						min={0}
-						onChange={(event) =>
-							move(
-								index,
-								(event.currentTarget.valueAsNumber / 100) * window.innerWidth
-							)
-						}
-						onFocus={sync(index)}
-						type="range"
-					/>
-					<span className={styles.knob} data-edge={index}>
-						<MoveHorizontal aria-hidden="true" className="size-5" />
-					</span>
+		<div className={styles.frame}>
+			<div
+				className={styles.stage}
+				onPointerCancel={release}
+				onPointerDown={onPointerDown}
+				onPointerMove={onPointerMove}
+				onPointerUp={release}
+				ref={stage}
+			>
+				<div className={styles.plan}>
+					<div className={styles.field}>
+						{/* biome-ignore lint/performance/noImgElement: a drawing needs no image optimization */}
+						<img
+							alt={t("alt")}
+							draggable={false}
+							height={3000}
+							loading="lazy"
+							src={`${PICTURES}/plan.svg`}
+							width={5000}
+						/>
+					</div>
+					<span className={styles.name}>{t("plan")}</span>
 				</div>
-			))}
+				<div className={styles.shell}>
+					<div className={styles.field}>
+						<View name="shell" />
+					</div>
+					<span className={styles.name}>{t("shell")}</span>
+				</div>
+				<div className={styles.built}>
+					<div className={styles.field}>
+						<View name="house" />
+					</div>
+					<span className={styles.name}>{t("built")}</span>
+				</div>
+				{[t("moveShell"), t("moveBuilt")].map((label, index) => (
+					<div className={styles.edge} key={label}>
+						<input
+							aria-label={label}
+							className="sr-only"
+							defaultValue={50}
+							max={100}
+							min={0}
+							onChange={(event) =>
+								move(index, event.currentTarget.valueAsNumber)
+							}
+							onFocus={sync(index)}
+							type="range"
+						/>
+						<HouseGrip
+							className={styles.knob}
+							data-edge={index}
+							second={index === 1}
+						/>
+					</div>
+				))}
+			</div>
 		</div>
 	);
 }

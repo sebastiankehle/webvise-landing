@@ -53,7 +53,7 @@ export default async function RobotsLlmsGeneratorPage({
 				<RobotsLlmsGenerator />
 			</NextIntlClientProvider>
 			<SectionWrapper id="guide">
-				<div className="grid gap-x-6 gap-y-10 lg:grid-cols-12">
+				<div className="grid gap-x-5 gap-y-10 lg:grid-cols-12">
 					<div className="lg:col-span-5">
 						<H2>{t("guide.title")}</H2>
 						<p className="mt-4 max-w-[46ch] text-lg text-muted-foreground leading-[1.6]">

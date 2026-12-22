@@ -124,7 +124,7 @@ function Results({
 		<SectionWrapper id="results" surface="alternate">
 			<StaggerChildren className="grid gap-y-14 md:gap-y-20">
 				{testimonial && (
-					<figure className="mx-auto max-w-[860px]">
+					<figure className="max-w-[860px]">
 						<blockquote className="text-balance font-display text-foreground text-xl leading-[1.4] tracking-[-0.015em] md:text-[1.75rem] md:leading-[1.35]">
 							{testimonial.quote}
 						</blockquote>
@@ -137,9 +137,9 @@ function Results({
 					</figure>
 				)}
 				{results.length > 0 && (
-					<div className="grid gap-x-6 gap-y-8 lg:grid-cols-[1fr_2.4fr]">
+					<div className="grid gap-x-5 gap-y-8 lg:grid-cols-3">
 						<H2>{title}</H2>
-						<ul className="grid content-start gap-x-10 border-foreground/[0.08] border-t md:grid-cols-2">
+						<ul className="grid content-start gap-x-5 border-foreground/[0.08] border-t md:grid-cols-2 lg:col-span-2">
 							{results.map((item) => (
 								<li
 									className="border-foreground/[0.08] border-b py-4 text-base text-foreground leading-[1.6]"
@@ -315,10 +315,14 @@ export default async function CaseStudyPage({
 
 			{cs.slug === "kernspan" ? (
 				<CraftStage
-					codeNote={th("bento.damper.codeNote")}
 					first
 					id="opening"
 					parts={parts}
+					path={th("bento.damper.path")}
+					steps={["0", "1", "2"].map((key) => ({
+						text: th(`bento.damper.steps.${key}.text`),
+						title: th(`bento.damper.steps.${key}.title`),
+					}))}
 				>
 					{intro}
 				</CraftStage>
@@ -332,19 +336,19 @@ export default async function CaseStudyPage({
 			{cs.slug === "maerkische-projekt-bau" && (
 				<ColourBand
 					// Clipped, not hidden: a focused handle must not scroll the band
-					className="overflow-clip pt-14 md:pt-20"
+					className="overflow-clip py-14 md:py-20"
 					id="house"
 					world={{ ground: "#f3f6f9" }}
 				>
 					<GridContainer className="z-10">
-						<StaggerChildren className="grid gap-5 pb-16 md:max-w-[24rem] md:pb-6 lg:max-w-none">
+						<StaggerChildren className="mb-10 grid gap-5 md:mb-12 md:grid-cols-2">
 							<H2>{t("house.title")}</H2>
-							<p className="text-pretty text-foreground/85 text-lg leading-[1.6] lg:max-w-[27rem]">
+							<p className="text-pretty text-foreground/85 text-lg leading-[1.6]">
 								{t("house.body")}
 							</p>
 						</StaggerChildren>
+						<HouseStage />
 					</GridContainer>
-					<HouseStage />
 				</ColourBand>
 			)}
 
@@ -425,16 +429,14 @@ export default async function CaseStudyPage({
 					<GridContainer>
 						<div
 							className={cn(
-								"grid gap-x-10 gap-y-10",
-								!wideSignatures.has(cs.slug) &&
-									"lg:grid-cols-[5fr_7fr] lg:items-center"
+								"grid gap-x-5 gap-y-10",
+								!wideSignatures.has(cs.slug) && "lg:grid-cols-2 lg:items-center"
 							)}
 						>
 							<StaggerChildren
 								className={cn(
 									"grid gap-5",
-									wideSignatures.has(cs.slug) &&
-										"gap-x-10 lg:grid-cols-[5fr_7fr]"
+									wideSignatures.has(cs.slug) && "lg:grid-cols-2"
 								)}
 							>
 								<H2>{cs.signature.title}</H2>

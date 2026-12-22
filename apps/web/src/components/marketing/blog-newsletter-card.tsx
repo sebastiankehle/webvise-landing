@@ -32,7 +32,7 @@ export function BlogNewsletterCard({
 	}
 
 	return (
-		<aside className="surface-card media-frame w-full max-w-[560px] justify-self-end">
+		<aside className="surface-card media-frame w-full">
 			<div className="p-7 md:p-10">
 				<Caption className="block text-brand-readable text-sm">{title}</Caption>
 				{status === "success" ? (

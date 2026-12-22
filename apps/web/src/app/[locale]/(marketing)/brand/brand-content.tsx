@@ -236,7 +236,7 @@ export default function BrandContent() {
 					))}
 				</StaggerChildren>
 
-				<div className="mt-16 grid gap-3 md:mt-24 lg:grid-cols-12 lg:gap-x-6">
+				<div className="mt-16 grid gap-3 md:mt-24 lg:grid-cols-12 lg:gap-x-5">
 					<H3 className="lg:col-span-5">{t("sections.meaning.why.title")}</H3>
 					<p className="max-w-[60ch] text-muted-foreground text-sm leading-6 lg:col-span-6 lg:col-start-7">
 						{t("sections.meaning.why.body")}
@@ -279,7 +279,7 @@ export default function BrandContent() {
 				/>
 
 				<div className="mt-16 scroll-mt-12 md:mt-24" id="files">
-					<div className="grid gap-3 lg:grid-cols-12 lg:gap-x-6">
+					<div className="grid gap-3 lg:grid-cols-12 lg:gap-x-5">
 						<H3 className="lg:col-span-5">{t("sections.logo.files.title")}</H3>
 						<p className="max-w-[60ch] text-muted-foreground text-sm leading-6 lg:col-span-6 lg:col-start-7">
 							{t("sections.logo.files.body")}
@@ -417,7 +417,7 @@ export default function BrandContent() {
 					))}
 				</StaggerChildren>
 
-				<div className="mt-16 grid gap-3 lg:grid-cols-12 lg:gap-x-6">
+				<div className="mt-16 grid gap-3 lg:grid-cols-12 lg:gap-x-5">
 					<H3 className="lg:col-span-5">
 						{t("sections.colour.contrast.title")}
 					</H3>
@@ -536,7 +536,7 @@ export default function BrandContent() {
 				<ul className="border-grid-line border-t">
 					{VOICE_RULES.map((key) => (
 						<li
-							className="grid gap-5 border-grid-line border-b py-8 lg:grid-cols-12 lg:gap-x-6"
+							className="grid gap-5 border-grid-line border-b py-8 lg:grid-cols-12 lg:gap-x-5"
 							key={key}
 						>
 							<div className="lg:col-span-4">
@@ -647,7 +647,7 @@ export default function BrandContent() {
 			</GuideSection>
 
 			<SectionWrapper id="questions">
-				<div className="grid gap-6 lg:grid-cols-12 lg:gap-x-6">
+				<div className="grid gap-6 lg:grid-cols-12 lg:gap-x-5">
 					<H2 className="lg:col-span-5">{t("sections.closing.title")}</H2>
 					<div className="lg:col-span-6 lg:col-start-7 lg:pt-2">
 						<Body className="max-w-[60ch] text-foreground/75">

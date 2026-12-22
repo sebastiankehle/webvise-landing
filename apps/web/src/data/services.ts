@@ -10,8 +10,6 @@ export interface Service {
 		image?: string;
 		/** Asset paths or zero-based indices into the project's translated gallery. */
 		shots?: (string | number)[];
-		/** The screens' shape, when it is not 16:10 (CSS aspect-ratio). */
-		shotAspect?: string;
 		/** Show the picture itself where the project would play its live scene. */
 		still?: boolean;
 		imageClassName?: string;
@@ -112,8 +110,6 @@ export const services: Service[] = [
 		faqCount: 4,
 		proof: {
 			caseStudySlug: "screencurve",
-			// Screencurve's views are 1512:768, as the case study's gallery
-			shotAspect: "1512 / 768",
 		},
 	},
 	{

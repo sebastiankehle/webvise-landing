@@ -19,7 +19,7 @@ export default async function Faq() {
 			/>
 			<StaggerChildren className="mt-10 md:mt-14">
 				<FaqList
-					className="gap-x-10 gap-y-9 md:grid-cols-2 lg:grid-cols-3 lg:gap-x-14 lg:gap-y-11"
+					className="gap-x-5 gap-y-9 md:grid-cols-2 md:*:pr-8 lg:grid-cols-3 lg:gap-y-11"
 					items={questionKeys.map((key) => ({
 						question: tf(`items.${key}.question`),
 						answer: tf(`items.${key}.answer`),

@@ -27,7 +27,7 @@ export function MediaHero() {
 			id="top"
 			surface="inverted"
 		>
-			<div className="grid gap-10 lg:grid-cols-12 lg:gap-x-6">
+			<div className="grid gap-10 lg:grid-cols-12 lg:gap-x-5">
 				<div className="lg:col-span-7">
 					<H1>{t("title")}</H1>
 					<Lead className="mt-4 max-w-[52ch]">{t("lead")}</Lead>
@@ -54,7 +54,7 @@ export function MediaHero() {
 				</dl>
 			</div>
 
-			<ul className="mt-16 grid grid-cols-3 gap-3 sm:gap-6 md:mt-24">
+			<ul className="mt-16 grid grid-cols-3 gap-3 sm:gap-5 md:mt-24">
 				{GROUNDS.map(({ hex, key, logo }, i) => (
 					<li className="brand-hero-step" data-step={i + 1} key={key}>
 						<div

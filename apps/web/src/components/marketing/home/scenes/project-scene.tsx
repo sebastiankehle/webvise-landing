@@ -1,26 +1,22 @@
 "use client";
 
+import { FileText } from "lucide-react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 
 import { SceneLayer } from "@/components/marketing/scene-player";
-import PageScroll from "./page-scroll";
 import HyyveOrbit from "./project-hyyve";
 import KernspanDamper from "./project-kernspan";
+import MpbHouse from "./project-mpb-house";
+import ScPlayer from "./project-sc-player";
 import type { ProjectSceneSlug } from "./project-scene-slugs";
 import WhenNear from "./when-near";
 
 type Locale = "de" | "en";
 
-const FzScene = dynamic(() => import("./project-fz"), { ssr: false });
 const KeelScene = dynamic(() => import("./project-keel"), { ssr: false });
-const MpbChatScene = dynamic(() => import("./project-mpb-chat"), {
-	ssr: false,
-});
-const RbScene = dynamic(() => import("./project-rb"), { ssr: false });
-const ScScene = dynamic(() => import("./project-sc"), { ssr: false });
 const VpScene = dynamic(() => import("./project-vp"), { ssr: false });
 
 /** A card's picture. `live` scenes load after the page and get the opening
@@ -29,7 +25,12 @@ const VpScene = dynamic(() => import("./project-vp"), { ssr: false });
 interface Entry {
 	live?: (locale: Locale) => ReactNode;
 	name?: string;
-	plain?: (opening: string, sizes: string, priority: boolean) => ReactNode;
+	plain?: (
+		opening: string,
+		sizes: string,
+		priority: boolean,
+		locale: Locale
+	) => ReactNode;
 }
 
 /** One of the project's own screens as a framed sheet, pinned top-left and
@@ -61,8 +62,50 @@ const sheet = (opening: string, sizes: string, priority: boolean) => (
 	<Sheet priority={priority} sizes={sizes} src={opening} />
 );
 
+/** One picture over the whole frame. */
+const picture = (opening: string, sizes: string, priority: boolean) => (
+	<Image
+		alt=""
+		className="object-cover transition-transform duration-300 ease-out motion-safe:group-hover/arrow:scale-[1.035] motion-safe:group-hover:scale-[1.035]"
+		fill
+		preload={priority}
+		quality={90}
+		sizes={sizes}
+		src={opening}
+	/>
+);
+
+const EXPOSE = {
+	de: { kind: "Exposé im Hausdesign", time: "Idee bis Exposé" },
+	en: { kind: "Exposé, in the house design", time: "Idea to exposé" },
+};
+
+/** What the research archive gives back: the exposé as a Word file. */
+function Expose({ locale }: { locale: Locale }) {
+	const t = EXPOSE[locale];
+	return (
+		<span className="absolute inset-x-4 bottom-4 flex items-center gap-3 rounded-xl bg-white p-3 text-[#14181c] text-sm leading-5 shadow-[0_16px_32px_-12px_rgba(0,0,0,0.6)]">
+			<span className="grid size-9 shrink-0 place-items-center rounded-lg bg-[#e8f0fe] text-[#2b5fc7]">
+				<FileText
+					aria-hidden="true"
+					className="size-[18px]"
+					strokeWidth={1.6}
+				/>
+			</span>
+			<span className="min-w-0">
+				<span className="block font-medium">Exposé.docx</span>
+				<span className="block truncate text-[#5b6269] text-xs">{t.kind}</span>
+			</span>
+			<span className="ml-auto text-right">
+				<span className="block font-medium">&lt; 3 h</span>
+				<span className="block text-[#5b6269] text-xs">{t.time}</span>
+			</span>
+		</span>
+	);
+}
+
 const scenes: Record<ProjectSceneSlug, Entry> = {
-	finanzierungszertifikat: { live: () => <FzScene />, name: "fz" },
+	finanzierungszertifikat: { plain: picture },
 	hyyve: { name: "hyyveOrbit", plain: () => <HyyveOrbit /> },
 	keel: {
 		name: "keel",
@@ -88,58 +131,34 @@ const scenes: Record<ProjectSceneSlug, Entry> = {
 			<KernspanDamper priority={priority} sizes={sizes} />
 		),
 	},
-	"maerkische-projekt-bau": { live: () => <MpbChatScene />, name: "mpbChat" },
-	"old-world-labs": {
-		name: "owlPage",
+	"maerkische-projekt-bau": {
+		name: "mpbHouse",
 		plain: (_opening, sizes, priority) => (
-			<PageScroll
-				height={3575}
-				priority={priority}
-				sizes={sizes}
-				src="/images/case-studies/old-world-labs/fullpage.webp"
-				width={1512}
-			/>
+			<MpbHouse priority={priority} sizes={sizes} />
 		),
 	},
+	"old-world-labs": { plain: picture },
 	"rautenberg-pitch-engine": {
-		live: (locale) => <RbScene locale={locale} />,
-		name: "rb",
+		plain: (opening, sizes, priority, locale) => (
+			<>
+				{picture(opening, sizes, priority)}
+				<Expose locale={locale} />
+			</>
+		),
 	},
 	relay: { plain: sheet },
-	screencurve: { live: (locale) => <ScScene locale={locale} />, name: "sc" },
-	vellkeep: {
-		plain: (opening, sizes, priority) => (
-			<Image
-				alt=""
-				className="object-cover transition-transform duration-300 ease-out motion-safe:group-hover:scale-[1.035]"
-				fill
-				preload={priority}
-				sizes={sizes}
-				src={opening}
-			/>
+	screencurve: {
+		name: "scPlayer",
+		plain: (_opening, sizes, priority, locale) => (
+			<ScPlayer locale={locale} priority={priority} sizes={sizes} />
 		),
 	},
+	vellkeep: { plain: picture },
 	"von-platen-coaching": {
 		live: (locale) => <VpScene locale={locale} />,
 		name: "vp",
 	},
 };
-
-/** The credit of the film still Screencurve's scene opens, set like a photo
- * credit in the strip above the scene's window (22 of its 400 design pixels),
- * flush with the window's right edge. Plain text, since the card around it
- * is a link to the project and its credits. */
-function StillCredit() {
-	const t = useTranslations("caseStudies.filmCredits");
-	return (
-		<span
-			aria-hidden="true"
-			className="pointer-events-none absolute inset-x-[6%] top-0 z-10 flex aspect-[400/22] items-center justify-end text-[10.5px] text-muted-foreground leading-none"
-		>
-			<span className="truncate">{t("still")}</span>
-		</span>
-	);
-}
 
 /** A project card's picture: its live scene, its own illustration or one of
  * its screens. `priority` loads the opening still at once, for a card above
@@ -163,8 +182,8 @@ export default function ProjectScene({
 	const locale: Locale = useLocale() === "de" ? "de" : "en";
 	const names = useTranslations("scenes.names");
 	const entry = scenes[slug];
-	const picture = entry.plain ? (
-		<SceneLayer>{entry.plain(opening, sizes, priority)}</SceneLayer>
+	const shown = entry.plain ? (
+		<SceneLayer>{entry.plain(opening, sizes, priority, locale)}</SceneLayer>
 	) : (
 		<div className="group/scene absolute inset-0">
 			{/* Laid out like the stage, so the swap does not shift: as wide as
@@ -182,22 +201,21 @@ export default function ProjectScene({
 			<SceneLayer>
 				<WhenNear>{entry.live?.(locale)}</WhenNear>
 			</SceneLayer>
-			{slug === "screencurve" && <StillCredit />}
 		</div>
 	);
 	if (inLink) {
 		return (
 			<div aria-hidden="true" className="absolute inset-0">
-				{picture}
+				{shown}
 			</div>
 		);
 	}
 	return entry.name ? (
 		<div aria-label={names(entry.name)} className="absolute inset-0" role="img">
-			{picture}
+			{shown}
 		</div>
 	) : (
-		picture
+		shown
 	);
 }
 

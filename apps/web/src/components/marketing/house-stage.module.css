@@ -10,33 +10,42 @@
 	initial-value: 100;
 }
 
-/* The picture's own frame is 3840 × 2143. Its sheets are larger: sky, trees
-   and ground run on behind the heading and to the window's sides. */
-.stage {
+/* The lines around the picture cross at its corners, like on a drawing. */
+.frame {
 	--ink: #1b3857;
 	--paper: #f3f6f9;
-	--left: -62vw;
-	--shell-rest: 48;
-	--built-rest: 70;
+	--line: linear-gradient(rgb(27 56 87 / 0.4) 0 0);
 
 	position: relative;
-	width: 175vw;
-	aspect-ratio: 3840 / 2143;
-	margin-left: var(--left);
-	container-type: inline-size;
 	color: var(--ink);
+}
+.frame::before {
+	position: absolute;
+	inset: -0.9375rem;
+	pointer-events: none;
+	content: "";
+	background:
+		var(--line) 0 0.875rem / 100% 1px,
+		var(--line) 0 calc(100% - 0.875rem) / 100% 1px,
+		var(--line) 0.875rem 0 / 1px 100%,
+		var(--line) calc(100% - 0.875rem) 0 / 1px 100%;
+	background-repeat: no-repeat;
+}
+
+.stage {
+	--shell-rest: 33.33;
+	--built-rest: 66.67;
+
+	position: relative;
+	aspect-ratio: 1 / 1.05;
+	container-type: size;
+	overflow: clip;
 	touch-action: pan-y;
 	cursor: ew-resize;
 	user-select: none;
 	transition:
 		--house-shell 1.5s cubic-bezier(0.77, 0, 0.175, 1),
 		--house-built 1.5s cubic-bezier(0.77, 0, 0.175, 1) 0.6s;
-}
-/* It can be held beside the picture too. */
-.stage::before {
-	position: absolute;
-	inset: 0 0 0 -100vw;
-	content: "";
 }
 .stage[data-seen] {
 	--house-shell: var(--shell-rest);
@@ -60,19 +69,47 @@
 	pointer-events: none;
 }
 .plan {
-	clip-path: inset(-100% calc((100 - var(--house-shell)) * 1%) -100% -100%);
+	--fine: rgb(27 56 87 / 0.045);
+	--bold: rgb(27 56 87 / 0.075);
+
+	background:
+		linear-gradient(var(--bold) 1px, transparent 1px) 0 0 / 60px 60px,
+		linear-gradient(90deg, var(--bold) 1px, transparent 1px) 0 0 / 60px 60px,
+		linear-gradient(var(--fine) 1px, transparent 1px) 0 0 / 12px 12px,
+		linear-gradient(90deg, var(--fine) 1px, transparent 1px) 0 0 / 12px 12px,
+		var(--paper);
+}
+.shell,
+.built {
+	clip-path: inset(0 0 0 calc(var(--x) * 1%));
 }
 .shell {
 	--x: var(--house-shell);
-
-	clip-path: inset(-100% 0 0 calc(var(--x) * 1%));
 }
 .built {
 	--x: var(--house-built);
-
-	clip-path: inset(-100% 0 0 calc(var(--x) * 1%));
+}
+/* Behind the names the picture turns to paper. */
+.shell::after,
+.built::after {
+	position: absolute;
+	inset: 0 0 auto;
+	height: 5rem;
+	content: "";
+	background: linear-gradient(rgb(243 246 249 / 0.92), rgb(243 246 249 / 0));
 }
 
+/* The house measures 3840 × 2143 units, --u is one of them. A phone cuts it on
+   the left, a wide screen shows all of it. */
+.field {
+	--u: max(100cqw / 2300, 100cqh / 2100);
+
+	position: absolute;
+	right: calc(-200 * var(--u));
+	bottom: calc(-243 * var(--u));
+	width: calc(3840 * var(--u));
+	height: calc(2143 * var(--u));
+}
 .plan img {
 	position: absolute;
 	top: calc(-700 / 2143 * 100%);
@@ -80,10 +117,7 @@
 	width: calc(5000 / 3840 * 100%);
 	max-width: none;
 	height: auto;
-	mask-image:
-		linear-gradient(rgb(0 0 0 / 0.35) 22%, #000 36%),
-		linear-gradient(90deg, transparent, #000 14%);
-	mask-composite: intersect;
+	mask-image: linear-gradient(rgb(0 0 0 / 0.35) 22%, #000 36%);
 }
 .view {
 	position: absolute;
@@ -92,98 +126,93 @@
 	width: calc(2340 / 3840 * 100%);
 	max-width: none;
 	height: calc(2643 / 2143 * 100%);
-	mask-image: linear-gradient(transparent, #000 20%);
 }
 
 /* What stands at an edge. A view that moves over a name covers it. */
 .name {
 	position: absolute;
-	bottom: 1.5rem;
-	left: calc(var(--x) * 1%);
-	padding: 0.3125rem 0.75rem;
+	top: 0;
+	left: calc(var(--x, 0) * 1%);
+	z-index: 1;
+	padding: 0.75rem;
 	font-size: 0.875rem;
 	font-weight: 500;
 	line-height: 1.25rem;
 	white-space: nowrap;
-	background: var(--paper);
-}
-.plan .name {
-	right: calc((100 - var(--house-shell)) * 1%);
-	left: auto;
 }
 
 .edge {
 	--x: var(--house-built);
-	--side: 1;
 
 	transform: translateX(calc(var(--x) * 1%));
 }
 .edge:has(+ .edge) {
 	--x: var(--house-shell);
-	--side: -1;
 }
 .edge::before {
 	position: absolute;
-	inset: -50% auto 0 -0.5px;
+	inset: 0 auto 0 -0.5px;
 	width: 1px;
 	content: "";
-	background: linear-gradient(transparent 34%, var(--ink) 56%);
+	background: var(--ink);
 }
 
-/* A handle stays in the window when its edge leaves it, and two handles that
-   meet give way, one up and one down. */
+/* A handle stays in the frame when its edge reaches the side. */
+.stage {
+	--shell-at: clamp(28px, var(--house-shell) * 1cqw, 100cqw - 28px);
+	--built-at: clamp(28px, var(--house-built) * 1cqw, 100cqw - 28px);
+}
+.edge {
+	--apart: calc(var(--built-at) - var(--shell-at));
+	--inside: calc(var(--built-at) - var(--house-built) * 1cqw);
+}
+.edge:has(+ .edge) {
+	--inside: calc(var(--shell-at) - var(--house-shell) * 1cqw);
+}
 .knob {
-	--at: calc(var(--left) + var(--x) * 1cqw);
-	--near: calc(62px - (var(--house-built) - var(--house-shell)) * 1cqw);
-
 	position: absolute;
 	top: 58%;
 	left: 0;
-	display: grid;
-	place-items: center;
-	width: 2.75rem;
-	height: 2.75rem;
-	margin: -1.375rem;
+	margin: -22px;
 	pointer-events: auto;
-	background: var(--paper);
-	border: 1px solid;
+	translate: var(--inside);
+}
+.edge:has(input:focus-visible)::after {
+	position: absolute;
+	top: 58%;
+	left: 0;
+	width: 56px;
+	height: 56px;
+	margin: -28px;
+	content: "";
+	border: 2px solid;
 	border-radius: 50%;
-	translate: calc(clamp(28px, var(--at), 100vw - 28px) - var(--at))
-		calc(clamp(0px, var(--near) * 1.2, 46px) / 2 * var(--side));
-	transition: transform 0.16s cubic-bezier(0.23, 1, 0.32, 1);
-}
-.stage:active .knob {
-	transform: scale(0.94);
-}
-.edge:has(input:focus-visible) .knob {
-	outline: 2px solid;
-	outline-offset: 4px;
+	translate: var(--inside);
 }
 
-@media (min-width: 768px) {
+@media (min-width: 640px) {
 	.stage {
-		/* As wide as the sheet's left end allows, and not taller than a screen */
-		--wide: max(min(77vw, 79rem), 61.6vw);
-		--left: calc(100vw - var(--wide));
-		--shell-rest: 36;
-		--built-rest: 64;
+		aspect-ratio: 16 / 10;
+	}
+	.field {
+		--u: calc(100cqh / 1710);
 
-		width: var(--wide);
-		margin-left: auto;
+		right: 0;
 	}
 	.view {
 		top: calc(-1000 / 2143 * 100%);
 		left: calc(-2400 / 3840 * 100%);
 		width: calc(6240 / 3840 * 100%);
 		height: calc(3143 / 2143 * 100%);
-		mask-image: linear-gradient(transparent 10%, #000 28%);
+	}
+	.name {
+		padding: 1rem;
+		font-size: 0.9375rem;
 	}
 }
-
-/* The words stand on the free paper over the garage. */
 @media (min-width: 1024px) {
 	.stage {
-		margin-top: -6rem;
+		aspect-ratio: 3840 / 1710;
 	}
 }
 
