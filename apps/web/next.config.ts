@@ -135,6 +135,12 @@ const nextConfig: NextConfig = {
 				destination: "/apple-icon",
 				permanent: false,
 			},
+			// Short address for the Panorama Vienna website draft.
+			{
+				source: "/panorama-vienna",
+				destination: "https://panoramavienna-entwurf.vercel.app",
+				permanent: false,
+			},
 			// English legal pages kept their own path names and now sit under /en.
 			{
 				source: "/imprint",
