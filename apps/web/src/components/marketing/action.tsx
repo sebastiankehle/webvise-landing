@@ -37,7 +37,10 @@ export function SubmitLabel({
 		<span className="relative inline-grid place-items-center">
 			<span className={busy ? "opacity-0" : undefined}>{children}</span>
 			{busy && (
-				<Loader2 aria-hidden="true" className="absolute size-4 animate-spin" />
+				<Loader2
+					aria-hidden="true"
+					className="absolute size-4 motion-safe:animate-spin"
+				/>
 			)}
 		</span>
 	);

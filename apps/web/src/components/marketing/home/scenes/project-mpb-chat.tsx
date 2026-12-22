@@ -14,7 +14,7 @@ import {
 import "./automate-scene.css";
 import "./project-mpb-chat.css";
 
-const site = "/images/case-studies/mp-bau-construction/chat-scene.webp";
+const site = "/images/case-studies/mp-bau-construction/chat-scene-v2.webp";
 
 // project card: the website of Märkische Projekt Bau and its AI
 // assistant. Beats: the pointer opens the chat from its button; the panel
@@ -156,7 +156,7 @@ export default function MpbChatScene() {
 							</Collapse>
 						</div>
 						<footer className="wva-compose">
-							<Text className="wva-placeholder">Nachricht eingeben...</Text>
+							<Text className="wva-placeholder">Nachricht eingeben…</Text>
 							<span className="wva-send">
 								<Icon name="send" size={12} />
 							</span>

@@ -1,3 +1,4 @@
+export const OPEN_CONSENT = "webvise:open-consent";
 export const CONSENT_STORAGE_KEY = "webvise-consent-v1";
 
 export type ConsentChoice = "granted" | "denied";

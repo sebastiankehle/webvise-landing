@@ -1,7 +1,7 @@
 "use client";
 
 import { Check, Copy } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 
 import {
@@ -61,7 +61,7 @@ const quietButtonClassName = actionVariants({
 // A selectable answer: the inner card corner, outlined in brand once chosen.
 const optionClassName =
 	"flex cursor-pointer items-start gap-3 rounded-[0.875rem] border border-foreground/[0.1] p-4 transition-colors hover:border-foreground/25 has-[[data-checked]]:border-brand has-[[data-checked]]:bg-brand/10 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring/50";
-const headingClassName = "scroll-mt-28 outline-none";
+const headingClassName = "scroll-mt-14 outline-none";
 
 const PROJECT_GROUPS = ["launch", "operate", "automate"] as const;
 const COPIED_MS = 2000;
@@ -242,6 +242,7 @@ function Questionnaire({
 	step: number;
 }) {
 	const t = useTranslations("projectScope");
+	const locale = useLocale();
 	const question = QUESTION_ORDER[step] as QuestionId;
 	const total = QUESTION_ORDER.length;
 	const isLast = step === total - 1;
@@ -260,7 +261,11 @@ function Questionnaire({
 				}
 			}}
 		>
-			<Progress className="gap-2" value={((step + 1) / total) * 100}>
+			<Progress
+				className="gap-2"
+				locale={locale}
+				value={((step + 1) / total) * 100}
+			>
 				<ProgressLabel className="text-muted-foreground text-sm tabular-nums">
 					{t("form.progress", { current: step + 1, total })}
 				</ProgressLabel>
@@ -594,7 +599,11 @@ export default function ProjectScopeEstimator({
 	// biome-ignore lint/correctness/useExhaustiveDependencies: refocus whenever the step or view changes
 	useEffect(() => {
 		if (hasMoved.current) {
-			headingRef.current?.focus();
+			headingRef.current?.focus({ preventScroll: true });
+			headingRef.current?.scrollIntoView({
+				block: "start",
+				behavior: "instant",
+			});
 		}
 	}, [step, showResult]);
 

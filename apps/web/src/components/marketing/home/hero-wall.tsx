@@ -18,10 +18,7 @@ export default function HeroWall({
 		{ name: "route", src: "/images/campaign/route.webp", width: 270 },
 		{
 			name: "site",
-			src:
-				lang === "de"
-					? "/images/case-studies/mp-bau-construction/site-hero.webp"
-					: "/images/campaign/site-hero-en.webp",
+			src: `/images/case-studies/mp-bau-construction/site-hero-${lang}-v2.webp`,
 			width: 420,
 		},
 		{ name: "orders", src: `/images/campaign/orders-${lang}.webp`, width: 345 },

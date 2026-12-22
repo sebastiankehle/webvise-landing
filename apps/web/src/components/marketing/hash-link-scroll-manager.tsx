@@ -51,7 +51,12 @@ function scrollToHash(hash: string, behavior: ScrollBehavior = "smooth") {
 		return false;
 	}
 
-	target.scrollIntoView({ behavior, block: "start" });
+	target.scrollIntoView({
+		behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+			? "instant"
+			: behavior,
+		block: "start",
+	});
 	return true;
 }
 

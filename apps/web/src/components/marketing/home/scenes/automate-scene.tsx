@@ -12,7 +12,7 @@ import {
 } from "@/components/stageshow/kit";
 import "./automate-scene.css";
 
-const site = "/images/home/services/mpb-site.webp";
+const site = "/images/home/services/mpb-site-v2.webp";
 
 // Service card "Automate": the AI assistant on a builder's site,
 // answering. Beats: the pointer picks one of the assistant's own suggested
@@ -35,7 +35,7 @@ const QUESTIONS = [
 	"Bilden Sie Lehrlinge aus?",
 ];
 const ANSWER =
-	"Ja. Beim Schlüsselfertigbau koordinieren wir alle Gewerke inklusive Planung, Bauantrag und Bauleitung.";
+	"Ja. Beim Schlüsselfertigbau übernehmen wir mit unseren Partnern die notwendigen Gewerke und die Koordination.";
 const WORDS = ANSWER.split(" ").length;
 
 const initial: S = { asked: false, phase: "idle", words: 0 };
@@ -130,7 +130,7 @@ export default function AutomateScene() {
 							</Collapse>
 						</div>
 						<footer className="wva-compose">
-							<Text className="wva-placeholder">Nachricht eingeben...</Text>
+							<Text className="wva-placeholder">Nachricht eingeben…</Text>
 							<span className="wva-send">
 								<Icon name="send" size={12} />
 							</span>

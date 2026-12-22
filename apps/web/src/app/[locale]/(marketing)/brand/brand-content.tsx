@@ -407,6 +407,7 @@ export default function BrandContent() {
 										copiedLabel={t("sections.colour.copied")}
 										copyLabel={t("sections.colour.copy")}
 										key={value}
+										manualLabel={t("sections.colour.copyManually")}
 										tone={tone}
 										value={value}
 									/>

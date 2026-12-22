@@ -5,7 +5,7 @@ import { type ReactNode, useState } from "react";
 import { cn } from "@/lib/utils";
 
 const chip =
-	"inline-flex h-9 items-center rounded-sm px-3 text-sm outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-ring/70";
+	"inline-flex min-h-9 pointer-coarse:min-h-11 items-center rounded-sm px-3 text-sm outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-ring/70";
 
 /** The project grid with a row of fields above it. Picking a field keeps the
  * projects that back that field's page; "all" shows every project. */

@@ -1,17 +1,18 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { actionVariants } from "@/components/marketing/action";
 import { IntentLink } from "@/components/marketing/intent-link";
 import { usePathname } from "@/i18n/navigation";
 import {
 	clearAnalyticsStorage,
+	OPEN_CONSENT,
 	readConsent,
 	writeConsent,
 } from "@/lib/consent";
-import { getPostHog } from "@/lib/posthog-client";
+import { getPostHog, loadedPostHog } from "@/lib/posthog-client";
 import { cn } from "@/lib/utils";
 
 export function ConsentBanner({ inline = false }: { inline?: boolean }) {
@@ -25,34 +26,62 @@ export function ConsentBanner({ inline = false }: { inline?: boolean }) {
 	return <ConsentNotice compact={onLanding} inline={onRequest} />;
 }
 
-function ConsentNotice({
-	inline,
-	compact,
-}: {
-	inline: boolean;
-	compact: boolean;
-}) {
+function ConsentNotice(placement: { inline: boolean; compact: boolean }) {
 	const question =
 		useLocale() === "de"
 			? "Dürfen wir mit Cookies messen, wie diese Seite genutzt wird?"
 			: "May we use cookies to measure how people use this page?";
 	const t = useTranslations("consent");
 	const [visible, setVisible] = useState(false);
+	const [review, setReview] = useState(false);
+	const notice = useRef<HTMLDivElement>(null);
+	const trigger = useRef<HTMLElement | null>(null);
 	const [closing, setClosing] = useState(false);
 
 	useEffect(() => {
 		if (readConsent() === null) {
 			setVisible(true);
 		}
+
+		const reopen = () => {
+			trigger.current =
+				document.activeElement instanceof HTMLElement
+					? document.activeElement
+					: null;
+			setReview(true);
+			setClosing(false);
+			setVisible(true);
+		};
+		window.addEventListener(OPEN_CONSENT, reopen);
+		return () => window.removeEventListener(OPEN_CONSENT, reopen);
 	}, []);
+
+	useEffect(() => {
+		if (review && !closing) {
+			notice.current?.focus({ preventScroll: true });
+		}
+		if (!closing) {
+			return;
+		}
+		const timer = window.setTimeout(() => {
+			setVisible(false);
+			setReview(false);
+			setClosing(false);
+			trigger.current?.focus({ preventScroll: true });
+			trigger.current = null;
+		}, 300);
+		return () => window.clearTimeout(timer);
+	}, [review, closing]);
 
 	if (!visible) {
 		return null;
 	}
+	const { inline, compact } = review
+		? { inline: false, compact: false }
+		: placement;
 
 	function dismiss() {
 		setClosing(true);
-		window.setTimeout(() => setVisible(false), 300);
 	}
 
 	function handleAccept() {
@@ -62,8 +91,17 @@ function ConsentNotice({
 	}
 
 	function handleDecline() {
+		const revoke = readConsent() === "granted";
+		if (revoke) {
+			loadedPostHog()?.reset();
+		}
 		writeConsent("denied");
 		clearAnalyticsStorage();
+		// Only unload active analytics scripts after an explicit withdrawal.
+		if (revoke && (loadedPostHog() || "gtag" in window)) {
+			window.location.reload();
+			return;
+		}
 		dismiss();
 	}
 
@@ -72,11 +110,11 @@ function ConsentNotice({
 			aria-label={t("ariaLabel")}
 			aria-live="polite"
 			className={cn(
-				"motion-reduce:animate-none",
+				"outline-none motion-reduce:animate-none",
 				!(inline || compact) && "site-consent",
 				inline
 					? "mt-6"
-					: "fixed inset-x-0 bottom-0 z-[45] px-4 pb-4 md:inset-x-auto md:right-6 md:bottom-6 md:left-auto md:w-[380px] md:px-0 md:pb-0",
+					: "fixed inset-x-0 bottom-0 z-[45] overscroll-contain px-4 pb-4 md:inset-x-auto md:right-6 md:bottom-6 md:left-auto md:w-[380px] md:px-0 md:pb-0 [@media(max-height:24rem)]:max-h-dvh [@media(max-height:24rem)]:overflow-y-auto",
 				compact &&
 					"@container mx-auto max-w-[660px] px-3 pb-3 md:inset-x-0 md:bottom-4 md:w-full md:px-0 md:pb-0 [@media(max-height:30rem)]:static [@media(max-height:779px)_or_(width<360px)]:max-md:static [@media(max-height:779px)_or_(width<360px)]:max-md:my-4 [@media(max-height:779px)_or_(width<360px)]:max-md:p-0",
 				closing
@@ -85,7 +123,9 @@ function ConsentNotice({
 				!compact &&
 					(closing ? "slide-out-to-bottom-4" : "slide-in-from-bottom-4")
 			)}
+			ref={notice}
 			role="dialog"
+			tabIndex={-1}
 		>
 			<div
 				className={cn(

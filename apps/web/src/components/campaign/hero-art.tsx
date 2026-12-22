@@ -38,11 +38,7 @@ function Websites({ locale, targeted }: ArtProps) {
 				loading="eager"
 				quality={90}
 				sizes="(max-width: 767px) 84vw, 760px"
-				src={
-					de
-						? "/images/case-studies/mp-bau-construction/site-hero.webp"
-						: "/images/campaign/site-hero-en.webp"
-				}
+				src={`/images/case-studies/mp-bau-construction/site-hero-${locale}-v2.webp`}
 				width={2880}
 			/>
 		</div>

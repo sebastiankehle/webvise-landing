@@ -54,10 +54,6 @@ const nextConfig: NextConfig = {
 				search: `?v=${SCREENCURVE_VERSION}`,
 			})),
 			{
-				pathname: "/images/home/work/mpb.webp",
-				search: "?v=20261115-chat",
-			},
-			{
 				pathname: "/images/case-studies/webvise/**",
 				search: "?v=20261117-badge",
 			},

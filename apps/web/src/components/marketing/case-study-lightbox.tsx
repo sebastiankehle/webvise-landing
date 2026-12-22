@@ -1,8 +1,9 @@
 "use client";
 
-import { XIcon } from "lucide-react";
+import { XIcon, ZoomIn, ZoomOut } from "lucide-react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
+import { useLayoutEffect, useRef, useState } from "react";
 import { marketingSurfaceClassName } from "@/components/marketing/section-wrapper";
 import {
 	Dialog,
@@ -59,13 +60,13 @@ const imageDimensions: Record<string, { height: number; width: number }> = {
 		height: 9832,
 		width: 1440,
 	},
-	"/images/case-studies/webvise/fullpage-de-v11.webp": {
-		height: 15_631,
-		width: 1685,
+	"/images/case-studies/webvise/fullpage-de-v12.webp": {
+		height: 15_899,
+		width: 1714,
 	},
-	"/images/case-studies/webvise/fullpage-en-v11.webp": {
-		height: 15_416,
-		width: 1685,
+	"/images/case-studies/webvise/fullpage-en-v12.webp": {
+		height: 15_680,
+		width: 1714,
 	},
 	// Screencurve's app views, 1800 × 914 CSS at 2880 px wide, both locales
 	...Object.fromEntries(
@@ -85,6 +86,16 @@ export default function CaseStudyLightbox({
 	alt,
 }: CaseStudyLightboxProps) {
 	const t = useTranslations("caseStudies");
+	const [zoomed, setZoomed] = useState(false);
+	const panel = useRef<HTMLDivElement>(null);
+	useLayoutEffect(() => {
+		const el = panel.current;
+		if (!el) {
+			return;
+		}
+		el.scrollLeft = zoomed ? (el.scrollWidth - el.clientWidth) / 2 : 0;
+		el.scrollTop = 0;
+	}, [zoomed]);
 	const dimensions = imageDimensions[src.split("?")[0]] ?? {
 		height: 768,
 		width: 1512,
@@ -93,42 +104,78 @@ export default function CaseStudyLightbox({
 	const landscape = dimensions.width > dimensions.height;
 
 	return (
-		<Dialog onOpenChange={onOpenChange} open={open}>
+		<Dialog
+			onOpenChange={(value) => {
+				if (!value) {
+					setZoomed(false);
+				}
+				onOpenChange(value);
+			}}
+			open={open}
+		>
 			<DialogPortal>
 				<DialogOverlay
 					className={`${marketingSurfaceClassName("inverted")} bg-background/90 backdrop-blur-sm`}
 				/>
 				<DialogContent
 					className={cn(
-						"data-open:zoom-in-97 data-closed:zoom-out-97 fixed inset-0 mx-auto translate-x-0 translate-y-0 overflow-y-auto overscroll-contain bg-transparent p-0 ring-0 sm:inset-6",
+						"data-open:zoom-in-97 data-closed:zoom-out-97 fixed inset-0 mx-auto translate-x-0 translate-y-0 overflow-y-auto overscroll-contain bg-transparent p-0 ring-0 max-lg:inset-0 max-lg:max-w-none max-lg:grid-cols-1 max-lg:grid-rows-1 max-lg:overflow-hidden lg:inset-6",
 						landscape
-							? "max-w-[1400px] sm:max-w-[min(1400px,calc(100vw-3rem))]"
-							: "max-w-3xl sm:max-w-3xl"
+							? "max-w-[1400px] lg:max-w-[min(1400px,calc(100vw-3rem))]"
+							: "max-w-3xl lg:max-w-3xl"
 					)}
 					showCloseButton={false}
 				>
 					<DialogTitle className="sr-only">{alt}</DialogTitle>
-					<div className="flex min-h-full">
-						<Image
-							alt={alt}
-							className="m-auto h-auto w-full"
-							height={dimensions.height}
-							quality={100}
-							sizes={
-								landscape
-									? "(max-width: 1400px) 100vw, 1400px"
-									: "(max-width: 768px) 100vw, 768px"
-							}
-							src={src}
-							unoptimized
-							width={dimensions.width}
-						/>
+					<button
+						aria-label={zoomed ? t("zoomOut") : t("expandImage")}
+						className={`${marketingSurfaceClassName("inverted")} absolute top-3 right-[4.5rem] z-[60] grid size-11 place-items-center border border-border bg-card/90 text-foreground focus-visible:ring-2 lg:hidden`}
+						onClick={() => setZoomed(!zoomed)}
+						type="button"
+					>
+						{zoomed ? (
+							<ZoomOut aria-hidden className="size-5" />
+						) : (
+							<ZoomIn aria-hidden className="size-5" />
+						)}
+					</button>
+					<div
+						className="max-lg:mt-16 max-lg:min-h-0 max-lg:overflow-auto max-lg:overscroll-contain lg:contents"
+						ref={panel}
+					>
+						<div
+							className={cn(
+								"flex min-h-full",
+								zoomed && "max-lg:w-[max(200%,60rem)]"
+							)}
+						>
+							<Image
+								alt={alt}
+								className={cn(
+									"m-auto h-auto w-full",
+									landscape &&
+										!zoomed &&
+										"max-lg:max-h-[calc(100dvh-4rem)] max-lg:object-contain"
+								)}
+								height={dimensions.height}
+								loading="eager"
+								quality={100}
+								sizes={
+									landscape
+										? "(max-width: 1400px) 100vw, 1400px"
+										: "(max-width: 768px) 100vw, 768px"
+								}
+								src={src}
+								unoptimized
+								width={dimensions.width}
+							/>
+						</div>
 					</div>
 				</DialogContent>
 				<DialogClose
 					render={
 						<button
-							className={`${marketingSurfaceClassName("inverted")} fixed top-4 right-4 z-[60] flex size-10 items-center justify-center border border-border bg-card/80 text-foreground/80 outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring/50 sm:top-3 sm:right-3`}
+							className={`${marketingSurfaceClassName("inverted")} fixed top-3 right-4 z-[60] flex size-11 items-center justify-center border border-border bg-card/80 text-foreground/80 outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring/50 lg:right-3 lg:size-10`}
 							type="button"
 						/>
 					}
