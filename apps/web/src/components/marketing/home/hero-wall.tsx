@@ -1,7 +1,10 @@
 import Image from "next/image";
 import "./hero-wall.css";
 
-/** Artwork shared with the website, order software and automation campaigns. */
+/** Artwork shared with the reels and the website, order software and
+ * automation campaigns. On arrival the cards fan out once from behind the
+ * middle one, then the picture holds still. `width` is the drawn width at
+ * the full 1232px. */
 export default function HeroWall({
 	label,
 	locale,
@@ -11,18 +14,20 @@ export default function HeroWall({
 }) {
 	const lang = locale === "de" ? "de" : "en";
 	const pictures = [
+		{ name: "booking", src: "/images/campaign/booking.webp", width: 270 },
+		{ name: "route", src: "/images/campaign/route.webp", width: 270 },
 		{
 			name: "site",
 			src:
 				lang === "de"
 					? "/images/case-studies/mp-bau-construction/site-hero.webp"
 					: "/images/campaign/site-hero-en.webp",
-			width: 380,
+			width: 420,
 		},
-		{ name: "orders", src: `/images/campaign/orders-${lang}.webp`, width: 310 },
-		{ name: "memory", src: "/images/campaign/memory.webp", width: 370 },
-		{ name: "plan", src: "/images/home/wall/floor-plan.webp", width: 196 },
-		{ name: "portal", src: "/images/home/wall/portal-pdf.webp", width: 185 },
+		{ name: "orders", src: `/images/campaign/orders-${lang}.webp`, width: 345 },
+		{ name: "memory", src: "/images/campaign/memory.webp", width: 395 },
+		{ name: "plan", src: "/images/home/wall/floor-plan.webp", width: 210 },
+		{ name: "portal", src: "/images/home/wall/portal-pdf.webp", width: 210 },
 	];
 	return (
 		<div aria-label={label} className="hw" role="img">
@@ -36,7 +41,7 @@ export default function HeroWall({
 							fill
 							loading="eager"
 							quality={90}
-							sizes={`(min-width:1080px) ${width}px, (min-width:640px) ${width / 10}vw, ${Math.round(width / 6)}vw`}
+							sizes={`(min-width:1280px) ${width}px, (min-width:640px) ${Math.round(width / 12)}vw, ${Math.round(width / 7)}vw`}
 							src={src}
 						/>
 					</div>

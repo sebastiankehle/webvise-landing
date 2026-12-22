@@ -6,11 +6,14 @@ import { FILM_CREDITS_SLUG } from "@/components/marketing/film-credits";
 import { H2 } from "@/components/ui/typography";
 import { getCaseStudies } from "@/data/case-studies";
 
-/** Six real project screens, the picture behind every banner. Screencurve's
- * show film stills, which the banner has no room to credit. */
+/** Screens the banner leaves out: Screencurve's show film stills, which it has
+ * no room to credit, and Rautenberg's note graph is near black on black. */
+const LEFT_OUT = new Set([FILM_CREDITS_SLUG, "rautenberg-pitch-engine"]);
+
+/** Six real project screens, the picture beside every banner's message. */
 export function bannerCovers(locale: string, offer?: string | null) {
 	const projects = getCaseStudies(locale).filter(
-		(project) => project.slug !== FILM_CREDITS_SLUG
+		(project) => !LEFT_OUT.has(project.slug)
 	);
 	if (offer) {
 		projects.sort(
@@ -25,7 +28,7 @@ export function bannerCovers(locale: string, offer?: string | null) {
 
 interface CtaBannerProps {
 	buttonText: string;
-	/** Screens of real projects, laid out as the picture behind the message. */
+	/** Screens of real projects, laid out as the picture beside the message. */
 	covers?: string[];
 	headline: ReactNode;
 	/** The booking page, unless the banner sits on a page with its own form. */
@@ -36,7 +39,7 @@ interface CtaBannerProps {
 	subtext: string;
 }
 
-/** One sentence, one action, set on a wall of the studio's own project
+/** One sentence, one action, beside a wall of the studio's own project
  * screens. */
 export function CtaBanner({
 	buttonText,
@@ -48,45 +51,44 @@ export function CtaBanner({
 	subtext,
 }: CtaBannerProps) {
 	return (
-		<div className="relative isolate overflow-hidden rounded-[24px] bg-[#0b0f14] px-6 py-20 text-center shadow-[0_0_0_1px_rgba(255,255,255,0.08)] md:py-28">
+		<div className="relative isolate overflow-hidden rounded-[24px] bg-[#0b0f14] shadow-[0_0_0_1px_rgba(255,255,255,0.08)] md:rounded-[28px]">
+			<div className="relative z-10 px-6 pt-12 pb-10 md:w-[52%] md:py-20 md:pl-14 lg:w-[46%] lg:pl-16">
+				{/* A headline that sets its own line breaks keeps them: no narrow
+				    measure breaks its sentences a second time */}
+				<H2 className="max-w-[20ch] text-white has-[br]:max-w-none">
+					{headline}
+				</H2>
+				<p className="mt-4 max-w-[44ch] text-lg text-white/75 leading-[1.6]">
+					{subtext}
+				</p>
+				<ActionLink arrow className="mt-9" href={href} location={location}>
+					{buttonText}
+				</ActionLink>
+			</div>
 			{covers.length > 0 && (
 				<div
 					aria-hidden="true"
-					className="pointer-events-none absolute -inset-x-[12%] -inset-y-[40%] -z-10 grid -rotate-6 grid-cols-3 content-center gap-4 opacity-45"
+					className="pointer-events-none relative h-52 md:absolute md:inset-y-0 md:right-0 md:h-auto md:w-[58%] md:[mask-image:linear-gradient(to_right,transparent,black_30%)]"
 				>
-					{covers.map((cover, index) => (
-						<span
-							className="relative aspect-[16/10] overflow-hidden rounded-[14px]"
-							key={cover}
-						>
-							<Image
-								alt=""
-								className="object-cover object-top"
-								fill
-								loading={shortPage && index % 3 === 1 ? "eager" : "lazy"}
-								sizes="(min-width: 768px) 34vw, 50vw"
-								src={cover}
-							/>
-						</span>
-					))}
+					<div className="absolute -inset-x-[6%] top-2 grid -rotate-6 grid-cols-2 gap-3 md:-top-[12%] md:-right-[14%] md:left-0 md:gap-5">
+						{covers.map((cover, index) => (
+							<span
+								className="relative aspect-[16/10] overflow-hidden rounded-[10px] shadow-[0_0_0_1px_rgba(255,255,255,0.1)] md:rounded-[14px]"
+								key={cover}
+							>
+								<Image
+									alt=""
+									className="object-cover object-top"
+									fill
+									loading={shortPage && index < 2 ? "eager" : "lazy"}
+									sizes="(min-width: 768px) 34vw, 50vw"
+									src={cover}
+								/>
+							</span>
+						))}
+					</div>
 				</div>
 			)}
-			{/* Darkens the wall towards the middle so the words stay readable */}
-			<div
-				aria-hidden="true"
-				className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,rgba(11,15,20,0.9)_0%,rgba(11,15,20,0.78)_45%,rgba(11,15,20,0.55)_100%)]"
-			/>
-			{/* A headline that sets its own line breaks keeps them: no narrow
-			    measure breaks its sentences a second time */}
-			<H2 className="mx-auto max-w-[20ch] text-white has-[br]:max-w-none">
-				{headline}
-			</H2>
-			<p className="mx-auto mt-4 max-w-[46ch] text-lg text-white/75 leading-[1.6]">
-				{subtext}
-			</p>
-			<ActionLink arrow className="mt-9" href={href} location={location}>
-				{buttonText}
-			</ActionLink>
 		</div>
 	);
 }

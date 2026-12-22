@@ -220,9 +220,7 @@ for (const lang of ["de", "en"] as const) {
 				await expect(
 					founder.getByRole("img", { name: "OpenAI Select Partner" })
 				).toBeVisible();
-				await expect(founder).toContainText(
-					de ? "Design & Entwicklung" : "Design & Engineering"
-				);
+				await expect(founder).toContainText("Design Engineer");
 				await expect(founder.locator("button,a")).toHaveCount(0);
 				await expect(main.locator("#terms p").first()).toContainText(
 					de ? "Im Erstgespräch" : "On our first call"
@@ -562,12 +560,8 @@ test("the entire visual story is visible above the consent notice on a first pho
 			]) {
 				await fresh.setViewportSize({ width, height });
 				const bottom = await fresh
-					.locator("#concept figure > div")
-					.evaluateAll((nodes) =>
-						Math.max(
-							...nodes.map((node) => node.getBoundingClientRect().bottom)
-						)
-					);
+					.locator("#concept figure")
+					.evaluate((node) => node.getBoundingClientRect().bottom);
 				const banner = await notice.boundingBox();
 				expect(bottom, `${lang}/${offer} at ${width}`).toBeLessThanOrEqual(
 					banner?.y ?? 0
@@ -630,18 +624,14 @@ for (const lang of ["de", "en"] as const) {
 						el.querySelector(selector)?.getBoundingClientRect();
 					const form = bounds("#request-note");
 					const consent = bounds('[role="dialog"]');
-					const art = Array.from(el.querySelectorAll("figure > div"), (n) =>
-						n.getBoundingClientRect()
-					);
-					if (!(form && consent)) {
+					const art = bounds("figure");
+					if (!(form && consent && art)) {
 						return false;
 					}
 					return (
 						form.bottom <= consent.top &&
 						form.bottom <= window.innerHeight &&
-						art.every(
-							(r) => r.bottom <= consent.top || r.top >= consent.bottom
-						) &&
+						(art.bottom <= consent.top || art.top >= consent.bottom) &&
 						document.documentElement.scrollWidth === window.innerWidth
 					);
 				});

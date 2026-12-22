@@ -344,6 +344,17 @@ export function getCaseStudies(
 	return caseStudies;
 }
 
+/** One of a project's screens with its text for screen readers: the picture at
+ * `index`, or the cover without one. */
+export function caseStudyScreen(
+	{ client, coverImage, imageAlts, images, title }: CaseStudy,
+	index?: number
+) {
+	const src = index === undefined ? coverImage : images?.[index];
+	const alt = index === undefined ? undefined : imageAlts?.[index];
+	return src ? { alt: alt ?? `${client}: ${title}`, src } : undefined;
+}
+
 export function getCaseStudyBySlug(
 	slug: string,
 	locale: string

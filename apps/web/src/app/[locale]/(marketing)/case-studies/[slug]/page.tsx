@@ -3,28 +3,31 @@ import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import JsonLd from "@/components/json-ld";
 import { ArrowLink } from "@/components/marketing/action";
-import {
-	CaseStudyCard,
-	measuredFigures,
-} from "@/components/marketing/case-study-card";
+import { measuredFigures } from "@/components/marketing/case-study-card";
 import CaseStudyGallery from "@/components/marketing/case-study-gallery";
-import CaseStudyHeroImage from "@/components/marketing/case-study-hero-image";
 import { CaseStudyViewer } from "@/components/marketing/case-study-image-action";
+import CaseStudyOpening from "@/components/marketing/case-study-opening";
 import CaseStudyScenes from "@/components/marketing/case-study-scenes";
 import {
 	FilmCredits,
 	FilmCreditsCaption,
 } from "@/components/marketing/film-credits";
+import CraftStage from "@/components/marketing/home/craft-stage";
+import { damperParts } from "@/components/marketing/home/damper-parts";
 import { hasProjectScene } from "@/components/marketing/home/scenes/project-scene-slugs";
+import { ColourBand } from "@/components/marketing/opening";
 import { QuoteAuthor } from "@/components/marketing/quote-author";
 import { SectionHeading } from "@/components/marketing/section-heading";
 import SectionWrapper, {
-	ConstructedGrid,
 	GridContainer,
 } from "@/components/marketing/section-wrapper";
 import StaggerChildren from "@/components/marketing/stagger-children";
+import { TechPillGroup } from "@/components/marketing/tech-pill-group";
+import WorkWall from "@/components/marketing/work-wall";
+import { projectWorld } from "@/components/marketing/worlds";
 import { H1, H2, H3 } from "@/components/ui/typography";
 import {
+	type CaseStudy,
 	getCaseStudies,
 	getCaseStudyBySlug,
 	getRelatedCaseStudies,
@@ -46,6 +49,10 @@ import { cn } from "@/lib/utils";
 
 const factLinkClassName =
 	"underline decoration-foreground/25 underline-offset-4 outline-none transition-colors duration-150 hover:decoration-foreground focus-visible:decoration-foreground";
+
+/** Signature scenes that need the full width; the rest stand beside their
+ * lines. */
+const wideSignatures = new Set(["screencurve", "vellkeep"]);
 
 export function generateStaticParams() {
 	return getCaseStudies("en").map((cs) => ({ slug: cs.slug }));
@@ -101,6 +108,53 @@ export async function generateMetadata({
 	};
 }
 
+/** What the client says and what was built, where the project has either. */
+function Results({
+	caseStudy: { results = [], testimonial },
+	title,
+}: {
+	caseStudy: CaseStudy;
+	title: string;
+}) {
+	if (!(results.length > 0 || testimonial)) {
+		return null;
+	}
+	return (
+		<SectionWrapper id="results" surface="alternate">
+			<StaggerChildren className="grid gap-y-14 md:gap-y-20">
+				{testimonial && (
+					<figure className="mx-auto max-w-[860px]">
+						<blockquote className="text-balance font-display text-foreground text-xl leading-[1.4] tracking-[-0.015em] md:text-[1.75rem] md:leading-[1.35]">
+							{testimonial.quote}
+						</blockquote>
+						<div className="mt-8">
+							<QuoteAuthor
+								author={testimonial.author}
+								detail={testimonial.role}
+							/>
+						</div>
+					</figure>
+				)}
+				{results.length > 0 && (
+					<div className="grid gap-x-6 gap-y-8 lg:grid-cols-[1fr_2.4fr]">
+						<H2>{title}</H2>
+						<ul className="grid content-start gap-x-10 border-foreground/[0.08] border-t md:grid-cols-2">
+							{results.map((item) => (
+								<li
+									className="border-foreground/[0.08] border-b py-4 text-base text-foreground leading-[1.6]"
+									key={item}
+								>
+									{item}
+								</li>
+							))}
+						</ul>
+					</div>
+				)}
+			</StaggerChildren>
+		</SectionWrapper>
+	);
+}
+
 export default async function CaseStudyPage({
 	params,
 }: {
@@ -115,11 +169,13 @@ export default async function CaseStudyPage({
 		notFound();
 	}
 
-	const [t, ts, tc, tschema] = await Promise.all([
+	const [t, ts, tc, th, tschema, parts] = await Promise.all([
 		getTranslations("caseStudies"),
 		getTranslations("services"),
 		getTranslations("customSystems"),
+		getTranslations("home"),
 		getTranslations("schema"),
+		damperParts(),
 	]);
 	const csUrl = localizedUrl(`/case-studies/${slug}`, locale);
 	const relatedCaseStudies = getRelatedCaseStudies(slug, locale, 3);
@@ -143,6 +199,47 @@ export default async function CaseStudyPage({
 		{ label: t("deliveryTime"), value: cs.deliveryTime },
 	].filter((fact): fact is { label: string; value: string } =>
 		Boolean(fact.value)
+	);
+
+	const world = projectWorld(cs.slug, cs.images);
+	const scenes = {
+		alt: `${cs.client}: ${cs.title}`,
+		imageAlts: cs.imageAlts,
+		images: cs.images,
+		metrics: cs.metrics,
+		results: cs.results,
+	};
+	const intro = (
+		<>
+			<H1 className="text-current [overflow-wrap:anywhere]">{cs.client}</H1>
+			<p className="mt-5 text-lg leading-[1.6] md:mt-6">{cs.excerpt}</p>
+			<dl className="mt-8 grid grid-cols-1 gap-x-6 gap-y-5 md:mt-10 min-[360px]:grid-cols-2">
+				{facts.map((fact) => (
+					<div key={fact.label}>
+						<dt className="text-sm opacity-75">{fact.label}</dt>
+						<dd className="mt-1 hyphens-auto text-base [overflow-wrap:anywhere]">
+							{fact.value}
+						</dd>
+					</div>
+				))}
+				{cs.liveUrl && (
+					<div>
+						<dt className="text-sm opacity-75">{t("liveProject")}</dt>
+						<dd className="mt-1 break-words text-base">
+							<a
+								aria-label={cs.liveUrlLabel}
+								className="underline decoration-current/40 underline-offset-4 outline-none transition-colors duration-150 hover:decoration-current focus-visible:decoration-current"
+								href={cs.liveUrl}
+								rel="noopener noreferrer"
+								target="_blank"
+							>
+								{new URL(cs.liveUrl).hostname.replace("www.", "")}
+							</a>
+						</dd>
+					</div>
+				)}
+			</dl>
+		</>
 	);
 
 	const jsonLd = {
@@ -215,223 +312,152 @@ export default async function CaseStudyPage({
 		<CaseStudyViewer key={cs.slug}>
 			<JsonLd data={jsonLd} />
 
-			<section className="relative pt-12 pb-16 md:pt-20 md:pb-24">
-				<ConstructedGrid variant="page" />
-				<GridContainer>
-					{/* CSS-only entrance: the first screen never waits for script */}
-					<div className="stagger-visible">
-						<div className="grid gap-x-6 gap-y-10 lg:grid-cols-12 lg:items-end">
-							<div className="lg:col-span-8">
-								<H1 className="[overflow-wrap:anywhere]">{cs.client}</H1>
-								<p className="mt-6 max-w-[58ch] text-foreground text-lg leading-[1.6]">
-									{cs.excerpt}
-								</p>
-							</div>
-							<dl className="grid grid-cols-1 gap-x-6 gap-y-5 lg:col-span-3 lg:col-start-10 lg:grid-cols-1 min-[400px]:grid-cols-2">
-								{facts.map((fact) => (
-									<div key={fact.label}>
-										<dt className="text-muted-foreground text-sm">
-											{fact.label}
-										</dt>
-										<dd className="mt-1 hyphens-auto text-base text-foreground [overflow-wrap:anywhere]">
-											{fact.value}
-										</dd>
-									</div>
-								))}
-								{cs.liveUrl && (
-									<div>
-										<dt className="text-muted-foreground text-sm">
-											{t("liveProject")}
-										</dt>
-										<dd className="mt-1 break-words text-base text-foreground">
-											<a
-												aria-label={cs.liveUrlLabel}
-												className={factLinkClassName}
-												href={cs.liveUrl}
-												rel="noopener noreferrer"
-												target="_blank"
-											>
-												{new URL(cs.liveUrl).hostname.replace("www.", "")}
-											</a>
-										</dd>
-									</div>
-								)}
-							</dl>
-						</div>
-
-						{/* Measured figures lead, before any picture */}
-						{figures.length > 0 && (
-							<dl
-								className={cn(
-									"mt-10 grid grid-cols-2 gap-x-6 gap-y-7 border-foreground/[0.08] border-y py-7 md:mt-14",
-									figures.length === 3 ? "md:grid-cols-3" : "md:grid-cols-4"
-								)}
-							>
-								{figures.slice(0, 4).map((metric) => (
-									<div className="flex flex-col-reverse" key={metric.label}>
-										<dt className="mt-2.5 text-muted-foreground text-sm leading-5">
-											{metric.label}
-										</dt>
-										<dd className="font-display text-3xl text-foreground leading-none md:text-4xl">
-											{metric.value}
-										</dd>
-									</div>
-								))}
-							</dl>
-						)}
-
-						{cs.coverImage && !hasProjectScene(cs.slug) && (
-							<div className="mt-12 md:mt-16">
-								<CaseStudyHeroImage
-									alt={`${cs.client}: ${cs.title}`}
-									fullPageImage={cs.fullPageImage}
-									src={cs.coverImage}
-								/>
-							</div>
-						)}
-						{hasProjectScene(cs.slug) && (
-							<CaseStudyScenes
-								alt={`${cs.client}: ${cs.title}`}
-								imageAlts={cs.imageAlts}
-								images={cs.images}
-								metrics={cs.metrics}
-								results={cs.results}
-								slug={cs.slug}
-							/>
-						)}
-						<FilmCreditsCaption slug={cs.slug} />
-					</div>
-				</GridContainer>
-			</section>
-
-			{cs.signature && (
-				<SectionWrapper id="signature" surface="inverted">
-					<StaggerChildren className="grid gap-x-6 gap-y-6 lg:grid-cols-12">
-						<H2 className="lg:col-span-6">{cs.signature.title}</H2>
-						<p className="max-w-[56ch] text-foreground/85 text-lg leading-[1.6] lg:col-span-5 lg:col-start-8">
-							{cs.signature.body}
-						</p>
-					</StaggerChildren>
-				</SectionWrapper>
+			{cs.slug === "kernspan" ? (
+				<CraftStage
+					codeNote={th("bento.damper.codeNote")}
+					first
+					id="opening"
+					parts={parts}
+				>
+					{intro}
+				</CraftStage>
+			) : (
+				<CaseStudyOpening caseStudy={cs}>
+					{intro}
+					<FilmCreditsCaption slug={cs.slug} />
+				</CaseStudyOpening>
 			)}
 
 			<SectionWrapper id="challenge-solution">
-				<StaggerChildren className="grid gap-x-6 gap-y-12 md:grid-cols-2 lg:grid-cols-12">
-					<div className="lg:col-span-5">
-						<H2>{t("challenge")}</H2>
-						<p className="mt-5 text-base text-foreground/80 leading-[1.6]">
-							{cs.challenge}
-						</p>
-					</div>
-					<div className="lg:col-span-6 lg:col-start-7">
-						<H2>{t("solution")}</H2>
-						<p className="mt-5 text-base text-foreground/80 leading-[1.6]">
-							{cs.solution}
-						</p>
-					</div>
-				</StaggerChildren>
-				{cs.images && cs.images.length > 0 && (
-					<div className="mt-14 md:mt-20">
-						<CaseStudyGallery
-							alt={cs.client}
-							alts={cs.imageAlts}
-							images={cs.images}
-							labels={cs.imageLabels}
-						/>
-					</div>
+				{/* Measured figures lead, where the project has them */}
+				{figures.length > 0 && (
+					<dl
+						className={cn(
+							"mb-14 grid grid-cols-2 gap-x-6 gap-y-7 md:mb-20",
+							figures.length === 3 ? "md:grid-cols-3" : "md:grid-cols-4"
+						)}
+					>
+						{figures.slice(0, 4).map((metric) => (
+							<div
+								className="flex flex-col-reverse justify-end border-foreground/15 border-t pt-5"
+								key={metric.label}
+							>
+								<dt className="mt-3 text-muted-foreground text-sm leading-5">
+									{metric.label}
+								</dt>
+								<dd className="font-display text-4xl text-foreground leading-none tracking-[-0.03em] md:text-5xl">
+									{metric.value}
+								</dd>
+							</div>
+						))}
+					</dl>
 				)}
+				<StaggerChildren className="grid gap-x-6 gap-y-12 md:grid-cols-2">
+					{[
+						{ body: cs.challenge, title: t("challenge") },
+						{ body: cs.solution, title: t("solution") },
+					].map(({ body, title }) => (
+						<div key={title}>
+							<H2>{title}</H2>
+							<p className="mt-5 max-w-[54ch] text-foreground/85 text-lg leading-[1.6]">
+								{body}
+							</p>
+						</div>
+					))}
+				</StaggerChildren>
+				<div
+					className="mt-14 grid gap-x-6 gap-y-8 border-foreground/[0.08] border-t pt-8 md:mt-20 md:grid-cols-2"
+					id="case-study-build"
+				>
+					{offeringLinks.length > 0 && (
+						<div>
+							<H3>{t("servicesLabel")}</H3>
+							<ul className="mt-3 flex max-w-[54ch] flex-wrap gap-x-6 gap-y-1.5">
+								{offeringLinks.map((offering) => (
+									<li key={offering.slug}>
+										<Link
+											className={`text-base text-foreground ${factLinkClassName}`}
+											href={{
+												pathname: "/services/[slug]",
+												params: { slug: offering.slug },
+											}}
+										>
+											{offering.title}
+										</Link>
+									</li>
+								))}
+							</ul>
+						</div>
+					)}
+					{cs.techStack.length > 0 && (
+						<div>
+							<H3>{t("techStackLabel")}</H3>
+							<div className="mt-4">
+								<TechPillGroup items={cs.techStack} />
+							</div>
+						</div>
+					)}
+				</div>
+			</SectionWrapper>
+
+			{cs.signature && (
+				<ColourBand className="py-14 md:py-24" id="signature" world={world}>
+					<GridContainer>
+						<div
+							className={cn(
+								"grid gap-x-10 gap-y-10",
+								!wideSignatures.has(cs.slug) &&
+									"lg:grid-cols-[5fr_7fr] lg:items-center"
+							)}
+						>
+							<StaggerChildren
+								className={cn(
+									"grid gap-5",
+									wideSignatures.has(cs.slug) &&
+										"gap-x-10 lg:grid-cols-[5fr_7fr]"
+								)}
+							>
+								<H2>{cs.signature.title}</H2>
+								<p className="max-w-[56ch] text-foreground/85 text-lg leading-[1.6]">
+									{cs.signature.body}
+								</p>
+							</StaggerChildren>
+							{hasProjectScene(cs.slug) && (
+								<CaseStudyScenes {...scenes} signature slug={cs.slug} />
+							)}
+						</div>
+					</GridContainer>
+				</ColourBand>
+			)}
+
+			<SectionWrapper id="views">
+				<h2 className="sr-only">{t("detailsTitle")}</h2>
+				<div className="grid grid-cols-1 gap-y-8">
+					{hasProjectScene(cs.slug) && (
+						<CaseStudyScenes {...scenes} slug={cs.slug} />
+					)}
+					<CaseStudyGallery
+						alt={cs.client}
+						alts={cs.imageAlts}
+						images={cs.images}
+						labels={cs.imageLabels}
+						show={world.gallery}
+					/>
+				</div>
 				<FilmCredits slug={cs.slug} />
 			</SectionWrapper>
 
-			<SectionWrapper id="case-study-build" surface="alternate">
-				<StaggerChildren className="grid gap-x-6 gap-y-14 lg:grid-cols-12">
-					{!(cs.results && cs.results.length > 0) && (
-						<h2 className="sr-only">{t("detailsTitle")}</h2>
-					)}
-					{cs.results && cs.results.length > 0 && (
-						<div className="lg:col-span-12">
-							<H2>{t("built")}</H2>
-							<ol className="mt-8 grid gap-x-10 border-foreground/[0.08] border-t md:grid-cols-2">
-								{cs.results.map((item, index) => (
-									<li
-										className="flex gap-5 border-foreground/[0.08] border-b py-4 text-base text-foreground leading-[1.6]"
-										key={item}
-									>
-										<span
-											aria-hidden="true"
-											className="w-6 shrink-0 text-muted-foreground text-sm tabular-nums leading-[1.75]"
-										>
-											{String(index + 1).padStart(2, "0")}
-										</span>
-										{item}
-									</li>
-								))}
-							</ol>
-						</div>
-					)}
-					{cs.testimonial && (
-						<figure className="lg:col-span-6">
-							<blockquote className="text-foreground text-lg leading-[1.6]">
-								{cs.testimonial.quote}
-							</blockquote>
-							<div className="mt-8">
-								<QuoteAuthor
-									author={cs.testimonial.author}
-									detail={cs.testimonial.role}
-								/>
-							</div>
-						</figure>
-					)}
+			<Results caseStudy={cs} title={t("built")} />
 
-					<div
-						className={
-							cs.testimonial
-								? "grid content-start gap-8 lg:col-span-5 lg:col-start-8"
-								: "grid gap-x-6 gap-y-8 md:grid-cols-2 lg:col-span-12"
-						}
-					>
-						{offeringLinks.length > 0 && (
-							<div>
-								<H3>{t("servicesLabel")}</H3>
-								<ul className="mt-3 grid gap-1.5">
-									{offeringLinks.map((offering) => (
-										<li key={offering.slug}>
-											<Link
-												className={`text-base text-foreground ${factLinkClassName}`}
-												href={{
-													pathname: "/services/[slug]",
-													params: { slug: offering.slug },
-												}}
-											>
-												{offering.title}
-											</Link>
-										</li>
-									))}
-								</ul>
-							</div>
-						)}
-						{cs.techStack.length > 0 && (
-							<div>
-								<H3>{t("techStackLabel")}</H3>
-								<p className="mt-3 max-w-[48ch] text-base text-foreground/80 leading-[1.6]">
-									{cs.techStack.join(", ")}
-								</p>
-							</div>
-						)}
-					</div>
-				</StaggerChildren>
-			</SectionWrapper>
 			{relatedCaseStudies.length > 0 && (
 				<SectionWrapper id="related-case-studies">
 					<SectionHeading
 						action={<ArrowLink href="/case-studies">{t("viewAll")}</ArrowLink>}
 						title={t("relatedTitle")}
 					/>
-					<StaggerChildren className="mt-10 grid gap-5 md:mt-14 md:grid-cols-2 lg:grid-cols-3">
-						{relatedCaseStudies.map((related) => (
-							<CaseStudyCard caseStudy={related} key={related.slug} />
-						))}
-					</StaggerChildren>
+					<div className="mt-10 md:mt-14">
+						<WorkWall bento projects={relatedCaseStudies} />
+					</div>
 				</SectionWrapper>
 			)}
 		</CaseStudyViewer>

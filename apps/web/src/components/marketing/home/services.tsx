@@ -43,18 +43,18 @@ export default async function Services() {
 							prefetch={false}
 						>
 							<div
-								className={`grid aspect-[16/10] place-items-center overflow-hidden rounded-[14px] ${backdrop[key]}`}
+								className={`grid aspect-[16/9] place-items-center overflow-hidden rounded-[14px] ${backdrop[key]}`}
 							>
 								<div
 									className={
 										key === "automate"
 											? "relative size-full"
-											: "relative aspect-[1.966] w-[92%] overflow-hidden rounded-lg shadow-lg ring-1 ring-black/5"
+											: "relative aspect-[1.966] w-[90%] overflow-hidden rounded-lg shadow-lg ring-1 ring-black/5"
 									}
 								>
 									<Image
 										alt=""
-										className="object-contain"
+										className="object-cover"
 										fill
 										quality={90}
 										sizes="(min-width:1322px) 392px, (min-width:1024px) 31vw, calc(100vw - 64px)"
@@ -82,7 +82,7 @@ export default async function Services() {
 									key={item.slug}
 								>
 									<Link
-										className="group/arrow flex min-h-12 items-center justify-between gap-3 rounded-sm py-3 text-base leading-snug outline-none hover:text-brand-readable focus-visible:ring-2 focus-visible:ring-foreground"
+										className="group/arrow flex min-h-11 items-center justify-between gap-3 rounded-sm py-2 text-base leading-snug outline-none hover:text-brand-readable focus-visible:ring-2 focus-visible:ring-foreground"
 										href={{
 											pathname: "/services/[slug]",
 											params: { slug: item.slug },

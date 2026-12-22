@@ -11,9 +11,7 @@ import {
 	RetrievalFigure,
 	SourceFigure,
 } from "@/components/marketing/home/scenes/hyyve-figures";
-import PageScroll from "@/components/marketing/home/scenes/page-scroll";
 import HyyveOrbit from "@/components/marketing/home/scenes/project-hyyve";
-import KernspanDamper from "@/components/marketing/home/scenes/project-kernspan";
 import type { ProjectSceneSlug } from "@/components/marketing/home/scenes/project-scene-slugs";
 import WhenNear from "@/components/marketing/home/scenes/when-near";
 import { SceneLayer, ScenePlayer } from "@/components/marketing/scene-player";
@@ -100,7 +98,7 @@ interface Facts {
  * suffix) or a metric drawn as a ring (`ring`, an index into its metrics).
  * `line` is the result or metric the tile stands for. `frame` replaces the
  * shape's classes, for a scene with its own shapes. A scene has a `name` (a
- * key of scenes.names) and pause and restart buttons, unless `controls` is
+ * key of scenes.names) and a pause button, unless `controls` is
  * false (it holds still or ends within 5 s) or puts them elsewhere;
  * `interactive` scenes name
  * their picture themselves; `stills` are what the server sends until the
@@ -115,10 +113,13 @@ interface Tile {
 	name?: string;
 	render?: (locale: Locale, facts: Facts) => ReactNode;
 	ring?: number;
-	shape: "film" | "full" | "tall" | "wide";
+	shape: "full" | "tall" | "wide";
 	/** For a screen whose crop has to be chosen: the sheet's top, its shape
 	 * and where the screen sits in it. */
 	sheet?: { aspect: number; position: string; top: string };
+	/** The scene the project is remembered by. It stands beside the lines that
+	 * tell it, not among the other tiles. */
+	signature?: true;
 	stills?: (locale: Locale) => { compact: string; wide: string };
 }
 
@@ -145,7 +146,8 @@ const metric = (index: number) => (facts: Facts) => {
 
 const FULL_WIDTH_SIZES = "(min-width: 1322px) 1272px, calc(100vw - 50px)";
 
-const tiles: Record<ProjectSceneSlug, Tile[]> = {
+/** Projects whose own screens tell it better than a scene have no tiles. */
+const tiles: Partial<Record<ProjectSceneSlug, Tile[]>> = {
 	finanzierungszertifikat: [
 		{
 			id: "form",
@@ -164,11 +166,10 @@ const tiles: Record<ProjectSceneSlug, Tile[]> = {
 		{
 			id: "summary",
 			shape: "wide",
-			line: result(2),
+			signature: true,
 			name: "summary",
 			render: () => <FzSummaryScene />,
 		},
-		{ id: "certificate", shape: "tall", line: result(4), image: 1 },
 	],
 	hyyve: [
 		{
@@ -203,45 +204,13 @@ const tiles: Record<ProjectSceneSlug, Tile[]> = {
 		},
 		{ id: "guard", shape: "tall", line: metric(2), image: 0 },
 	],
-	kernspan: [
-		{
-			id: "film",
-			interactive: true,
-			shape: "film",
-			line: metric(1),
-			name: "kernspan",
-			render: (locale) => (
-				<KernspanDamper
-					label={
-						locale === "de"
-							? "Position in der Zerlegung"
-							: "Position in the sequence"
-					}
-					priority
-					rail
-					sizes={FULL_WIDTH_SIZES}
-				/>
-			),
-		},
-		{ id: "first", shape: "wide", line: metric(0), image: 1 },
-		{ id: "second", shape: "tall", line: metric(2), image: 2 },
-	],
 	"maerkische-projekt-bau": [
-		// The site's own first screen leads: the house, half drawing, half built.
-		{ id: "hero", shape: "full", line: result(0), image: 3 },
 		{
 			id: "gaeb",
 			shape: "wide",
-			line: result(4),
+			signature: true,
 			name: "mpb",
 			render: () => <MpbScene />,
-		},
-		{
-			id: "assistant",
-			shape: "tall",
-			line: result(2),
-			name: "automate",
-			render: () => <AutomateScene />,
 		},
 		{
 			id: "takeoff",
@@ -250,7 +219,13 @@ const tiles: Record<ProjectSceneSlug, Tile[]> = {
 			name: "takeoff",
 			render: () => <TakeoffScene />,
 		},
-		{ id: "site", shape: "tall", line: result(1), image: 1 },
+		{
+			id: "assistant",
+			shape: "tall",
+			line: result(2),
+			name: "automate",
+			render: () => <AutomateScene />,
+		},
 	],
 	"old-world-labs": [
 		{
@@ -282,8 +257,8 @@ const tiles: Record<ProjectSceneSlug, Tile[]> = {
 			// A still: nothing moves
 			controls: false,
 			id: "vault",
-			shape: "tall",
-			line: result(0),
+			shape: "wide",
+			signature: true,
 			name: "vault",
 			render: (_locale, facts) => (
 				<VaultScene
@@ -293,10 +268,7 @@ const tiles: Record<ProjectSceneSlug, Tile[]> = {
 				/>
 			),
 		},
-	],
-	relay: [
-		{ id: "first", shape: "wide", image: 0 },
-		{ id: "second", shape: "tall", image: 1 },
+		{ id: "graph", shape: "tall", line: result(0), image: 2 },
 	],
 	screencurve: [
 		{
@@ -305,11 +277,11 @@ const tiles: Record<ProjectSceneSlug, Tile[]> = {
 			// The scene's phone design runs until the wide one is readable
 			// (1000px); a hairline keeps the white scene's edge on a light page
 			frame:
-				"aspect-[358/376] bg-white ring-1 ring-[#e3e8ee] @[1000px]:aspect-[1164/592] dark:ring-0",
+				"mx-auto aspect-[358/376] max-w-[32rem] bg-white ring-1 ring-[#e3e8ee] @[1000px]:aspect-[1164/592] @[1000px]:max-w-none dark:ring-0",
 			// On the phone design the composer runs along the foot, so the
 			// buttons sit over the film still at the top
 			controls: "top-3 right-3 @[1000px]:top-auto @[1000px]:bottom-3",
-			line: result(1),
+			signature: true,
 			name: "ask",
 			render: (locale) => <HeroScene locale={locale} />,
 			// The scene's own still (its last frame, as reduced motion shows it),
@@ -331,7 +303,7 @@ const tiles: Record<ProjectSceneSlug, Tile[]> = {
 			render: (locale) => <ScScene locale={locale} />,
 		},
 		// The Formatbibel from inside the panel's edge past its text column
-		// (14–61.7% of the screen's width, so the text keeps 16px and more clear
+		// (15.6–63.4% of the screen's width, so the text keeps 16px and more clear
 		// of the tile's edges); the sheet ends between its first chapter and the
 		// next heading (69% of its height), so no sentence is cut
 		{
@@ -339,30 +311,7 @@ const tiles: Record<ProjectSceneSlug, Tile[]> = {
 			shape: "tall",
 			line: result(0),
 			image: "formatbibel",
-			sheet: { aspect: 1.193, position: "35.5% 0%", top: "9%" },
-		},
-		// The product's own landing page, whole, as a visitor scrolls it. The
-		// page is white, so the tile gets the hairline of the scene above; the
-		// buttons sit at the foot, clear of the page's header
-		{
-			id: "landing",
-			shape: "full",
-			frame:
-				"aspect-[358/268] bg-white ring-1 ring-[#e3e8ee] @[600px]:aspect-[1164/592] dark:ring-0",
-			controls: "right-3 bottom-3",
-			line: result(9),
-			name: "scPage",
-			render: (locale) => (
-				<PageScroll
-					height={9120}
-					long
-					sizes="(min-width: 1320px) 1272px, 100vw"
-					src={versioned(
-						`/images/case-studies/screencurve/landing-page${locale === "de" ? "-de" : ""}.webp`
-					)}
-					width={2160}
-				/>
-			),
+			sheet: { aspect: 1.193, position: "39.7% 0%", top: "9%" },
 		},
 	],
 	vellkeep: [
@@ -370,6 +319,7 @@ const tiles: Record<ProjectSceneSlug, Tile[]> = {
 			id: "folder",
 			interactive: true,
 			shape: "full",
+			signature: true,
 			controls: false,
 			frame:
 				"h-[clamp(486px,128cqw,670px)] bg-[#edf4ff] @[720px]:h-[clamp(400px,51cqw,650px)]",
@@ -390,13 +340,10 @@ const tiles: Record<ProjectSceneSlug, Tile[]> = {
 			controls: false,
 			id: "scale",
 			shape: "wide",
-			line: result(5),
+			signature: true,
 			name: "vp",
 			render: (locale) => <VpScene locale={locale} />,
 		},
-		{ id: "topics", shape: "tall", line: result(3), image: 1 },
-		{ id: "method", shape: "wide", line: result(2), image: 0 },
-		{ id: "contact", shape: "tall", line: result(4), image: 2 },
 	],
 };
 
@@ -404,7 +351,6 @@ const frame =
 	"relative overflow-hidden rounded-[14px] bg-foreground/[0.04] shadow-[inset_0_0_0_1px_rgba(14,18,23,0.05)] dark:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.07)]";
 
 const shapes: Record<Tile["shape"], string> = {
-	film: "aspect-[4/3] bg-[#1f262d] @[600px]:aspect-[2/1]",
 	full: "aspect-[358/268] bg-[#0f1214] @[600px]:aspect-[1164/592]",
 	// No min-height here: with an aspect ratio it turns into a min-width
 	// (340px tall is 453px wide at 4:3) and pushes the tile off a phone screen
@@ -524,7 +470,7 @@ function rows(list: Tile[]): Tile[][] {
 	const out: Tile[][] = [];
 	let pair: Tile[] = [];
 	for (const tile of list) {
-		if (tile.shape === "full" || tile.shape === "film") {
+		if (tile.shape === "full") {
 			out.push([tile]);
 			continue;
 		}
@@ -540,9 +486,9 @@ function rows(list: Tile[]): Tile[][] {
 	return out;
 }
 
-/** A live scene in its tile: named for screen readers, with its pause and
- * restart buttons, and its stills until it loads. A scene with controls of
- * its own (the Kernspan rail) names its picture itself, so they stay
+/** A live scene in its tile: named for screen readers, with its pause
+ * button, and its stills until it loads. A scene with controls of
+ * its own (Vellkeep's cards) names its picture itself, so they stay
  * reachable. */
 function SceneTile({
 	facts,
@@ -580,20 +526,15 @@ function SceneTile({
 								? "object-contain min-[1050px]:object-cover"
 								: "object-cover"
 						}
-						fetchPriority="high"
 						fill
-						loading="eager"
+						loading="lazy"
 						sizes="calc(100vw - 50px)"
 						src={stills.compact}
 					/>
 				</picture>
 			)}
 			<SceneLayer>
-				{tile.shape === "film" ? (
-					tile.render?.(locale, facts)
-				) : (
-					<WhenNear>{tile.render?.(locale, facts)}</WhenNear>
-				)}
+				<WhenNear>{tile.render?.(locale, facts)}</WhenNear>
 			</SceneLayer>
 		</>
 	);
@@ -622,15 +563,21 @@ export default function CaseStudyScenes({
 	images,
 	metrics,
 	results,
+	signature = false,
 	slug,
 }: Facts & {
 	alt: string;
+	/** Only the project's signature scene, without a line of its own. */
+	signature?: boolean;
 	slug: ProjectSceneSlug;
 }) {
 	const locale: Locale = useLocale() === "de" ? "de" : "en";
 	const facts: Facts = { imageAlts, images, metrics, results };
+	const shown = (tiles[slug] ?? []).filter(
+		(tile) => Boolean(tile.signature) === signature
+	);
 
-	const content = (tile: Tile, firstRow: boolean) => {
+	const content = (tile: Tile) => {
 		if (tile.render) {
 			return <SceneTile facts={facts} locale={locale} tile={tile} />;
 		}
@@ -638,19 +585,6 @@ export default function CaseStudyScenes({
 		const picture = index === undefined ? undefined : images?.[index];
 		const pictureAlt =
 			(index === undefined ? undefined : imageAlts?.[index]) ?? alt;
-		if (picture && tile.shape === "full") {
-			// A whole screen of the project, shown whole
-			return (
-				<Image
-					alt={pictureAlt}
-					className="object-cover object-top"
-					fill
-					preload={firstRow}
-					sizes={FULL_WIDTH_SIZES}
-					src={picture}
-				/>
-			);
-		}
 		if (picture) {
 			// One of the project's own screens, set like the scenes: a framed
 			// sheet pinned top-left that runs off the right and the bottom
@@ -668,7 +602,6 @@ export default function CaseStudyScenes({
 						alt={pictureAlt}
 						className="object-cover object-left-top"
 						fill
-						preload={firstRow}
 						sizes="(min-width: 1322px) 806px, (min-width: 768px) calc(64.4vw - 45px), calc(118vw - 59px)"
 						src={picture}
 						style={tile.sheet && { objectPosition: tile.sheet.position }}
@@ -682,11 +615,14 @@ export default function CaseStudyScenes({
 		) : null;
 	};
 
+	if (shown.length === 0) {
+		return null;
+	}
 	let pairs = 0;
 	return (
-		<div className="mt-12 grid grid-cols-1 gap-y-8 md:mt-16">
-			{rows(tiles[slug]).map((row, rowIndex) => {
-				const lone = row[0].shape === "full" || row[0].shape === "film";
+		<div className="grid grid-cols-1 gap-y-8">
+			{rows(shown).map((row) => {
+				const lone = signature || row[0].shape === "full";
 				const flipped = !lone && pairs++ % 2 === 1;
 				return (
 					<div
@@ -708,7 +644,7 @@ export default function CaseStudyScenes({
 								key={tile.id}
 							>
 								<div className={cn(frame, tile.frame ?? shapes[tile.shape])}>
-									{content(tile, rowIndex === 0)}
+									{content(tile)}
 								</div>
 								<Line>{tile.line?.(facts)}</Line>
 							</figure>

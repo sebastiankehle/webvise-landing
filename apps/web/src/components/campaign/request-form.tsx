@@ -409,7 +409,7 @@ export function RequestButton({
 				// Focusing it must not scroll the form back into view and remove it.
 				className: compact
 					? "h-11 cursor-pointer -scroll-mt-20 px-4 max-[360px]:gap-1 max-[360px]:px-2.5 max-[360px]:text-sm"
-					: "h-auto min-h-14 w-full min-w-0 cursor-pointer whitespace-normal @max-[19rem]/offer:px-2 px-5 py-3 @min-[36rem]/offer:text-lg text-base shadow-[0_6px_14px_-7px_var(--foreground)] focus-visible:ring-foreground",
+					: "h-auto min-h-14 w-full min-w-0 cursor-pointer whitespace-normal @max-[19rem]/offer:px-2 px-5 py-3 @min-[36rem]/offer:text-lg text-base focus-visible:ring-foreground",
 			})}
 			onClick={() => {
 				const input = document.getElementById("request-email");

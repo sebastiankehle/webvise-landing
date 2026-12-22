@@ -27,6 +27,8 @@ for (const { path, label, next, note, width } of examples) {
 			reducedMotion: reduced ? "reduce" : "no-preference",
 		});
 		await page.goto(path);
+		// The cards load once their section comes near.
+		await page.locator("#signature").scrollIntoViewIfNeeded();
 		const folder = page.getByRole("group", { name: label });
 		const selected = folder.getByRole("button", { pressed: true });
 		const announcement = folder.locator('[aria-live="polite"]');

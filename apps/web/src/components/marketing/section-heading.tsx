@@ -13,7 +13,7 @@ export function SectionHeading({
 	action?: ReactNode;
 	className?: string;
 	description?: string;
-	title: string;
+	title: ReactNode;
 }) {
 	if (description) {
 		return (

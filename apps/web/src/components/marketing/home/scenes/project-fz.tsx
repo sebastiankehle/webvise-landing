@@ -1,13 +1,16 @@
 "use client";
 
 import {
+	ArrowLeft,
+	ArrowRight,
 	Building,
 	Building2,
+	Check,
 	House,
 	Search,
-	Check as Tick,
 	Trees,
 	Warehouse,
+	X,
 } from "lucide-react";
 import type { ComponentType } from "react";
 import {
@@ -21,30 +24,30 @@ import {
 import "./project-fz.css";
 
 // project card: the financing application of finanzierungszertifikat.com,
-// the buyer's side, in its own look. Beats: the pointer answers three
-// questions in turn, each answer moving the progress and the step count on;
-// on the fourth it types the household income. Plays once.
+// the buyer's side, in its own look. Beats: the pointer answers two questions
+// in turn, each answer moving the progress and the step count on; on the
+// third it types the postcode. Plays once.
 //
-// Real strings: the wordmark, the progress label, the four questions in the
-// order the application asks them, their answers, the income field's label,
-// Monatlich and Jährlich, Zurück and Weiter. The application has ten steps;
-// the scene shows the first four.
+// Real strings: the wordmark, the progress label, the three questions in the
+// order the application asks someone who is still searching, their answers,
+// the postcode's label and hint, Zurück and Weiter, and the application's own
+// percentages. The application has ten steps; the scene shows the first three.
 
 interface Choice {
-	icon?: ComponentType<{ size?: number; strokeWidth?: number }>;
+	icon: ComponentType<{ size?: number; strokeWidth?: number }>;
 	label: string;
 }
 
 interface S {
 	done: number;
-	income: string;
+	postcode: string;
 	step: number;
 }
 
 const STEPS: { choices: Choice[]; pick: number; question: string }[] = [
 	{
 		question: "Welche Immobilie möchten Sie finanzieren?",
-		pick: 2,
+		pick: 5,
 		choices: [
 			{ label: "Haus", icon: House },
 			{ label: "Reihenhaus", icon: Warehouse },
@@ -57,24 +60,18 @@ const STEPS: { choices: Choice[]; pick: number; question: string }[] = [
 	{
 		question: "Möchten Sie wissen, welcher Kaufpreis zu Ihnen passt?",
 		pick: 0,
-		choices: [{ label: "Ja" }, { label: "Nein" }],
-	},
-	{
-		question: "Berufliche Stellung",
-		pick: 0,
 		choices: [
-			{ label: "Angestellt" },
-			{ label: "Selbstständig" },
-			{ label: "Freiberuflich" },
-			{ label: "Beamter" },
+			{ label: "Ja", icon: Check },
+			{ label: "Nein", icon: X },
 		],
 	},
 ];
-const INCOME = "3.800";
+const POSTCODE = "10115";
+const PROGRESS = [0, 9, 18];
 const TOTAL = 10;
 
-const initial: S = { done: 0, income: "", step: 1 };
-const poster: S = { done: 3, income: INCOME, step: 4 };
+const initial: S = { done: 0, postcode: "", step: 1 };
+const poster: S = { done: 2, postcode: POSTCODE, step: 3 };
 
 async function script(a: Act<S>) {
 	await a.wait(1000);
@@ -88,11 +85,11 @@ async function script(a: Act<S>) {
 		a.put({ step: i + 2 });
 		await a.wait(550);
 	}
-	a.mark("income");
-	await a.move({ at: "income", x: 0.3, y: 0.5 });
+	a.mark("postcode");
+	await a.move({ at: "postcode", x: 0.3, y: 0.5 });
 	await a.wait(150);
-	await a.click({ at: "income", x: 0.3, y: 0.5 });
-	await a.type("income", INCOME, { interval: 120 });
+	await a.click({ at: "postcode", x: 0.3, y: 0.5 });
+	await a.type("postcode", POSTCODE, { interval: 120 });
 	await a.wait(300);
 	await a.move("rest", { duration: 700 });
 	await a.wait(2400);
@@ -119,13 +116,13 @@ export default function FzScene() {
 								<div className="wpf-progress-head">
 									<Text className="wpf-faint">Fortschritt Ihrer Anfrage</Text>
 									<span className="wpf-pct">
-										<Roll delay={150}>{`${s.done * 10} %`}</Roll>
+										<Roll delay={150}>{`${PROGRESS[s.done]} %`}</Roll>
 									</span>
 								</div>
 								<div className="wpf-track">
 									<span
 										className="wpf-fill"
-										style={{ width: `${s.done * 10}%` }}
+										style={{ width: `${PROGRESS[s.done]}%` }}
 									/>
 								</div>
 							</div>
@@ -139,39 +136,19 @@ export default function FzScene() {
 								>
 									<div className="wpf-step">
 										<Text className="wpf-q">{step.question}</Text>
-										<div
-											className={
-												step.choices.length === 2
-													? "wpf-tiles wpf-tiles--two"
-													: "wpf-tiles"
-											}
-										>
+										<div className="wpf-tiles">
 											{step.choices.map((choice, i) => {
 												const picked = i === step.pick;
 												return (
 													<span
-														className={
-															step.choices.length === 2
-																? "wpf-tile wpf-tile--tall"
-																: "wpf-tile"
-														}
+														className="wpf-tile"
 														data-cursor={picked ? "pointer" : undefined}
 														data-on={(picked && s.done > n) || undefined}
 														data-target={picked ? `pick-${n}` : undefined}
 														key={choice.label}
 													>
-														{choice.icon && (
-															<choice.icon size={14} strokeWidth={1.6} />
-														)}
+														<choice.icon size={15} strokeWidth={1.5} />
 														<Text>{choice.label}</Text>
-														{picked && (
-															<span
-																className="wpf-tick"
-																data-on={s.done > n || undefined}
-															>
-																<Tick size={9} strokeWidth={3} />
-															</span>
-														)}
 													</span>
 												);
 											})}
@@ -180,33 +157,35 @@ export default function FzScene() {
 								</Collapse>
 							))}
 
-							<Collapse from="below" open={s.step === 4} reveal="drop">
+							<Collapse from="below" open={s.step === 3} reveal="drop">
 								<div className="wpf-step">
-									<Text className="wpf-q">Haushaltsnettoeinkommen</Text>
-									<div className="wpf-seg">
-										<span className="wpf-seg-on">Monatlich</span>
-										<span>Jährlich</span>
-									</div>
-									<Text className="wpf-faint wpf-label">
-										Monatliches Haushaltsnettoeinkommen
+									<Text className="wpf-q">
+										Wo sollte sich Ihr Wunschobjekt befinden?
 									</Text>
+									<Text className="wpf-label">Postleitzahl</Text>
 									<span
 										className="wpf-field"
 										data-cursor="ibeam"
-										data-on={s.income.length > 0 || undefined}
-										data-target="income"
+										data-on={s.postcode.length > 0 || undefined}
+										data-target="postcode"
 									>
-										<span className="wpf-value">{s.income}</span>
+										<span className="wpf-value">{s.postcode}</span>
 										<span className="wpf-caret" />
-										<span className="wpf-unit">€</span>
 									</span>
+									<Text className="wpf-faint wpf-hint">
+										5-stellige PLZ des gewünschten Standorts
+									</Text>
 									<div className="wpf-nav">
-										<span className="wpf-back">Zurück</span>
+										<span className="wpf-back">
+											<ArrowLeft size={11} strokeWidth={2} />
+											Zurück
+										</span>
 										<span
 											className="wpf-go"
-											data-on={s.income.length > 0 || undefined}
+											data-on={s.postcode.length === 5 || undefined}
 										>
 											Weiter
+											<ArrowRight size={11} strokeWidth={2} />
 										</span>
 									</div>
 								</div>

@@ -80,11 +80,11 @@ export const customSystems: CustomSystem[] = [
 		faqCount: 3,
 		proof: {
 			caseStudySlug: "finanzierungszertifikat",
-			image: "/images/case-studies/ohyp-fintech/admin-dashboard-v2.webp",
+			image: "/images/case-studies/ohyp-fintech/admin-dashboard-v3.webp",
 			// A portal has two sides: what the client fills in, what the team sees.
 			shots: [
-				"/images/case-studies/ohyp-fintech/form-step-v2.webp",
-				"/images/case-studies/ohyp-fintech/admin-dashboard-v2.webp",
+				"/images/case-studies/ohyp-fintech/form-step-v3.webp",
+				"/images/case-studies/ohyp-fintech/admin-dashboard-v3.webp",
 			],
 		},
 	},
@@ -107,11 +107,11 @@ export const customSystems: CustomSystem[] = [
 		faqCount: 3,
 		proof: {
 			caseStudySlug: "finanzierungszertifikat",
-			image: "/images/case-studies/ohyp-fintech/form-step-v2.webp",
+			image: "/images/case-studies/ohyp-fintech/form-step-v3.webp",
 			still: true,
 			shots: [
-				"/images/case-studies/ohyp-fintech/landing-v2.webp",
-				"/images/case-studies/ohyp-fintech/admin-dashboard-v2.webp",
+				"/images/case-studies/ohyp-fintech/landing-v3.webp",
+				"/images/case-studies/ohyp-fintech/admin-dashboard-v3.webp",
 			],
 		},
 	},

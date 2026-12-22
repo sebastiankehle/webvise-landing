@@ -32,7 +32,6 @@ export const services: Service[] = [
 		faqCount: 4,
 		proof: {
 			caseStudySlug: "hyyve",
-			image: "/images/case-studies/hyyve/hero.webp",
 			// A landing page is shown as the page itself, not as a diagram.
 			still: true,
 		},
@@ -146,8 +145,8 @@ export const services: Service[] = [
 		proof: {
 			caseStudySlug: "finanzierungszertifikat",
 			shots: [
-				"/images/case-studies/ohyp-fintech/form-step-v2.webp",
-				"/images/case-studies/ohyp-fintech/admin-dashboard-v2.webp",
+				"/images/case-studies/ohyp-fintech/form-step-v3.webp",
+				"/images/case-studies/ohyp-fintech/admin-dashboard-v3.webp",
 			],
 		},
 	},

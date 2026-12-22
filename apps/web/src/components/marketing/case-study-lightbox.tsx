@@ -22,7 +22,11 @@ interface CaseStudyLightboxProps {
 }
 
 const imageDimensions: Record<string, { height: number; width: number }> = {
-	"/images/case-studies/hyyve/fullpage.webp": { height: 8254, width: 1512 },
+	"/images/case-studies/hyyve/fullpage-v2.webp": { height: 8391, width: 1512 },
+	"/images/case-studies/hyyve/fullpage-de-v2.webp": {
+		height: 8626,
+		width: 1512,
+	},
 	"/images/case-studies/vellkeep/site.webp": { height: 1152, width: 2268 },
 	"/images/case-studies/vellkeep/decision.webp": { height: 1152, width: 2268 },
 	"/images/case-studies/vellkeep/connectors.webp": {
@@ -38,8 +42,8 @@ const imageDimensions: Record<string, { height: number; width: number }> = {
 		height: 10_030,
 		width: 1512,
 	},
-	"/images/case-studies/ohyp-fintech/fullpage-v2.webp": {
-		height: 4423,
+	"/images/case-studies/ohyp-fintech/fullpage-v3.webp": {
+		height: 4096,
 		width: 1512,
 	},
 	"/images/case-studies/old-world-labs/fullpage.webp": {
@@ -51,17 +55,17 @@ const imageDimensions: Record<string, { height: number; width: number }> = {
 		width: 3024,
 	},
 	"/images/case-studies/relay/fullpage-v2.webp": { height: 7393, width: 1440 },
-	"/images/case-studies/von-platen-coaching/fullpage.webp": {
-		height: 9823,
+	"/images/case-studies/von-platen-coaching/fullpage-v2.webp": {
+		height: 9832,
 		width: 1440,
 	},
-	"/images/case-studies/webvise/fullpage-de-v3.webp": {
-		height: 14_250,
-		width: 1440,
+	"/images/case-studies/webvise/fullpage-de-v11.webp": {
+		height: 15_631,
+		width: 1685,
 	},
-	"/images/case-studies/webvise/fullpage-en-v3.webp": {
-		height: 14_011,
-		width: 1440,
+	"/images/case-studies/webvise/fullpage-en-v11.webp": {
+		height: 15_416,
+		width: 1685,
 	},
 	// Screencurve's app views, 1800 × 914 CSS at 2880 px wide, both locales
 	...Object.fromEntries(

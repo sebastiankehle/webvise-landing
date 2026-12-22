@@ -14,13 +14,7 @@ import SectionWrapper, {
 import { skillIcons } from "@/components/marketing/skill-icons";
 import StaggerChildren from "@/components/marketing/stagger-children";
 import WorkWall from "@/components/marketing/work-wall";
-import {
-	Caption,
-	H1,
-	H2,
-	H3,
-	inlineLinkClassName,
-} from "@/components/ui/typography";
+import { H1, H2, H3, inlineLinkClassName } from "@/components/ui/typography";
 import { getCaseStudies } from "@/data/case-studies";
 import { Link } from "@/i18n/navigation";
 import { type LocaleParams, pinLocale } from "@/i18n/static-locale";
@@ -223,7 +217,7 @@ export default async function AboutPage({ params }: { params: LocaleParams }) {
 				<GridContainer>
 					{/* CSS-only entrance: the first screen never waits for script */}
 					<div className="stagger-visible grid gap-x-6 gap-y-10 lg:grid-cols-12">
-						<div className="lg:col-span-8">
+						<div className="lg:col-span-7">
 							<H1>
 								<span className="mb-5 block font-sans text-base text-muted-foreground leading-normal tracking-normal">
 									<span className="text-foreground">{t("intro.name")}</span>
@@ -259,21 +253,21 @@ export default async function AboutPage({ params }: { params: LocaleParams }) {
 								))}
 							</ul>
 						</div>
-						<div className="lg:col-span-3 lg:col-start-10">
-							<div className="max-w-[300px] rounded-[20px] bg-card p-2 shadow-[0_0_0_1px_rgba(14,18,23,0.06),0_24px_48px_-36px_rgba(14,18,23,0.35)] lg:ml-auto dark:shadow-[0_0_0_1px_rgba(255,255,255,0.08)]">
-								<div className="relative aspect-square overflow-hidden rounded-[14px]">
+						<div className="lg:col-span-4 lg:col-start-9">
+							<div className="max-w-[410px] rounded-[24px] bg-card p-2 shadow-[0_0_0_1px_rgba(14,18,23,0.06),0_24px_48px_-36px_rgba(14,18,23,0.35)] lg:ml-auto dark:shadow-[0_0_0_1px_rgba(255,255,255,0.08)]">
+								<div className="relative aspect-square overflow-hidden rounded-[18px]">
 									<Image
 										alt={t("intro.name")}
 										className="object-cover"
 										fill
 										priority
 										quality={95}
-										sizes="284px"
+										sizes="394px"
 										src="/images/founder.jpeg"
 									/>
 								</div>
 							</div>
-							<div className="mt-6 flex max-w-[300px] flex-wrap items-center gap-3 lg:ml-auto xl:gap-6">
+							<div className="mt-6 flex max-w-[410px] flex-wrap items-center gap-3 lg:ml-auto xl:gap-6">
 								<OpenAiPartnerBadge className="w-[124px]" />
 								<ClaudeCodeBadge />
 							</div>
@@ -426,11 +420,7 @@ export default async function AboutPage({ params }: { params: LocaleParams }) {
 							)}
 							key={key}
 						>
-							<Caption className="mb-4 block text-brand-readable">
-								{"<"}
-								{t(`stack.sections.${key}.label`)}
-								{"/>"}
-							</Caption>
+							<H3 className="mb-4">{t(`stack.sections.${key}.label`)}</H3>
 							<div className="flex flex-wrap gap-2">
 								{skills.map(({ name, icon }) => (
 									<span

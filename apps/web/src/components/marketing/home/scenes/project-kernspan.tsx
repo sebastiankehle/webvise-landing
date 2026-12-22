@@ -69,7 +69,7 @@ export default function KernspanDamper({
 				if (gone || !canvas.current) {
 					return;
 				}
-				stage.current = mountDamper(canvas.current, el, {
+				const built = await mountDamper(canvas.current, el, {
 					// With the rail, the part keeps the band it sits in clear.
 					inset: rail ? 60 : 0,
 					onJourney: rail
@@ -81,6 +81,11 @@ export default function KernspanDamper({
 						: undefined,
 					onReady: () => setLive(true),
 				});
+				if (gone) {
+					built?.dispose();
+					return;
+				}
+				stage.current = built;
 			} catch {
 				// No WebGL: the still stays.
 			}

@@ -1,0 +1,147 @@
+/* A colour of its own behind an opening or a project's key scene, the same in
+   both themes. */
+.band {
+	--background: #f8fafb;
+	--foreground: #0e1217;
+	--muted-foreground: color-mix(in oklab, #0e1217 74%, var(--ground));
+
+	color: var(--foreground);
+	color-scheme: light;
+	background: var(--ground);
+}
+.band[data-ink="light"] {
+	--background: #0e1217;
+	--foreground: #fff;
+	--muted-foreground: color-mix(in oklab, #fff 80%, var(--ground));
+
+	color-scheme: dark;
+}
+
+/* Real screens, stacked like open windows. They run off the right
+   edge and the foot of the opening. Every measure is in --u, as in the funnel
+   pages' picture, whose windows these are. */
+.art {
+	position: relative;
+	height: 68vw;
+	container-type: size;
+	isolation: isolate;
+}
+.art > * {
+	--u: min(0.57cqw, 1cqh);
+	position: absolute;
+	top: calc(50% + var(--y) * var(--u));
+	left: calc(50% + var(--x) * var(--u));
+	width: calc(var(--w) * var(--u));
+}
+/* One shape for every screen, so nothing moves when a picture arrives. */
+.art img {
+	aspect-ratio: 1.75;
+	object-fit: cover;
+	object-position: left top;
+}
+.back {
+	--x: -14;
+	--y: -62;
+	--w: 116;
+	--drift: 3;
+}
+.main {
+	--x: -80;
+	--y: -38;
+	--w: 146;
+	--drift: -5;
+
+	z-index: 1;
+}
+.front {
+	--x: 6;
+	--y: 18;
+	--w: 92;
+	--drift: -14;
+
+	z-index: 2;
+}
+@media (width < 64rem) {
+	.main {
+		--y: -40;
+	}
+	.front {
+		--y: 14;
+	}
+}
+@media (width >= 64rem) {
+	.art {
+		position: absolute;
+		inset: 0 0 0 auto;
+		width: calc(50% + 40px);
+		height: auto;
+	}
+}
+
+/* A drawn picture, on the same ground as the band it stands in. */
+.picture {
+	position: relative;
+	display: grid;
+	place-items: center;
+	height: 72vw;
+	overflow: hidden;
+}
+.picture > div {
+	max-width: 40rem;
+}
+.picture > img {
+	object-position: 50% 90%;
+	mask-image: linear-gradient(to bottom, transparent, black 20%);
+}
+@media (width >= 48rem) and (width < 64rem) {
+	.picture {
+		height: 52vw;
+	}
+}
+@media (width >= 64rem) {
+	.picture {
+		position: absolute;
+		inset: 0 0 0 auto;
+		width: min(50%, 52rem);
+		height: auto;
+	}
+	/* A photo or drawing that fills the half fades into the ground */
+	.picture > img {
+		mask-image: linear-gradient(to right, transparent, black 8%);
+	}
+}
+
+/* The windows rise into place once, then drift apart a little as the page
+   scrolls on. */
+@media (prefers-reduced-motion: no-preference) {
+	.art > * {
+		animation: rise 900ms cubic-bezier(0.23, 1, 0.32, 1) backwards;
+	}
+	.main {
+		animation-delay: 60ms;
+	}
+	.front {
+		animation-delay: 140ms;
+	}
+	@supports (animation-timeline: scroll()) {
+		.art > * {
+			animation:
+				rise 900ms cubic-bezier(0.23, 1, 0.32, 1) backwards,
+				drift linear both;
+			animation-timeline: auto, scroll();
+			animation-range:
+				normal,
+				0 100svh;
+		}
+	}
+}
+@keyframes rise {
+	from {
+		translate: 0 calc(var(--u) * 12);
+	}
+}
+@keyframes drift {
+	to {
+		transform: translateY(calc(var(--u) * var(--drift)));
+	}
+}

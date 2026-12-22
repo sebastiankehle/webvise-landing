@@ -92,8 +92,8 @@ for (const [path, width, asset] of [
 	["/industries", 768, "admin-portal.webp"],
 	["/industries", 768, "assembly-v2.webp"],
 	["/industries", 1440, "screencurve-de.webp"],
-	["/case-studies/keel", 1440, "view-2.webp"],
-	["/decks/ai-consulting", 1440, "landing-v2.webp"],
+	["/case-studies/keel", 1440, "hero-v2.webp"],
+	["/decks/ai-consulting", 1440, "landing-v3.webp"],
 ] as const) {
 	test(`${path} discovers ${asset} immediately at ${width}px`, async ({
 		page,
@@ -120,7 +120,7 @@ for (const path of ["/unsubscribe", "/newsletter-confirmed"]) {
 		await expect(page.locator('main a[href="/book"]')).toHaveCount(0);
 		await expect(page.locator('footer input[type="email"]')).toHaveCount(0);
 		await expect(
-			page.locator('footer img[src*="landing-v2.webp"]')
+			page.locator('footer img[src*="landing-v3.webp"]')
 		).toHaveCount(0);
 	});
 }

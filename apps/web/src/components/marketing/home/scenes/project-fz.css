@@ -38,7 +38,7 @@
 		position: absolute;
 		top: 22px;
 		left: var(--gutter);
-		width: 316px;
+		width: 352px;
 		height: 290px;
 		background: var(--ss-surface);
 		border-radius: 10px;
@@ -112,22 +112,23 @@
 
 	.wpf-tiles {
 		display: grid;
-		grid-template-columns: 1fr 1fr;
+		grid-template-columns: repeat(3, 1fr);
 		gap: 7px;
 	}
 
-	/* The product's answer tiles: icon and label on a hairline */
+	/* The product's answer tiles: the icon over its label, green once chosen */
 	.wpf-tile {
-		position: relative;
 		display: flex;
-		gap: 8px;
-		align-items: center;
-		height: 34px;
-		padding: 0 10px;
-		font-size: 10.5px;
-		line-height: 14px;
-		color: var(--ss-text);
-		background: #f6f8f6;
+		flex-direction: column;
+		align-items: flex-start;
+		justify-content: space-between;
+		height: 52px;
+		padding: 8px 9px 7px;
+		font-size: 9.5px;
+		font-weight: 600;
+		line-height: 13px;
+		color: var(--ss-text-strong);
+		background: #eef1ec;
 		border-radius: 8px;
 		box-shadow: inset 0 0 0 1px var(--ss-line);
 		transition:
@@ -140,55 +141,41 @@
 
 	.wpf-tile svg {
 		flex: none;
+		color: var(--ss-text);
+		transition: color 0.2s ease;
 	}
 	.wpf-tile[data-hover] {
-		box-shadow: inset 0 0 0 1px rgb(31 35 31 / 0.3);
+		background: #e2e8e1;
+		box-shadow: inset 0 0 0 1px var(--ss-accent);
 	}
 	.wpf-tile[data-pressed] {
 		scale: 0.98;
 	}
 
 	.wpf-tile[data-on] {
-		color: var(--ss-text-strong);
-		background: #e9eee7;
-		box-shadow: inset 0 0 0 1.5px var(--ss-accent);
-	}
-
-	.wpf-tick {
-		display: grid;
-		place-items: center;
-		width: 14px;
-		height: 14px;
-		margin-left: auto;
 		color: #ffffff;
 		background: var(--ss-accent);
-		border-radius: 50%;
-		opacity: 0;
-		scale: 0.5;
-		transition:
-			opacity 0.2s ease,
-			scale 0.35s cubic-bezier(0.2, 1.4, 0.4, 1);
+		box-shadow: inset 0 0 0 1px var(--ss-accent);
 	}
-
-	.wpf-tick[data-on] {
-		opacity: 1;
-		scale: 1;
+	.wpf-tile[data-on] svg {
+		color: #ffffff;
 	}
 
 	/* Between Zurück and Weiter, on empty page */
 	.wpf-rest {
 		position: absolute;
-		top: 162px;
-		left: 150px;
+		top: 172px;
+		left: 170px;
 		width: 1px;
 		height: 1px;
 	}
 
-	/* One fact about the whole form: where the buyer is in its ten steps */
+	/* One fact about the whole form: where the buyer is in its ten steps. It
+	 * sits on the window's corner, clear of the progress and the tiles */
 	.wpf-count {
 		position: absolute;
-		top: 78px;
-		right: var(--gutter);
+		top: 9px;
+		right: 10px;
 		display: flex;
 		flex-direction: column;
 		gap: 1px;
@@ -216,10 +203,6 @@
 		color: var(--ss-text-faint);
 	}
 
-	.wpf-tile--tall {
-		height: 38px;
-	}
-
 	.wpf-nav {
 		display: flex;
 		align-items: center;
@@ -230,6 +213,7 @@
 	.wpf-back,
 	.wpf-go {
 		display: inline-flex;
+		gap: 5px;
 		align-items: center;
 		height: 26px;
 		padding: 0 12px;
@@ -239,8 +223,8 @@
 	}
 
 	.wpf-back {
-		color: var(--ss-text);
-		box-shadow: inset 0 0 0 1px var(--ss-line);
+		color: var(--ss-text-strong);
+		background: #dbe4dc;
 	}
 	.wpf-go {
 		color: #ffffff;
@@ -252,37 +236,21 @@
 		opacity: 1;
 	}
 
-	/* Monthly or yearly, as the application asks before the amount */
-	.wpf-seg {
-		display: inline-flex;
-		gap: 2px;
-		padding: 2px;
-		margin-bottom: 10px;
-		font-size: 10px;
-		font-weight: 600;
-		line-height: 14px;
-		color: var(--ss-text);
-		background: #f0f2f0;
-		border-radius: 999px;
-	}
-
-	.wpf-seg > span {
-		padding: 3px 10px;
-		border-radius: 999px;
-	}
-
-	.wpf-seg .wpf-seg-on {
-		color: var(--ss-text-strong);
-		background: #ffffff;
-		box-shadow: 0 1px 2px rgb(31 35 31 / 0.15);
-	}
-
 	.wpf-label {
 		display: block;
 		margin-bottom: 4px;
+		font-size: 9.5px;
+		font-weight: 600;
+		line-height: 13px;
+		color: var(--ss-text-strong);
 	}
 
-	/* The amount field: the typed figure, a caret, the currency */
+	.wpf-hint {
+		display: block;
+		margin-top: 5px;
+	}
+
+	/* The postcode field: the typed figures and a caret */
 	.wpf-field {
 		display: flex;
 		align-items: center;
@@ -308,12 +276,6 @@
 		margin-left: 1px;
 		background: var(--ss-text-strong);
 		animation: wpf-blink 1s steps(1) infinite;
-	}
-
-	.wpf-unit {
-		margin-left: auto;
-		font-weight: 400;
-		color: var(--ss-text-faint);
 	}
 }
 

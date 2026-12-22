@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
+import { HeroArt } from "@/components/campaign/hero-art";
 import { ActionArrow, ArrowLink } from "@/components/marketing/action";
 import Closing from "@/components/marketing/home/closing";
-import ServiceScene from "@/components/marketing/home/scenes/service-scene";
 import SectionWrapper, {
 	ConstructedGrid,
 	GridContainer,
@@ -104,19 +104,14 @@ export default async function ServicesPage({
 					surface={index % 2 === 0 ? "alternate" : "default"}
 				>
 					<div className="grid gap-x-12 gap-y-10 lg:grid-cols-12 lg:items-start">
-						<div className="lg:sticky lg:top-28 lg:col-span-5">
-							<div className="surface-card p-2">
-								<div className="relative aspect-[4/3] overflow-hidden rounded-[14px] bg-foreground/[0.04]">
-									<ServiceScene
-										kind={group.key}
-										locale={locale === "de" ? "de" : "en"}
-										priority={index === 0}
-										sizes="(min-width:1322px) 486px, (min-width:1024px) 41vw, calc(100vw - 66px)"
-									/>
-								</div>
-							</div>
+						<div className="lg:sticky lg:top-28 lg:col-span-6">
+							<HeroArt
+								card
+								locale={locale === "de" ? "de" : "en"}
+								offer={group.key}
+							/>
 						</div>
-						<div className="lg:col-span-6 lg:col-start-7">
+						<div className="lg:col-span-6">
 							<p className="text-brand-readable text-sm">
 								{t(`groups.${group.key}.title`)}
 							</p>

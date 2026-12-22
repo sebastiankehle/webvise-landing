@@ -88,7 +88,7 @@ export default async function Hero() {
 						</span>
 					</div>
 
-					<div className="mx-auto mt-6 max-w-[1030px] animate-none! md:mt-9">
+					<div className="mx-auto mt-6 max-w-[1232px] animate-none! md:mt-10">
 						<HeroWall label={t("stage.wall")} locale={locale} />
 					</div>
 				</div>

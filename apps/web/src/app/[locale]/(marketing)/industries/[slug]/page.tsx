@@ -9,6 +9,10 @@ import {
 	ArrowLink,
 } from "@/components/marketing/action";
 import { CaseStudyCard } from "@/components/marketing/case-study-card";
+import {
+	FILM_CREDITS_SLUG,
+	FilmStillsNote,
+} from "@/components/marketing/film-credits";
 import Closing from "@/components/marketing/home/closing";
 import ProjectScene, {
 	ProjectSceneDescription,
@@ -17,16 +21,18 @@ import {
 	hasProjectScene,
 	projectSceneControls,
 } from "@/components/marketing/home/scenes/project-scene-slugs";
+import Opening, {
+	mainWindow,
+	WindowScreen,
+	WindowStack,
+} from "@/components/marketing/opening";
 import { QuoteAuthor } from "@/components/marketing/quote-author";
 import { ScenePlayer } from "@/components/marketing/scene-player";
 import { SectionHeading } from "@/components/marketing/section-heading";
-import SectionWrapper, {
-	ConstructedGrid,
-	GridContainer,
-} from "@/components/marketing/section-wrapper";
+import SectionWrapper from "@/components/marketing/section-wrapper";
 import StaggerChildren from "@/components/marketing/stagger-children";
 import { H1, H2, H3 } from "@/components/ui/typography";
-import { getCaseStudyBySlug } from "@/data/case-studies";
+import { caseStudyScreen, getCaseStudyBySlug } from "@/data/case-studies";
 import { getIndustryBySlug, industries } from "@/data/industries";
 import { Link } from "@/i18n/navigation";
 import { pinLocale } from "@/i18n/static-locale";
@@ -97,7 +103,10 @@ export default async function IndustryPage({
 	const projects = industry.proof
 		.map((proof) => getCaseStudyBySlug(proof, locale))
 		.filter((project) => project !== undefined);
-	const lead = projects[0];
+	const [main, behind, before] = industry.windows.map(([project, image]) => {
+		const caseStudy = getCaseStudyBySlug(project, locale);
+		return caseStudy && caseStudyScreen(caseStudy, image);
+	});
 	// The second project's scene stands beside the list of what gets built;
 	// the first client with a quote speaks for the field.
 	const second = projects[1];
@@ -105,56 +114,35 @@ export default async function IndustryPage({
 
 	return (
 		<>
-			<section className="relative pt-12 pb-16 md:pt-20 md:pb-24">
-				<ConstructedGrid variant="page" />
-				<GridContainer>
-					{/* CSS-only entrance: the first screen never waits for script */}
-					<div className="stagger-visible grid gap-x-10 gap-y-12 lg:grid-cols-12 lg:items-center">
-						<div className="lg:col-span-6">
-							<H1>{t(`items.${slug}.title`)}</H1>
-							<p className="mt-6 max-w-[54ch] text-foreground text-lg leading-[1.6]">
-								{t(`items.${slug}.lead`)}
-							</p>
-							<ActionLink
-								arrow
-								className="mt-8"
-								href="/book"
-								location="industry_detail"
-							>
-								{th("hero.assessment")}
-							</ActionLink>
-						</div>
-						{lead && hasProjectScene(lead.slug) && (
-							<div className="rounded-[20px] bg-card p-2 shadow-[0_0_0_1px_rgba(14,18,23,0.06),0_24px_48px_-36px_rgba(14,18,23,0.35)] lg:col-span-6 dark:shadow-[0_0_0_1px_rgba(255,255,255,0.08)]">
-								<div className="relative aspect-[16/10] overflow-hidden rounded-[14px] bg-foreground/[0.04]">
-									{industry.cover ? (
-										<Image
-											alt={t(`items.${slug}.task`)}
-											className="object-cover object-top"
-											fill
-											preload
-											sizes="(min-width:1024px) 620px, 100vw"
-											src={industry.cover}
-										/>
-									) : (
-										<ScenePlayer
-											className="absolute inset-0"
-											controls={projectSceneControls(lead.slug)}
-										>
-											<ProjectScene
-												opening={lead.cardImage ?? lead.coverImage ?? ""}
-												priority
-												sizes="(min-width: 1024px) 620px, 100vw"
-												slug={lead.slug}
-											/>
-										</ScenePlayer>
-									)}
-								</div>
+			<Opening
+				picture={
+					<WindowStack screens={[behind, before]}>
+						{main && (
+							<div className={mainWindow}>
+								<WindowScreen {...main} main />
 							</div>
 						)}
-					</div>
-				</GridContainer>
-			</section>
+					</WindowStack>
+				}
+				surface="default"
+				world={{}}
+			>
+				<H1>{t(`items.${slug}.title`)}</H1>
+				<p className="mt-6 max-w-[54ch] text-foreground text-lg leading-[1.6]">
+					{t(`items.${slug}.lead`)}
+				</p>
+				<ActionLink
+					arrow
+					className="mt-8"
+					href="/book"
+					location="industry_detail"
+				>
+					{th("hero.assessment")}
+				</ActionLink>
+				{industry.windows.some(
+					([project]) => project === FILM_CREDITS_SLUG
+				) && <FilmStillsNote className="mt-8" slug={FILM_CREDITS_SLUG} />}
+			</Opening>
 
 			<SectionWrapper id="problems" surface="alternate">
 				<H2>{t("problemsTitle")}</H2>

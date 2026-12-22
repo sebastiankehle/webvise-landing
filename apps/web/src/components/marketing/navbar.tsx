@@ -3,7 +3,7 @@ import NavbarShell, {
 	type NavbarServiceGroup,
 } from "@/components/marketing/navbar-shell";
 import { getCaseStudies, getCaseStudyBySlug } from "@/data/case-studies";
-import { industries } from "@/data/industries";
+import { industries, industryCover } from "@/data/industries";
 import { getOfferingTranslationKey, offeringGroups } from "@/data/offerings";
 import { serviceScreens } from "@/data/service-screens";
 
@@ -52,7 +52,7 @@ export default async function Navbar() {
 				const proof = getCaseStudyBySlug(industry.proof[0], locale);
 				return {
 					image:
-						industry.cover ??
+						industryCover(industry, locale) ??
 						proof?.menuImage ??
 						proof?.cardImage ??
 						proof?.coverImage,

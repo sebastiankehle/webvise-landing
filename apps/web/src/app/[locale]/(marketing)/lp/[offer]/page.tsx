@@ -9,12 +9,14 @@ import {
 	CampaignChart,
 	HeadlineGraphic,
 } from "@/components/campaign/campaign-chart";
-import { CampaignCollage } from "@/components/campaign/launch-demo";
+import { HeroArt } from "@/components/campaign/hero-art";
 import { campaignFor } from "@/components/campaign/offers";
 import { Evidence, Examples, Founder } from "@/components/campaign/proof";
 import { RequestButton, RequestForm } from "@/components/campaign/request-form";
 import { ConsentBanner } from "@/components/marketing/consent-banner";
+import MarkDrawing from "@/components/marketing/mark-drawing";
 import { GridContainer } from "@/components/marketing/section-wrapper";
+import StaggerChildren from "@/components/marketing/stagger-children";
 import { H2, H3 } from "@/components/ui/typography";
 
 export async function generateMetadata({ params }: CampaignProps) {
@@ -33,10 +35,10 @@ export default async function Landing({ params, searchParams }: CampaignProps) {
 	return (
 		<div className="group/funnel">
 			<section
-				className="mx-auto grid max-w-[1232px] items-center gap-y-6 px-6 pt-5 pb-10 md:grid-cols-[1.14fr_1fr] md:gap-x-7 md:px-12 md:py-14 lg:gap-x-10 lg:py-[clamp(4rem,7vw,7.5rem)] [@media(max-height:610px)]:pt-1 [@media(max-height:780px)]:pt-3 [@media(max-height:850px)]:gap-y-3"
+				className="grid items-center gap-y-6 px-6 pt-5 pb-10 md:grid-cols-[1fr_1.15fr] md:gap-x-8 md:py-6 lg:gap-x-14 lg:pl-[max(1.5rem,calc((100%-79.5rem)/2))] max-md:[@media(max-height:610px)]:pt-1 max-md:[@media(max-height:780px)]:pt-3 max-md:[@media(max-height:850px)]:gap-y-3"
 				id="concept"
 			>
-				<div className="@container mx-auto w-full min-w-0 max-w-[600px]">
+				<div className="@container w-full min-w-0 max-w-[600px] max-md:mx-auto">
 					<div className="mb-4 flex @max-[20.5rem]:hidden w-fit items-center gap-2 text-base text-muted-foreground [@media(max-height:839px)]:hidden">
 						<Image
 							alt=""
@@ -47,7 +49,7 @@ export default async function Landing({ params, searchParams }: CampaignProps) {
 						/>
 						Sebastian Kehle · {t.specialty}
 					</div>
-					<h1 className="font-display text-[clamp(1.625rem,9.3cqi,3.3rem)] text-foreground leading-[1.04] tracking-[-0.045em]">
+					<h1 className="font-display text-[clamp(1.625rem,9.3cqi,3.5rem)] text-foreground leading-[1.04] tracking-[-0.045em]">
 						<span className="block">
 							{offer === "launch" && <HeadlineGraphic offer={offer} />}
 							{t.title}
@@ -70,13 +72,13 @@ export default async function Landing({ params, searchParams }: CampaignProps) {
 					/>
 					<ConsentBanner inline />
 				</div>
-				<CampaignCollage locale={locale} offer={offer} targeted={t.targeted} />
+				<HeroArt locale={locale} offer={offer} targeted={t.targeted} />
 			</section>
-			<GridContainer className="max-w-[1232px] md:px-12">
+			<GridContainer>
 				<CampaignChart calendar={calendar} locale={locale} offer={offer} />
 				{offer === "launch" && <Evidence local={local} locale={locale} />}
 				<section
-					className="grid items-start gap-8 border-grid-line-strong border-t py-12 md:py-16 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16"
+					className="grid items-start gap-8 border-grid-line-strong border-t py-12 md:py-16 lg:grid-cols-[5fr_7fr] lg:gap-16"
 					id="process"
 				>
 					<div>
@@ -123,33 +125,31 @@ export default async function Landing({ params, searchParams }: CampaignProps) {
 				className="group-has-[#request-sent]/funnel:hidden [@media(scripting:none)]:hidden"
 				id="terms"
 			>
-				<GridContainer className="@container/offer max-w-[1232px] pb-16 md:px-12 md:pb-24">
-					<div className="relative isolate grid @min-[57rem]/offer:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] grid-cols-1 items-center @min-[57rem]/offer:gap-16 gap-7 overflow-hidden rounded-[20px] bg-brand-surface @min-[36rem]/offer:px-10 @min-[57rem]/offer:px-16 px-6 @min-[36rem]/offer:py-12 @min-[57rem]/offer:py-[4.5rem] py-9 [overflow-wrap:anywhere]">
-						<div
-							aria-hidden
-							className="pointer-events-none absolute inset-0 -z-10 opacity-60 [background-image:radial-gradient(var(--brand-border)_1px,transparent_1px)] [background-size:12px_12px] [mask-image:radial-gradient(ellipse_at_top_right,black,transparent_55%)]"
-						/>
-						<div>
-							<H2
-								className="max-w-[24ch] hyphens-auto text-balance tracking-[-.035em]"
-								id="invite"
-							>
-								{t.close}
-							</H2>
-							<p className="mt-4 max-w-[53ch] text-pretty text-base text-foreground/80 leading-relaxed md:text-lg">
-								{t.consultation}
-							</p>
+				<GridContainer className="pb-16 md:pb-24">
+					<StaggerChildren className="@container/offer">
+						<div className="section-inverted relative isolate grid @min-[57rem]/offer:min-h-[22rem] grid-cols-1 items-center gap-8 overflow-hidden rounded-[28px] @min-[36rem]/offer:px-10 @min-[57rem]/offer:px-16 px-6 @min-[36rem]/offer:py-12 @min-[57rem]/offer:py-12 py-10 [overflow-wrap:anywhere]">
+							<div className="pointer-events-none absolute inset-y-0 @min-[57rem]/offer:-right-[4%] -z-10 @min-[57rem]/offer:flex hidden w-[60%] items-center">
+								<MarkDrawing className="h-auto w-full" />
+							</div>
+							<div className="@min-[57rem]/offer:max-w-[30rem]">
+								<H2
+									className="max-w-[24ch] hyphens-auto text-balance tracking-[-.035em]"
+									id="invite"
+								>
+									{t.close}
+								</H2>
+								<p className="mt-4 max-w-[53ch] text-pretty text-base text-foreground/80 leading-relaxed md:text-lg">
+									{t.consultation}
+								</p>
+							</div>
+							<div className="w-full min-w-0 max-w-[22rem]" id="request">
+								<RequestButton title={t.cta} />
+								<p className="mt-3 text-balance text-foreground/80 text-sm leading-5">
+									{t.benefit}
+								</p>
+							</div>
 						</div>
-						<div
-							className="w-full min-w-0 max-w-[25rem] @min-[57rem]/offer:justify-self-end"
-							id="request"
-						>
-							<RequestButton title={t.cta} />
-							<p className="mt-3 text-balance text-center text-foreground/80 text-sm leading-5">
-								{t.benefit}
-							</p>
-						</div>
-					</div>
+					</StaggerChildren>
 				</GridContainer>
 			</section>
 		</div>

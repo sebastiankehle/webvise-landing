@@ -11,12 +11,12 @@ import "./case-hyyve-steps.css";
 
 // project card: Hyyve's "from source to scoped memory in four
 // steps", in the product's dark look. Beats: Extract is the step at work;
-// its three tasks run and tick one after another; the owner is assigned;
+// its three tasks run and tick one after another; the client is assigned;
 // the step is done and Review takes over. No pointer: this is what the
 // system does. Plays once.
 //
 // Real strings (the site's own section): the eyebrow, the four steps, the
-// three tasks with their lines, "Running" and "Owner assigned".
+// three tasks with their lines, "Running" and "Client assigned".
 
 interface S {
 	next: boolean;
@@ -29,8 +29,11 @@ const TASKS = [
 		title: "Split into memory cards",
 		line: "One decision, fact, or rule per card",
 	},
-	{ title: "Assign an owner", line: "Someone accountable for each card" },
-	{ title: "Tag type and sector", line: "So it can be scoped later" },
+	{
+		title: "Assign a client",
+		line: "Every card belongs to exactly one client",
+	},
+	{ title: "Tag the type", line: "So it can be scoped later" },
 ];
 
 const initial: S = { run: -1, next: false };
@@ -82,8 +85,8 @@ export default function HyyveStepsScene() {
 										<Text>{step}</Text>
 									</div>
 								))}
-								<span className="wph-owner" data-on={s.run >= 2 || undefined}>
-									Owner assigned
+								<span className="wph-state" data-on={s.run >= 2 || undefined}>
+									Client assigned
 								</span>
 							</div>
 

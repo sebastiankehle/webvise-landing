@@ -52,7 +52,15 @@ export default function CaseStudyFilter({
 				className="mt-8 grid gap-5 md:grid-cols-2 md:gap-6 lg:grid-cols-3"
 			>
 				{shown.map((item) => (
-					<div className="contents" key={item.slug}>
+					<div
+						className={cn(
+							"grid",
+							// The first project opens the full list across the whole row
+							!slugs && "first:md:col-span-2 first:lg:col-span-3"
+						)}
+						data-lead={!slugs || undefined}
+						key={item.slug}
+					>
 						{item.node}
 					</div>
 				))}

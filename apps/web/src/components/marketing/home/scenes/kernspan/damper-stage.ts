@@ -26,6 +26,18 @@ const SIDE_X = 0.85;
 const SIDE_Y = -3.53;
 const SIDE_Z = -1.25;
 const ROOT_SCALE = 1.1;
+/** Width of an edge line and of the silhouette, in CSS pixels. */
+const EDGE = 0.9;
+const CONTOUR = 1.1;
+/** CSS pixels one unit of the part fills before its edges start to thin: at
+ * full width they would run together on a small part. */
+const FINE = 90;
+/** The most pixels the canvas may hold. */
+const MOST = 9_500_000;
+/** How fast the part closes in on the scroll, per second. A mouse wheel moves
+ * the page in steps; at this rate the part glides from one to the next and
+ * still rests about a quarter of a second after the page does. */
+const FOLLOW = 26;
 /** Seconds for one journey, and the rest it takes assembled at each end. */
 const LOOP = 24;
 const REST = 1.4;
@@ -42,10 +54,12 @@ const settle = (t: number) => {
 };
 const smoothRange = (a: number, b: number, v: number) =>
 	smooth((v - a) / (b - a));
+const linearRange = (a: number, b: number, v: number) =>
+	clamp01((v - a) / (b - a));
 const settleRange = (a: number, b: number, v: number) =>
 	settle((v - a) / (b - a));
 
-function track(p: number, stops: Stops) {
+function valueAt(p: number, stops: Stops, range: typeof smoothRange) {
 	if (p <= stops[0][0]) {
 		return stops[0][1];
 	}
@@ -53,7 +67,7 @@ function track(p: number, stops: Stops) {
 		const [pa, va] = stops[i - 1];
 		const [pb, vb] = stops[i];
 		if (p <= pb) {
-			return lerp(va, vb, smoothRange(pa, pb, p));
+			return lerp(va, vb, range(pa, pb, p));
 		}
 	}
 	return stops.at(-1)?.[1] ?? 0;
@@ -153,7 +167,7 @@ function spinProgress(x: number) {
 }
 const rollAt = (j: number) => {
 	const held = spinProgress(j);
-	return track(held, AXIAL_ROLL) + held * TAU * SCROLL_SPIN;
+	return valueAt(held, AXIAL_ROLL, smoothRange) + held * TAU * SCROLL_SPIN;
 };
 const ROLL_PER_LOOP = rollAt(1) - rollAt(0);
 
@@ -166,6 +180,87 @@ const PHASE: Stops = [
 	[0.975, 1],
 	[1, 1],
 ];
+
+/** Canvas pixels per CSS pixel. A plain display has one pixel for a line and
+ * four samples to smooth it with, which leaves stairs, so there the picture is
+ * drawn at twice the size and averaged down. */
+const densityFor = (width: number, height: number) => {
+	const own = devicePixelRatio;
+	return Math.min(
+		own < 2 ? own * 2 : Math.min(own, 3),
+		Math.max(own, Math.sqrt(MOST / (width * height)))
+	);
+};
+
+/** How far and where the part stands at one point of the journey. */
+interface Script {
+	/** How far the side arms have slid off, 0 to 1. */
+	arms: (j: number) => number;
+	EXPLODE: Stops;
+	/** The ground: 1 is the dark stage, 0 the light paper. */
+	PHASE: Stops;
+	/** How strongly the sprung parts pump, 0 to 1. */
+	pump: (j: number) => number;
+	ROOT_X: Stops;
+	ROOT_Y: Stops;
+	ROT_X: Stops;
+	ROT_Y: Stops;
+	ROT_Z: Stops;
+	roll: (j: number) => number;
+	/** How long the innermost module waits for the outermost one, as a share of
+	 * the time the stack takes to come apart. */
+	stagger: number;
+}
+
+/** The project's own journey, for the clock and the slider. */
+const TOUR: Script = {
+	EXPLODE,
+	PHASE,
+	ROOT_X,
+	ROOT_Y,
+	ROT_X,
+	ROT_Y,
+	ROT_Z,
+	arms: (j) => settleRange(0.72, 0.84, j) * (1 - settleRange(0.9, 0.98, j)),
+	pump: (j) => smoothRange(0.1, 0.24, j) * (1 - smoothRange(0.66, 0.76, j)),
+	roll: rollAt,
+	stagger: 0,
+};
+
+/** One even stretch of a track that starts and ends gently. */
+const eased = (
+	[a, from]: [number, number],
+	[b, to]: [number, number],
+	curve = smooth
+): Stops =>
+	Array.from({ length: 33 }, (_, i) => [
+		lerp(a, b, i / 32),
+		lerp(from, to, curve(i / 32)),
+	]);
+
+/** The journey under a scrolling page that holds the stage: lit on the dark
+ * ground, the part comes apart from both ends inward while the ground turns to
+ * paper, stands labelled, and goes back together. It turns the same way
+ * throughout, and already before the page is held. */
+const PASS: Script = {
+	EXPLODE: [
+		[0.03, 0],
+		[0.48, 1],
+		[0.66, 1],
+		[0.98, 0],
+	],
+	// Light adds up linearly and the eye does not: this curve looks even.
+	PHASE: eased([0.14, 1], [0.4, 0], (t) => smooth(t) ** 2.2),
+	ROOT_X: [[0, 0]],
+	ROOT_Y: [[0, 0]],
+	ROT_X: eased([0, SIDE_X], [1, SIDE_X + 0.1]),
+	ROT_Y: eased([0, SIDE_Y], [1, SIDE_Y - 0.9]),
+	ROT_Z: eased([0, SIDE_Z], [1, SIDE_Z + 0.12]),
+	arms: () => 0,
+	pump: () => 0,
+	roll: (j) => j * 4,
+	stagger: 0.4,
+};
 
 // The project's own tones.
 const PAPER = 0xe2_e7_eb;
@@ -192,16 +287,39 @@ interface OutlineParameters {
 	visible?: boolean;
 }
 
+/** What one drawn frame shows, for text laid over the picture. */
+export interface DamperFrame {
+	/** 1 on the dark stage, 0 on paper. */
+	dark: number;
+	explode: number;
+	/** The ground as painted, `#rrggbb`. */
+	ground: string;
+	journey: number;
+	/** Where each named module stands, in CSS pixels from the top left, and how
+	 * much of its own way it has gone, 0 to 1. */
+	parts: { gone: number; name: string; x: number; y: number }[];
+	/** The part's turn about its own axis, in radians. */
+	roll: number;
+	rotation: [x: number, y: number, z: number];
+}
+
 export interface DamperStage {
 	dispose: () => void;
 	/** Hand the journey back to the clock, from where the hand left it. */
 	release: () => void;
 	/** Take the journey by hand, 0 to 1. */
-	scrub: (journey: number) => void;
+	scrub: (scroll: number) => void;
 	setRunning: (running: boolean) => void;
 }
 
-export function mountDamper(
+/** Lets the page paint and take input before the next piece of work. */
+const pause = () =>
+	new Promise<void>((resolve) => {
+		setTimeout(resolve);
+	});
+
+/** Builds the part in short steps, so a page that is scrolling keeps moving. */
+export async function mountDamper(
 	canvas: HTMLCanvasElement,
 	host: HTMLElement,
 	options: {
@@ -211,16 +329,30 @@ export function mountDamper(
 		/** Pixels at the foot of the picture the part keeps clear, for a control
 		 * laid over it. */
 		inset?: number;
+		/** Follow a scrolling page: apart and together once, and still while the
+		 * page is. */
+		pass?: boolean;
+		onFrame?: (frame: DamperFrame) => void;
 		onJourney?: (journey: number) => void;
 		onReady?: () => void;
 	} = {}
-): DamperStage | null {
+): Promise<DamperStage | null> {
 	const fill = options.fill ?? 0.86;
 	const inset = options.inset ?? 0;
 	const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+	const { pass } = options;
+	const script = pass ? PASS : TOUR;
+	// The clock eases between its stops; the tracks for the scroll carry their
+	// own curves.
+	const track = (p: number, stops: Stops) =>
+		valueAt(p, stops, pass ? linearRange : smoothRange);
+	const { EXPLODE, ROOT_X, ROOT_Y, ROT_X, ROT_Y, ROT_Z, roll } = script;
+	// Under reduced motion the part holds one pose, on the ground it loads on
+	const phase = (j: number) => (pass && reduced ? 1 : track(j, script.PHASE));
 
 	// Keep the still when software rendering would block scrolling.
 	const context = canvas.getContext("webgl2", {
+		alpha: false,
 		antialias: true,
 		failIfMajorPerformanceCaveat: true,
 		powerPreference: "high-performance",
@@ -229,35 +361,57 @@ export function mountDamper(
 		return null;
 	}
 	const renderer = new THREE.WebGLRenderer({ canvas, context });
-	renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 
 	const scene = new THREE.Scene();
 	const ground = new THREE.Color(STAGE);
 	scene.background = ground;
-	scene.fog = new THREE.Fog(STAGE, 52, 150);
+	// Under the scroll the part has to read the same at every size, and in a
+	// small frame the camera stands far enough back for fog to swallow it.
+	scene.fog = pass ? null : new THREE.Fog(STAGE, 52, 150);
 	const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 200);
 	const damper = buildDamper();
-	damper.edgeMat.linewidth = 0.96;
+	await damper.traces.reduce(
+		(before, trace) => before.then(pause).then(trace),
+		Promise.resolve()
+	);
+	await pause();
 
-	// Measure the part assembled and fully apart: where its middle is and how
-	// far it reaches. The frame loop blends the two, so the part turns about
-	// its middle and the camera backs off as the stack grows.
+	// Measure each module in place. The frame loop reads from that where the
+	// stack ends, so the part turns about its middle and the camera backs off
+	// as the stack grows.
 	const inner = new THREE.Group();
 	inner.add(damper.root);
 	const part = new THREE.Group();
 	part.add(inner);
 	scene.add(part);
-	const measure = (explode: number) => {
-		damper.setExplode(explode);
-		const box = new THREE.Box3().setFromObject(damper.root);
-		const size = box.getSize(new THREE.Vector3());
+	damper.setExplode(0);
+	const box = new THREE.Box3().setFromObject(damper.root);
+	const size = box.getSize(new THREE.Vector3());
+	const centre = box.getCenter(new THREE.Vector3());
+	const reachOf = (length: number) => Math.hypot(size.x, length, size.z) / 2;
+	const whole = reachOf(size.y);
+	const farthest = Math.max(
+		...damper.modules.map((mod) => Math.abs(mod.exploded.y))
+	);
+	const pieces = damper.modules.map((mod) => {
+		const own = new THREE.Box3().setFromObject(mod.group);
 		return {
-			centre: box.getCenter(new THREE.Vector3()),
-			reach: Math.hypot(size.x, size.y, size.z) / 2,
+			foot: own.min.y,
+			gone: 0,
+			head: own.max.y,
+			// The parts are modelled in place, so a group's origin is not where the
+			// part is.
+			middle: own.getCenter(new THREE.Vector3()),
+			mod,
+			// The module with the longest way leaves first and comes home last, so
+			// no two ever pass through each other.
+			wait: script.stagger * (1 - Math.abs(mod.exploded.y) / farthest),
 		};
-	};
-	const apart = measure(1);
-	const whole = measure(0);
+	});
+	const goneAt = (explode: number, wait: number) =>
+		script.stagger
+			? smoothRange(wait, wait + 1 - script.stagger, explode)
+			: explode;
 
 	const paper = new THREE.Color(PAPER);
 	const stage = new THREE.Color(STAGE);
@@ -275,23 +429,21 @@ export function mountDamper(
 
 	const outlineParameters = damper.outlineMat.userData
 		.outlineParameters as OutlineParameters;
-	outlineParameters.thickness = 0.0022;
 	outlineParameters.alpha = 0.88;
 	outlineParameters.visible = true;
 	const outlineEffect = new OutlineEffect(renderer, {
 		defaultAlpha: 0.88,
 		defaultKeepAlive: true,
-		defaultThickness: 0.0022,
 	});
 
-	const paint = (phase: number) => {
-		ground.copy(paper).lerp(stage, phase);
+	const paint = (dark: number) => {
+		ground.copy(paper).lerp(stage, dark);
 		scene.fog?.color.copy(ground);
-		surface.copy(paperFill).lerp(stageFill, phase);
-		line.copy(paperLine).lerp(stageLine, phase);
-		outline.copy(paperOutline).lerp(stageOutline, phase);
+		surface.copy(paperFill).lerp(stageFill, dark);
+		line.copy(paperLine).lerp(stageLine, dark);
+		outline.copy(paperOutline).lerp(stageOutline, dark);
 		damper.surfaceMat.uniforms.uColor.value.copy(surface);
-		damper.surfaceMat.uniforms.uShade.value = Math.round(phase * 1000) / 1000;
+		damper.surfaceMat.uniforms.uShade.value = Math.round(dark * 1000) / 1000;
 		damper.surfaceMat.uniforms.uInkColor.value.copy(outline);
 		damper.edgeMat.color.copy(line);
 		outlineParameters.color = [outline.r, outline.g, outline.b];
@@ -305,6 +457,8 @@ export function mountDamper(
 	let clock = 0;
 	let journey = 0;
 	let held: number | null = null;
+	/** How fast the journey moves toward the hand, per second. */
+	let speed = 0;
 	let spin = 0;
 	let elapsed = 0;
 	const position = new THREE.Vector3();
@@ -319,43 +473,66 @@ export function mountDamper(
 			spin += (Math.floor(clock / LOOP) - before) * ROLL_PER_LOOP;
 			journey = clamp01(((clock % LOOP) - REST) / (LOOP - 2 * REST));
 		} else {
-			journey += (held - journey) * (1 - Math.exp(-dt * 12));
+			// A critically damped spring: it starts and stops softly, never swings.
+			const gap = journey - held;
+			const pull = (speed + FOLLOW * gap) * dt;
+			const fade = Math.exp(-FOLLOW * dt);
+			speed = (speed - FOLLOW * pull) * fade;
+			journey = held + (gap + pull) * fade;
+			if (Math.abs(journey - held) < 0.0004 && Math.abs(speed) < 0.02) {
+				journey = held;
+				speed = 0;
+			}
 		}
 		// A scrubbed value shows even under reduced motion; the free loop does not.
-		const j = reduced && held === null ? 0 : journey;
+		const scroll = reduced && held === null ? 0 : journey;
+		const j = clamp01(scroll);
 
 		const explode = track(j, EXPLODE);
-		const split = settleRange(0.72, 0.84, j) * (1 - settleRange(0.9, 0.98, j));
-		const pumping =
-			smoothRange(0.1, 0.24, j) * (1 - smoothRange(0.66, 0.76, j));
+		const split = script.arms(j);
 		const stroke =
-			pumping *
+			script.pump(j) *
 			(Math.sin(elapsed * PUMP_SPEED * TAU) * PUMP_STROKE +
 				smoothRange(0.1, 0.24, j) * (1 - smoothRange(0.56, 0.7, j)) * 0.1);
-		// Back off until the part's whole reach spans its share of the smaller
-		// side: `fill` when apart, a little more when assembled.
-		const reach = lerp(whole.reach, apart.reach, explode) * ROOT_SCALE;
-		const share = lerp(Math.min(1, fill + 0.14), fill, explode) * (1 - clear);
-		const distance = reach / (share * tanFov * Math.min(1, aspect));
+		// Back off until the part's whole reach spans its share of the free
+		// area's smaller side: `fill` when apart, a little more when assembled.
+		let head = Number.NEGATIVE_INFINITY;
+		let foot = Number.POSITIVE_INFINITY;
+		for (const piece of pieces) {
+			piece.gone = goneAt(explode, piece.wait);
+			const shift = piece.mod.exploded.y * piece.gone;
+			head = Math.max(head, piece.head + shift);
+			foot = Math.min(foot, piece.foot + shift);
+		}
+		const reach = reachOf(head - foot) * ROOT_SCALE;
+		const share = lerp(Math.min(1, fill + 0.14), fill, explode);
+		const distance = reach / (share * tanFov * Math.min(1 - clear, aspect));
 
-		paint(track(j, PHASE));
-		part.rotation.set(track(j, ROT_X), track(j, ROT_Y), track(j, ROT_Z), "XYZ");
+		const dark = phase(j);
+		paint(dark);
+		const unit = lastHeight / (2 * tanFov * distance);
+		damper.edgeMat.linewidth = EDGE * density * Math.min(1, unit / FINE);
+		part.rotation.x = track(j, ROT_X);
+		part.rotation.y = track(j, ROT_Y);
+		part.rotation.z = track(j, ROT_Z);
 		part.scale.setScalar(ROOT_SCALE);
 		part.position.set(
-			track(j, ROOT_X) * whole.reach,
-			track(j, ROOT_Y) * whole.reach + clear * tanFov * distance,
+			track(j, ROOT_X) * whole,
+			track(j, ROOT_Y) * whole + clear * tanFov * distance,
 			0
 		);
-		damper.root.position
-			.lerpVectors(whole.centre, apart.centre, explode)
-			.negate();
+		damper.root.position.set(-centre.x, -(head + foot) / 2, -centre.z);
 
-		spin +=
-			dt * SPIN_SPEED * lerp(1, 0.28, Math.max(explode, split)) * (1 - split);
-		inner.rotation.y = rollAt(j) + spin;
+		// Before and after the page is held, the part keeps turning at the pace
+		// it has in between.
+		spin = pass
+			? roll(scroll - j)
+			: spin +
+				dt * SPIN_SPEED * lerp(1, 0.28, Math.max(explode, split)) * (1 - split);
+		inner.rotation.y = roll(j) + spin;
 
-		for (const mod of damper.modules) {
-			position.lerpVectors(mod.home, mod.exploded, explode);
+		for (const { gone, mod } of pieces) {
+			position.lerpVectors(mod.home, mod.exploded, gone);
 			// The cast side arms leave along the body's own lateral axis.
 			position.x += (armSide(mod.name) * 2.05 * split) / ROOT_SCALE;
 			if (mod.sprung) {
@@ -368,34 +545,65 @@ export function mountDamper(
 		camera.lookAt(0, 0, 0);
 		outlineEffect.render(scene, camera);
 		options.onJourney?.(j);
+		options.onFrame?.({
+			dark,
+			explode,
+			ground: `#${ground.getHexString()}`,
+			journey: j,
+			parts: pieces.map(({ gone, middle, mod }) => {
+				mod.group.localToWorld(position.copy(middle)).project(camera);
+				return {
+					gone,
+					name: mod.name,
+					x: ((position.x + 1) / 2) * lastWidth,
+					y: ((1 - position.y) / 2) * lastHeight,
+				};
+			}),
+			roll: inner.rotation.y,
+			rotation: [part.rotation.x, part.rotation.y, part.rotation.z],
+		});
 	};
 
 	let frame = 0;
 	let last = 0;
 	let running = false;
 	const tick = (now: number) => {
-		draw(Math.min(0.05, (now - last) / 1000));
+		draw(last ? Math.min(0.05, (now - last) / 1000) : 1 / 60);
 		last = now;
-		frame = requestAnimationFrame(tick);
+		frame =
+			running || (held !== null && journey !== held)
+				? requestAnimationFrame(tick)
+				: 0;
+	};
+	const wake = () => {
+		if (!frame) {
+			last = 0;
+			frame = requestAnimationFrame(tick);
+		}
 	};
 
 	let lastWidth = 0;
 	let lastHeight = 0;
+	let density = 0;
 	const resize = () => {
 		const width = host.clientWidth;
 		const height = host.clientHeight;
 		if (!(width && height)) {
 			return;
 		}
+		const next = densityFor(width, height);
 		// ResizeObserver reports the initial box again after the first draw.
-		if (width === lastWidth && height === lastHeight) {
+		if (width === lastWidth && height === lastHeight && next === density) {
 			return;
 		}
 		lastWidth = width;
 		lastHeight = height;
+		density = next;
+		renderer.setPixelRatio(density);
 		renderer.setSize(width, height, false);
-		const ratio = renderer.getPixelRatio();
-		damper.edgeMat.resolution.set(width * ratio, height * ratio);
+		damper.edgeMat.resolution.set(width * density, height * density);
+		damper.surfaceMat.uniforms.uDensity.value = density;
+		outlineParameters.thickness = (2 * CONTOUR) / height;
 		aspect = width / height;
 		clear = inset / height;
 		camera.aspect = aspect;
@@ -406,6 +614,8 @@ export function mountDamper(
 	};
 	const observer = new ResizeObserver(resize);
 	observer.observe(host);
+	// A window moved to another display keeps its size and changes its density.
+	window.addEventListener("resize", resize);
 	resize();
 	options.onReady?.();
 
@@ -413,6 +623,7 @@ export function mountDamper(
 		dispose: () => {
 			cancelAnimationFrame(frame);
 			observer.disconnect();
+			window.removeEventListener("resize", resize);
 			damper.dispose();
 			renderer.forceContextLoss();
 			renderer.dispose();
@@ -428,11 +639,14 @@ export function mountDamper(
 				draw(0);
 			}
 		},
-		scrub: (value) => {
-			held = clamp01(value);
-			if (!running) {
+		scrub: (scroll) => {
+			held = scroll;
+			if (pass && !reduced) {
+				wake();
+			} else if (!running) {
 				// No loop to ease toward it: jump there and draw one frame.
 				journey = held;
+				speed = 0;
 				draw(0);
 			}
 		},
@@ -442,9 +656,9 @@ export function mountDamper(
 			}
 			running = next;
 			cancelAnimationFrame(frame);
+			frame = 0;
 			if (running) {
-				last = performance.now();
-				frame = requestAnimationFrame(tick);
+				wake();
 			}
 		},
 	};
