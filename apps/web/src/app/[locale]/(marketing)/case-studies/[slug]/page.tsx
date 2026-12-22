@@ -15,6 +15,7 @@ import {
 import CraftStage from "@/components/marketing/home/craft-stage";
 import { damperParts } from "@/components/marketing/home/damper-parts";
 import { hasProjectScene } from "@/components/marketing/home/scenes/project-scene-slugs";
+import HouseStage from "@/components/marketing/house-stage";
 import { ColourBand } from "@/components/marketing/opening";
 import { QuoteAuthor } from "@/components/marketing/quote-author";
 import { SectionHeading } from "@/components/marketing/section-heading";
@@ -326,6 +327,25 @@ export default async function CaseStudyPage({
 					{intro}
 					<FilmCreditsCaption slug={cs.slug} />
 				</CaseStudyOpening>
+			)}
+
+			{cs.slug === "maerkische-projekt-bau" && (
+				<ColourBand
+					// Clipped, not hidden: a focused handle must not scroll the band
+					className="overflow-clip pt-14 md:pt-20"
+					id="house"
+					world={{ ground: "#f3f6f9" }}
+				>
+					<GridContainer className="z-10">
+						<StaggerChildren className="grid gap-5 pb-16 md:max-w-[24rem] md:pb-6 lg:max-w-none">
+							<H2>{t("house.title")}</H2>
+							<p className="text-pretty text-foreground/85 text-lg leading-[1.6] lg:max-w-[27rem]">
+								{t("house.body")}
+							</p>
+						</StaggerChildren>
+					</GridContainer>
+					<HouseStage />
+				</ColourBand>
 			)}
 
 			<SectionWrapper id="challenge-solution">

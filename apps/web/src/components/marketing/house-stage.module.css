@@ -1,0 +1,206 @@
+/* Numbers, so that an edge can travel. */
+@property --house-shell {
+	syntax: "<number>";
+	inherits: true;
+	initial-value: 100;
+}
+@property --house-built {
+	syntax: "<number>";
+	inherits: true;
+	initial-value: 100;
+}
+
+/* The picture's own frame is 3840 × 2143. Its sheets are larger: sky, trees
+   and ground run on behind the heading and to the window's sides. */
+.stage {
+	--ink: #1b3857;
+	--paper: #f3f6f9;
+	--left: -62vw;
+	--shell-rest: 48;
+	--built-rest: 70;
+
+	position: relative;
+	width: 175vw;
+	aspect-ratio: 3840 / 2143;
+	margin-left: var(--left);
+	container-type: inline-size;
+	color: var(--ink);
+	touch-action: pan-y;
+	cursor: ew-resize;
+	user-select: none;
+	transition:
+		--house-shell 1.5s cubic-bezier(0.77, 0, 0.175, 1),
+		--house-built 1.5s cubic-bezier(0.77, 0, 0.175, 1) 0.6s;
+}
+/* It can be held beside the picture too. */
+.stage::before {
+	position: absolute;
+	inset: 0 0 0 -100vw;
+	content: "";
+}
+.stage[data-seen] {
+	--house-shell: var(--shell-rest);
+	--house-built: var(--built-rest);
+}
+.stage[data-live] {
+	transition:
+		--house-shell 0.2s cubic-bezier(0.23, 1, 0.32, 1),
+		--house-built 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.stage[data-drag] {
+	transition: none;
+}
+
+.plan,
+.shell,
+.built,
+.edge {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+}
+.plan {
+	clip-path: inset(-100% calc((100 - var(--house-shell)) * 1%) -100% -100%);
+}
+.shell {
+	--x: var(--house-shell);
+
+	clip-path: inset(-100% 0 0 calc(var(--x) * 1%));
+}
+.built {
+	--x: var(--house-built);
+
+	clip-path: inset(-100% 0 0 calc(var(--x) * 1%));
+}
+
+.plan img {
+	position: absolute;
+	top: calc(-700 / 2143 * 100%);
+	left: calc(-1160 / 3840 * 100%);
+	width: calc(5000 / 3840 * 100%);
+	max-width: none;
+	height: auto;
+	mask-image:
+		linear-gradient(rgb(0 0 0 / 0.35) 22%, #000 36%),
+		linear-gradient(90deg, transparent, #000 14%);
+	mask-composite: intersect;
+}
+.view {
+	position: absolute;
+	top: calc(-500 / 2143 * 100%);
+	left: calc(1300 / 3840 * 100%);
+	width: calc(2340 / 3840 * 100%);
+	max-width: none;
+	height: calc(2643 / 2143 * 100%);
+	mask-image: linear-gradient(transparent, #000 20%);
+}
+
+/* What stands at an edge. A view that moves over a name covers it. */
+.name {
+	position: absolute;
+	bottom: 1.5rem;
+	left: calc(var(--x) * 1%);
+	padding: 0.3125rem 0.75rem;
+	font-size: 0.875rem;
+	font-weight: 500;
+	line-height: 1.25rem;
+	white-space: nowrap;
+	background: var(--paper);
+}
+.plan .name {
+	right: calc((100 - var(--house-shell)) * 1%);
+	left: auto;
+}
+
+.edge {
+	--x: var(--house-built);
+	--side: 1;
+
+	transform: translateX(calc(var(--x) * 1%));
+}
+.edge:has(+ .edge) {
+	--x: var(--house-shell);
+	--side: -1;
+}
+.edge::before {
+	position: absolute;
+	inset: -50% auto 0 -0.5px;
+	width: 1px;
+	content: "";
+	background: linear-gradient(transparent 34%, var(--ink) 56%);
+}
+
+/* A handle stays in the window when its edge leaves it, and two handles that
+   meet give way, one up and one down. */
+.knob {
+	--at: calc(var(--left) + var(--x) * 1cqw);
+	--near: calc(62px - (var(--house-built) - var(--house-shell)) * 1cqw);
+
+	position: absolute;
+	top: 58%;
+	left: 0;
+	display: grid;
+	place-items: center;
+	width: 2.75rem;
+	height: 2.75rem;
+	margin: -1.375rem;
+	pointer-events: auto;
+	background: var(--paper);
+	border: 1px solid;
+	border-radius: 50%;
+	translate: calc(clamp(28px, var(--at), 100vw - 28px) - var(--at))
+		calc(clamp(0px, var(--near) * 1.2, 46px) / 2 * var(--side));
+	transition: transform 0.16s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.stage:active .knob {
+	transform: scale(0.94);
+}
+.edge:has(input:focus-visible) .knob {
+	outline: 2px solid;
+	outline-offset: 4px;
+}
+
+@media (min-width: 768px) {
+	.stage {
+		/* As wide as the sheet's left end allows, and not taller than a screen */
+		--wide: max(min(77vw, 79rem), 61.6vw);
+		--left: calc(100vw - var(--wide));
+		--shell-rest: 36;
+		--built-rest: 64;
+
+		width: var(--wide);
+		margin-left: auto;
+	}
+	.view {
+		top: calc(-1000 / 2143 * 100%);
+		left: calc(-2400 / 3840 * 100%);
+		width: calc(6240 / 3840 * 100%);
+		height: calc(3143 / 2143 * 100%);
+		mask-image: linear-gradient(transparent 10%, #000 28%);
+	}
+}
+
+/* The words stand on the free paper over the garage. */
+@media (min-width: 1024px) {
+	.stage {
+		margin-top: -6rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.stage,
+	.stage[data-live] {
+		transition: none;
+	}
+}
+@media (scripting: none) {
+	.stage {
+		--house-shell: var(--shell-rest);
+		--house-built: var(--built-rest);
+
+		cursor: auto;
+	}
+	.knob {
+		display: none;
+	}
+}
