@@ -71,6 +71,10 @@ const projectWorlds: Partial<Record<string, ProjectWorld>> = {
 		gallery: [0, 1, 2, 3],
 		windows: { back: 1, front: 0 },
 	},
+	"young-leaders": {
+		gallery: [1, 2],
+		windows: { back: 1, front: 2 },
+	},
 };
 
 /** A project's world. One not listed shows all its

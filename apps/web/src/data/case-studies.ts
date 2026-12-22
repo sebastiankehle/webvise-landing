@@ -21,6 +21,7 @@ const CASE_STUDY_ORDER = [
 	"rautenberg-pitch-engine",
 	"old-world-labs",
 	"hyyve",
+	"young-leaders",
 	"von-platen-coaching",
 	"webvise",
 	"vellkeep",
@@ -67,9 +68,22 @@ export interface CaseStudySignature {
 	title: string;
 }
 
+const featureGroupSchema = z.object({
+	screenshot: z
+		.object({
+			src: z.string().min(1),
+			alt: z.string().min(1),
+			label: z.string().min(1),
+		})
+		.optional(),
+	title: z.string().min(1),
+	items: z.array(z.string().min(1)).min(1),
+});
+
 export interface CaseStudyContent {
 	challenge: string;
 	excerpt: string;
+	features?: z.infer<typeof featureGroupSchema>[];
 	/** Alt texts for `images`, in the same order. */
 	imageAlts?: string[];
 	/** Which view each of `images` shows, in the same order: a label under a
@@ -83,7 +97,7 @@ export interface CaseStudyContent {
 	signature?: CaseStudySignature;
 	solution: string;
 	/** One line for cards: what was built and why it stands out. */
-	techStack: string[];
+	techStack: string[] | Record<string, string>;
 	testimonial: {
 		quote: string;
 		author: string;
@@ -110,6 +124,7 @@ const caseStudyTestimonialSchema = z
 const caseStudyContentSchema = z.object({
 	challenge: z.string().min(1),
 	excerpt: z.string().min(1),
+	features: z.array(featureGroupSchema).min(1).optional(),
 	imageAlts: z.array(z.string().min(1)).optional(),
 	imageLabels: z.array(z.string().min(1)).optional(),
 	liveUrlLabel: z.string().min(1).optional(),
@@ -120,7 +135,10 @@ const caseStudyContentSchema = z.object({
 		.object({ body: z.string().min(1), title: z.string().min(1) })
 		.optional(),
 	solution: z.string().min(1),
-	techStack: z.array(z.string().min(1)),
+	techStack: z.union([
+		z.array(z.string().min(1)),
+		z.record(z.string().min(1), z.string().min(1)),
+	]),
 	testimonial: caseStudyTestimonialSchema,
 	title: z.string().min(1),
 });
@@ -315,6 +333,7 @@ function toCaseStudy(slug: string, locale: string): CaseStudy | null {
 		liveUrl: enFile.liveUrl,
 		title: content.title,
 		excerpt: content.excerpt,
+		features: content.features,
 		challenge: content.challenge,
 		solution: content.solution,
 		results: content.results ? [...content.results] : undefined,
@@ -322,7 +341,7 @@ function toCaseStudy(slug: string, locale: string): CaseStudy | null {
 			? content.metrics.map((metric) => ({ ...metric }))
 			: undefined,
 		signature: content.signature,
-		techStack: [...content.techStack],
+		techStack: content.techStack,
 		testimonial: content.testimonial,
 		liveUrlLabel: content.liveUrlLabel,
 	};

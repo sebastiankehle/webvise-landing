@@ -45,7 +45,10 @@ export default function CaseStudyGallery({
 							alt={alts?.[index] ?? alt}
 							className={cn(
 								"group relative aspect-page w-full cursor-zoom-in overflow-hidden rounded-[14px] bg-card outline-none ring-1 ring-foreground/10 focus-visible:ring-2 focus-visible:ring-ring/70 focus-visible:ring-offset-4 focus-visible:ring-offset-background",
-								wide && "md:aspect-[2/1]"
+								wide && "md:aspect-[2/1]",
+								// These screens are 16:9 and lose a button to any other frame
+								src.startsWith("/images/case-studies/young-leaders/") &&
+									"aspect-video md:aspect-video"
 							)}
 							label={`${t("expandImage")}: ${label}`}
 							src={src}

@@ -68,6 +68,20 @@ const imageDimensions: Record<string, { height: number; width: number }> = {
 		height: 16_200,
 		width: 1712,
 	},
+	...Object.fromEntries(
+		[
+			"application-steps",
+			"event-catalogue",
+			"homepage",
+			"opportunities",
+			"participant-plan",
+			"timetable",
+			"travel-grant",
+		].map((name) => [
+			`/images/case-studies/young-leaders/${name}.webp`,
+			{ height: 1080, width: 1920 },
+		])
+	),
 	// Screencurve's app views, 1800 × 914 CSS at 2880 px wide, both locales
 	...Object.fromEntries(
 		["ask-the-film", "image-camera", "hero", "formatbibel"].flatMap((name) =>

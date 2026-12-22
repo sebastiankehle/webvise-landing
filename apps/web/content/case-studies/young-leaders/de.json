@@ -1,0 +1,210 @@
+{
+  "industry": "Jugendbildung",
+  "location": "Berlin, Deutschland",
+  "deliveryTime": "In Entwicklung",
+  "title": "Eine Plattform für Bewerbungen und Veranstaltungsplanung bei young leaders",
+  "excerpt": "webvise entwickelt für young leaders eine Plattform für Jugendakademien und Workshops. Das Team vergibt Plätze und plant Gruppen. Jugendliche bewerben sich online und sehen im Portal ihren persönlichen Tagesplan.",
+  "challenge": "Für jede Akademie und jeden Jugendpressekongress legt young leaders eigene Fristen, Altersgrenzen und Bewerbungsfragen fest. Auf der bisherigen WordPress-Website pflegt das Team dafür mehrere Formularlösungen parallel.\n\nKommt neben Print und TV eine Podcast-Redaktion hinzu, muss die neue Option auf der Veranstaltungsseite und im Bewerbungsformular stehen. Bei der Gruppeneinteilung braucht das Büro die Wünsche aus der Bewerbung wieder.\n\nRückt jemand von der Warteliste nach, ändert sich mehr als die Teilnehmerliste. Das Team muss auch einen Platz in der Redaktion und ein Bett finden und den Zuschuss für die Anreise neu berechnen.",
+  "solution": "Ich verbinde die Website, die Bewerbungsformulare und die Verwaltung in einer Anwendung. Das Team legt die Podcast-Redaktion einmal an. Sie erscheint auf der Website und im Formular. Für die nächste Akademie lässt sich beides übernehmen.\n\nJugendliche bewerben sich mit ihrem Profil, reichen Unterlagen nach und bestätigen ihren Platz im Portal. Auf Wunsch fasst die KI ihr Engagement zusammen und schlägt Rückfragen vor. Das Team von young leaders entscheidet über die Zusage.\n\nDie App schlägt Gruppen nach Wünschen und freien Plätzen vor. Wechselt jemand die Redaktion, zeigt der persönliche Tagesplan die neuen Termine. Das Büro kann Betten zuweisen, Zugverbindungen vergleichen und passende Bahngutscheine vergeben.",
+  "metrics": [
+    {
+      "value": "18",
+      "label": "Funktionsbereiche auf einer Plattform"
+    },
+    {
+      "value": "7",
+      "label": "KI-Funktionen für das Team"
+    },
+    {
+      "value": "100 %",
+      "label": "Hosting in Deutschland für App, Datenbank und Dateispeicher"
+    }
+  ],
+  "imageAlts": [
+    "Die Startseite von young leaders für engagierte Jugendliche.",
+    "Zwei Veranstaltungen mit Ort, Bewerbungsfrist und direktem Einstieg ins Formular.",
+    "Drei Tage mit parallelen Workshops, gemeinsamen Mahlzeiten und Pausen."
+  ],
+  "imageLabels": [
+    "Startseite von young leaders",
+    "Veranstaltungen und Bewerbungsfristen",
+    "Programm der Akademie"
+  ],
+  "techStack": {
+    "Hosting und Dateien": "Die App, die PostgreSQL-Datenbank und der Dateispeicher der Vorschau liegen bei Hetzner in Falkenstein. Für KI, E-Mail, Newsletter und Zahlungen nutzt die Plattform externe Dienste.",
+    "Website und App": "Ich entwickle die Website, die Bewerbungsformulare, das Portal und die Verwaltung mit Next.js und TypeScript. Über tRPC und Drizzle ORM greifen alle vier auf dieselben Veranstaltungsdaten zu.",
+    "KI für Bewerbungen": "Über das AI SDK und OpenRouter nutzt die App Modelle von OpenAI. Das Team kann ehrenamtliche Tätigkeiten verschlagworten, nach ähnlichem Engagement suchen und einzelne Bewerbungen analysieren.",
+    "Programm und Übersetzung": "Die KI erkennt Termine in PDF-Einladungen. Außerdem übersetzt sie auf Wunsch Formularfragen, E-Mail-Vorlagen und Umfragen zwischen Deutsch und Englisch.",
+    "Bahnsuche und Zuschüsse": "Die Bahnhofssuche bündelt Daten von DB InfraGO und KVV. Ein eigener MOTIS-Server prüft mit Fahrplandaten von GTFS.de, welche Verbindungen zum Veranstaltungsbeginn passen.",
+    "E-Mail und Newsletter": "eusend verschickt Bestätigungen, Einladungen und Erinnerungen über Server in Deutschland. Die App gleicht bestätigte Newsletter-Anmeldungen mit Brevo ab.",
+    "Konten und Zahlungen": "Better Auth verwaltet die Anmeldung mit zweitem Faktor. Onlinezahlungen testen wir in der Sandbox von Polar.",
+    "Dokumente": "Das Büro kann Bewerbungen und Rechteformulare getrennt nach Nextcloud exportieren. Die App erkennt bereits übertragene Dateien."
+  },
+  "testimonial": null,
+  "features": [
+    {
+      "title": "Bewerbungen mit KI prüfen",
+      "items": [
+        "Ähnliches Engagement in Bewerbungen finden",
+        "Engagement mit KI zusammenfassen",
+        "Passende Rückfragen vorschlagen lassen"
+      ]
+    },
+    {
+      "title": "Gruppen und Trainings",
+      "items": [
+        "Wünsche, Schulen und freie Plätze abgleichen",
+        "Automatische Gruppenvorschläge anpassen",
+        "Teilnehmerlisten je Gruppe exportieren"
+      ],
+      "screenshot": {
+        "src": "/images/case-studies/young-leaders/participant-plan.webp",
+        "label": "Persönliche Gruppenzuteilung",
+        "alt": "Zimmer, Gruppe, Interviewtraining und Podcast-Redaktion mit dem Programm für drei Tage."
+      }
+    },
+    {
+      "title": "Zimmerverteilung",
+      "items": [
+        "Zimmer aus Hotelangeboten übernehmen",
+        "Betten per Drag-and-drop vergeben",
+        "Personen mit zwei Rollen nur einmal zählen"
+      ]
+    },
+    {
+      "title": "Programm und Aufgaben",
+      "items": [
+        "Termine aus Einladungs-PDFs übernehmen",
+        "Parallele Workshops und Räume planen",
+        "Tagespläne nach Gruppe und Rolle anzeigen"
+      ]
+    },
+    {
+      "title": "Anreise und Zuschüsse",
+      "items": [
+        "Zugverbindungen vergleichen",
+        "Fahrtkostenzuschüsse berechnen",
+        "Passende Bahngutscheine automatisch zuteilen"
+      ],
+      "screenshot": {
+        "src": "/images/case-studies/young-leaders/travel-grant.webp",
+        "label": "Fahrtkostenzuschuss",
+        "alt": "Die Website erklärt den Zuschuss für die Anreise mit der Bahn."
+      }
+    },
+    {
+      "title": "Website und Inhalte",
+      "items": [
+        "Veranstaltungsseiten zweisprachig pflegen",
+        "Termine direkt mit der Bewerbung verknüpfen",
+        "Berichte mit Fotos und PDFs veröffentlichen"
+      ]
+    },
+    {
+      "title": "Veranstaltungen und Formulare",
+      "items": [
+        "Fristen und Altersgrenzen festlegen",
+        "Ranglisten und Datei-Uploads ins Formular einbauen",
+        "Fragen mit KI übersetzen"
+      ],
+      "screenshot": {
+        "src": "/images/case-studies/young-leaders/event-catalogue.webp",
+        "label": "Veranstaltungsformate",
+        "alt": "Die Übersicht zeigt Akademien, Jugendpressekongresse und Workshops."
+      }
+    },
+    {
+      "title": "Teilnehmerportal",
+      "items": [
+        "Ein Profil für mehrere Bewerbungen nutzen",
+        "Status und offene Schritte einsehen",
+        "Unterlagen einreichen und Platz bestätigen"
+      ],
+      "screenshot": {
+        "src": "/images/case-studies/young-leaders/application-steps.webp",
+        "label": "Schritte nach der Zusage",
+        "alt": "Das Portal zeigt die erledigten und offenen Schritte und den Upload für das Rechteformular."
+      }
+    },
+    {
+      "title": "Plätze und Warteliste",
+      "items": [
+        "Bewerbungen nach Schule und Status filtern",
+        "Zusagen, Absagen und Warteliste verwalten",
+        "Rückmeldefristen gemeinsam festlegen"
+      ]
+    },
+    {
+      "title": "Teilnahmebeiträge",
+      "items": [
+        "Onlinezahlungen im Testbetrieb abwickeln",
+        "Rabatte und Befreiungen hinterlegen",
+        "Zahlungen und Erstattungen abgleichen"
+      ]
+    },
+    {
+      "title": "Betreuung vor Ort",
+      "items": [
+        "Verfügbarkeiten und Einsätze abstimmen",
+        "Untergruppen der Redaktion einteilen",
+        "Aufgaben mit Fristen planen und abhaken"
+      ]
+    },
+    {
+      "title": "Referentenportal",
+      "items": [
+        "Einladungen, Anreise und Transfers planen",
+        "Präsentationen hochladen",
+        "Reisekosten mit Belegen abrechnen"
+      ]
+    },
+    {
+      "title": "Verträge und Logistik",
+      "items": [
+        "Angebote und Vertragsfassungen verwalten",
+        "Anzahlungen und Rechnungen verfolgen",
+        "Busse, Mietwagen und Fahrer einplanen"
+      ]
+    },
+    {
+      "title": "Schulen und Lehrkräfte",
+      "items": [
+        "Lehrkräfte ihren Schulen zuordnen",
+        "Kontaktdaten per QR-Code aktualisieren",
+        "Einwilligungen und Versandwünsche pflegen"
+      ]
+    },
+    {
+      "title": "Post und Newsletter",
+      "items": [
+        "Verteiler nach Region und Schulform filtern",
+        "Adresslisten für Serienbriefe exportieren",
+        "Newsletter-Anmeldungen mit Brevo abgleichen"
+      ]
+    },
+    {
+      "title": "Nachrichten",
+      "items": [
+        "E-Mail-Vorlagen je Veranstaltung anpassen",
+        "Rückfragen zur Bewerbung festhalten",
+        "Vor Veranstaltungsbeginn automatisch erinnern"
+      ]
+    },
+    {
+      "title": "Umfragen und Auswertung",
+      "items": [
+        "Feedback zu Workshops und Tagungen einholen",
+        "Umfragen übersetzen und anonym ausfüllen lassen",
+        "Ergebnisse auswerten und exportieren"
+      ]
+    },
+    {
+      "title": "Zugriff und Dateien",
+      "items": [
+        "Zugriffsrechte je Bereich vergeben",
+        "Unterlagen nach Nextcloud exportieren",
+        "Redaktionsbeiträge als ZIP herunterladen"
+      ]
+    }
+  ]
+}

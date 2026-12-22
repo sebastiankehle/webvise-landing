@@ -16,6 +16,7 @@ export const testimonialAvatars: Record<string, string> = {
 export const testimonialProjects: Record<string, string> = {
 	"Anna-Maria von Platen": "von-platen-coaching",
 	"Felix von Rautenberg": "rautenberg-pitch-engine",
+	"Joshua Kunisch": "young-leaders",
 	"Richard Heinbach": "finanzierungszertifikat",
 	"Sebastian Kundoch": "maerkische-projekt-bau",
 };

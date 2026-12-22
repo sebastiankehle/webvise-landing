@@ -4,6 +4,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import JsonLd from "@/components/json-ld";
 import { ArrowLink } from "@/components/marketing/action";
 import { measuredFigures } from "@/components/marketing/case-study-card";
+import CaseStudyFeatures from "@/components/marketing/case-study-features";
 import CaseStudyGallery from "@/components/marketing/case-study-gallery";
 import { CaseStudyViewer } from "@/components/marketing/case-study-image-action";
 import CaseStudyOpening from "@/components/marketing/case-study-opening";
@@ -54,6 +55,10 @@ const factLinkClassName =
 /** Signature scenes that need the full width; the rest stand beside their
  * lines. */
 const wideSignatures = new Set(["screencurve", "vellkeep"]);
+
+/** Projects still being built. They name their status instead of a delivery
+ * time and lead with what the platform covers. */
+const inProgress = new Set(["young-leaders"]);
 
 export function generateStaticParams() {
 	return getCaseStudies("en").map((cs) => ({ slug: cs.slug }));
@@ -107,6 +112,120 @@ export async function generateMetadata({
 			...(share && { images: [share] }),
 		},
 	};
+}
+
+/** The project's figures, at most four in a row. */
+function Figures({ figures }: { figures: { label: string; value: string }[] }) {
+	if (figures.length === 0) {
+		return null;
+	}
+	return (
+		<dl
+			className={cn(
+				"mb-14 grid grid-cols-2 gap-x-6 gap-y-7 md:mb-20",
+				figures.length === 3 ? "md:grid-cols-3" : "md:grid-cols-4"
+			)}
+		>
+			{figures.slice(0, 4).map((metric) => (
+				<div
+					className="flex flex-col-reverse justify-end border-foreground/15 border-t pt-5"
+					key={metric.label}
+				>
+					<dt className="mt-3 text-muted-foreground text-sm leading-5">
+						{metric.label}
+					</dt>
+					<dd className="font-display text-4xl text-foreground leading-none tracking-[-0.03em] md:text-5xl">
+						{metric.value}
+					</dd>
+				</div>
+			))}
+		</dl>
+	);
+}
+
+/** The services a project used, beside its technologies where those are a list
+ * of names. */
+function Build({
+	offerings,
+	servicesLabel,
+	stack,
+	stackLabel,
+}: {
+	offerings: { slug: string; title: string }[];
+	servicesLabel: string;
+	stack: CaseStudy["techStack"];
+	stackLabel: string;
+}) {
+	const names = Array.isArray(stack) ? stack : [];
+	return (
+		<div
+			className={cn(
+				"mt-14 grid gap-x-6 gap-y-8 border-foreground/[0.08] border-t pt-8 md:mt-20",
+				names.length > 0 && "md:grid-cols-2"
+			)}
+			id="case-study-build"
+		>
+			{offerings.length > 0 && (
+				<div>
+					<H3>{servicesLabel}</H3>
+					<ul
+						className={cn(
+							"mt-3 flex flex-wrap gap-x-6 gap-y-1.5",
+							names.length > 0 && "max-w-[54ch]"
+						)}
+					>
+						{offerings.map((offering) => (
+							<li key={offering.slug}>
+								<Link
+									className={`text-base text-foreground ${factLinkClassName}`}
+									href={{
+										pathname: "/services/[slug]",
+										params: { slug: offering.slug },
+									}}
+								>
+									{offering.title}
+								</Link>
+							</li>
+						))}
+					</ul>
+				</div>
+			)}
+			{names.length > 0 && (
+				<div>
+					<H3>{stackLabel}</H3>
+					<div className="mt-4">
+						<TechPillGroup items={names} />
+					</div>
+				</div>
+			)}
+		</div>
+	);
+}
+
+/** What each part of the system runs on, where a list of names says too
+ * little. */
+function StackDetails({
+	stack,
+	title,
+}: {
+	stack: Record<string, string>;
+	title: string;
+}) {
+	return (
+		<SectionWrapper id="stack" surface="alternate">
+			<H2>{title}</H2>
+			<dl className="mt-8 grid gap-x-6 gap-y-9 md:mt-10 md:grid-cols-2">
+				{Object.entries(stack).map(([label, detail]) => (
+					<div className="border-foreground/15 border-t pt-5" key={label}>
+						<dt className="font-medium text-foreground text-lg">{label}</dt>
+						<dd className="mt-2 max-w-[60ch] text-base text-foreground/85 leading-[1.6]">
+							{detail}
+						</dd>
+					</div>
+				))}
+			</dl>
+		</SectionWrapper>
+	);
 }
 
 /** What the client says and what was built, where the project has either. */
@@ -193,11 +312,15 @@ export default async function CaseStudyPage({
 						: tc(`items.${key}.title`),
 			};
 		});
-	const figures = measuredFigures(cs);
+	const building = inProgress.has(cs.slug);
+	const statusLabel = locale === "de" ? "Projektstand" : "Project status";
 	const facts = [
 		{ label: t("industry"), value: cs.industry },
 		{ label: t("location"), value: cs.location },
-		{ label: t("deliveryTime"), value: cs.deliveryTime },
+		{
+			label: building ? statusLabel : t("deliveryTime"),
+			value: cs.deliveryTime,
+		},
 	].filter((fact): fact is { label: string; value: string } =>
 		Boolean(fact.value)
 	);
@@ -353,29 +476,9 @@ export default async function CaseStudyPage({
 			)}
 
 			<SectionWrapper id="challenge-solution">
-				{/* Measured figures lead, where the project has them */}
-				{figures.length > 0 && (
-					<dl
-						className={cn(
-							"mb-14 grid grid-cols-2 gap-x-6 gap-y-7 md:mb-20",
-							figures.length === 3 ? "md:grid-cols-3" : "md:grid-cols-4"
-						)}
-					>
-						{figures.slice(0, 4).map((metric) => (
-							<div
-								className="flex flex-col-reverse justify-end border-foreground/15 border-t pt-5"
-								key={metric.label}
-							>
-								<dt className="mt-3 text-muted-foreground text-sm leading-5">
-									{metric.label}
-								</dt>
-								<dd className="font-display text-4xl text-foreground leading-none tracking-[-0.03em] md:text-5xl">
-									{metric.value}
-								</dd>
-							</div>
-						))}
-					</dl>
-				)}
+				<Figures
+					figures={building ? (cs.metrics ?? []) : measuredFigures(cs)}
+				/>
 				<StaggerChildren className="grid gap-x-6 gap-y-12 md:grid-cols-2">
 					{[
 						{ body: cs.challenge, title: t("challenge") },
@@ -383,45 +486,23 @@ export default async function CaseStudyPage({
 					].map(({ body, title }) => (
 						<div key={title}>
 							<H2>{title}</H2>
-							<p className="mt-5 max-w-[54ch] text-foreground/85 text-lg leading-[1.6]">
-								{body}
-							</p>
+							{body.split("\n\n").map((paragraph) => (
+								<p
+									className="mt-5 max-w-[54ch] text-foreground/85 text-lg leading-[1.6]"
+									key={paragraph}
+								>
+									{paragraph}
+								</p>
+							))}
 						</div>
 					))}
 				</StaggerChildren>
-				<div
-					className="mt-14 grid gap-x-6 gap-y-8 border-foreground/[0.08] border-t pt-8 md:mt-20 md:grid-cols-2"
-					id="case-study-build"
-				>
-					{offeringLinks.length > 0 && (
-						<div>
-							<H3>{t("servicesLabel")}</H3>
-							<ul className="mt-3 flex max-w-[54ch] flex-wrap gap-x-6 gap-y-1.5">
-								{offeringLinks.map((offering) => (
-									<li key={offering.slug}>
-										<Link
-											className={`text-base text-foreground ${factLinkClassName}`}
-											href={{
-												pathname: "/services/[slug]",
-												params: { slug: offering.slug },
-											}}
-										>
-											{offering.title}
-										</Link>
-									</li>
-								))}
-							</ul>
-						</div>
-					)}
-					{cs.techStack.length > 0 && (
-						<div>
-							<H3>{t("techStackLabel")}</H3>
-							<div className="mt-4">
-								<TechPillGroup items={cs.techStack} />
-							</div>
-						</div>
-					)}
-				</div>
+				<Build
+					offerings={offeringLinks}
+					servicesLabel={t("servicesLabel")}
+					stack={cs.techStack}
+					stackLabel={t("techStackLabel")}
+				/>
 			</SectionWrapper>
 
 			{cs.signature && (
@@ -468,6 +549,16 @@ export default async function CaseStudyPage({
 				</div>
 				<FilmCredits slug={cs.slug} />
 			</SectionWrapper>
+
+			{cs.features && (
+				<SectionWrapper id="features">
+					<CaseStudyFeatures german={locale === "de"} groups={cs.features} />
+				</SectionWrapper>
+			)}
+
+			{!Array.isArray(cs.techStack) && (
+				<StackDetails stack={cs.techStack} title={t("techStackLabel")} />
+			)}
 
 			<Results caseStudy={cs} title={t("built")} />
 

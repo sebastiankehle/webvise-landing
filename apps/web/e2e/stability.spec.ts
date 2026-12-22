@@ -121,7 +121,7 @@ test("every project preview plays in view, on phones too", async ({ page }) => {
 		await page.emulateMedia({ reducedMotion });
 		await page.setViewportSize({ width, height: 844 });
 		await page.goto("/case-studies");
-		const previews = page.locator(".surface-card .media-frame");
+		const previews = page.locator(".surface-card .media-frame.group\\/player");
 		await expect(previews).toHaveCount(13);
 		for (const preview of await previews.all()) {
 			await preview.scrollIntoViewIfNeeded();

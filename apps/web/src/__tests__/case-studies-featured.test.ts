@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
 	CASE_STUDY_COLLECTIONS,
@@ -42,6 +43,22 @@ describe("case study content module", () => {
 				if (study.images?.length) {
 					expect(study.imageLabels).toHaveLength(study.images.length);
 					expect(study.imageAlts).toHaveLength(study.images.length);
+				}
+			}
+		}
+	});
+
+	it("lists the same features in both languages, with their screenshots", () => {
+		const outline = (locale: string) =>
+			getCaseStudies(locale).map(({ features, slug }) => [
+				slug,
+				features?.map((group) => [group.items.length, group.screenshot?.src]),
+			]);
+		expect(outline("de")).toEqual(outline("en"));
+		for (const { features = [] } of getCaseStudies("en")) {
+			for (const { screenshot } of features) {
+				if (screenshot) {
+					expect(existsSync(`public${screenshot.src}`)).toBe(true);
 				}
 			}
 		}
