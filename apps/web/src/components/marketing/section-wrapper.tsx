@@ -205,7 +205,7 @@ export default function SectionWrapper({
 	return (
 		<section
 			className={cn(
-				"relative py-16 md:py-28",
+				"relative py-14 md:py-24",
 				hideOnMobile && "hidden md:block",
 				marketingSurfaceClassName(surface),
 				className

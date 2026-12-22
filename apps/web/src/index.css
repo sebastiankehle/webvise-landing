@@ -456,6 +456,26 @@ button.surface-card:hover,
 }
 
 /* ── Stagger reveal animation ────────────────────────────── */
+/* Cards that stand side by side on a wide screen: on a phone one row to
+   swipe, with the next card in sight, instead of a tall stack. */
+@media (width < 40rem) {
+	.swipe-row {
+		display: flex;
+		gap: 0.75rem;
+		padding: 0.25rem 1.5rem 1.75rem;
+		margin-inline: -1.5rem;
+		margin-bottom: -1.75rem;
+		overflow-x: auto;
+		scroll-snap-type: x mandatory;
+		scroll-padding-inline: 1.5rem;
+		scrollbar-width: none;
+	}
+	.swipe-row > * {
+		flex: 0 0 min(84%, 20rem);
+		scroll-snap-align: start;
+	}
+}
+
 .stagger-hidden > * {
 	opacity: 0;
 	transform: translateY(20px);
@@ -686,6 +706,22 @@ button.surface-card:hover,
 	to {
 		stroke-dashoffset: 0;
 	}
+}
+
+/* On other pages the drawing waits until its block comes into view, and its
+   lines run out softly towards the text beside it. */
+.stagger-hidden .mark-drawing :is(.brand-draw, .brand-pop) {
+	opacity: 0;
+	animation: none;
+}
+.mark-drawing {
+	mask-image: linear-gradient(
+		to right,
+		transparent 4%,
+		black 34%,
+		black 88%,
+		transparent
+	);
 }
 
 .brand-pop {

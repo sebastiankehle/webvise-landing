@@ -68,6 +68,7 @@ export default async function HomePage({ params }: { params: LocaleParams }) {
 			<Hero />
 			<Services />
 			<Work />
+			<Bento />
 			<Voices />
 			<ProblemStatement />
 			<Systems />
@@ -75,7 +76,6 @@ export default async function HomePage({ params }: { params: LocaleParams }) {
 			<MidCta />
 			<Process />
 			<Comparison />
-			<Bento />
 			<Journal />
 			<Faq />
 			<Safeguards />

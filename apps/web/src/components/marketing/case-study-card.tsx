@@ -144,8 +144,8 @@ export function CaseStudyCard({
 
 /** The card of the work overview: text first, the picture set in below.
  * The text is the link, stretched over the whole card; the picture sits
- * beside it, so a live scene's pause and restart buttons stay out of the
- * link and sit on the picture's top corner, clear of the scene. */
+ * beside it, so a live scene's pause button stays out of the
+ * link and sits on the picture's top corner, clear of the scene. */
 export function CaseStudyListCard({
 	caseStudy,
 	priority = false,
@@ -154,9 +154,9 @@ export function CaseStudyListCard({
 	priority?: boolean;
 }) {
 	return (
-		<div className="surface-card group relative flex min-h-[340px] flex-col overflow-hidden has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-ring/50 md:min-h-0">
+		<div className="surface-card group relative flex min-h-[340px] flex-col overflow-hidden has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-ring/50 md:min-h-0 lg:in-[[data-lead]:first-child]:grid lg:in-[[data-lead]:first-child]:grid-cols-[5fr_8fr]">
 			<Link
-				className="flex items-start justify-between gap-4 p-5 outline-none after:absolute after:inset-0 after:z-[1] md:p-6 md:pb-4"
+				className="flex items-start justify-between gap-4 p-5 outline-none after:absolute after:inset-0 after:z-[1] md:p-6 md:pb-4 lg:in-[[data-lead]:first-child]:p-10 lg:in-[[data-lead]:first-child]:pr-4"
 				href={{
 					pathname: "/case-studies/[slug]",
 					params: { slug: caseStudy.slug },
@@ -166,13 +166,15 @@ export function CaseStudyListCard({
 					<Caption className="block text-brand-readable">
 						{caseStudy.client} &middot; {caseStudy.industry}
 					</Caption>
-					<H3 className="mt-1.5 line-clamp-2 text-lg leading-snug">
+					<H3 className="mt-1.5 line-clamp-2 text-lg leading-snug lg:in-[[data-lead]:first-child]:mt-3 lg:in-[[data-lead]:first-child]:line-clamp-none lg:in-[[data-lead]:first-child]:text-[1.75rem] lg:in-[[data-lead]:first-child]:leading-[1.15] lg:in-[[data-lead]:first-child]:tracking-[-0.028em]">
 						{caseStudy.title}
 					</H3>
-					<Muted className="mt-2 line-clamp-2">{caseStudy.excerpt}</Muted>
+					<Muted className="mt-2 line-clamp-2 lg:in-[[data-lead]:first-child]:mt-5 lg:in-[[data-lead]:first-child]:line-clamp-none">
+						{caseStudy.excerpt}
+					</Muted>
 					{/* Two figures from the project, where it has measured ones */}
 					{measuredFigures(caseStudy).length > 0 && (
-						<dl className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm">
+						<dl className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm lg:in-[[data-lead]:first-child]:mt-6">
 							{measuredFigures(caseStudy)
 								.slice(0, 2)
 								.map((metric) => (
@@ -192,7 +194,7 @@ export function CaseStudyListCard({
 				<ArrowRight className="h-4 w-4 shrink-0 text-brand-icon transition-transform duration-200 ease-out motion-safe:group-hover:translate-x-1" />
 			</Link>
 			{caseStudy.coverImage && (
-				<div className="relative mt-auto min-h-0 flex-1 pl-5 md:pl-6">
+				<div className="relative mt-auto min-h-0 flex-1 pl-5 md:pl-6 lg:in-[[data-lead]:first-child]:pt-10">
 					{hasProjectScene(caseStudy.slug) && !screenFirst(caseStudy) ? (
 						<ScenePlayer
 							className="media-frame aspect-[16/10] w-full bg-foreground/[0.04]"

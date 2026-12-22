@@ -4,8 +4,11 @@ import { QuoteAuthor } from "@/components/marketing/quote-author";
 import { H2 } from "@/components/ui/typography";
 import { versioned } from "@/data/asset-version";
 import { getCaseStudyBySlug } from "@/data/case-studies";
+import { cn } from "@/lib/utils";
 import type { Language, Offer } from "./campaign";
 import { ImportTime } from "./campaign-chart";
+
+const POSITIONS = "/images/home/showcase/mpb-positions.webp";
 
 interface Props {
 	calendar: boolean;
@@ -68,6 +71,9 @@ function TeamSoftware({ de }: { de: boolean }) {
 		{
 			title: de ? "Filmaufnahmen durchsuchen" : "Searching footage",
 			brand: "screencurve",
+			ground: "bg-[#e4dcfb]",
+			width: 2544,
+			height: 1294,
 			src: versioned(
 				`/images/case-studies/screencurve/ask-the-film-scene${de ? "-de" : ""}.webp`
 			),
@@ -81,7 +87,10 @@ function TeamSoftware({ de }: { de: boolean }) {
 		{
 			title: de ? "Angebote kalkulieren" : "Preparing an estimate",
 			brand: "Märkische Projekt Bau",
-			src: "/images/case-studies/mp-bau-construction/admin-portal.webp?v=065b54f",
+			ground: "bg-[#16273d]",
+			width: 2176,
+			height: 1012,
+			src: POSITIONS,
 			alt: de
 				? "Positionen mit Menge und Einheit vor dem Export"
 				: "Quantities and units before export",
@@ -99,28 +108,38 @@ function TeamSoftware({ de }: { de: boolean }) {
 				{de ? "Welche Arbeit im Alltag entfällt" : "Where teams save a step"}
 			</H2>
 			<div className="mt-7 grid gap-9 md:grid-cols-2 md:gap-6">
-				{projects.map(({ title, brand, src, alt, copy }) => (
-					<figure key={brand}>
-						<div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-grid-line-strong bg-card">
-							<Image
-								alt={alt}
-								className="object-contain"
-								fill
-								quality={90}
-								sizes="(max-width:768px) 90vw,540px"
-								src={src}
-							/>
-						</div>
-						<figcaption className="mt-4">
-							<p className="font-medium">
-								{brand} · {title}
-							</p>
-							<p className="mt-1 max-w-[48ch] text-base text-foreground/75">
-								{copy}
-							</p>
-						</figcaption>
-					</figure>
-				))}
+				{projects.map(
+					({ title, brand, ground, src, width, height, alt, copy }) => (
+						<figure key={brand}>
+							<div
+								className={cn(
+									"relative aspect-[16/10] overflow-hidden rounded-[20px]",
+									ground
+								)}
+							>
+								<div className="absolute top-[12%] left-[9%] h-full w-[91%] overflow-hidden rounded-tl-xl bg-white shadow-[0_18px_40px_-12px_#0e121759]">
+									<Image
+										alt={alt}
+										className="h-auto w-full"
+										height={height}
+										quality={90}
+										sizes="(max-width:768px) 95vw,700px"
+										src={src}
+										width={width}
+									/>
+								</div>
+							</div>
+							<figcaption className="mt-4">
+								<p className="font-medium">
+									{brand} · {title}
+								</p>
+								<p className="mt-1 max-w-[48ch] text-base text-foreground/75">
+									{copy}
+								</p>
+							</figcaption>
+						</figure>
+					)
+				)}
 			</div>
 		</div>
 	);
@@ -132,7 +151,7 @@ function Estimate({ de }: { de: boolean }) {
 			className="grid gap-8 border-grid-line-strong border-t py-12 md:gap-10 md:py-16"
 			id="examples"
 		>
-			<div className="grid items-center gap-8 lg:grid-cols-[.8fr_1.2fr] lg:gap-16">
+			<div className="grid items-center gap-8 lg:grid-cols-[5fr_7fr] lg:gap-16">
 				<div>
 					<H2 className="max-w-[22ch] text-balance tracking-[-.035em]">
 						{de
@@ -147,27 +166,27 @@ function Estimate({ de }: { de: boolean }) {
 				</div>
 				<ImportTime de={de} />
 			</div>
-			<figure className="grid items-center gap-7 rounded-2xl bg-muted p-5 md:grid-cols-[1.3fr_1fr] md:gap-12 md:p-9">
+			<figure className="grid items-center gap-8 overflow-hidden rounded-[28px] bg-[#16273d] p-6 pb-0 text-white md:p-10 md:pb-0 lg:grid-cols-[1fr_1.7fr] lg:gap-14 lg:p-14 lg:pr-0 lg:pb-0">
 				<Image
 					alt={
 						de
 							? "Erkannte Positionen mit Mengen und Einheiten in der Kalkulation"
 							: "Extracted items with quantities and units in the estimating portal"
 					}
-					className="w-full rounded-xl ring-1 ring-grid-line-strong"
-					height={1365}
+					className="w-full rounded-t-xl bg-white object-cover object-left-top shadow-[0_18px_40px_-12px_#0e121780] lg:order-last lg:h-full lg:rounded-tr-none"
+					height={1012}
 					quality={90}
-					sizes="(max-width:768px) 90vw,540px"
-					src="/images/case-studies/mp-bau-construction/admin-portal.webp?v=065b54f"
-					width={2184}
+					sizes="(max-width:1023px) 90vw,760px"
+					src={POSITIONS}
+					width={2176}
 				/>
-				<figcaption>
+				<figcaption className="max-lg:order-first lg:self-center lg:pb-14">
 					<p className="font-medium text-lg">
 						{de
 							? "Die geprüften Daten gehen in die Kalkulation"
 							: "From review to estimate"}
 					</p>
-					<p className="mt-3 text-pretty text-base text-foreground/80 leading-relaxed">
+					<p className="mt-3 text-pretty text-base text-white/80 leading-relaxed">
 						{de
 							? "Er vergleicht Mengen und Einheiten mit dem Original. Danach öffnet er die geprüfte Liste als GAEB-Datei in seiner gewohnten Software."
 							: "He checks the quantities and units against the source, then opens the list as a GAEB file in his usual estimating software."}
@@ -183,7 +202,7 @@ export function Examples({ locale, offer, calendar, local }: Props) {
 	if (local) {
 		return (
 			<figure
-				className="grid items-center gap-8 border-grid-line-strong border-t py-12 md:grid-cols-[.8fr_1.2fr] md:gap-16 md:py-16"
+				className="grid items-center gap-8 border-grid-line-strong border-t py-12 md:grid-cols-[5fr_7fr] md:gap-16 md:py-16"
 				id="examples"
 			>
 				<figcaption>
@@ -205,9 +224,9 @@ export function Examples({ locale, offer, calendar, local }: Props) {
 								? "Website von Märkische Projekt Bau mit Leistungen und Anfrage für Wildau"
 								: "Märkische Projekt Bau website showing local services and the enquiry link for Wildau"
 						}
-						className="mx-auto w-full max-w-[380px] rounded-xl shadow-lg"
+						className="mx-auto w-full max-w-[480px] rounded-xl shadow-lg"
 						height={de ? 901 : 878}
-						sizes="(max-width:480px) 80vw,380px"
+						sizes="(max-width:480px) 80vw,480px"
 						src={`/images/campaign/wildau-${locale}.jpg`}
 						width={810}
 					/>
@@ -217,13 +236,13 @@ export function Examples({ locale, offer, calendar, local }: Props) {
 	}
 	if (offer === "launch") {
 		return (
-			<figure className="mx-auto max-w-[740px] py-10 md:py-14" id="examples">
-				<div className="grid grid-cols-[4.22fr_1fr] items-center gap-2 sm:gap-4">
+			<figure className="py-10 md:py-14" id="examples">
+				<div className="grid grid-cols-[4.22fr_1fr] items-center gap-2 rounded-[20px] bg-[#0d1513] p-4 sm:gap-6 sm:p-10 md:rounded-[28px] lg:p-16">
 					<Image
 						alt="hyyve · Desktop"
 						className="rounded-lg"
 						height={1522}
-						sizes="(max-width:768px) 72vw,590px"
+						sizes="(max-width:768px) 72vw,920px"
 						src="/images/campaign/hyyve-desktop.png"
 						width={2760}
 					/>
@@ -231,7 +250,7 @@ export function Examples({ locale, offer, calendar, local }: Props) {
 						alt={de ? "hyyve · Mobil" : "hyyve · Mobile"}
 						className="rounded-lg"
 						height={1918}
-						sizes="(max-width:768px) 17vw,136px"
+						sizes="(max-width:768px) 17vw,220px"
 						src="/images/campaign/hyyve-mobile.png"
 						width={824}
 					/>
@@ -307,12 +326,12 @@ export function Founder({ locale, offer, calendar }: Omit<Props, "local">) {
 			className="border-grid-line-strong border-t py-12 md:py-16"
 			id="founder"
 		>
-			<div className="mx-auto grid max-w-[930px] grid-cols-[auto_1fr] items-center gap-x-5 gap-y-6 md:grid-cols-[minmax(210px,30%)_1fr] md:gap-x-14 md:gap-y-4">
+			<div className="grid grid-cols-[auto_1fr] items-center gap-x-5 gap-y-6 md:grid-cols-[5fr_7fr] md:gap-x-16 md:gap-y-5">
 				<Image
 					alt="Sebastian Kehle"
-					className="size-[clamp(72px,23vw,120px)] rounded-[14px] object-cover md:row-span-3 md:aspect-square md:h-auto md:w-full md:rounded-[20px]"
+					className="size-[clamp(72px,23vw,120px)] rounded-[14px] object-cover md:row-span-3 md:aspect-square md:h-auto md:w-full md:max-w-[20rem] md:rounded-[24px]"
 					height={1024}
-					sizes="(max-width:767px) 25vw,280px"
+					sizes="(max-width:767px) 25vw,320px"
 					src="/images/founder.jpeg"
 					width={1024}
 				/>
@@ -321,7 +340,7 @@ export function Founder({ locale, offer, calendar }: Omit<Props, "local">) {
 						Sebastian Kehle
 					</H2>
 					<p className="mt-1 text-base text-muted-foreground">
-						{de ? "Design & Entwicklung" : "Design & Engineering"}
+						Design Engineer
 					</p>
 				</div>
 				<div className="col-span-2 max-w-[52ch] space-y-3 text-pretty text-base text-foreground/80 leading-relaxed md:col-span-1 md:text-lg">

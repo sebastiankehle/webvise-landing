@@ -18,7 +18,7 @@ import {
 } from "@/components/marketing/section-wrapper";
 import { H1, H3 } from "@/components/ui/typography";
 import { getCaseStudyBySlug } from "@/data/case-studies";
-import { industries } from "@/data/industries";
+import { industries, industryCover } from "@/data/industries";
 import { Link } from "@/i18n/navigation";
 import { type LocaleParams, pinLocale } from "@/i18n/static-locale";
 import {
@@ -79,7 +79,8 @@ export default async function IndustriesPage({
 						</p>
 						<div className="mt-12 grid grid-cols-1 gap-5 md:mt-16 md:grid-cols-2 lg:grid-cols-3">
 							{industries.map((industry, index) => {
-								const project = industry.cover
+								const cover = industryCover(industry, locale);
+								const project = cover
 									? undefined
 									: getCaseStudyBySlug(industry.proof[0], locale);
 								return (
@@ -104,14 +105,14 @@ export default async function IndustriesPage({
 											}}
 										>
 											<div className="relative aspect-[16/10] overflow-hidden rounded-[14px] bg-foreground/[0.04]">
-												{industry.cover && (
+												{cover && (
 													<Image
 														alt=""
 														className="object-cover object-top"
 														fill
 														preload={index < 3}
 														sizes="(min-width:1024px) 396px, (min-width:768px) 44vw, 95vw"
-														src={industry.cover}
+														src={cover}
 													/>
 												)}
 												{project && hasProjectScene(project.slug) && (

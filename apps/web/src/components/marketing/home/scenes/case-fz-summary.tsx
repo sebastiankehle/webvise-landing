@@ -20,7 +20,8 @@ import "./case-fz-summary.css";
 // financing need follow. Plays once.
 //
 // Real strings: the step's title and every label (the app's own locale
-// file). The figures are an example: 6 % transfer tax is Berlin's rate.
+// file). The figures are an example at the application's own rates: 6 %
+// transfer tax in Berlin, 1.8 % notary and land charge, 3.57 % commission.
 
 interface S {
 	menu: boolean;
@@ -31,7 +32,7 @@ const STATES = ["Berlin", "Brandenburg", "Hamburg"];
 const euro = (n: number) => `${n.toLocaleString("de-DE")} €`;
 const PRICE = 510_000;
 const TAX = 30_600;
-const NOTARY = 10_200;
+const NOTARY = 9180;
 const BROKER = 18_207;
 const EQUITY = 120_000;
 
@@ -103,12 +104,12 @@ export default function FzSummaryScene() {
 									</span>
 								</div>
 								<div className="wcf-row">
-									<Text>Notar &amp; Grundschuldkosten</Text>
+									<Text>Notar &amp; Grundschuldkosten (1,8 %)</Text>
 									<span className="wcf-n">{euro(NOTARY)}</span>
 								</div>
 								<div className="wcf-row">
 									<span className="wcf-label">
-										<Text>Maklerprovision</Text>
+										<Text>Maklerprovision (3,57 %)</Text>
 										<span className="wcf-adjust">Anpassen</span>
 									</span>
 									<span className="wcf-n">{euro(BROKER)}</span>

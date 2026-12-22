@@ -59,6 +59,19 @@ const CUT = 1.05; // half-angle of the front opening (rad) ≈ 60°
 const SHELL_START = CUT;
 const SHELL_LEN = Math.PI * 2 - 2 * CUT;
 
+/** A closed profile has to run counterclockwise, or its normals point inward and the
+ * outline, pushed along them, disappears inside the part. */
+function outward(points: [number, number][]) {
+	const first = points[0];
+	const last = points[points.length - 1];
+	const closed = first[0] === last[0] && (first[0] === 0 || first[1] === last[1]);
+	const area = points.reduce((sum, [x, y], i) => {
+		const [nx, ny] = points[(i + 1) % points.length];
+		return sum + x * ny - nx * y;
+	}, 0);
+	return closed && area < 0 ? points.toReversed() : points;
+}
+
 /** Revolved profile (axis = Y). Drop UV only — normals are kept for occlusion + outline. */
 function lathe(
 	points: [number, number][],
@@ -67,7 +80,7 @@ function lathe(
 	phiLength = Math.PI * 2,
 ): THREE.BufferGeometry {
 	const raw = new THREE.LatheGeometry(
-		points.map(([x, y]) => new THREE.Vector2(x, y)),
+		outward(points).map(([x, y]) => new THREE.Vector2(x, y)),
 		seg,
 		phiStart,
 		phiLength,
@@ -380,6 +393,9 @@ export type Damper = {
 	surfaceMat: THREE.ShaderMaterial;
 	outlineMat: THREE.MeshBasicMaterial;
 	edgeMat: LineMaterial;
+	/** Draw the edges of one part each. Finding them is most of the work, so the
+	 * caller decides when each one runs. */
+	traces: (() => void)[];
 	setExplode: (t: number) => void;
 	stroke: (dy: number) => void;
 	radius: number;
@@ -412,6 +428,8 @@ export function buildDamper(): Damper {
 				value: new THREE.Vector3(-0.48, 0.78, 0.42).normalize(),
 			},
 			uShade: { value: 0 },
+			// Canvas pixels per CSS pixel, so the contour is as wide on every display.
+			uDensity: { value: 1 },
 		},
 		vertexShader: `
 			varying vec3 vNormal;
@@ -431,6 +449,7 @@ export function buildDamper(): Damper {
 			uniform vec3 uInkColor;
 			uniform vec3 uLightDir;
 			uniform float uShade;
+			uniform float uDensity;
 			varying vec3 vNormal;
 			varying vec3 vWorldPos;
 
@@ -467,14 +486,18 @@ export function buildDamper(): Damper {
 				float rim = pow(1.0 - clamp(dot(n, v), 0.0, 1.0), 3.0);
 				float edgeCatch = smoothstep(0.25, 0.55, rim) * smoothstep(0.35, 0.5, t);
 				tone = mix(tone, uHighlightColor, edgeCatch);
-				vec3 col = mix(uColor, tone, uShade);
-				// Screen-space ink contour: a ~2px band where the smooth surface turns
+				// On paper a light wash of the same key gives the drawing its volume.
+				vec3 col = mix(uColor * mix(0.84, 1.2, smoothstep(0.2, 0.9, t)), tone, uShade);
+				// Screen-space ink contour: a ~1px band where the smooth surface turns
 				// edge-on to the view. The inverted-hull outline needs a closed far side,
 				// so it breaks on the cutaway shells as the part spins; this hugs EVERY
 				// silhouette — open shells, section edges, interior limbs — at constant
 				// pixel width (fwidth-scaled), with no depth contests at all.
-				float iw = max(fwidth(ndv), 1e-4);
-				float ink = 1.0 - smoothstep(1.6 * iw, 3.2 * iw, ndv);
+				float iw = max(fwidth(ndv), 1e-4) * uDensity;
+				float ink = 1.0 - smoothstep(0.8 * iw, 1.6 * iw, ndv);
+				// A turned corner shares one normal between a flat face and a wall, so the
+				// blended normal can pass edge-on in the middle of a face that is not.
+				ink *= 1.0 - smoothstep(0.1, 0.2, abs(dot(nf, v)));
 				col = mix(col, uInkColor, ink * 0.85);
 				gl_FragColor = vec4(col, 1.0);
 				// Color uniforms are linear-sRGB (ColorManagement converts on setHex); encode
@@ -517,13 +540,14 @@ export function buildDamper(): Damper {
 		color: 0x8d9297,
 		linewidth: 1.02,
 		worldUnits: false,
-		alphaToCoverage: true,
 	});
 	const disposables: { dispose: () => void }[] = [
 		surfaceMat,
 		outlineMat,
 		edgeMat,
 	];
+
+	const traces: (() => void)[] = [];
 
 	// geometry → line-art group: the shaded surface mesh + its hard edges as fat lines.
 	// lineGeo: draw the edge lines from THIS geometry instead of the full one (which still
@@ -538,12 +562,15 @@ export function buildDamper(): Damper {
 		const g = new THREE.Group();
 		const surface = new THREE.Mesh(geo, surfaceMat);
 		const outline = new THREE.Mesh(geo, outlineMat);
-		const edges = new THREE.EdgesGeometry(lineGeo ?? geo, edgeAngle);
-		const lsg = new LineSegmentsGeometry().fromEdgesGeometry(edges);
-		edges.dispose();
-		const lines = new LineSegments2(lsg, edgeMat);
-		g.add(surface, outline, lines);
-		disposables.push(geo, lsg);
+		g.add(surface, outline);
+		traces.push(() => {
+			const edges = new THREE.EdgesGeometry(lineGeo ?? geo, edgeAngle);
+			const lsg = new LineSegmentsGeometry().fromEdgesGeometry(edges);
+			edges.dispose();
+			g.add(new LineSegments2(lsg, edgeMat));
+			disposables.push(lsg);
+		});
+		disposables.push(geo);
 		if (lineGeo) disposables.push(lineGeo);
 		return g;
 	};
@@ -690,13 +717,14 @@ export function buildDamper(): Damper {
 	];
 	const capMerged = mergeGeometries(capParts, false) ?? capParts[0];
 	for (const p of capParts) p.dispose();
-	// Lines come from the turned profile + the rim witness groove ONLY: the castellated
-	// tabs and bolt heads still render (occlude, shade, silhouette) but draw no edge
-	// lines — at grazing their box edges piled into the flange's bristle cluster.
+	// The bolt heads render (occlude, shade, silhouette) but draw no edge lines — at
+	// grazing their box edges pile into the flange's bristle cluster. The tabs draw
+	// theirs, or the rim's rings break off where a tab covers them.
 	// edgeAngle 32: the dome's shallow profile joints (≈22–25° dihedral) otherwise each
 	// draw a full ring whose limb strokes join the same pile.
 	const capLineParts: THREE.BufferGeometry[] = [
 		lathe(capProfile, SEG),
+		knurlRing(0.74, 1.05, 12, { height: 0.12, tooth: 0.042, wide: 0.068 }),
 		grooveRing(0.745, 1.05, 0.006, 0.052),
 	];
 	const capLine = mergeGeometries(capLineParts, false) ?? capLineParts[0];
@@ -1002,6 +1030,7 @@ export function buildDamper(): Damper {
 		surfaceMat,
 		outlineMat,
 		edgeMat,
+		traces,
 		setExplode,
 		stroke,
 		radius: 0.9,

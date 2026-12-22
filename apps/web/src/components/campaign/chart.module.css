@@ -17,10 +17,11 @@
 	color: oklch(0.59 0.155 151);
 }
 .chart {
-	--blue: oklch(0.542 0.205 261);
-	--purple: oklch(0.425 0.183 294);
-
-	--purple-line: light-dark(var(--purple), oklch(0.72 0.157 302));
+	/* The offer's own colours, as in the picture at the top of the page */
+	--first: #082924;
+	--first-ink: white;
+	--second: #b6fa65;
+	--second-ink: #082924;
 	min-width: 0;
 	padding: clamp(1rem, 1.8vw, 1.5rem);
 	container-type: inline-size;
@@ -31,6 +32,12 @@
 		0 0 0 1px var(--grid-line-strong),
 		0 12px 30px -14px var(--grid-line-strong),
 		0 3px 6px -4px var(--grid-line);
+}
+.chart[data-service="automate"] {
+	--first: #d9d1f6;
+	--first-ink: #241452;
+	--second: #664dc1;
+	--second-ink: white;
 }
 .caption,
 .caption span,
@@ -62,12 +69,13 @@
 }
 .numbers > div {
 	padding: clamp(0.75rem, 3.8cqi, 1rem) clamp(0.75rem, 4cqi, 1.25rem);
-	color: white;
-	background: var(--blue);
+	color: var(--first-ink);
+	background: var(--first);
 	border-radius: 14px;
 }
 .numbers > div + div {
-	background: var(--purple);
+	color: var(--second-ink);
+	background: var(--second);
 }
 .numbers dt {
 	gap: 0.375rem;
@@ -81,7 +89,7 @@
 }
 .numbers dd {
 	margin-top: 0.26rem;
-	font-size: clamp(1.65rem, 7.5cqi, 2.25rem);
+	font-size: clamp(1.65rem, 8.4cqi, 3.25rem);
 	line-height: 1.03;
 	letter-spacing: -0.04em;
 }
@@ -110,12 +118,9 @@
 	justify-content: center;
 	width: 2.375rem;
 	height: 2.375rem;
-	color: white;
-	background: linear-gradient(160deg, oklch(0.79 0.115 242), var(--blue));
+	color: var(--second-ink);
+	background: var(--second);
 	border-radius: 10px;
-	box-shadow:
-		inset 0 1px 2px #ffffff57,
-		0 4px 10px -2px color-mix(in oklch, var(--blue) 25%, transparent);
 }
 .app svg {
 	width: 58%;
@@ -134,11 +139,7 @@
 	border-radius: 8px;
 }
 .manual {
-	background: linear-gradient(
-		to right,
-		color-mix(in oklch, var(--blue) 78%, white),
-		var(--blue)
-	);
+	background: var(--first);
 }
 .imported {
 	margin-top: 1rem;
@@ -148,7 +149,7 @@
 	width: calc(100% / 60);
 	height: 100%;
 	content: "";
-	background: var(--purple-line);
+	background: var(--second);
 	border-radius: 8px 2px 2px 8px;
 }
 .manual::after,
@@ -184,7 +185,7 @@
 }
 @media (width >= 64rem) {
 	.section {
-		grid-template-columns: 0.8fr 1.2fr;
+		grid-template-columns: 5fr 7fr;
 		gap: 4rem;
 	}
 }
@@ -224,7 +225,7 @@
 	align-items: center;
 	justify-content: center;
 	padding: 1.1rem 0.5rem;
-	font-size: clamp(1.2rem, 6cqi, 1.9rem);
+	font-size: clamp(1.2rem, 6cqi, 2.25rem);
 	font-weight: 500;
 	letter-spacing: -0.03em;
 	background: var(--muted);

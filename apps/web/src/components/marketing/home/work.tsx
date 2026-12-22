@@ -32,7 +32,7 @@ export default async function Work() {
 				title={t("title")}
 			/>
 			{/* Six projects as a bento: one large, two beside it, three below */}
-			<div className="mt-10 md:mt-16">
+			<div className="mt-10 md:mt-14">
 				<WorkWall bento projects={featured} />
 			</div>
 		</SectionWrapper>

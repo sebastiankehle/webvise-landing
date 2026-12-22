@@ -143,7 +143,7 @@ export default async function ProblemStatement() {
 	const t = await getTranslations("problemStatement");
 
 	return (
-		<SectionWrapper className="md:py-28" id="problem">
+		<SectionWrapper id="problem">
 			<DisplayH2 className="max-w-none md:text-[2.5rem] md:leading-[1.12]">
 				{t("known")} <span className="text-foreground/75">{t("pain")}</span>
 			</DisplayH2>

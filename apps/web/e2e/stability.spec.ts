@@ -22,7 +22,7 @@ test("the hero artwork keeps its dimensions while the pictures load", async ({
 	expect(sizes.partial).toEqual(sizes.full);
 });
 
-test("the homepage collage stays still and has no playback controls", async ({
+test("the homepage collage comes to rest and has no playback controls", async ({
 	page,
 }) => {
 	await page.emulateMedia({ reducedMotion: "no-preference" });
@@ -31,15 +31,22 @@ test("the homepage collage stays still and has no playback controls", async ({
 		await page.goto("/");
 		const hero = page.locator("#hero");
 		await expect(hero.locator(".hw-tile:visible")).toHaveCount(
-			width === 390 ? 3 : 5
+			width === 390 ? 5 : 7
 		);
 		await expect(hero.locator("video, button")).toHaveCount(0);
-		const motions = await hero
-			.locator(".hw")
-			.evaluate(
-				(wall) => wall.parentElement?.getAnimations({ subtree: true }).length
-			);
-		expect(motions).toBe(0);
+		// The tiles arrive once; nothing in the hero moves after that
+		await expect
+			.poll(() =>
+				hero
+					.locator(".hw")
+					.evaluate(
+						(wall) =>
+							wall.parentElement
+								?.getAnimations({ subtree: true })
+								.filter((motion) => motion.playState === "running").length
+					)
+			)
+			.toBe(0);
 	}
 });
 

@@ -1,64 +1,20 @@
-import Image from "next/image";
 import { getTranslations } from "next-intl/server";
+import type { ComponentProps } from "react";
 
+import CraftStage from "@/components/marketing/home/craft-stage";
+import { damperParts } from "@/components/marketing/home/damper-parts";
 import BentoScene from "@/components/marketing/home/scenes/bento-scene";
 import { MarketingArrowLink } from "@/components/marketing/marketing-arrow-link";
-import { SectionHeading } from "@/components/marketing/section-heading";
 import SectionWrapper from "@/components/marketing/section-wrapper";
-import { TechPillGroup } from "@/components/marketing/tech-pill-group";
+import { H2 } from "@/components/ui/typography";
 import { cn } from "@/lib/utils";
 
+/** What most projects run on, four of each so a row stays one line. */
 const stack = [
-	{
-		key: "frontend",
-		items: [
-			"Next.js",
-			"React",
-			"TypeScript",
-			"Tailwind CSS",
-			"shadcn/ui",
-			"Motion",
-			"Stitch",
-			"tRPC",
-		],
-	},
-	{
-		key: "backend",
-		items: [
-			"Node.js",
-			"Bun",
-			"Hono",
-			"Convex",
-			"Drizzle",
-			"Redis",
-			"PostgreSQL",
-			"Better Auth",
-		],
-	},
-	{
-		key: "ai",
-		items: [
-			"OpenAI",
-			"Anthropic",
-			"Google AI Studio",
-			"n8n",
-			"Vercel AI SDK",
-			"Mastra",
-		],
-	},
-	{
-		key: "infrastructure",
-		items: [
-			"Vercel",
-			"Docker",
-			"Turborepo",
-			"Sentry",
-			"PostHog",
-			"Neon",
-			"Greptile",
-			"Coderabbit",
-		],
-	},
+	{ key: "frontend", items: ["Next.js", "React", "TypeScript", "Tailwind"] },
+	{ key: "backend", items: ["Hono", "Drizzle", "PostgreSQL", "Better Auth"] },
+	{ key: "ai", items: ["OpenAI", "Anthropic", "Vercel AI SDK", "n8n"] },
+	{ key: "infrastructure", items: ["Vercel", "Docker", "Sentry", "PostHog"] },
 ];
 
 const directKeys = ["1", "2", "3"];
@@ -70,33 +26,74 @@ const frame =
 	"relative overflow-hidden rounded-[14px] bg-foreground/[0.04] shadow-[inset_0_0_0_1px_rgba(14,18,23,0.05)] dark:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.07)]";
 const title = "font-display text-foreground text-xl leading-snug";
 const text = "mt-2 text-base text-muted-foreground leading-[1.6]";
-const wide = "grid grid-cols-1 gap-2 lg:col-span-8 lg:grid-cols-[1fr_1.2fr]";
-const copy = "flex flex-col justify-end px-4 pt-4 pb-3 md:px-5";
+const copy = "flex flex-col px-4 pt-4 pb-3";
+const link = "mt-auto pt-3 text-base";
+
+/** A live scene in its frame. A frame taller than the scene shows its spare
+ * room above the window, a lower one cuts the window's foot. */
+function Picture({
+	className,
+	kind,
+}: {
+	className: string;
+	kind: ComponentProps<typeof BentoScene>["kind"];
+}) {
+	return (
+		<div className={cn(frame, "[container-type:size]", className)}>
+			<div className="absolute inset-x-0 top-[max(0px,100%-62.5cqw)] aspect-[16/10]">
+				<BentoScene kind={kind} />
+			</div>
+		</div>
+	);
+}
 
 /** How the work gets built and kept running, one thought per tile. Each
  * picture is a live piece of a real project, set in as it is. */
 export default async function Bento() {
-	const [te, ts, tp, th] = await Promise.all([
+	const [te, ts, tp, th, parts] = await Promise.all([
 		getTranslations("engineerLed"),
 		getTranslations("techStack"),
 		getTranslations("support"),
 		getTranslations("home.bento"),
+		damperParts(),
 	]);
 
 	return (
-		<SectionWrapper id="engineer-led">
-			<SectionHeading description={te("paragraphs.0")} title={te("title")} />
-			<div className="mt-10 grid grid-cols-1 gap-5 md:mt-14 lg:grid-cols-12">
-				{/* Who you work with */}
-				<article className="flex flex-col justify-between rounded-[20px] bg-foreground p-6 text-background md:p-7 lg:col-span-4">
-					<h3 className="font-display text-xl leading-snug">
-						{te("bullets.0")}
-					</h3>
-					<div>
-						<ul className="mt-8">
+		<>
+			{/* One part, and the code that moves it */}
+			<CraftStage
+				codeNote={th("damper.codeNote")}
+				id="engineer-led"
+				parts={parts}
+			>
+				<H2>{te("title")}</H2>
+				<p className="mt-5 text-lg leading-[1.6] opacity-85">
+					{th("damper.description")}
+				</p>
+				<MarketingArrowLink
+					className="mt-5 self-start text-base text-current hover:text-current"
+					href={{
+						pathname: "/case-studies/[slug]",
+						params: { slug: "kernspan" },
+					}}
+				>
+					{th("damper.link")}
+				</MarketingArrowLink>
+			</CraftStage>
+			<SectionWrapper id="build">
+				<div className="grid gap-4 md:grid-cols-6 lg:grid-cols-12 lg:gap-5">
+					{/* Who you work with */}
+					<article className="flex flex-col rounded-[20px] bg-foreground p-6 text-background md:col-span-3 lg:col-span-4">
+						<h3 className="font-display text-xl leading-snug">
+							{te("bullets.0")}
+						</h3>
+						<p className="mt-2 text-background/75 text-base leading-[1.6]">
+							{te("paragraphs.0")}
+						</p>
+						<ul className="mt-4">
 							{directKeys.map((key) => (
 								<li
-									className="border-background/15 border-t py-3 text-base"
+									className="border-background/15 border-t py-2 text-base"
 									key={key}
 								>
 									{te(`bullets.${key}`)}
@@ -104,134 +101,111 @@ export default async function Bento() {
 							))}
 						</ul>
 						<MarketingArrowLink
-							className="mt-4 text-background text-base hover:text-background/80"
+							className={cn(link, "text-background hover:text-background/80")}
 							href="/about"
 						>
 							{te("cta")}
 						</MarketingArrowLink>
-					</div>
-				</article>
+					</article>
 
-				{/* AI in the build, judgement with the engineer */}
-				<article className={cn(tile, wide)}>
-					<div className={cn(copy, "max-lg:order-2")}>
-						<h3 className={title}>{te("bullets.5")}</h3>
-						<p className={text}>{te("paragraphs.1")}</p>
-						<MarketingArrowLink
-							className="mt-4 text-base"
-							href={{
-								pathname: "/case-studies/[slug]",
-								params: { slug: "maerkische-projekt-bau" },
-							}}
-						>
-							{te("estimateLink")}
-						</MarketingArrowLink>
-					</div>
-					<div className={cn(frame, "aspect-[16/10]")}>
-						<BentoScene kind="takeoff" />
-					</div>
-				</article>
-
-				{/* The stack */}
-				<article className={cn(tile, wide)}>
-					<div className={cn(copy, "max-lg:order-2")}>
-						<h3 className={title}>{ts("title")}</h3>
-						<p className={text}>{ts("subtitle")}</p>
-						<MarketingArrowLink className="mt-4 text-base" href="/case-studies">
-							{ts("proofLink")}
-						</MarketingArrowLink>
-					</div>
-					<div
+					{/* AI in the build, judgement with the engineer */}
+					<article
 						className={cn(
-							frame,
-							"grid content-center gap-x-5 gap-y-6 p-5 sm:grid-cols-2"
+							tile,
+							"grid gap-2 md:col-span-3 md:grid-rows-[1fr_auto] lg:col-span-8 lg:grid-cols-[1fr_1.65fr] lg:grid-rows-1"
 						)}
 					>
-						{stack.map((group) => (
-							<div key={group.key}>
-								<div className="mb-3 text-muted-foreground text-sm">
-									{ts(group.key)}
-								</div>
-								<TechPillGroup items={group.items} />
-							</div>
-						))}
-					</div>
-				</article>
-
-				{/* From the interface to deployment */}
-				<article className={cn(tile, "flex flex-col lg:col-span-4")}>
-					<div className={cn(frame, "aspect-[16/10]")}>
-						<BentoScene kind="summary" />
-					</div>
-					<div className={copy}>
-						<h3 className={title}>{te("bullets.4")}</h3>
-						<MarketingArrowLink
-							className="mt-4 text-base"
-							href={{
-								pathname: "/case-studies/[slug]",
-								params: { slug: "finanzierungszertifikat" },
-							}}
-						>
-							{te("applicationLink")}
-						</MarketingArrowLink>
-					</div>
-				</article>
-
-				{/* One part, built in code */}
-				<article className={cn(tile, "flex flex-col lg:col-span-4")}>
-					<div className={cn(frame, "min-h-[220px] flex-1")}>
-						<Image
-							alt=""
-							className="object-cover"
-							fill
-							quality={90}
-							sizes="(min-width: 1024px) 400px, 100vw"
-							src="/images/case-studies/kernspan/damper.webp"
+						<Picture
+							className="h-44 md:h-auto md:min-h-44 lg:order-2"
+							kind="takeoff"
 						/>
-					</div>
-					<div className={cn(copy, "flex-none")}>
-						<h3 className={title}>{th("damper.title")}</h3>
-						<p className={text}>{th("damper.description")}</p>
-						<MarketingArrowLink
-							className="mt-4 text-base"
-							href={{
-								pathname: "/case-studies/[slug]",
-								params: { slug: "kernspan" },
-							}}
-						>
-							{th("damper.link")}
-						</MarketingArrowLink>
-					</div>
-				</article>
-
-				{/* After launch */}
-				<article className={cn(tile, "lg:col-span-8")}>
-					<div className="grid grid-cols-1 gap-2 lg:grid-cols-[1fr_1.2fr]">
-						<div className={cn(copy, "max-lg:order-2")}>
-							<h3 className={title}>{tp("title")}</h3>
-							<p className={text}>{tp("subtitle")}</p>
-							<MarketingArrowLink className="mt-4 text-base" href="/book">
-								{tp("contactLink")}
+						<div className={copy}>
+							<h3 className={title}>{te("bullets.5")}</h3>
+							<p className={text}>{te("paragraphs.1")}</p>
+							<MarketingArrowLink
+								className={link}
+								href={{
+									pathname: "/case-studies/[slug]",
+									params: { slug: "maerkische-projekt-bau" },
+								}}
+							>
+								{te("estimateLink")}
 							</MarketingArrowLink>
 						</div>
-						<div className={cn(frame, "aspect-[16/10]")}>
-							<BentoScene kind="steps" />
+					</article>
+
+					{/* The stack */}
+					<article
+						className={cn(tile, "flex flex-col md:col-span-2 lg:col-span-4")}
+					>
+						<dl className={cn(frame, "px-4 py-1.5")}>
+							{stack.map((group) => (
+								<div
+									className="flex flex-wrap justify-between gap-x-4 border-foreground/[0.08] border-t py-2 text-sm leading-5 first:border-t-0"
+									key={group.key}
+								>
+									<dt className="text-muted-foreground">{ts(group.key)}</dt>
+									<dd className="text-foreground">{group.items.join(", ")}</dd>
+								</div>
+							))}
+						</dl>
+						<div className={cn(copy, "grow")}>
+							<h3 className={title}>{ts("title")}</h3>
+							<p className={cn(text, "md:max-lg:hidden")}>{ts("subtitle")}</p>
+							<MarketingArrowLink className={link} href="/case-studies">
+								{ts("proofLink")}
+							</MarketingArrowLink>
 						</div>
-					</div>
-					<dl className="grid gap-x-6 gap-y-5 px-4 pt-6 pb-4 sm:grid-cols-3 md:px-5">
-						{supportKeys.map((key) => (
-							<div key={key}>
-								<dt className="font-medium text-base text-foreground">
-									{tp(`items.${key}.title`)}
-								</dt>
-								<dd className="mt-1.5 text-muted-foreground text-sm leading-6">
-									{tp(`items.${key}.description`)}
-								</dd>
-							</div>
-						))}
-					</dl>
-				</article>
-			</div>
-		</SectionWrapper>
+					</article>
+
+					{/* From the interface to deployment */}
+					<article
+						className={cn(tile, "flex flex-col md:col-span-2 lg:col-span-4")}
+					>
+						<Picture className="h-44 md:h-auto md:grow" kind="summary" />
+						<div className={copy}>
+							<h3 className={title}>{te("bullets.4")}</h3>
+							<MarketingArrowLink
+								className={link}
+								href={{
+									pathname: "/case-studies/[slug]",
+									params: { slug: "finanzierungszertifikat" },
+								}}
+							>
+								{te("applicationLink")}
+							</MarketingArrowLink>
+						</div>
+					</article>
+
+					{/* After launch */}
+					<article
+						className={cn(
+							tile,
+							"flex flex-col p-6 md:col-span-2 lg:col-span-4"
+						)}
+					>
+						<h3 className={title}>{tp("title")}</h3>
+						<dl className="mt-3">
+							{supportKeys.map((key) => (
+								<div
+									className="border-foreground/[0.08] border-t py-2"
+									key={key}
+								>
+									<dt className="text-base text-foreground">
+										{tp(`items.${key}.title`)}
+									</dt>
+									<dd className="mt-0.5 text-muted-foreground text-sm leading-5">
+										{tp(`items.${key}.description`)}
+									</dd>
+								</div>
+							))}
+						</dl>
+						<MarketingArrowLink className={link} href="/book">
+							{tp("contactLink")}
+						</MarketingArrowLink>
+					</article>
+				</div>
+			</SectionWrapper>
+		</>
 	);
 }

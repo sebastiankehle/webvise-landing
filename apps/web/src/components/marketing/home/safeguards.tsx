@@ -106,7 +106,7 @@ export default async function Safeguards() {
 	return (
 		<SectionWrapper id="safeguards">
 			<H2 className="max-w-[20ch]">{t("title")}</H2>
-			<StaggerChildren className="mt-10 grid gap-5 sm:grid-cols-2 md:mt-14 xl:grid-cols-4">
+			<StaggerChildren className="swipe-row mt-10 grid gap-5 sm:grid-cols-2 md:mt-14 xl:grid-cols-4">
 				{itemKeys.map((key) => (
 					<div
 						className="flex flex-col rounded-[20px] bg-card p-2 shadow-[0_0_0_1px_rgba(14,18,23,0.06),0_24px_48px_-36px_rgba(14,18,23,0.35)] dark:shadow-[0_0_0_1px_rgba(255,255,255,0.08)]"
@@ -116,7 +116,9 @@ export default async function Safeguards() {
 							aria-hidden="true"
 							className="flex aspect-[16/11] items-center justify-center overflow-hidden rounded-[14px] bg-foreground/[0.04] shadow-[inset_0_0_0_1px_rgba(14,18,23,0.05)] dark:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.07)]"
 						>
-							<div className="scale-110 xl:scale-100">{pictures[key]}</div>
+							<div className="scale-90 sm:scale-110 xl:scale-100">
+								{pictures[key]}
+							</div>
 						</div>
 						<div className="px-4 pt-4 pb-3 md:px-5">
 							<H3 className="text-xl leading-snug">

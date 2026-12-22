@@ -231,7 +231,7 @@ export default async function Process() {
 				title={t("title")}
 			/>
 			<StaggerChildren className="process-steps mt-10 md:mt-14">
-				<ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+				<ol className="swipe-row grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
 					{stepKeys.map((key, index) => (
 						<li
 							className="flex flex-col rounded-[20px] bg-card p-2 shadow-[0_0_0_1px_rgba(14,18,23,0.06),0_24px_48px_-36px_rgba(14,18,23,0.35)] last:sm:col-span-2 last:lg:col-span-1 dark:shadow-[0_0_0_1px_rgba(255,255,255,0.08)]"

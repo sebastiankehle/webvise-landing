@@ -7,6 +7,7 @@ import {
 	ConstructedGrid,
 	GridContainer,
 } from "@/components/marketing/section-wrapper";
+import ToolPicture from "@/components/marketing/tool-picture";
 import { H1, H3 } from "@/components/ui/typography";
 import { freeTools } from "@/data/free-tools";
 import { type LocaleParams, pinLocale } from "@/i18n/static-locale";
@@ -56,23 +57,28 @@ export default async function ToolsPage({ params }: { params: LocaleParams }) {
 						<div className="mt-12 grid gap-5 md:mt-16 md:grid-cols-2">
 							{freeTools.map((tool) => (
 								<IntentLink
-									className="group/arrow flex flex-col rounded-[20px] bg-card p-6 shadow-[0_0_0_1px_rgba(14,18,23,0.06),0_24px_48px_-36px_rgba(14,18,23,0.35)] outline-none transition-shadow duration-200 hover:shadow-[0_0_0_1px_rgba(14,18,23,0.1),0_28px_56px_-32px_rgba(14,18,23,0.45)] focus-visible:ring-2 focus-visible:ring-ring/70 md:p-7 dark:shadow-[0_0_0_1px_rgba(255,255,255,0.08)]"
+									className="group/arrow grid rounded-[20px] bg-card p-2 shadow-[0_0_0_1px_rgba(14,18,23,0.06),0_24px_48px_-36px_rgba(14,18,23,0.35)] outline-none transition-shadow duration-200 hover:shadow-[0_0_0_1px_rgba(14,18,23,0.1),0_28px_56px_-32px_rgba(14,18,23,0.45)] focus-visible:ring-2 focus-visible:ring-ring/70 sm:grid-cols-[1fr_minmax(0,16.5rem)] md:grid-cols-1 xl:grid-cols-[1fr_minmax(0,16.5rem)] dark:shadow-[0_0_0_1px_rgba(255,255,255,0.08)]"
 									href={tool.href}
 									key={tool.key}
 								>
-									<div className="text-brand-readable text-sm">
-										{t(`items.${tool.key}.label`)}
+									<div className="flex flex-col p-4 md:p-5">
+										<div className="text-brand-readable text-sm">
+											{t(`items.${tool.key}.label`)}
+										</div>
+										<H3 className="mt-1.5 text-xl leading-snug">
+											{t(`items.${tool.key}.title`)}
+										</H3>
+										<p className="mt-3 max-w-[46ch] text-base text-muted-foreground leading-[1.6]">
+											{t(`items.${tool.key}.description`)}
+										</p>
+										<span className="mt-auto inline-flex items-center gap-1.5 pt-6 text-base text-foreground">
+											{t("open")}
+											<ActionArrow />
+										</span>
 									</div>
-									<H3 className="mt-1.5 text-xl leading-snug">
-										{t(`items.${tool.key}.title`)}
-									</H3>
-									<p className="mt-3 max-w-[46ch] text-base text-muted-foreground leading-[1.6]">
-										{t(`items.${tool.key}.description`)}
-									</p>
-									<span className="mt-auto inline-flex items-center gap-1.5 pt-6 text-base text-foreground">
-										{t("open")}
-										<ActionArrow />
-									</span>
+									<div className="h-60 overflow-hidden rounded-[14px] max-sm:order-first md:max-xl:order-first">
+										<ToolPicture tool={tool.key} />
+									</div>
 								</IntentLink>
 							))}
 						</div>

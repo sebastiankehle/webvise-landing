@@ -4,73 +4,125 @@
 }
 .hw-plane {
 	position: relative;
-	aspect-ratio: 100 / 30;
+	aspect-ratio: 100 / 31;
 	isolation: isolate;
 }
+/* `--x` and `--y` are the card's centre, in hundredths of the plane's width,
+   so the entrance knows how far each card is from the middle one. */
 .hw-tile {
 	position: absolute;
+	top: calc(var(--y) * 1cqw);
+	left: calc(var(--x) * 1cqw);
+	width: calc(var(--w) * 1cqw);
 	aspect-ratio: 10 / 7;
 	overflow: hidden;
-	border-radius: clamp(8px, 1.65cqw, 18px);
+	border-radius: clamp(8px, 1.45cqw, 18px);
 	box-shadow:
 		0 0 0 1px var(--grid-line-strong),
 		0 3px 6px -2px var(--grid-line-strong),
-		0 18px 34px -15px rgba(14, 18, 23, 0.35);
+		0 22px 40px -18px rgba(14, 18, 23, 0.4);
 	rotate: var(--tilt, 0deg);
+	translate: -50% -50%;
+	animation: hw-deal 900ms cubic-bezier(0.23, 1, 0.32, 1) var(--wait, 0ms)
+		backwards;
+}
+@keyframes hw-deal {
+	from {
+		translate: calc(-50% + (50 - var(--x)) * 1cqw)
+			calc(-50% + (15 - var(--y)) * 1cqw);
+		rotate: 0deg;
+		scale: 0.9;
+	}
+}
+.hw-booking {
+	--w: 21;
+	--x: 4.5;
+	--y: 15.4;
+	--tilt: -9deg;
+	--wait: 140ms;
+}
+.hw-route {
+	--w: 21;
+	--x: 95.5;
+	--y: 15.4;
+	--tilt: 9deg;
+	--wait: 140ms;
 }
 .hw-site {
-	--tilt: -6deg;
-	top: 12%;
-	left: 2%;
-	width: 37%;
+	--w: 32;
+	--x: 23;
+	--y: 13.6;
+	--tilt: -5deg;
+	--wait: 70ms;
 	aspect-ratio: 120 / 61;
 }
 .hw-orders {
-	--tilt: 6deg;
-	top: 9%;
-	right: 2%;
-	width: 31%;
+	--w: 26;
+	--x: 77.6;
+	--y: 13.2;
+	--tilt: 5deg;
+	--wait: 70ms;
 }
+/* On top, so every other card comes out from behind it. */
 .hw-memory {
-	top: 3%;
-	left: 32%;
-	width: 36%;
+	--w: 30;
+	--x: 50;
+	--y: 12;
+	z-index: 1;
 }
 .hw-plan {
-	--tilt: 5deg;
-	bottom: 0;
-	left: 13%;
-	width: 19%;
+	--w: 16;
+	--x: 22;
+	--y: 25.4;
+	--tilt: 4deg;
+	--wait: 200ms;
 }
 .hw-portal {
-	--tilt: -5deg;
-	right: 13%;
-	bottom: 0;
-	width: 18%;
+	--w: 16;
+	--x: 78;
+	--y: 25.4;
+	--tilt: -4deg;
+	--wait: 200ms;
 }
 @media (width < 40rem) {
 	.hw-plane {
-		aspect-ratio: 100 / 65;
+		aspect-ratio: 100 / 84;
 	}
 	.hw-memory {
-		top: 0;
-		left: 24%;
-		width: 52%;
+		--w: 60;
+		--y: 22;
+	}
+	.hw-booking {
+		--w: 40;
+		--x: 18;
+		--y: 29;
+		--tilt: -8deg;
+	}
+	.hw-route {
+		--w: 40;
+		--x: 82;
+		--y: 29;
+		--tilt: 8deg;
 	}
 	.hw-site {
-		top: 51%;
-		left: 0;
-		z-index: 1;
-		width: 51%;
+		--w: 55;
+		--x: 27;
+		--y: 63;
+		--tilt: -4deg;
 	}
 	.hw-orders {
-		top: 49%;
-		right: 2%;
-		z-index: 1;
-		width: 43%;
+		--w: 46;
+		--x: 76;
+		--y: 62;
+		--tilt: 4deg;
 	}
 	.hw-plan,
 	.hw-portal {
 		display: none;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.hw-tile {
+		animation: none;
 	}
 }

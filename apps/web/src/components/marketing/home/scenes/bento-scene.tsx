@@ -7,7 +7,6 @@ import { SceneLayer, ScenePlayer } from "@/components/marketing/scene-player";
 import WhenNear from "./when-near";
 
 const scenes = {
-	steps: dynamic(() => import("./case-hyyve-steps"), { ssr: false }),
 	summary: dynamic(() => import("./case-fz-summary"), { ssr: false }),
 	takeoff: dynamic(() => import("./case-mpb-takeoff"), { ssr: false }),
 };

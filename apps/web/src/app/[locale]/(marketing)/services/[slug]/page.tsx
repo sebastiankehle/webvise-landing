@@ -11,30 +11,31 @@ import {
 } from "@/components/marketing/action";
 import { CaseStudyCard } from "@/components/marketing/case-study-card";
 import { FaqList } from "@/components/marketing/faq-list";
-import { FilmStillsNote } from "@/components/marketing/film-credits";
-import ProjectScene, {
-	ProjectSceneDescription,
-} from "@/components/marketing/home/scenes/project-scene";
 import {
-	hasProjectScene,
-	projectSceneControls,
-} from "@/components/marketing/home/scenes/project-scene-slugs";
+	FILM_CREDITS_SLUG,
+	FilmStillsNote,
+} from "@/components/marketing/film-credits";
+import Opening, {
+	mainWindow,
+	type Screen,
+	WindowScreen,
+	WindowStack,
+} from "@/components/marketing/opening";
+import openingStyles from "@/components/marketing/opening.module.css";
 import ReportDownloadForm from "@/components/marketing/report-download-form";
-import { ScenePlayer } from "@/components/marketing/scene-player";
 import { SectionHeading } from "@/components/marketing/section-heading";
-import SectionWrapper, {
-	ConstructedGrid,
-	GridContainer,
-} from "@/components/marketing/section-wrapper";
+import SectionWrapper from "@/components/marketing/section-wrapper";
 import {
 	ImportComparison,
 	servicePicture,
 } from "@/components/marketing/service-illustrations";
 import StaggerChildren from "@/components/marketing/stagger-children";
+import { serviceWorld } from "@/components/marketing/worlds";
 import { H1, H2, H3, inlineLinkClassName } from "@/components/ui/typography";
 import { getBlogPostBySlug } from "@/data/blog";
 import {
 	type CaseStudy,
+	caseStudyScreen,
 	getCaseStudies,
 	getCaseStudyBySlug,
 } from "@/data/case-studies";
@@ -105,17 +106,6 @@ export async function generateMetadata({
 			description,
 		},
 	};
-}
-
-/** The slug of the proof's live scene, when the card shows one; the scene
- * then describes the card's link. */
-function liveSceneSlug(
-	caseStudy: ReturnType<typeof getCaseStudyBySlug>,
-	still: boolean | undefined
-) {
-	return caseStudy && hasProjectScene(caseStudy.slug) && !still
-		? caseStudy.slug
-		: undefined;
 }
 
 export default async function ServicePage({
@@ -225,90 +215,42 @@ function ProjectScreens({
 	);
 }
 
-function ServicePreview({
-	offering,
-	proofCaseStudy,
-	t,
+/** The proof's screen as the main window, which leads to the project, between
+ * two more screens. */
+function ProjectWindows({
+	main,
+	screens,
+	slug,
 }: {
-	offering: Offering;
-	proofCaseStudy?: CaseStudy;
-	t: (key: string) => string;
+	main?: Partial<Screen>;
+	screens: Screen[];
+	slug?: string;
 }) {
-	const picture = servicePicture(offering.slug, t);
-	const proof = getOfferingProof(offering);
-	if (!(proof && proofCaseStudy)) {
-		return (
-			picture && (
-				<div className="relative aspect-[16/10] overflow-hidden rounded-[20px] lg:col-span-6">
-					{picture}
-				</div>
-			)
-		);
-	}
-	const proofScene = liveSceneSlug(
-		proofCaseStudy,
-		proof.still || Boolean(picture)
-	);
 	return (
-		<ScenePlayer
-			className="lg:col-span-6"
-			controls={
-				Boolean(proofScene) && projectSceneControls(proofCaseStudy.slug, true)
-			}
-		>
-			<Link
-				aria-describedby={proofScene && `proof-scene-${proofScene}`}
-				className="group/arrow block outline-none"
-				href={{
-					pathname: "/case-studies/[slug]",
-					params: { slug: proofCaseStudy.slug },
-				}}
-			>
-				<div className="rounded-[20px] bg-card p-2 shadow-[0_0_0_1px_rgba(14,18,23,0.06),0_24px_48px_-36px_rgba(14,18,23,0.35)] ring-ring/70 ring-offset-4 ring-offset-background group-focus-visible/arrow:ring-2 dark:shadow-[0_0_0_1px_rgba(255,255,255,0.08)]">
-					<div className="relative aspect-[16/10] overflow-hidden rounded-[14px] bg-foreground/[0.04]">
-						{picture ??
-							(proofScene ? (
-								<ProjectScene
-									inLink
-									opening={
-										proofCaseStudy.cardImage ??
-										proofCaseStudy.coverImage ??
-										proof.image ??
-										""
-									}
-									priority
-									sizes="(min-width: 1024px) 620px, 100vw"
-									slug={proofScene}
-								/>
-							) : (
-								<Image
-									alt={`${proofCaseStudy.client}: ${proofCaseStudy.title}`}
-									className={cn(
-										"object-cover object-left-top",
-										proof.imageClassName
-									)}
-									fill
-									priority
-									quality={90}
-									sizes="(min-width: 1024px) 620px, 100vw"
-									src={proof.image ?? proofCaseStudy.coverImage ?? ""}
-								/>
-							))}
-					</div>
-				</div>
-				<div className="mt-4 flex flex-wrap items-center justify-between gap-x-8 gap-y-1 px-2 text-base">
-					<span className="text-foreground">{proofCaseStudy.client}</span>{" "}
-					<span className="inline-flex items-center gap-1.5 font-medium text-foreground">
-						{t("proofCta")}
-						<ActionArrow />
-					</span>
-				</div>
-			</Link>
-			<ProjectSceneDescription
-				id={`proof-scene-${proofScene}`}
-				slug={proofScene}
-			/>
-		</ScenePlayer>
+		<WindowStack screens={screens}>
+			{main?.src && main.alt && slug && (
+				<Link
+					className={cn(
+						mainWindow,
+						"outline-none focus-visible:ring-2 focus-visible:ring-foreground"
+					)}
+					href={{ pathname: "/case-studies/[slug]", params: { slug } }}
+				>
+					<WindowScreen alt={main.alt} main src={main.src} />
+				</Link>
+			)}
+		</WindowStack>
+	);
+}
+
+/** Projects that used the service, without the one its page already shows. */
+function relatedProjects(
+	service: string,
+	shown: string | undefined,
+	locale: string
+) {
+	return getCaseStudies(locale).filter(
+		(project) => project.slug !== shown && project.services.includes(service)
 	);
 }
 
@@ -330,6 +272,24 @@ async function ServiceOfferingPage({ offering }: { offering: Offering }) {
 	const proofCaseStudy =
 		proof && getCaseStudyBySlug(proof.caseStudySlug, locale);
 	const detail = offeringDetail(offering, t, tc);
+	const picture = servicePicture(slug, td);
+	// Other projects stand beside the proof; without two, its own screens do
+	const beside = [
+		...relatedProjects(slug, proofCaseStudy?.slug, locale).map((project) => ({
+			alt: `${project.client}: ${project.title}`,
+			src: relatedScreen(slug, project) ?? project.coverImage ?? "",
+		})),
+		...proofScreens(proof?.shots, proofCaseStudy),
+		...proofScreens([proofCaseStudy?.coverImage ?? ""], proofCaseStudy),
+	]
+		.filter(
+			({ src }) => src && src !== (proof?.image ?? proofCaseStudy?.coverImage)
+		)
+		.slice(0, 2);
+	const showsFilm = [
+		proofCaseStudy?.coverImage,
+		...beside.map(({ src }) => src),
+	].some((src) => src?.includes(`/${FILM_CREDITS_SLUG}/`));
 
 	const serviceUrl = localizedUrl(`/services/${slug}`, locale);
 	const faqEntries =
@@ -396,47 +356,67 @@ async function ServiceOfferingPage({ offering }: { offering: Offering }) {
 		<>
 			<JsonLd data={jsonLd} />
 
-			<section className="relative pt-12 pb-16 md:pt-20 md:pb-24">
-				<ConstructedGrid variant="page" />
-				<GridContainer>
-					{/* CSS-only entrance: the first screen never waits for script */}
-					<div className="stagger-visible grid gap-x-10 gap-y-12 lg:grid-cols-12 lg:items-center">
-						<div className="lg:col-span-6">
-							<H1>{detail.title}</H1>
-							<p className="mt-6 max-w-[54ch] text-foreground text-lg leading-[1.6]">
-								{detail.description}
-							</p>
-							<div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2">
-								<ActionLink arrow href="/book" location="service_detail">
-									{th("hero.assessment")}
-								</ActionLink>
-								{deck && (
-									<a
-										className={cn(
-											inlineLinkClassName,
-											"inline-flex min-h-11 items-center text-base"
-										)}
-										href="#service-deck"
-									>
-										{tg("sectionTitle")}
-									</a>
-								)}
-							</div>
-							{detail.timeline && (
-								<p className="mt-4 text-muted-foreground text-sm">
-									{td("timelineLabel")} · {detail.timeline}
-								</p>
-							)}
-						</div>
-
-						<ServicePreview
-							offering={offering}
-							proofCaseStudy={proofCaseStudy}
-							t={td}
+			<Opening
+				picture={
+					picture ? (
+						<div className={openingStyles.picture}>{picture}</div>
+					) : (
+						<ProjectWindows
+							main={
+								proofCaseStudy && {
+									...caseStudyScreen(proofCaseStudy),
+									...(proof?.image && { src: proof.image }),
+								}
+							}
+							screens={beside}
+							slug={proofCaseStudy?.slug}
 						/>
-					</div>
-				</GridContainer>
-			</section>
+					)
+				}
+				world={serviceWorld(offering)}
+			>
+				<H1>{detail.title}</H1>
+				<p className="mt-6 max-w-[54ch] text-foreground text-lg leading-[1.6]">
+					{detail.description}
+				</p>
+				<div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2">
+					<ActionLink arrow href="/book" location="service_detail">
+						{th("hero.assessment")}
+					</ActionLink>
+					{deck && (
+						<a
+							className={cn(
+								inlineLinkClassName,
+								"inline-flex min-h-11 items-center text-base"
+							)}
+							href="#service-deck"
+						>
+							{tg("sectionTitle")}
+						</a>
+					)}
+				</div>
+				{detail.timeline && (
+					<p className="mt-4 text-muted-foreground text-sm">
+						{td("timelineLabel")} · {detail.timeline}
+					</p>
+				)}
+				{proofCaseStudy && (
+					<Link
+						className="group/arrow mt-8 inline-flex min-h-11 flex-wrap items-center gap-x-1.5 text-base text-foreground outline-none focus-visible:underline focus-visible:underline-offset-4 md:mt-10"
+						href={{
+							pathname: "/case-studies/[slug]",
+							params: { slug: proofCaseStudy.slug },
+						}}
+					>
+						{proofCaseStudy.client}
+						<span className="text-muted-foreground">{td("proofCta")}</span>
+						<ActionArrow />
+					</Link>
+				)}
+				{!picture && showsFilm && (
+					<FilmStillsNote className="mt-3" slug={FILM_CREDITS_SLUG} />
+				)}
+			</Opening>
 
 			<SectionWrapper id="why" surface="alternate">
 				{detail.painPoints.length > 0 && (
@@ -594,6 +574,19 @@ async function ServiceOfferingPage({ offering }: { offering: Offering }) {
 	);
 }
 
+/** Three cards to a row, and two in the first rows where three would leave a
+ * gap. */
+function fullRows(count: number) {
+	if (count < 3 || count === 4) {
+		return;
+	}
+	return cn(
+		"lg:grid-cols-6 lg:*:col-span-2",
+		count % 3 === 2 && "lg:[&>*:nth-child(-n+2)]:col-span-3",
+		count % 3 === 1 && "lg:[&>*:nth-child(-n+4)]:col-span-3"
+	);
+}
+
 // Show the part of the project the visitor is reading about.
 function relatedScreen(service: string, project: CaseStudy) {
 	if (service === "landing-pages") {
@@ -624,10 +617,7 @@ async function RelatedSections({
 		getLocale(),
 	]);
 	const relatedOfferings = getRelatedOfferings(slug);
-	const relatedWork = getCaseStudies(locale).filter(
-		(project) =>
-			project.slug !== shownProject && project.services.includes(slug)
-	);
+	const relatedWork = relatedProjects(slug, shownProject, locale);
 
 	return (
 		<>
@@ -642,9 +632,7 @@ async function RelatedSections({
 					<StaggerChildren
 						className={cn(
 							"mt-10 grid gap-5 md:mt-14 md:grid-cols-2",
-							relatedWork.length >= 3 &&
-								relatedWork.length !== 4 &&
-								"lg:grid-cols-3"
+							fullRows(relatedWork.length)
 						)}
 					>
 						{relatedWork.map((caseStudy) => (

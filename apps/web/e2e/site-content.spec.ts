@@ -51,12 +51,8 @@ for (const prefix of ["", "/en"]) {
 		);
 		const profile = main.locator(`#hero a[href="${prefix}/about"]`);
 		await expect(profile).toBeVisible();
-		await expect(profile).toHaveText(
-			prefix
-				? "Sebastian Kehle · Design & Engineering"
-				: "Sebastian Kehle · Design & Entwicklung"
-		);
-		await expect(main.locator("#hero .hw-tile:visible")).toHaveCount(5);
+		await expect(profile).toHaveText("Sebastian Kehle · Design Engineer");
+		await expect(main.locator("#hero .hw-tile:visible")).toHaveCount(7);
 		for (const [area, project] of [
 			["launch", "mpb-office"],
 			["operate", "screencurve"],
@@ -117,9 +113,7 @@ for (const prefix of ["", "/en"]) {
 			await expect(
 				page.locator(`footer a[href="${prefix}/services#${area}"]`)
 			).toBeVisible();
-			await expect(
-				page.locator(`main #${area} .group\\/scene`).first()
-			).toBeVisible();
+			await expect(page.locator(`main #${area} figure`)).toBeVisible();
 		}
 		const slug = "client-portals-business-apps";
 		const path = `${prefix}/services/${slug}`;
