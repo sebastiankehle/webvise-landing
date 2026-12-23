@@ -302,16 +302,15 @@ const tiles: Partial<Record<ProjectSceneSlug, Tile[]>> = {
 			name: "sc",
 			render: (locale) => <ScScene locale={locale} />,
 		},
-		// The Formatbibel from inside the panel's edge past its text column
-		// (15.6–63.4% of the screen's width, so the text keeps 16px and more clear
-		// of the tile's edges); the sheet ends between its first chapter and the
-		// next heading (69% of its height), so no sentence is cut
+		// The Formatbibel from the panel's edge past its text column (15.6-60% of
+		// the screen's width); on a desktop the sheet ends above its first chapter,
+		// so no sentence is cut
 		{
 			id: "formatbibel",
 			shape: "tall",
 			line: result(0),
 			image: "formatbibel",
-			sheet: { aspect: 1.193, position: "39.7% 0%", top: "9%" },
+			sheet: { aspect: 0.982, position: "31.1% 0%", top: "9%" },
 		},
 	],
 	vellkeep: [
@@ -602,7 +601,12 @@ export default function CaseStudyScenes({
 						alt={pictureAlt}
 						className="object-cover object-left-top"
 						fill
-						sizes="(min-width: 1322px) 806px, (min-width: 768px) calc(64.4vw - 45px), calc(118vw - 59px)"
+						// A sheet shows half of its picture's width
+						sizes={
+							tile.sheet
+								? "(min-width: 1322px) 1612px, (min-width: 768px) calc(128.8vw - 90px), calc(236vw - 118px)"
+								: "(min-width: 1322px) 806px, (min-width: 768px) calc(64.4vw - 45px), calc(118vw - 59px)"
+						}
 						src={picture}
 						style={tile.sheet && { objectPosition: tile.sheet.position }}
 					/>

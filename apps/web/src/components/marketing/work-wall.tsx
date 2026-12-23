@@ -1,5 +1,4 @@
 import { ActionArrow } from "@/components/marketing/action";
-import { screenFirst } from "@/components/marketing/case-study-card";
 import ProjectScene, {
 	ProjectSceneDescription,
 } from "@/components/marketing/home/scenes/project-scene";
@@ -69,10 +68,7 @@ export default function WorkWall({
 		>
 			{projects.map((project, index) => {
 				const large = bento && index === 0;
-				const scene =
-					hasProjectScene(project.slug) && !screenFirst(project)
-						? project.slug
-						: undefined;
+				const scene = hasProjectScene(project.slug) ? project.slug : undefined;
 				return project.coverImage ? (
 					// The scene's buttons sit beside the link, over the picture's corner
 					<ScenePlayer

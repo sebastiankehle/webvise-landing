@@ -1,0 +1,44 @@
+/* The frame is a size container, so the page can travel exactly until its
+   foot meets the frame's: its own height less the frame's. */
+.ps {
+	container-type: size;
+}
+.ps-page {
+	--ps-end: calc(-100% + 100cqh);
+	animation: ps-scroll 18s cubic-bezier(0.45, 0, 0.2, 1) var(--ps-wait) infinite;
+}
+
+/* Four stretches with a pause after each, a longer look at the end, then a
+   quick return to the top. The ease applies to every stretch. */
+@keyframes ps-scroll {
+	0%,
+	10% {
+		transform: translateY(0);
+	}
+	17%,
+	27% {
+		transform: translateY(calc(var(--ps-end) * 0.25));
+	}
+	34%,
+	44% {
+		transform: translateY(calc(var(--ps-end) * 0.5));
+	}
+	51%,
+	61% {
+		transform: translateY(calc(var(--ps-end) * 0.75));
+	}
+	68%,
+	82% {
+		transform: translateY(var(--ps-end));
+	}
+	90%,
+	100% {
+		transform: translateY(0);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ps-page {
+		animation: none;
+	}
+}

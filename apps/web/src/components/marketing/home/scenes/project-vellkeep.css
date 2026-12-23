@@ -73,7 +73,23 @@
 	position: absolute;
 	inset: 0;
 }
-.vk-scene .ss-stage {
+/* The folder alone, in a project card. */
+.vk-card {
+	position: absolute;
+	inset: 0;
+	container-type: size;
+	color: #101c31;
+	background: linear-gradient(135deg, #f8faff 40%, #c2dbff);
+}
+/* The 560 × 490 stage, as large as its deck fits into a 16:10 frame. */
+.vk-card > * {
+	position: absolute;
+	top: -4%;
+	left: 11%;
+	width: 78%;
+	aspect-ratio: 560 / 490;
+}
+:is(.vk-scene, .vk-card) .ss-stage {
 	--ss-font: var(--font-hanken-grotesk), sans-serif;
 	background: transparent;
 }

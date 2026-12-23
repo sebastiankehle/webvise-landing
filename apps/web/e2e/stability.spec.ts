@@ -23,12 +23,16 @@ test("the homepage wall moves without controls and stands still on request", asy
 			await page.emulateMedia({ reducedMotion });
 			await page.goto("/");
 			const wall = page.locator("#hero .hw");
-			await expect(wall.locator(".hw-tile:visible")).toHaveCount(56);
-			await expect(page.locator("#hero").locator("video, button")).toHaveCount(
-				0
-			);
+			await expect(wall.locator(".hw-tile:visible")).toHaveCount(54);
+			await expect(
+				page.locator("#hero").locator("video[controls], button:visible")
+			).toHaveCount(0);
 			// The best work stands in the middle, with and without motion
-			for (const name of ["mpb-phone-de", "memory", "screencurve-de"]) {
+			for (const name of [
+				"pages%2Fmpb-de",
+				"clips%2Fautomate-de",
+				"pages%2Fscreencurve-de",
+			]) {
 				expect(
 					await wall.evaluate((node, part) => {
 						const box = node.getBoundingClientRect();
@@ -48,10 +52,32 @@ test("the homepage wall moves without controls and stands still on request", asy
 				).toBe(true);
 			}
 			const moving = await wall.evaluate(
-				(node) => node.getAnimations({ subtree: true }).length
+				(node) =>
+					node
+						.getAnimations({ subtree: true })
+						.filter((a) => (a as CSSAnimation).animationName?.startsWith("hw-"))
+						.length
 			);
-			// Five columns, and the 12 long pages in each of the two sets
-			expect(moving).toBe(reducedMotion === "reduce" ? 0 : 29);
+			// Five columns, and the 9 long pages in each of the two sets
+			expect(moving).toBe(reducedMotion === "reduce" ? 0 : 23);
+			const playing = () =>
+				wall
+					.locator("video")
+					.evaluateAll(
+						(clips) =>
+							clips.filter((clip) => !(clip as HTMLVideoElement).paused).length
+					);
+			const scenes = wall.locator(".ss-stage");
+			if (reducedMotion === "reduce") {
+				expect(await playing()).toBe(0);
+				await expect(scenes).toHaveCount(0);
+			} else {
+				await expect.poll(playing).toBeGreaterThan(0);
+				// Phones show the stills of the live scenes
+				await (width < 768
+					? expect(scenes).toHaveCount(0)
+					: expect(scenes).not.toHaveCount(0));
+			}
 		}
 	}
 });

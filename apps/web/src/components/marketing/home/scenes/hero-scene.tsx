@@ -127,6 +127,9 @@ const ANSWER: [string, Second, string, Second] = [
 
 const TITLE = "The Car Spotter";
 const RUNTIME = 773;
+// The episode's evidence curve, as the app draws it over the running time
+const CURVE =
+	"M0 68 1.4 32 2.8 4 4.2 14 5.6 48 6.9 71 8.3 74 9.7 69 11.1 62 12.5 47 13.9 35 15.3 43 16.7 58 18.1 59 19.4 46 20.8 37 22.2 47 23.6 67 25 80 26.4 86 27.8 91 29.2 91 30.6 84 31.9 76 33.3 79 34.7 88 36.1 91 37.5 86 38.9 80 40.3 80 41.7 86 43.1 92 44.4 92 45.8 83 47.2 68 48.6 53 50 45 51.4 53 52.8 71 54.2 81 55.6 71 56.9 52 58.3 42 59.7 45 61.1 53 62.5 59 63.9 49 65.3 24 66.7 7 68.1 20 69.4 53 70.8 75 72.2 73 73.6 64 75 67 76.4 74 77.8 59 79.2 26 80.6 9 81.9 17 83.3 18 84.7 11 86.1 16 87.5 26 88.9 22 90.3 16 91.7 33 93.1 62 94.4 70 95.8 57 97.2 52 98.6 69 100 88";
 // The project marks the sidebar draws before each name: the first letters of
 // the first two words, or the first two of a single word
 const MARKS = [null, "OM", "VO", "HA"];
@@ -338,6 +341,15 @@ function Player({ at }: { at: Second }) {
 	);
 }
 
+function Curve() {
+	return (
+		<svg aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 100 100">
+			<path className="wvh-curve-fill" d={`${CURVE} V100 H0Z`} />
+			<path className="wvh-curve-line" d={CURVE} />
+		</svg>
+	);
+}
+
 export default function HeroScene({ locale }: { locale: Locale }) {
 	const t = COPY[locale];
 	const [send, setSend] = useState<HTMLElement | null>(null);
@@ -540,30 +552,27 @@ export default function HeroScene({ locale }: { locale: Locale }) {
 								</section>
 
 								<section className="wvh-player">
-									{/* The player as the app frames it: its window in the head,
-									    the position and the track under the picture */}
+									{/* The player as the app frames it: the evidence curve is the
+									    track, the position and the running time under it */}
 									<div className="wvh-deck">
-										<div className="wvh-player-head">
-											<Text className="wvh-proxy">Proxy</Text>
-											<span className="wvh-range">
-												{`${timecode(0)} – ${timecode(RUNTIME)}`}
-											</span>
-										</div>
 										<Player at={s.at} />
 										<div
-											className="wvh-transport"
+											className="wvh-track"
 											style={
 												{
 													"--at": `${(s.at / RUNTIME) * 100}%`,
 												} as CSSProperties
 											}
 										>
+											<Curve />
+											<span className="wvh-track-played">
+												<Curve />
+											</span>
+										</div>
+										<div className="wvh-transport">
 											<Icon name="play" size={13} />
 											{readout}
-											<span className="wvh-scrub">
-												<span className="wvh-scrub-fill" />
-												<span className="wvh-scrub-head" />
-											</span>
+											<span className="wvh-runtime">/ {timecode(RUNTIME)}</span>
 											<Volume2 aria-hidden size={13} strokeWidth={1.5} />
 											<Maximize aria-hidden size={13} strokeWidth={1.5} />
 										</div>

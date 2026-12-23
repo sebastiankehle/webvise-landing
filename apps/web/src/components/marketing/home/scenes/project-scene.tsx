@@ -6,18 +6,24 @@ import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 
+import { PageWindow } from "@/components/marketing/page-shot";
 import { SceneLayer } from "@/components/marketing/scene-player";
+import PageScroll from "./page-scroll";
 import HyyveOrbit from "./project-hyyve";
 import KernspanDamper from "./project-kernspan";
 import MpbHouse from "./project-mpb-house";
-import ScPlayer from "./project-sc-player";
+import ScViews from "./project-sc-views";
 import type { ProjectSceneSlug } from "./project-scene-slugs";
 import WhenNear from "./when-near";
+import "./project-rb-archive.css";
 
 type Locale = "de" | "en";
 
 const KeelScene = dynamic(() => import("./project-keel"), { ssr: false });
-const VpScene = dynamic(() => import("./project-vp"), { ssr: false });
+const VellkeepCard = dynamic(
+	() => import("./project-vellkeep").then((scene) => scene.VellkeepCard),
+	{ ssr: false }
+);
 
 /** A card's picture. `live` scenes load after the page and get the opening
  * frame as a stand-in; `plain` ones are markup and render at once. `name`
@@ -33,47 +39,27 @@ interface Entry {
 	) => ReactNode;
 }
 
-/** One of the project's own screens as a framed sheet, pinned top-left and
- * run off the right and the bottom, the way the scenes set their windows. */
-function Sheet({
-	sizes,
-	src,
-	priority,
-}: {
-	sizes: string;
-	src: string;
-	priority: boolean;
-}) {
-	return (
-		<div className="absolute top-[10%] left-[7%] aspect-[16/10] w-[118%] overflow-hidden rounded-[10px] bg-card shadow-[0_0_0_1px_rgba(14,18,23,0.08),0_24px_48px_-24px_rgba(14,18,23,0.4)]">
-			<Image
-				alt=""
-				className="object-cover object-left-top"
-				fill
-				preload={priority}
+/** The project's website, scrolling through its frame, or with `framed` in a
+ * window of its own. */
+const site =
+	(
+		src: string | ((locale: Locale) => string),
+		height: number,
+		wait: number,
+		framed = false
+	): Entry["plain"] =>
+	(_opening, sizes, priority, locale) => {
+		const page = (
+			<PageScroll
+				height={height}
+				priority={priority}
 				sizes={sizes}
-				src={src}
+				src={typeof src === "string" ? src : src(locale)}
+				wait={wait}
 			/>
-		</div>
-	);
-}
-
-const sheet = (opening: string, sizes: string, priority: boolean) => (
-	<Sheet priority={priority} sizes={sizes} src={opening} />
-);
-
-/** One picture over the whole frame. */
-const picture = (opening: string, sizes: string, priority: boolean) => (
-	<Image
-		alt=""
-		className="object-cover transition-transform duration-300 ease-out motion-safe:group-hover/arrow:scale-[1.035] motion-safe:group-hover:scale-[1.035]"
-		fill
-		preload={priority}
-		quality={90}
-		sizes={sizes}
-		src={opening}
-	/>
-);
+		);
+		return framed ? <PageWindow>{page}</PageWindow> : page;
+	};
 
 const EXPOSE = {
 	de: { kind: "Exposé im Hausdesign", time: "Idee bis Exposé" },
@@ -105,7 +91,7 @@ function Expose({ locale }: { locale: Locale }) {
 }
 
 const scenes: Record<ProjectSceneSlug, Entry> = {
-	finanzierungszertifikat: { plain: picture },
+	finanzierungszertifikat: { name: "site", plain: site("fz", 4096, 0.5) },
 	hyyve: { name: "hyyveOrbit", plain: () => <HyyveOrbit /> },
 	keel: {
 		name: "keel",
@@ -137,26 +123,42 @@ const scenes: Record<ProjectSceneSlug, Entry> = {
 			<MpbHouse priority={priority} sizes={sizes} />
 		),
 	},
-	"old-world-labs": { plain: picture },
+	morrow: { name: "site", plain: site("morrow", 3388, 1, true) },
+	"old-world-labs": { name: "site", plain: site("owl", 3675, 2) },
 	"rautenberg-pitch-engine": {
 		plain: (opening, sizes, priority, locale) => (
 			<>
-				{picture(opening, sizes, priority)}
+				<Image
+					alt=""
+					className="rb-archive object-cover"
+					fill
+					preload={priority}
+					quality={90}
+					sizes={sizes}
+					src={opening}
+				/>
 				<Expose locale={locale} />
 			</>
 		),
 	},
-	relay: { plain: sheet },
+	relay: { name: "site", plain: site("relay", 3520, 3, true) },
 	screencurve: {
-		name: "scPlayer",
+		name: "scViews",
 		plain: (_opening, sizes, priority, locale) => (
-			<ScPlayer locale={locale} priority={priority} sizes={sizes} />
+			<ScViews locale={locale} priority={priority} sizes={sizes} />
 		),
 	},
-	vellkeep: { plain: picture },
+	vellkeep: {
+		live: (locale) => <VellkeepCard locale={locale} />,
+		name: "vellkeep",
+	},
 	"von-platen-coaching": {
-		live: (locale) => <VpScene locale={locale} />,
-		name: "vp",
+		name: "site",
+		plain: site("von-platen", 4590, 3.5, true),
+	},
+	webvise: {
+		name: "site",
+		plain: site((locale) => `webvise-${locale}`, 4200, 1.5, true),
 	},
 };
 
@@ -186,12 +188,9 @@ export default function ProjectScene({
 		<SceneLayer>{entry.plain(opening, sizes, priority, locale)}</SceneLayer>
 	) : (
 		<div className="group/scene absolute inset-0">
-			{/* Laid out like the stage, so the swap does not shift: as wide as
-			    the frame up to twice the scenes' 400px design width, centred,
-			    pinned to the top and run off the bottom */}
 			<Image
 				alt=""
-				className="mx-auto max-w-[800px] object-cover object-top group-has-[.ss-stage]/scene:hidden"
+				className="object-cover group-has-[.ss-stage]/scene:hidden"
 				fill
 				preload={priority}
 				quality={90}

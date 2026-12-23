@@ -88,10 +88,10 @@ test("chat keeps the text if the Markdown renderer fails to load", async ({
 });
 
 for (const [path, width, asset] of [
-	["/case-studies", 1280, "screencurve-player-1-de.webp"],
+	["/case-studies", 1280, "screencurve-view-1-de.webp"],
 	["/industries", 768, "admin-portal.webp"],
 	["/industries", 768, "assembly-v2.webp"],
-	["/industries", 1440, "screencurve-player-1-de.webp"],
+	["/industries", 1440, "screencurve-view-1-de.webp"],
 	["/case-studies/keel", 1440, "hero-v2.webp"],
 	["/decks/ai-consulting", 1440, "landing-v3.webp"],
 ] as const) {
