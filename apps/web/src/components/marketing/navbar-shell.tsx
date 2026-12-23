@@ -426,7 +426,7 @@ export default function NavbarShell({
 	return (
 		<header className="sticky top-0 z-50 bg-background">
 			<div className="relative border-grid-line border-b">
-				<div className="mx-auto flex h-16 max-w-[1320px] items-center justify-between gap-6 px-6 lg:grid lg:h-[72px] lg:grid-cols-[1fr_auto_1fr]">
+				<div className="mx-auto flex h-16 max-w-(--site-width) items-center justify-between gap-6 px-6 lg:grid lg:h-[72px] lg:grid-cols-[1fr_auto_1fr]">
 					<Wordmark label={labels.home} onClick={goHome} />
 
 					<nav

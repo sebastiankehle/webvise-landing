@@ -97,7 +97,7 @@ export function CtaBanner({
 export default function FooterCtaBanner(props: CtaBannerProps) {
 	return (
 		<div className="border-border border-b">
-			<div className="mx-auto max-w-[1320px] px-6 py-14 md:py-20">
+			<div className="mx-auto max-w-(--site-width) px-6 py-14 md:py-20">
 				<CtaBanner {...props} />
 			</div>
 		</div>

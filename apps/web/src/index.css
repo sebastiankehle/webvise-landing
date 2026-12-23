@@ -5,6 +5,12 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* The site's grid: 1320px, and wider with the window from 1920px on. The
+   `sizes` of pictures that fill it repeat this formula. */
+:root {
+	--site-width: clamp(1320px, 40vw + 552px, 1720px);
+}
+
 :root,
 .light {
 	--background: oklch(0.984 0.0025 245);

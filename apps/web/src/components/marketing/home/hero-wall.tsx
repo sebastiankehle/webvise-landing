@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
-
 import { versioned } from "@/data/asset-version";
+import { gridSize } from "@/lib/grid-size";
 import { cn } from "@/lib/utils";
 
 import { WallClip, WallScene, type WallSceneName } from "./hero-wall-live";
@@ -117,8 +117,8 @@ function Frame({
 			quality={85}
 			sizes={
 				half
-					? "(min-width: 1322px) 166px, (min-width: 640px) 13vw, 26vw"
-					: "(min-width: 1322px) 350px, (min-width: 640px) 27vw, 54vw"
+					? `(min-width: 1322px) ${gridSize(166)}, (min-width: 640px) 13vw, 26vw`
+					: `(min-width: 1322px) ${gridSize(350)}, (min-width: 640px) 27vw, 54vw`
 			}
 			src={src}
 		/>

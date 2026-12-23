@@ -29,7 +29,7 @@ export default async function GlobalNotFound() {
 	return (
 		<html className={hankenGrotesk.variable} lang={routing.defaultLocale}>
 			<body>
-				<div className="mx-auto flex min-h-screen max-w-[1320px] flex-col px-6">
+				<div className="mx-auto flex min-h-screen max-w-(--site-width) flex-col px-6">
 					<a className="flex h-16 items-center self-start lg:h-[72px]" href="/">
 						<Logo className="h-[17px] w-auto" />
 					</a>

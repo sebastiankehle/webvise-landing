@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { CaseStudyImageAction } from "@/components/marketing/case-study-image-action";
+import { gridSize } from "@/lib/grid-size";
 import { cn } from "@/lib/utils";
 
 interface CaseStudyGalleryProps {
@@ -59,8 +60,8 @@ export default function CaseStudyGallery({
 								quality={90}
 								sizes={
 									wide
-										? "(max-width: 1320px) 100vw, 1272px"
-										: "(max-width: 767px) 100vw, (max-width: 1320px) 50vw, 626px"
+										? `(max-width: 1320px) 100vw, ${gridSize(1272)}`
+										: `(max-width: 767px) 100vw, (max-width: 1320px) 50vw, ${gridSize(626)}`
 								}
 								src={src}
 							/>

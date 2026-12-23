@@ -7,6 +7,7 @@ import StaggerChildren from "@/components/marketing/stagger-children";
 import { offeringGroups } from "@/data/offerings";
 import { serviceScreens } from "@/data/service-screens";
 import { Link } from "@/i18n/navigation";
+import { gridSize } from "@/lib/grid-size";
 import { offeringTitle } from "@/lib/offering-content";
 
 export default async function Services() {
@@ -57,7 +58,7 @@ export default async function Services() {
 										className="object-cover"
 										fill
 										quality={90}
-										sizes="(min-width:1322px) 392px, (min-width:1024px) 31vw, calc(100vw - 64px)"
+										sizes={`(min-width:1322px) ${gridSize(392)}, (min-width:1024px) 31vw, calc(100vw - 64px)`}
 										src={screens[key]}
 									/>
 								</div>

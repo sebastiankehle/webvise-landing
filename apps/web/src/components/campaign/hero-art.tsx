@@ -8,6 +8,7 @@ import {
 	Search,
 } from "lucide-react";
 import Image from "next/image";
+import { gridSize } from "@/lib/grid-size";
 import { cn } from "@/lib/utils";
 import type { Language, Offer } from "./campaign";
 import styles from "./hero-art.module.css";
@@ -37,7 +38,7 @@ function Websites({ locale, targeted }: ArtProps) {
 				height={1464}
 				loading="eager"
 				quality={90}
-				sizes="(max-width: 767px) 84vw, 760px"
+				sizes={`(max-width: 767px) 84vw, ${gridSize(760)}`}
 				src={`/images/case-studies/mp-bau-construction/site-hero-${locale}-v3.webp`}
 				width={2880}
 			/>
@@ -71,7 +72,7 @@ function Websites({ locale, targeted }: ArtProps) {
 					alt="screencurve"
 					height={1440}
 					loading="eager"
-					sizes="(max-width: 767px) 60vw, 620px"
+					sizes={`(max-width: 767px) 60vw, ${gridSize(620)}`}
 					src={
 						de
 							? "/images/case-studies/screencurve/landing-de.webp"
@@ -87,7 +88,7 @@ function Websites({ locale, targeted }: ArtProps) {
 					alt="Kernspan"
 					height={1800}
 					loading="eager"
-					sizes="(max-width: 767px) 50vw, 480px"
+					sizes={`(max-width: 767px) 50vw, ${gridSize(480)}`}
 					src="/images/case-studies/kernspan/hero-v2.webp"
 					width={2880}
 				/>

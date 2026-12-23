@@ -1,6 +1,5 @@
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
-
 import ProjectScene, {
 	ProjectSceneDescription,
 } from "@/components/marketing/home/scenes/project-scene";
@@ -13,18 +12,16 @@ import { ScenePlayer } from "@/components/marketing/scene-player";
 import { Caption, H3, Muted } from "@/components/ui/typography";
 import type { CaseStudy } from "@/data/case-studies";
 import { Link } from "@/i18n/navigation";
+import { gridSize } from "@/lib/grid-size";
 import { cn } from "@/lib/utils";
 
 /** Cards two to a row, for `sizes`. */
-export const HALF_ROW_SIZES =
-	"(min-width: 1322px) 626px, (min-width: 768px) calc(50vw - 35px), calc(100vw - 50px)";
+export const HALF_ROW_SIZES = `(min-width: 1322px) ${gridSize(626)}, (min-width: 768px) calc(50vw - 35px), calc(100vw - 50px)`;
 
-const CARD_SIZES =
-	"(min-width: 1322px) 412px, (min-width: 1024px) calc(33.34vw - 30px), (min-width: 768px) calc(50vw - 35px), calc(100vw - 50px)";
+const CARD_SIZES = `(min-width: 1322px) ${gridSize(412)}, (min-width: 1024px) calc(33.34vw - 30px), (min-width: 768px) calc(50vw - 35px), calc(100vw - 50px)`;
 
 /** The first card of the overview runs over the whole row, text beside it. */
-export const LEAD_SIZES =
-	"(min-width: 1322px) 842px, (min-width: 1024px) calc(66.67vw - 40px), (min-width: 768px) calc(50vw - 35px), calc(100vw - 50px)";
+export const LEAD_SIZES = `(min-width: 1322px) ${gridSize(842)}, (min-width: 1024px) calc(66.67vw - 40px), (min-width: 768px) calc(50vw - 35px), calc(100vw - 50px)`;
 
 type CardCaseStudy = Pick<
 	CaseStudy,

@@ -2,7 +2,6 @@ import { Check, X } from "lucide-react";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import type { CSSProperties } from "react";
-
 import Logo from "@/components/logo";
 import { ActionLink } from "@/components/marketing/action";
 import { BrandNav } from "@/components/marketing/brand-nav";
@@ -12,6 +11,7 @@ import { MarketingTag } from "@/components/marketing/marketing-tag";
 import SectionWrapper from "@/components/marketing/section-wrapper";
 import StaggerChildren from "@/components/marketing/stagger-children";
 import { Body, H2, H3 } from "@/components/ui/typography";
+import { gridSize } from "@/lib/grid-size";
 import {
 	ClearSpace,
 	Figure,
@@ -585,7 +585,7 @@ export default function BrandContent() {
 								alt={t("sections.use.stationeryAlt")}
 								className="object-cover"
 								fill
-								sizes="(min-width: 1320px) 740px, (min-width: 1024px) 58vw, 100vw"
+								sizes={`(min-width: 1320px) ${gridSize(740)}, (min-width: 1024px) 58vw, 100vw`}
 								src="/brand-assets/brand-stationery.jpg"
 							/>
 						</div>
@@ -596,7 +596,7 @@ export default function BrandContent() {
 								alt={t("sections.use.dockAlt")}
 								className="object-cover"
 								fill
-								sizes="(min-width: 1320px) 510px, (min-width: 1024px) 40vw, 100vw"
+								sizes={`(min-width: 1320px) ${gridSize(510)}, (min-width: 1024px) 40vw, 100vw`}
 								src="/brand-assets/brand-dock.jpg"
 							/>
 						</div>

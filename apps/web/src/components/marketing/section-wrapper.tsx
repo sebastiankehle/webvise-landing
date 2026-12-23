@@ -5,7 +5,7 @@ type GridContainerWidth = "site" | "media";
 export type SectionSurface = "default" | "alternate" | "inverted";
 
 const gridContainerWidths: Record<GridContainerWidth, string> = {
-	site: "max-w-[1320px]",
+	site: "max-w-(--site-width)",
 	media: "max-w-[1200px]",
 };
 
@@ -45,11 +45,11 @@ export function GridHatch() {
 		<>
 			<div
 				aria-hidden="true"
-				className="grid-hatch pointer-events-none absolute inset-y-0 left-0 hidden md:block md:w-[calc((100%_-_1320px)_/_2)]"
+				className="grid-hatch pointer-events-none absolute inset-y-0 left-0 hidden md:block md:w-[calc((100%_-_var(--site-width))_/_2)]"
 			/>
 			<div
 				aria-hidden="true"
-				className="grid-hatch pointer-events-none absolute inset-y-0 right-0 hidden md:block md:w-[calc((100%_-_1320px)_/_2)]"
+				className="grid-hatch pointer-events-none absolute inset-y-0 right-0 hidden md:block md:w-[calc((100%_-_var(--site-width))_/_2)]"
 			/>
 		</>
 	);
@@ -59,7 +59,7 @@ export function GridRails() {
 	return (
 		<div
 			aria-hidden="true"
-			className="pointer-events-none absolute inset-0 mx-auto hidden max-w-[1320px] md:block"
+			className="pointer-events-none absolute inset-0 mx-auto hidden max-w-(--site-width) md:block"
 		>
 			<div className="h-full border-grid-line border-x" />
 		</div>
@@ -77,7 +77,7 @@ export function GridFrame({
 		<div
 			aria-hidden="true"
 			className={cn(
-				"pointer-events-none absolute mx-auto hidden max-w-[1320px] md:block",
+				"pointer-events-none absolute mx-auto hidden max-w-(--site-width) md:block",
 				className
 			)}
 		>

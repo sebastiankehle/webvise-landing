@@ -155,7 +155,7 @@
 	.cs-track {
 		--header: 72px;
 		--stage: max(35rem, calc(100svh - var(--header)));
-		--side: max(0px, (100% - 1320px) / 2);
+		--side: max(0px, (100% - var(--site-width)) / 2);
 
 		display: grid;
 	}
@@ -167,7 +167,7 @@
 		z-index: 1;
 		align-self: start;
 		width: 100%;
-		max-width: 1320px;
+		max-width: var(--site-width);
 		height: var(--stage);
 		padding-top: clamp(48px, 10svh, 104px);
 		margin-inline: auto;
@@ -180,8 +180,7 @@
 		pointer-events: auto;
 	}
 	.cs-part {
-		inset: 0;
-		left: calc(var(--side) + 504px);
+		inset: 0 calc(var(--side) + 24px) 0 calc(var(--side) + 504px);
 	}
 	.cs-path {
 		right: auto;

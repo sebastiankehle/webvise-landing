@@ -4,7 +4,6 @@ import dynamic from "next/dynamic";
 import Image, { getImageProps } from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import type { ReactNode } from "react";
-
 import HyyveBeam from "@/components/marketing/home/scenes/hyyve-beam";
 import {
 	CellsFigure,
@@ -16,6 +15,7 @@ import type { ProjectSceneSlug } from "@/components/marketing/home/scenes/projec
 import WhenNear from "@/components/marketing/home/scenes/when-near";
 import { SceneLayer, ScenePlayer } from "@/components/marketing/scene-player";
 import { versioned } from "@/data/asset-version";
+import { gridSize } from "@/lib/grid-size";
 import { cn } from "@/lib/utils";
 
 type Locale = "de" | "en";
@@ -144,7 +144,7 @@ const metric = (index: number) => (facts: Facts) => {
 	return entry ? `${entry.value} ${entry.label}` : undefined;
 };
 
-const FULL_WIDTH_SIZES = "(min-width: 1322px) 1272px, calc(100vw - 50px)";
+const FULL_WIDTH_SIZES = `(min-width: 1322px) ${gridSize(1272)}, calc(100vw - 50px)`;
 
 /** Projects whose own screens tell it better than a scene have no tiles. */
 const tiles: Partial<Record<ProjectSceneSlug, Tile[]>> = {
@@ -604,8 +604,8 @@ export default function CaseStudyScenes({
 						// A sheet shows half of its picture's width
 						sizes={
 							tile.sheet
-								? "(min-width: 1322px) 1612px, (min-width: 768px) calc(128.8vw - 90px), calc(236vw - 118px)"
-								: "(min-width: 1322px) 806px, (min-width: 768px) calc(64.4vw - 45px), calc(118vw - 59px)"
+								? `(min-width: 1322px) ${gridSize(1612)}, (min-width: 768px) calc(128.8vw - 90px), calc(236vw - 118px)`
+								: `(min-width: 1322px) ${gridSize(806)}, (min-width: 768px) calc(64.4vw - 45px), calc(118vw - 59px)`
 						}
 						src={picture}
 						style={tile.sheet && { objectPosition: tile.sheet.position }}

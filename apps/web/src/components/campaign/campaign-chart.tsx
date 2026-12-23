@@ -14,6 +14,7 @@ import {
 import Image from "next/image";
 import { useId } from "react";
 import { H2 } from "@/components/ui/typography";
+import { gridSize } from "@/lib/grid-size";
 import type { Language, Offer } from "./campaign";
 import styles from "./chart.module.css";
 
@@ -109,7 +110,7 @@ function LocalSearch({ locale }: { locale: Language }) {
 							: "Company introduction on the Märkische Projekt Bau website"
 					}
 					height={1252}
-					sizes="(max-width: 700px) 86vw, 600px"
+					sizes={`(max-width: 700px) 86vw, ${gridSize(600)}`}
 					src={`/images/home/services/mpb-office-${locale}-v2.jpg`}
 					width={2460}
 				/>

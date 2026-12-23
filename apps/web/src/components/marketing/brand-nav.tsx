@@ -82,7 +82,7 @@ export function BrandNav({
 			aria-label={label}
 			className="sticky top-16 z-40 border-grid-line border-b bg-background lg:top-[72px]"
 		>
-			<div className="relative mx-auto max-w-[1320px] px-6">
+			<div className="relative mx-auto max-w-(--site-width) px-6">
 				<ul
 					className="relative flex h-12 items-center gap-6 overflow-x-auto text-sm [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
 					ref={listRef}

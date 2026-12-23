@@ -68,7 +68,7 @@ export default async function Footer({ ctaBanner }: { ctaBanner?: ReactNode }) {
 		<footer className={marketingSurfaceClassName("inverted")}>
 			{ctaBanner}
 
-			<div className="@container/foot mx-auto max-w-[1320px] px-6 pt-16 pb-12 md:pt-20">
+			<div className="@container/foot mx-auto max-w-(--site-width) px-6 pt-16 pb-12 md:pt-20">
 				<div className="grid @min-[61rem]/foot:grid-cols-12 grid-cols-1 gap-x-5 gap-y-12">
 					<div className="@min-[61rem]/foot:col-span-4">
 						<Link

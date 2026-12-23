@@ -69,8 +69,7 @@ interface Label {
 
 /** Hang each label off its part, square to the damper's axis, wherever the
  * axis points in this frame. As its part comes to rest the leader draws out to
- * `reach`, then the name appears. `room` is what the picture has to the right
- * edge of the window. */
+ * `reach`, then the name appears. `room` is the picture's width. */
 function place(
 	frame: DamperFrame,
 	labels: Label[],

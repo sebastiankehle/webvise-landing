@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
-
 import { ActionArrow, ArrowLink } from "@/components/marketing/action";
 import Closing from "@/components/marketing/home/closing";
 import ProjectScene, {
@@ -21,6 +20,7 @@ import { getCaseStudyBySlug } from "@/data/case-studies";
 import { industries, industryCover } from "@/data/industries";
 import { Link } from "@/i18n/navigation";
 import { type LocaleParams, pinLocale } from "@/i18n/static-locale";
+import { gridSize } from "@/lib/grid-size";
 import {
 	generateAlternates,
 	localizedUrl,
@@ -110,7 +110,7 @@ export default async function IndustriesPage({
 													<PageShot
 														alt=""
 														preload={index < 3}
-														sizes="(min-width:1024px) 396px, (min-width:768px) 44vw, 95vw"
+														sizes={`(min-width:1024px) ${gridSize(396)}, (min-width:768px) 44vw, 95vw`}
 														src={cover}
 													/>
 												)}
@@ -121,7 +121,7 @@ export default async function IndustriesPage({
 															project.cardImage ?? project.coverImage ?? ""
 														}
 														priority={index < 3}
-														sizes="(min-width: 1322px) 396px, (min-width: 1024px) calc(33.34vw - 46px), (min-width: 768px) calc(50vw - 51px), calc(100vw - 66px)"
+														sizes={`(min-width: 1322px) ${gridSize(396)}, (min-width: 1024px) calc(33.34vw - 46px), (min-width: 768px) calc(50vw - 51px), calc(100vw - 66px)`}
 														slug={project.slug}
 													/>
 												)}

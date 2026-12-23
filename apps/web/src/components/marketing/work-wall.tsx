@@ -12,10 +12,11 @@ import { ScenePlayer } from "@/components/marketing/scene-player";
 import StaggerChildren from "@/components/marketing/stagger-children";
 import type { CaseStudy } from "@/data/case-studies";
 import { Link } from "@/i18n/navigation";
+import { gridSize } from "@/lib/grid-size";
 import { cn } from "@/lib/utils";
 
 const SIZES = "(min-width: 768px) 50vw, 100vw";
-const LARGE_SIZES = "(min-width: 1322px) 920px, (min-width: 768px) 70vw, 100vw";
+const LARGE_SIZES = `(min-width: 1322px) ${gridSize(920)}, (min-width: 768px) 70vw, 100vw`;
 
 type Project = Pick<
 	CaseStudy,

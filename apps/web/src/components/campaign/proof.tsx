@@ -4,6 +4,7 @@ import { QuoteAuthor } from "@/components/marketing/quote-author";
 import { H2 } from "@/components/ui/typography";
 import { versioned } from "@/data/asset-version";
 import { getCaseStudyBySlug } from "@/data/case-studies";
+import { gridSize } from "@/lib/grid-size";
 import { cn } from "@/lib/utils";
 import type { Language, Offer } from "./campaign";
 import { ImportTime } from "./campaign-chart";
@@ -176,7 +177,7 @@ function Estimate({ de }: { de: boolean }) {
 					className="w-full rounded-t-xl bg-white object-cover object-left-top shadow-[0_18px_40px_-12px_#0e121780] lg:order-last lg:h-full lg:rounded-tr-none"
 					height={1012}
 					quality={90}
-					sizes="(max-width:1023px) 90vw,760px"
+					sizes={`(max-width:1023px) 90vw,${gridSize(760)}`}
 					src={POSITIONS}
 					width={2176}
 				/>
@@ -242,7 +243,7 @@ export function Examples({ locale, offer, calendar, local }: Props) {
 						alt="hyyve · Desktop"
 						className="rounded-lg"
 						height={1522}
-						sizes="(max-width:768px) 72vw,920px"
+						sizes={`(max-width:768px) 72vw,${gridSize(920)}`}
 						src="/images/campaign/hyyve-desktop.png"
 						width={2760}
 					/>
@@ -250,7 +251,7 @@ export function Examples({ locale, offer, calendar, local }: Props) {
 						alt={de ? "hyyve · Mobil" : "hyyve · Mobile"}
 						className="rounded-lg"
 						height={1918}
-						sizes="(max-width:768px) 17vw,220px"
+						sizes={`(max-width:768px) 17vw,${gridSize(220)}`}
 						src="/images/campaign/hyyve-mobile.png"
 						width={824}
 					/>

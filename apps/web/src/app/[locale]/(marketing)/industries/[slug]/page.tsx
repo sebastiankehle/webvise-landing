@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
-
 import {
 	ActionArrow,
 	ActionLink,
@@ -39,6 +38,7 @@ import { caseStudyScreen, getCaseStudyBySlug } from "@/data/case-studies";
 import { getIndustryBySlug, industries } from "@/data/industries";
 import { Link } from "@/i18n/navigation";
 import { pinLocale } from "@/i18n/static-locale";
+import { gridSize } from "@/lib/grid-size";
 import { generateAlternates, localizedUrl, shareImage } from "@/lib/seo";
 
 const items = ["0", "1", "2"] as const;
@@ -187,7 +187,7 @@ export default async function IndustryPage({
 											<ProjectScene
 												inLink
 												opening={second.cardImage ?? second.coverImage ?? ""}
-												sizes="(min-width: 1024px) 480px, 100vw"
+												sizes={`(min-width: 1024px) ${gridSize(510)}, 100vw`}
 												slug={second.slug}
 											/>
 										</div>

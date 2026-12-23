@@ -244,3 +244,31 @@ test("testimonial arrows visit each card in both directions on a narrow phone", 
 		await expect(arrow).toBeDisabled();
 	}
 });
+
+test("the grid grows on a very wide window and holds the damper and the campaign headline", async ({
+	page,
+}) => {
+	for (const [width, site] of [
+		[1440, 1320],
+		[2560, 1576],
+		[3440, 1720],
+	]) {
+		await page.setViewportSize({ width, height: 1200 });
+		await page.goto("/");
+		const box = (selector: string) =>
+			page
+				.locator(selector)
+				.first()
+				.evaluate((el) => {
+					const { left, right } = el.getBoundingClientRect();
+					return { left, right };
+				});
+		const bar = await box("header .mx-auto");
+		expect(bar.right - bar.left).toBe(site);
+		const damper = await box("#engineer-led .cs-part");
+		expect(damper.right).toBeCloseTo(bar.right - 24, 0);
+		await page.goto("/lp/launch");
+		const logo = await box("header a");
+		expect((await box("#concept h1")).left).toBeCloseTo(logo.left, 0);
+	}
+});

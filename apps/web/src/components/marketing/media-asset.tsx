@@ -7,6 +7,7 @@ import { type CSSProperties, type ReactNode, useCallback, useRef } from "react";
 import { MARK_HEIGHT, MARK_PARTS, MARK_WIDTH, Mark } from "@/components/logo";
 import { actionVariants } from "@/components/marketing/action";
 import { Body, Caption } from "@/components/ui/typography";
+import { gridSize } from "@/lib/grid-size";
 import { cn } from "@/lib/utils";
 
 type Variant = "light" | "inverted" | "brand";
@@ -255,7 +256,7 @@ export function ProjectBanner({
 				alt={alt}
 				className="h-auto w-full rounded-[1.25rem]"
 				quality={90}
-				sizes="(min-width: 1320px) 1272px, calc(100vw - 48px)"
+				sizes={`(min-width: 1320px) ${gridSize(1272)}, calc(100vw - 48px)`}
 				src={image}
 			/>
 			<AssetFooter
