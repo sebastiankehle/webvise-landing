@@ -424,36 +424,11 @@
 		min-width: 0;
 	}
 
-	/* Its card: the window in the head, the transport at the foot */
+	/* Its card: the picture, the evidence curve and the transport */
 	.wvh-deck {
 		overflow: hidden;
 		border-radius: 10px;
 		box-shadow: inset 0 0 0 1px var(--line);
-	}
-
-	.wvh-player-head {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		height: 30px;
-		padding: 0 10px;
-	}
-
-	/* The app's status dot: neutral at rest */
-	.wvh-proxy {
-		display: inline-flex;
-		gap: 6px;
-		align-items: center;
-		font-size: 11px;
-		color: var(--slate);
-	}
-
-	.wvh-proxy::before {
-		width: 5px;
-		height: 5px;
-		content: "";
-		background: rgb(11 37 64 / 0.25);
-		border-radius: 50%;
 	}
 
 	.wvh-label {
@@ -462,13 +437,6 @@
 		font-size: 13px;
 		font-weight: 500;
 		color: var(--ink);
-	}
-
-	.wvh-range {
-		font-family: var(--mono);
-		font-size: 10.5px;
-		font-variant-numeric: tabular-nums;
-		color: var(--slate);
 	}
 
 	.wvh-time {
@@ -498,7 +466,8 @@
 		opacity: 1;
 	}
 
-	/* The app's transport: play, the position, the track, sound, full screen */
+	/* The app's transport: play, the position, the running time, sound, full
+	   screen */
 	.wvh-transport {
 		display: flex;
 		gap: 8px;
@@ -509,42 +478,64 @@
 	}
 
 	.wvh-transport .wvh-time {
-		display: inline-flex;
-		align-items: center;
-		height: 19px;
-		padding: 0 4px;
 		font-size: 11px;
-		color: var(--ss-accent);
-		background: var(--ss-accent-soft);
-		border-radius: 4px;
 	}
 
-	.wvh-scrub {
-		position: relative;
+	.wvh-runtime {
 		flex: 1;
-		height: 3px;
-		background: rgb(11 37 64 / 0.15);
-		border-radius: 2px;
+		margin-left: -3px;
+		font-family: var(--mono);
+		font-size: 11px;
+		font-variant-numeric: tabular-nums;
+		color: var(--slate);
 	}
 
-	.wvh-scrub-fill {
-		position: absolute;
-		inset: 0 auto 0 0;
-		width: var(--at);
-		background: rgb(11 37 64 / 0.5);
-		border-radius: 2px;
-		transition: width 0.7s cubic-bezier(0.3, 0, 0.2, 1);
+	/* The track is the evidence curve over the running time. What has played
+	   is blurple, up to the playhead */
+	.wvh-track {
+		position: relative;
+		height: 32px;
+		border-bottom: 1px solid var(--line);
 	}
 
-	.wvh-scrub-head {
+	.wvh-track svg {
 		position: absolute;
-		top: 50%;
+		inset: 5px 0 0;
+		width: 100%;
+		height: calc(100% - 5px);
+		color: rgb(11 37 64 / 0.55);
+	}
+
+	.wvh-curve-fill {
+		opacity: 0.12;
+		fill: currentcolor;
+	}
+
+	.wvh-curve-line {
+		fill: none;
+		stroke: currentcolor;
+		vector-effect: non-scaling-stroke;
+	}
+
+	.wvh-track-played {
+		position: absolute;
+		inset: 0;
+		clip-path: inset(0 calc(100% - var(--at)) 0 0);
+		transition: clip-path 0.7s cubic-bezier(0.3, 0, 0.2, 1);
+	}
+
+	.wvh-track-played svg {
+		color: var(--ss-accent);
+	}
+
+	.wvh-track::after {
+		position: absolute;
+		top: 0;
+		bottom: 0;
 		left: var(--at);
-		width: 2px;
-		height: 13px;
-		margin: -6.5px 0 0 -1px;
+		width: 1.5px;
+		content: "";
 		background: var(--ss-accent);
-		border-radius: 1px;
 		transition: left 0.7s cubic-bezier(0.3, 0, 0.2, 1);
 	}
 

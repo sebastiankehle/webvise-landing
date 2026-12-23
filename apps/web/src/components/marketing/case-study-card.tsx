@@ -38,16 +38,6 @@ type CardCaseStudy = Pick<
 	| "title"
 >;
 
-/** Website projects whose card shows the site's real first screen. The other
- * projects run their live scene, so a row mixes photographs and interfaces. */
-const SCREEN_FIRST = new Set(["morrow", "von-platen-coaching"]);
-
-export function screenFirst(
-	caseStudy: Pick<CardCaseStudy, "coverImage" | "slug">
-) {
-	return SCREEN_FIRST.has(caseStudy.slug) && Boolean(caseStudy.coverImage);
-}
-
 /** Projects that lead with figures: each has at least one measured result (a
  * score, a load time, hours saved) beside facts about what was delivered.
  * The other projects only count parts of a build ("3 boards designed"),
@@ -79,13 +69,10 @@ export function CaseStudyCard({
 	sizes?: string;
 	still?: string;
 }) {
-	const screen = Boolean(still) || screenFirst(caseStudy);
-	const image = screen
-		? (still ?? caseStudy.coverImage ?? caseStudy.cardImage)
-		: (caseStudy.cardImage ?? caseStudy.coverImage);
+	const image = still ?? caseStudy.cardImage ?? caseStudy.coverImage;
 	// A live scene describes the link instead of opening its name
 	const sceneSlug =
-		image && hasProjectScene(caseStudy.slug) && !screen
+		image && hasProjectScene(caseStudy.slug) && !still
 			? caseStudy.slug
 			: undefined;
 	const described = sceneSlug && `card-scene-${sceneSlug}`;
@@ -94,7 +81,7 @@ export function CaseStudyCard({
 		<ScenePlayer
 			className={cn("flex", className)}
 			controls={
-				Boolean(image) && !screen && projectSceneControls(caseStudy.slug)
+				Boolean(image) && !still && projectSceneControls(caseStudy.slug)
 			}
 		>
 			<Link
@@ -216,7 +203,7 @@ export function CaseStudyListCard({
 			</Link>
 			{caseStudy.coverImage && (
 				<div className="relative mt-auto pl-5 md:pl-6 lg:in-[[data-lead]:first-child]:pt-10 lg:in-[[data-lead]:first-child]:pl-5">
-					{hasProjectScene(caseStudy.slug) && !screenFirst(caseStudy) ? (
+					{hasProjectScene(caseStudy.slug) ? (
 						<ScenePlayer
 							className="media-frame aspect-[16/10] w-full bg-foreground/[0.04]"
 							controls={projectSceneControls(caseStudy.slug)}

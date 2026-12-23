@@ -2,8 +2,9 @@
 
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import Image from "next/image";
-import { useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { type Act, BrandMark, Stage } from "@/components/stageshow/kit";
+import { Playback } from "@/components/stageshow/kit/playback";
 import "./project-vellkeep.css";
 
 const path = "/images/case-studies/vellkeep";
@@ -79,6 +80,74 @@ function AppMark({ index }: { index: number }) {
 	);
 }
 
+/** The folder with its three cards, `active` in front. */
+function Deck({ active, locale }: { active: number; locale: "de" | "en" }) {
+	const { cards } = copy[locale];
+	return (
+		<Stage
+			fill
+			greys="cool"
+			height={490}
+			initial={{ open: false }}
+			play="once"
+			poster={{ open: true }}
+			script={openFolder}
+			width={560}
+		>
+			{({ open }) => (
+				<div className="vk-deck" data-open={open}>
+					{apps.map((app, index) => (
+						<div
+							className="vk-sheet"
+							data-position={(index - active + apps.length) % apps.length}
+							key={app}
+						>
+							<div className="vk-label">
+								<AppMark index={index} />
+								<span>{app}</span>
+							</div>
+							<div className="vk-note">{cards[index][1]}</div>
+							<div className="vk-source">{cards[index][2]}</div>
+						</div>
+					))}
+					<div className="vk-sleeve">
+						<Image
+							alt=""
+							height={42}
+							src={`${path}/vellkeep.svg`}
+							unoptimized
+							width={40}
+						/>
+						Vellkeep
+					</div>
+				</div>
+			)}
+		</Stage>
+	);
+}
+
+/** The folder in a project card. It turns to the next card by itself: the
+ * answer, the note behind it and the message it came from. */
+export function VellkeepCard({ locale }: { locale: "de" | "en" }) {
+	const { paused } = useContext(Playback);
+	const [active, setActive] = useState(0);
+	useEffect(() => {
+		if (paused) {
+			return;
+		}
+		const timer = setInterval(
+			() => setActive((index) => (index + 1) % apps.length),
+			3500
+		);
+		return () => clearInterval(timer);
+	}, [paused]);
+	return (
+		<div className="vk-card">
+			<Deck active={active} locale={locale} />
+		</div>
+	);
+}
+
 /** Adapted from the Vellkeep folder. The example uses only the public Atlas notes. */
 export default function VellkeepScene({ locale }: { locale: "de" | "en" }) {
 	const [active, setActive] = useState(0);
@@ -106,45 +175,7 @@ export default function VellkeepScene({ locale }: { locale: "de" | "en" }) {
 			</div>
 			<div className="vk-folder">
 				<div aria-hidden="true">
-					<Stage
-						fill
-						greys="cool"
-						height={490}
-						initial={{ open: false }}
-						play="once"
-						poster={{ open: true }}
-						script={openFolder}
-						width={560}
-					>
-						{({ open }) => (
-							<div className="vk-deck" data-open={open}>
-								{apps.map((app, index) => (
-									<div
-										className="vk-sheet"
-										data-position={(index - active + apps.length) % apps.length}
-										key={app}
-									>
-										<div className="vk-label">
-											<AppMark index={index} />
-											<span>{app}</span>
-										</div>
-										<div className="vk-note">{t.cards[index][1]}</div>
-										<div className="vk-source">{t.cards[index][2]}</div>
-									</div>
-								))}
-								<div className="vk-sleeve">
-									<Image
-										alt=""
-										height={42}
-										src={`${path}/vellkeep.svg`}
-										unoptimized
-										width={40}
-									/>
-									Vellkeep
-								</div>
-							</div>
-						)}
-					</Stage>
+					<Deck active={active} locale={locale} />
 				</div>
 				<div className="vk-turn">
 					<button

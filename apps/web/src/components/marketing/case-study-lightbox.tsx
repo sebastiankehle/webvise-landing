@@ -60,11 +60,11 @@ const imageDimensions: Record<string, { height: number; width: number }> = {
 		height: 9832,
 		width: 1440,
 	},
-	"/images/case-studies/webvise/fullpage-de-v14.webp": {
+	"/images/case-studies/webvise/fullpage-de-v15.webp": {
 		height: 16_200,
 		width: 1680,
 	},
-	"/images/case-studies/webvise/fullpage-en-v14.webp": {
+	"/images/case-studies/webvise/fullpage-en-v15.webp": {
 		height: 16_200,
 		width: 1712,
 	},

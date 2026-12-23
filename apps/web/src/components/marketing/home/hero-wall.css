@@ -15,10 +15,16 @@
 	top: 50%;
 	left: 50%;
 	display: flex;
+	visibility: hidden;
 	gap: var(--gap);
 	align-items: center;
 	width: 270%;
 	transform: translate(-50%, -50%) rotate(-6deg);
+}
+/* A browser calls it the last child once the whole wall has arrived. Half a
+   wall would jump, because its columns still grow. */
+.hw-plane:last-child {
+	visibility: visible;
 }
 
 /* A column holds its set twice. Moving by one set lands on the same picture.
@@ -28,9 +34,10 @@
 	--way: calc(25% + var(--gap) / 4);
 
 	display: flex;
-	flex: 1;
+	flex: none;
 	flex-direction: column;
 	gap: var(--gap);
+	width: calc((100% - 4 * var(--gap)) / 5);
 	transform: translateY(var(--way));
 	animation: hw-drift var(--seconds) linear infinite;
 }

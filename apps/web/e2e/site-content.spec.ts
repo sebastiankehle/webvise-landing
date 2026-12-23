@@ -56,7 +56,7 @@ for (const prefix of ["", "/en"]) {
 				? "Sebastian Kehle · Design & Engineering"
 				: "Sebastian Kehle · Design & Entwicklung"
 		);
-		await expect(main.locator("#hero .hw-tile:visible")).toHaveCount(56);
+		await expect(main.locator("#hero .hw-tile:visible")).toHaveCount(54);
 		for (const [area, project] of [
 			["launch", "mpb-office"],
 			["operate", "screencurve"],
