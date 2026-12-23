@@ -91,6 +91,7 @@ export default async function IndustriesPage({
 											project ? projectSceneControls(project.slug, true) : false
 										}
 										key={industry.slug}
+										mobile="full"
 									>
 										<Link
 											aria-describedby={

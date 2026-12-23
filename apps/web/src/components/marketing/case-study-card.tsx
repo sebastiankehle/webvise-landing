@@ -83,6 +83,7 @@ export function CaseStudyCard({
 			controls={
 				Boolean(image) && !still && projectSceneControls(caseStudy.slug)
 			}
+			mobile="full"
 		>
 			<Link
 				aria-describedby={described}
@@ -205,6 +206,7 @@ export function CaseStudyListCard({
 						<ScenePlayer
 							className="media-frame aspect-[16/10] w-full bg-foreground/[0.04]"
 							controls={projectSceneControls(caseStudy.slug)}
+							mobile="full"
 						>
 							<ProjectScene
 								opening={caseStudy.cardImage ?? caseStudy.coverImage}

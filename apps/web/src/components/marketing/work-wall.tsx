@@ -79,6 +79,7 @@ export default function WorkWall({
 						)}
 						controls={scene ? projectSceneControls(scene, true) : false}
 						key={project.slug}
+						mobile="full"
 					>
 						<Link
 							aria-describedby={scene && `wall-scene-${scene}`}

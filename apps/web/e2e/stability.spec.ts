@@ -105,9 +105,34 @@ test("the house in the selected work is a slider and still a link", async ({
 	await page.mouse.move(box.x + 180, box.y + 20, { steps: 5 });
 	await page.mouse.up();
 	expect(await edge()).toBeGreaterThan(75);
+	// The tour of the views ends once a visitor has taken a handle
+	await expect(house).toHaveCSS("animation-name", "none");
 	await expect(page).toHaveURL("/");
 	await house.click({ position: { x: 20, y: 40 } });
 	await expect(page).toHaveURL("/case-studies/maerkische-projekt-bau");
+});
+
+test("every project preview plays in view, on phones too", async ({ page }) => {
+	for (const [width, reducedMotion] of [
+		[390, "no-preference"],
+		[1440, "no-preference"],
+		[390, "reduce"],
+	] as const) {
+		await page.emulateMedia({ reducedMotion });
+		await page.setViewportSize({ width, height: 844 });
+		await page.goto("/case-studies");
+		const previews = page.locator(".surface-card .media-frame");
+		await expect(previews).toHaveCount(13);
+		for (const preview of await previews.all()) {
+			await preview.scrollIntoViewIfNeeded();
+			const held = preview.locator(
+				"xpath=descendant-or-self::*[@data-scene-paused]"
+			);
+			await (reducedMotion === "reduce"
+				? expect(held).not.toHaveCount(0)
+				: expect(held).toHaveCount(0));
+		}
+	}
 });
 
 test("mobile illustrations finish without controls and center the webvise mark", async ({
