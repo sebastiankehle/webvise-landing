@@ -29,7 +29,9 @@ const button =
  * it elsewhere (false: none, for a card whose picture holds still). A host
  * whose scene sits inside a link wraps the link, so the button stays out of
  * it. On small or touch screens show the finished picture unless the
- * illustration has a short, self-contained sequence.
+ * illustration has a short, self-contained sequence (`once`) or is a project's
+ * preview, which plays everywhere (`full`). Without a pointer that hovers the
+ * hidden button takes no taps.
  */
 export function ScenePlayer({
 	children,
@@ -40,7 +42,7 @@ export function ScenePlayer({
 	children: ReactNode;
 	className?: string;
 	controls?: string | false;
-	mobile?: "once" | "still";
+	mobile?: "full" | "once" | "still";
 }) {
 	const t = useTranslations("scenes");
 	const [manualPause, setManualPause] = useState(false);
@@ -95,7 +97,7 @@ export function ScenePlayer({
 							button,
 							manualPause
 								? "opacity-100"
-								: "opacity-0 focus-visible:opacity-100 group-hover/player:opacity-100",
+								: "opacity-0 focus-visible:opacity-100 group-hover/player:opacity-100 [@media(hover:none)]:pointer-events-none",
 							controls
 						)}
 						onClick={paused ? play : () => setManualPause(true)}

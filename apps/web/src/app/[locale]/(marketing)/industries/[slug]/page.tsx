@@ -173,6 +173,7 @@ export default async function IndustryPage({
 								<ScenePlayer
 									className="mt-8"
 									controls={projectSceneControls(second.slug, true)}
+									mobile="full"
 								>
 									<Link
 										aria-describedby={`second-scene-${second.slug}`}

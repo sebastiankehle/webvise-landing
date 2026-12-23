@@ -6,7 +6,8 @@ import "./page-scroll.css";
 /** A website's page inside its frame, scrolled the way a visitor scrolls it:
  * a stretch at a time with a pause to read, a longer look at the end, then
  * back to the top. The pictures are 1440 wide, `height` is their height.
- * `wait` holds the start back, so cards side by side do not move in step. */
+ * `wait` holds the start back a little, so cards side by side do not move in
+ * step. */
 export default function PageScroll({
 	height,
 	priority,

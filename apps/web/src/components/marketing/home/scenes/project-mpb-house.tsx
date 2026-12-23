@@ -20,8 +20,9 @@ const SLOP = 4;
 
 /** The slider from the Märkische Projekt Bau website as a card: a drawing, the
  * shell and the finished house from one viewpoint, with two edges between
- * them. Once in view the edges travel to their places. Then each handle can be
- * dragged, and one edge pushes the other. A click still opens the project;
+ * them. Once in view the edges travel to their places, then tour the three
+ * views. Each handle can be dragged, which ends the tour, and one edge pushes
+ * the other. A click still opens the project;
  * its page has the same slider for the keyboard. */
 export default function MpbHouse({
 	priority,

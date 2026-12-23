@@ -28,8 +28,12 @@
 	position: absolute;
 	inset: 0;
 }
+.mh-plan {
+	--end: var(--mh-shell);
+}
 .mh-shell {
 	--x: var(--mh-shell);
+	--end: var(--mh-built);
 }
 .mh-built {
 	--x: var(--mh-built);
@@ -57,16 +61,27 @@
 	content: "";
 	background: currentColor;
 }
-/* What stands at an edge. A view that moves over a name covers it. */
+/* What stands at an edge. A name shows only while its view is wide enough for
+   it: beside the first item it would otherwise wrap out of the line. */
 .mh-name {
 	position: absolute;
 	top: 12px;
 	left: calc(var(--x, 0) * 1% + 14px);
 	z-index: 1;
+	display: flex;
+	flex-wrap: wrap;
+	width: calc((var(--end, 100) - var(--x, 0)) * 1cqw - 18px);
+	height: 1.25rem;
+	overflow: hidden;
 	font-size: 0.8125rem;
 	font-weight: 500;
 	line-height: 1.25rem;
 	white-space: nowrap;
+}
+.mh-name::before {
+	width: 0.5px;
+	height: 100%;
+	content: "";
 }
 /* A handle on each edge, inside the card even when its edge is not. It lies
    above a link stretched over the card. */
@@ -93,10 +108,48 @@
 .mh[data-live] {
 	transition: none;
 }
+/* Then they tour the three views until a visitor takes a handle. They wait
+   while the pointer is on one, so it can be caught. */
+.mh[data-seen]:not([data-live]) {
+	animation: mh-tour 15s cubic-bezier(0.77, 0, 0.175, 1) 3s infinite;
+}
+.mh:has(.mh-knob:is(:hover, :active)) {
+	animation-play-state: paused;
+}
+@keyframes mh-tour {
+	0%,
+	8% {
+		--mh-shell: 33.33;
+		--mh-built: 66.67;
+	}
+	20%,
+	34% {
+		--mh-shell: 10;
+		--mh-built: 27;
+	}
+	46%,
+	60% {
+		--mh-shell: 24;
+		--mh-built: 88;
+	}
+	72%,
+	84% {
+		--mh-shell: 72;
+		--mh-built: 90;
+	}
+	96%,
+	100% {
+		--mh-shell: 33.33;
+		--mh-built: 66.67;
+	}
+}
 @media (prefers-reduced-motion: reduce) {
 	.mh,
 	.mh-knob {
 		transition: none;
+	}
+	.mh[data-seen]:not([data-live]) {
+		animation: none;
 	}
 }
 @media (scripting: none) {

@@ -4,10 +4,11 @@ import { FileText } from "lucide-react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
-import type { ReactNode } from "react";
+import { type ReactNode, useRef } from "react";
 
 import { PageWindow } from "@/components/marketing/page-shot";
 import { SceneLayer } from "@/components/marketing/scene-player";
+import { useInView } from "@/hooks/use-in-view";
 import PageScroll from "./page-scroll";
 import HyyveOrbit from "./project-hyyve";
 import KernspanDamper from "./project-kernspan";
@@ -70,7 +71,7 @@ const EXPOSE = {
 function Expose({ locale }: { locale: Locale }) {
 	const t = EXPOSE[locale];
 	return (
-		<span className="absolute inset-x-4 bottom-4 flex items-center gap-3 rounded-xl bg-white p-3 text-[#14181c] text-sm leading-5 shadow-[0_16px_32px_-12px_rgba(0,0,0,0.6)]">
+		<span className="rb-expose absolute inset-x-4 bottom-4 flex items-center gap-3 rounded-xl bg-white p-3 text-[#14181c] text-sm leading-5 shadow-[0_16px_32px_-12px_rgba(0,0,0,0.6)]">
 			<span className="grid size-9 shrink-0 place-items-center rounded-lg bg-[#e8f0fe] text-[#2b5fc7]">
 				<FileText
 					aria-hidden="true"
@@ -91,7 +92,7 @@ function Expose({ locale }: { locale: Locale }) {
 }
 
 const scenes: Record<ProjectSceneSlug, Entry> = {
-	finanzierungszertifikat: { name: "site", plain: site("fz", 4096, 0.5) },
+	finanzierungszertifikat: { name: "site", plain: site("fz", 4096, 0.4) },
 	hyyve: { name: "hyyveOrbit", plain: () => <HyyveOrbit /> },
 	keel: {
 		name: "keel",
@@ -123,8 +124,8 @@ const scenes: Record<ProjectSceneSlug, Entry> = {
 			<MpbHouse priority={priority} sizes={sizes} />
 		),
 	},
-	morrow: { name: "site", plain: site("morrow", 3388, 1, true) },
-	"old-world-labs": { name: "site", plain: site("owl", 3675, 2) },
+	morrow: { name: "site", plain: site("morrow", 3388, 0.8, true) },
+	"old-world-labs": { name: "site", plain: site("owl", 3675, 0) },
 	"rautenberg-pitch-engine": {
 		plain: (opening, sizes, priority, locale) => (
 			<>
@@ -141,7 +142,7 @@ const scenes: Record<ProjectSceneSlug, Entry> = {
 			</>
 		),
 	},
-	relay: { name: "site", plain: site("relay", 3520, 3, true) },
+	relay: { name: "site", plain: site("relay", 3520, 0.4, true) },
 	screencurve: {
 		name: "scViews",
 		plain: (_opening, sizes, priority, locale) => (
@@ -154,17 +155,18 @@ const scenes: Record<ProjectSceneSlug, Entry> = {
 	},
 	"von-platen-coaching": {
 		name: "site",
-		plain: site("von-platen", 4590, 3.5, true),
+		plain: site("von-platen", 4590, 0.8, true),
 	},
 	webvise: {
 		name: "site",
-		plain: site((locale) => `webvise-${locale}`, 4200, 1.5, true),
+		plain: site((locale) => `webvise-${locale}`, 4200, 0, true),
 	},
 };
 
 /** A project card's picture: its live scene, its own illustration or one of
  * its screens. `priority` loads the opening still at once, for a card above
- * the fold. Outside a link the scene is an image with its name. Inside a
+ * the fold. Its CSS animations start when it comes into view and hold while it
+ * is out of view. Outside a link the scene is an image with its name. Inside a
  * card link (`inLink`) it is hidden, so it stays out of the link's name; the
  * host puts a ProjectSceneDescription beside the link and points the link's
  * aria-describedby at it. */
@@ -183,8 +185,10 @@ export default function ProjectScene({
 }) {
 	const locale: Locale = useLocale() === "de" ? "de" : "en";
 	const names = useTranslations("scenes.names");
+	const frame = useRef<HTMLDivElement>(null);
+	const inView = useInView(frame, { threshold: 0.33 });
 	const entry = scenes[slug];
-	const shown = entry.plain ? (
+	const scene = entry.plain ? (
 		<SceneLayer>{entry.plain(opening, sizes, priority, locale)}</SceneLayer>
 	) : (
 		<div className="group/scene absolute inset-0">
@@ -200,6 +204,15 @@ export default function ProjectScene({
 			<SceneLayer>
 				<WhenNear>{entry.live?.(locale)}</WhenNear>
 			</SceneLayer>
+		</div>
+	);
+	const shown = (
+		<div
+			className="absolute inset-0"
+			data-scene-paused={!inView || undefined}
+			ref={frame}
+		>
+			{scene}
 		</div>
 	);
 	if (inLink) {
