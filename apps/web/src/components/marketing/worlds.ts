@@ -1,17 +1,7 @@
-import type { Offering, OfferingGroupKey } from "@/data/offerings";
-
-/** The colour a page opens in, and the tone of the text on it: dark unless
- * told. Without a colour the page keeps the site's own neutral ground. */
-export interface World {
-	ground?: string;
-	ink?: "light";
-}
-
 /** How a project's page is set: which of its screens stand in the opening, and
  * what the gallery still shows after that. Numbers count the project's
- * pictures. Every project stands on the site's own ground, so none sets a
- * colour. */
-interface ProjectWorld extends World {
+ * pictures. */
+interface ProjectWorld {
 	gallery: number[];
 	/** The two windows behind and before the main one, and the main one's
 	 * picture where the cover would not read as a screen. */
@@ -85,27 +75,4 @@ export function projectWorld(
 			windows: { back: 0, front: 1 },
 		}
 	);
-}
-
-/** The offers' colours, as on their funnel pages. */
-const offerWorlds: Record<OfferingGroupKey, World> = {
-	automate: { ground: "#ebe7fb" },
-	launch: { ground: "#dfe6ee" },
-	operate: { ground: "#082924", ink: "light" },
-};
-
-/** Services with a picture of their own open in that picture's colour. */
-const pictureWorlds: Partial<Record<string, World>> = {
-	"agentic-workflow-automation": { ground: "#2347ca", ink: "light" },
-	"ai-automation": { ground: "#163635", ink: "light" },
-	"ai-chatbots": { ground: "#dfe8ef" },
-	"ai-consulting": { ground: "#142e30", ink: "light" },
-	"booking-event-platforms": { ground: "#101735", ink: "light" },
-	coaching: { ground: "#17213a", ink: "light" },
-	"company-brain-memory-systems": { ground: "#dee8ff" },
-	"seo-geo": { ground: "#e6eefb" },
-};
-
-export function serviceWorld({ group, slug }: Offering): World {
-	return pictureWorlds[slug] ?? offerWorlds[group];
 }

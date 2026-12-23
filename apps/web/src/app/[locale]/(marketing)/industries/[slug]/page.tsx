@@ -128,7 +128,6 @@ export default async function IndustryPage({
 					</WindowStack>
 				}
 				surface="default"
-				world={{}}
 			>
 				<H1>{t(`items.${slug}.title`)}</H1>
 				<p className="mt-6 max-w-[54ch] text-foreground text-lg leading-[1.6]">

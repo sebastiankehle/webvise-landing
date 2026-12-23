@@ -1,5 +1,4 @@
-/* A colour of its own behind an opening or a project's key scene, the same in
-   both themes. */
+/* A colour of its own behind a band, the same in both themes. */
 .band {
 	--background: #f8fafb;
 	--foreground: #0e1217;
@@ -9,17 +8,10 @@
 	color-scheme: light;
 	background: var(--ground);
 }
-.band[data-ink="light"] {
-	--background: #0e1217;
-	--foreground: #fff;
-	--muted-foreground: color-mix(in oklab, #fff 80%, var(--ground));
 
-	color-scheme: dark;
-}
-
-/* Real screens, stacked like open windows. They run off the right
-   edge and the foot of the opening. Every measure is in --u, as in the funnel
-   pages' picture, whose windows these are. */
+/* Real screens, stacked like open windows. On a phone they run off the right
+   edge, on a desktop they end with the grid. Every measure is in --u, as in the
+   funnel pages' picture, whose windows these are. */
 .art {
 	position: relative;
 	height: 68vw;
@@ -69,45 +61,44 @@
 		--y: 14;
 	}
 }
+/* The right half of the grid, up to its padding. */
 @media (width >= 64rem) {
-	.art {
+	.art,
+	.picture {
 		position: absolute;
-		inset: 0 0 0 auto;
-		width: calc(50% + 40px);
+		right: calc(max(0px, (100% - var(--site-width)) / 2) + 1.5rem);
+		width: calc(min(100%, var(--site-width)) / 2 - 1.5rem);
+	}
+	.art {
+		inset-block: 0;
 		height: auto;
+	}
+	/* The stack is 166 units wide, from -80 to 86, and ends at the right. */
+	.art > * {
+		--u: min(100cqw / 166, 0.68cqh);
+		left: calc(100% - (86 - var(--x)) * var(--u));
+	}
+	.back {
+		--x: -28;
+		--y: -68;
+		--w: 114;
+	}
+	.front {
+		--x: -4;
+		--y: 22;
+		--w: 90;
 	}
 }
 
-/* A drawn picture, on the same ground as the band it stands in. */
+/* A drawn picture in its frame. */
 .picture {
-	position: relative;
-	display: grid;
-	place-items: center;
-	height: 72vw;
-	overflow: hidden;
-}
-.picture > div {
-	max-width: 40rem;
-}
-.picture > img {
-	object-position: 50% 90%;
-	mask-image: linear-gradient(to bottom, transparent, black 20%);
-}
-@media (width >= 48rem) and (width < 64rem) {
-	.picture {
-		height: 52vw;
-	}
+	margin: 1rem 1.5rem 3.5rem;
 }
 @media (width >= 64rem) {
 	.picture {
-		position: absolute;
-		inset: 0 0 0 auto;
-		width: min(50%, 52rem);
-		height: auto;
-	}
-	/* A photo or drawing that fills the half fades into the ground */
-	.picture > img {
-		mask-image: linear-gradient(to right, transparent, black 8%);
+		top: 50%;
+		margin: 0;
+		translate: 0 -50%;
 	}
 }
 

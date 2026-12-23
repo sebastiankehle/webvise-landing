@@ -7,7 +7,7 @@ import {
 	marketingSurfaceClassName,
 	type SectionSurface,
 } from "@/components/marketing/section-wrapper";
-import type { World } from "@/components/marketing/worlds";
+import { gridSize } from "@/lib/grid-size";
 import { cn } from "@/lib/utils";
 import styles from "./opening.module.css";
 
@@ -17,30 +17,29 @@ export interface Screen {
 }
 
 /** A band in one colour of its own, the same in both themes, or on the site's
- * neutral `surface` where the world has none. */
+ * neutral `surface` without one. */
 export function ColourBand({
 	children,
 	className,
+	ground,
 	id,
 	surface = "alternate",
-	world,
 }: {
 	children: ReactNode;
 	className?: string;
+	ground?: string;
 	id: string;
 	surface?: SectionSurface;
-	world: World;
 }) {
 	return (
 		<section
 			className={cn(
-				world.ground ? styles.band : marketingSurfaceClassName(surface),
+				ground ? styles.band : marketingSurfaceClassName(surface),
 				"relative overflow-hidden",
 				className
 			)}
-			data-ink={world.ink}
 			id={id}
-			style={{ "--ground": world.ground } as CSSProperties}
+			style={{ "--ground": ground } as CSSProperties}
 		>
 			{children}
 		</section>
@@ -68,8 +67,8 @@ export function WindowScreen({
 				quality={main ? 90 : undefined}
 				sizes={
 					main
-						? "(max-width: 1023px) 84vw, 800px"
-						: "(max-width: 1023px) 66vw, 620px"
+						? `(min-width: 1322px) ${gridSize(560)}, (min-width: 1024px) 44vw, 84vw`
+						: `(min-width: 1322px) ${gridSize(437)}, (min-width: 1024px) 34vw, 66vw`
 				}
 				src={src}
 				width={1440}
@@ -113,20 +112,18 @@ export function WindowStack({
 }
 
 /** The first screen of a project, service or industry page: the words beside
- * a picture that runs to the window's edge, on one colour. */
+ * a picture, both inside the grid. */
 export default function Opening({
 	children,
 	picture,
 	surface,
-	world,
 }: {
 	children: ReactNode;
 	picture: ReactNode;
 	surface?: SectionSurface;
-	world: World;
 }) {
 	return (
-		<ColourBand id="opening" surface={surface} world={world}>
+		<ColourBand id="opening" surface={surface}>
 			<GridContainer className="lg:flex lg:min-h-[clamp(34rem,calc(100svh-9rem),46rem)] lg:items-center">
 				{/* CSS-only entrance: the first screen never waits for script */}
 				<div className="stagger-visible pt-12 pb-4 md:pt-16 lg:w-[44%] lg:py-16">

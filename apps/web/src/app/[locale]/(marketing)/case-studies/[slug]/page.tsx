@@ -337,8 +337,8 @@ export default async function CaseStudyPage({
 				<ColourBand
 					// Clipped, not hidden: a focused handle must not scroll the band
 					className="overflow-clip py-14 md:py-20"
+					ground="#f3f6f9"
 					id="house"
-					world={{ ground: "#f3f6f9" }}
 				>
 					<GridContainer className="z-10">
 						<StaggerChildren className="mb-10 grid gap-5 md:mb-12 md:grid-cols-2">
@@ -366,7 +366,7 @@ export default async function CaseStudyPage({
 								className="flex flex-col-reverse justify-end border-foreground/15 border-t pt-5"
 								key={metric.label}
 							>
-								<dt className="mt-3 text-muted-foreground text-sm leading-5">
+								<dt className="mt-3 text-muted-foreground text-sm leading-5 first-letter:uppercase">
 									{metric.label}
 								</dt>
 								<dd className="font-display text-4xl text-foreground leading-none tracking-[-0.03em] md:text-5xl">
@@ -425,7 +425,7 @@ export default async function CaseStudyPage({
 			</SectionWrapper>
 
 			{cs.signature && (
-				<ColourBand className="py-14 md:py-24" id="signature" world={world}>
+				<ColourBand className="py-14 md:py-24" id="signature">
 					<GridContainer>
 						<div
 							className={cn(

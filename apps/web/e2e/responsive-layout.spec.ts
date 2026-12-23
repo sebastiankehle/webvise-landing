@@ -272,3 +272,27 @@ test("the grid grows on a very wide window and holds the damper and the campaign
 		expect((await box("#concept h1")).left).toBeCloseTo(logo.left, 0);
 	}
 });
+
+test("the opening pictures end with the grid", async ({ page }) => {
+	for (const path of [
+		"/case-studies/maerkische-projekt-bau",
+		"/services/landing-pages",
+		"/services/ai-automation",
+		"/industries/construction-real-estate",
+	]) {
+		await page.goto(path);
+		for (const width of [1024, 1440, 2560, 3440]) {
+			await page.setViewportSize({ width, height: 1200 });
+			const past = await page.evaluate(() => {
+				const right = (el: Element) => el.getBoundingClientRect().right;
+				const grid = document.querySelector("header .mx-auto") as Element;
+				const picture = document.querySelector("#opening > :last-child");
+				return (
+					Math.max(...Array.from(picture?.children ?? [], right)) -
+					(right(grid) - 24)
+				);
+			});
+			expect(Math.abs(past), `${path} at ${width}`).toBeLessThan(1.5);
+		}
+	}
+});

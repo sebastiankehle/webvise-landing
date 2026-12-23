@@ -8,6 +8,7 @@ import {
 	ShieldCheck,
 } from "lucide-react";
 import Image from "next/image";
+import { gridSize } from "@/lib/grid-size";
 
 // Scaled to the frame, including the small screens next to the project link.
 const frame = "grid size-full place-items-center [container-type:inline-size]";
@@ -24,7 +25,7 @@ export function servicePicture(slug: string, t: (key: string) => string) {
 					className="object-cover"
 					fill
 					preload
-					sizes="(min-width:1024px) 620px, 100vw"
+					sizes={`(min-width: 1322px) ${gridSize(620)}, (min-width: 1024px) 50vw, 100vw`}
 					src="/images/campaign/booking.webp"
 				/>
 			);
@@ -152,7 +153,7 @@ export function servicePicture(slug: string, t: (key: string) => string) {
 
 export function ImportComparison({ t }: { t: (key: string) => string }) {
 	return (
-		<span className="grid aspect-[16/10] w-full place-items-center rounded-[20px] bg-[#142e30] text-white [container-type:inline-size]">
+		<span className="grid size-full place-items-center bg-[#142e30] text-white [container-type:inline-size]">
 			<span className="grid w-[84%] gap-[3.4cqw] text-[3.65cqw] leading-snug">
 				<span className="font-medium text-[4.4cqw]">{t("visual.time")}</span>
 				<span className="flex justify-between">

@@ -21,7 +21,10 @@ const LARGE_SIZES = `(min-width: 1322px) ${gridSize(920)}, (min-width: 768px) 70
 type Project = Pick<
 	CaseStudy,
 	"cardImage" | "client" | "coverImage" | "title" | "slug"
->;
+> & {
+	/** One of its screens to show in place of the scene. */
+	still?: string;
+};
 
 /** A project's live scene or, without one, its site's first screen. */
 function Picture({
@@ -33,7 +36,7 @@ function Picture({
 	scene: ProjectSceneSlug | undefined;
 	sizes: string;
 }) {
-	const cover = project.coverImage ?? "";
+	const cover = project.still ?? project.coverImage ?? "";
 	return scene ? (
 		<ProjectScene
 			inLink
@@ -50,6 +53,19 @@ function Picture({
 	);
 }
 
+/** A tile's columns out of twelve. Where threes would leave a gap, the first
+ * rows hold two. */
+function bentoSpan(index: number, count: number) {
+	if (count === 1) {
+		return "lg:col-span-12";
+	}
+	const halves = [0, 4, 2][count % 3];
+	if (halves) {
+		return index < halves ? "lg:col-span-6" : "lg:col-span-4";
+	}
+	return index === 0 ? "lg:col-span-8 lg:row-span-2" : "lg:col-span-4";
+}
+
 /** The work as a wall. Each project shows its best part and leads to its case
  * study. Two to a row by default; as a bento the first project is large, two
  * sit beside it and three run below. */
@@ -60,23 +76,27 @@ export default function WorkWall({
 	bento?: boolean;
 	projects: Project[];
 }) {
+	const single = projects.length === 1;
 	return (
 		<StaggerChildren
 			className={cn(
-				"grid grid-cols-1 gap-x-5 gap-y-8 md:grid-cols-2",
+				"grid grid-cols-1 gap-x-5 gap-y-8",
+				!single && "md:grid-cols-2",
 				bento && "lg:grid-cols-12"
 			)}
 		>
 			{projects.map((project, index) => {
-				const large = bento && index === 0;
-				const scene = hasProjectScene(project.slug) ? project.slug : undefined;
+				const large = bento && index === 0 && projects.length % 3 === 0;
+				const scene =
+					!project.still && hasProjectScene(project.slug)
+						? project.slug
+						: undefined;
 				return project.coverImage ? (
 					// The scene's buttons sit beside the link, over the picture's corner
 					<ScenePlayer
 						className={cn(
 							"flex min-w-0 flex-col",
-							bento && "lg:col-span-4",
-							large && "lg:col-span-8 lg:row-span-2"
+							bento && bentoSpan(index, projects.length)
 						)}
 						controls={scene ? projectSceneControls(scene, true) : false}
 						key={project.slug}
@@ -109,7 +129,7 @@ export default function WorkWall({
 									<Picture
 										project={project}
 										scene={scene}
-										sizes={large ? LARGE_SIZES : SIZES}
+										sizes={large || single ? LARGE_SIZES : SIZES}
 									/>
 								</span>
 							</span>

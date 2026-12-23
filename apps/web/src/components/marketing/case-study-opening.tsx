@@ -21,8 +21,10 @@ export default function CaseStudyOpening({
 	children: ReactNode;
 }) {
 	const t = useTranslations("caseStudies");
-	const world = projectWorld(caseStudy.slug, caseStudy.images);
-	const { back, front, main } = world.windows;
+	const { back, front, main } = projectWorld(
+		caseStudy.slug,
+		caseStudy.images
+	).windows;
 	const cover = caseStudyScreen(caseStudy, main);
 
 	return (
@@ -49,7 +51,6 @@ export default function CaseStudyOpening({
 					)}
 				</WindowStack>
 			}
-			world={world}
 		>
 			{children}
 		</Opening>

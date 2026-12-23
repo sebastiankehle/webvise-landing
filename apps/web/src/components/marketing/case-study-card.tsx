@@ -58,28 +58,22 @@ export function CaseStudyCard({
 	className,
 	priority = false,
 	sizes = CARD_SIZES,
-	still,
 }: {
 	caseStudy: CardCaseStudy;
 	className?: string;
 	priority?: boolean;
 	sizes?: string;
-	still?: string;
 }) {
-	const image = still ?? caseStudy.cardImage ?? caseStudy.coverImage;
+	const image = caseStudy.cardImage ?? caseStudy.coverImage;
 	// A live scene describes the link instead of opening its name
 	const sceneSlug =
-		image && hasProjectScene(caseStudy.slug) && !still
-			? caseStudy.slug
-			: undefined;
+		image && hasProjectScene(caseStudy.slug) ? caseStudy.slug : undefined;
 	const described = sceneSlug && `card-scene-${sceneSlug}`;
 	return (
 		// The scene's buttons sit beside the link, over the picture's corner
 		<ScenePlayer
 			className={cn("flex", className)}
-			controls={
-				Boolean(image) && !still && projectSceneControls(caseStudy.slug)
-			}
+			controls={Boolean(image) && projectSceneControls(caseStudy.slug)}
 			mobile="full"
 		>
 			<Link

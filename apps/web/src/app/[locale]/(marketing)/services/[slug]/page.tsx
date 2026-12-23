@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
+import type { ReactNode } from "react";
 
 import JsonLd from "@/components/json-ld";
 import {
@@ -9,10 +10,6 @@ import {
 	ActionLink,
 	ArrowLink,
 } from "@/components/marketing/action";
-import {
-	CaseStudyCard,
-	HALF_ROW_SIZES,
-} from "@/components/marketing/case-study-card";
 import { FaqList } from "@/components/marketing/faq-list";
 import {
 	FILM_CREDITS_SLUG,
@@ -33,7 +30,7 @@ import {
 	servicePicture,
 } from "@/components/marketing/service-illustrations";
 import StaggerChildren from "@/components/marketing/stagger-children";
-import { serviceWorld } from "@/components/marketing/worlds";
+import WorkWall from "@/components/marketing/work-wall";
 import { H1, H2, H3, inlineLinkClassName } from "@/components/ui/typography";
 import { getBlogPostBySlug } from "@/data/blog";
 import {
@@ -143,6 +140,28 @@ function proofScreens(
 	});
 }
 
+/** A picture in the frame the project wall uses. */
+function Framed({
+	children,
+	className = "aspect-page",
+}: {
+	children: ReactNode;
+	className?: string;
+}) {
+	return (
+		<div className="rounded-[20px] bg-card p-2 shadow-[0_0_0_1px_rgba(14,18,23,0.06),0_24px_48px_-36px_rgba(14,18,23,0.35)] dark:shadow-[0_0_0_1px_rgba(255,255,255,0.08)]">
+			<div
+				className={cn(
+					"relative overflow-hidden rounded-[14px] bg-foreground/[0.04]",
+					className
+				)}
+			>
+				{children}
+			</div>
+		</div>
+	);
+}
+
 function ProjectScreens({
 	offering,
 	proofCaseStudy,
@@ -170,38 +189,37 @@ function ProjectScreens({
 				}}
 			>
 				<div className="grid gap-5 md:grid-cols-2">
-					{slug === "ai-automation" && <ImportComparison t={t} />}
+					{slug === "ai-automation" && (
+						<Framed>
+							<ImportComparison t={t} />
+						</Framed>
+					)}
 					{slug === "ai-consulting" && (
-						<div className="aspect-[16/10] overflow-hidden rounded-[20px]">
-							{servicePicture("ai-automation", t)}
-						</div>
+						<Framed>{servicePicture("ai-automation", t)}</Framed>
 					)}
 					{slug === "ai-chatbots" && (
-						<span className="grid aspect-[16/10] place-content-center gap-[5%] rounded-[20px] bg-[#193146] text-white [container-type:inline-size]">
-							<span className="text-[4.3cqw]">{t("visual.chatTopics")}</span>
-							<span className="w-fit rounded-[2cqw] rounded-br-none bg-white px-[3cqw] py-[2cqw] text-[#193146] text-[3.7cqw]">
-								{t("visual.turnkey")}
+						<Framed>
+							<span className="grid size-full place-content-center gap-[5%] bg-[#193146] text-white [container-type:inline-size]">
+								<span className="text-[4.3cqw]">{t("visual.chatTopics")}</span>
+								<span className="w-fit rounded-[2cqw] rounded-br-none bg-white px-[3cqw] py-[2cqw] text-[#193146] text-[3.7cqw]">
+									{t("visual.turnkey")}
+								</span>
+								<span className="w-fit rounded-[2cqw] rounded-br-none bg-white px-[3cqw] py-[2cqw] text-[#193146] text-[3.7cqw]">
+									{t("visual.training")}
+								</span>
 							</span>
-							<span className="w-fit rounded-[2cqw] rounded-br-none bg-white px-[3cqw] py-[2cqw] text-[#193146] text-[3.7cqw]">
-								{t("visual.training")}
-							</span>
-						</span>
+						</Framed>
 					)}
 					{proofShots.map((shot) => (
-						<span
-							className="block rounded-[20px] bg-card p-2 shadow-[0_0_0_1px_rgba(14,18,23,0.06),0_24px_48px_-36px_rgba(14,18,23,0.35)] dark:shadow-[0_0_0_1px_rgba(255,255,255,0.08)]"
-							key={shot.src}
-						>
-							<span className="relative block aspect-page overflow-hidden rounded-[14px] bg-foreground/[0.04]">
-								<Image
-									alt={shot.alt}
-									className="object-cover object-top"
-									fill
-									sizes="(min-width: 768px) 50vw, 100vw"
-									src={shot.src}
-								/>
-							</span>
-						</span>
+						<Framed key={shot.src}>
+							<Image
+								alt={shot.alt}
+								className="object-cover object-top"
+								fill
+								sizes="(min-width: 768px) 50vw, 100vw"
+								src={shot.src}
+							/>
+						</Framed>
 					))}
 				</div>
 				<span className="mt-4 inline-flex items-center gap-1.5 text-base text-foreground group-focus-visible/arrow:underline group-focus-visible/arrow:underline-offset-4">
@@ -359,7 +377,11 @@ async function ServiceOfferingPage({ offering }: { offering: Offering }) {
 			<Opening
 				picture={
 					picture ? (
-						<div className={openingStyles.picture}>{picture}</div>
+						<div className={openingStyles.picture}>
+							<Framed className="aspect-[5/4] md:max-lg:aspect-[16/9]">
+								{picture}
+							</Framed>
+						</div>
 					) : (
 						<ProjectWindows
 							main={
@@ -373,7 +395,7 @@ async function ServiceOfferingPage({ offering }: { offering: Offering }) {
 						/>
 					)
 				}
-				world={serviceWorld(offering)}
+				surface="default"
 			>
 				<H1>{detail.title}</H1>
 				<p className="mt-6 max-w-[54ch] text-foreground text-lg leading-[1.6]">
@@ -574,19 +596,6 @@ async function ServiceOfferingPage({ offering }: { offering: Offering }) {
 	);
 }
 
-/** Three cards to a row, and two in the first rows where three would leave a
- * gap. */
-function fullRows(count: number) {
-	if (count < 3 || count === 4) {
-		return;
-	}
-	return cn(
-		"lg:grid-cols-6 lg:*:col-span-2",
-		count % 3 === 2 && "lg:[&>*:nth-child(-n+2)]:col-span-3",
-		count % 3 === 1 && "lg:[&>*:nth-child(-n+4)]:col-span-3"
-	);
-}
-
 // Show the part of the project the visitor is reading about.
 function relatedScreen(service: string, project: CaseStudy) {
 	if (service === "landing-pages") {
@@ -617,33 +626,38 @@ async function RelatedSections({
 		getLocale(),
 	]);
 	const relatedOfferings = getRelatedOfferings(slug);
-	const relatedWork = relatedProjects(slug, shownProject, locale);
+	const relatedWork = relatedProjects(slug, shownProject, locale).map(
+		(project) => ({ ...project, still: relatedScreen(slug, project) })
+	);
+	const single = relatedWork.length === 1;
 
 	return (
 		<>
 			{relatedWork.length > 0 && (
 				<SectionWrapper id="related-work">
-					<SectionHeading
-						action={
-							<ArrowLink href="/case-studies">{projects("viewAll")}</ArrowLink>
-						}
-						title={td("relatedWorkTitle")}
-					/>
-					<StaggerChildren
+					{/* A single project stands beside the title and fills the row */}
+					<div
 						className={cn(
-							"mt-10 grid gap-5 md:mt-14 md:grid-cols-2",
-							fullRows(relatedWork.length)
+							"grid gap-x-5 gap-y-10 md:gap-y-14",
+							single && "lg:grid-cols-12"
 						)}
 					>
-						{relatedWork.map((caseStudy) => (
-							<CaseStudyCard
-								caseStudy={caseStudy}
-								key={caseStudy.slug}
-								sizes={relatedWork.length % 3 ? HALF_ROW_SIZES : undefined}
-								still={relatedScreen(slug, caseStudy)}
-							/>
-						))}
-					</StaggerChildren>
+						<SectionHeading
+							action={
+								<ArrowLink href="/case-studies">
+									{projects("viewAll")}
+								</ArrowLink>
+							}
+							className={cn(
+								single &&
+									"lg:col-span-4 lg:flex-col lg:items-start lg:justify-start"
+							)}
+							title={td("relatedWorkTitle")}
+						/>
+						<div className={cn(single && "lg:col-span-8")}>
+							<WorkWall bento projects={relatedWork} />
+						</div>
+					</div>
 				</SectionWrapper>
 			)}
 
