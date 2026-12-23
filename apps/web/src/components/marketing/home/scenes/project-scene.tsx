@@ -13,7 +13,7 @@ import PageScroll from "./page-scroll";
 import HyyveOrbit from "./project-hyyve";
 import KernspanDamper from "./project-kernspan";
 import MpbHouse from "./project-mpb-house";
-import ScViews from "./project-sc-views";
+import ScScroll from "./project-sc-scroll";
 import type { ProjectSceneSlug } from "./project-scene-slugs";
 import WhenNear from "./when-near";
 import "./project-rb-archive.css";
@@ -144,9 +144,9 @@ const scenes: Record<ProjectSceneSlug, Entry> = {
 	},
 	relay: { name: "site", plain: site("relay", 3520, 0.4, true) },
 	screencurve: {
-		name: "scViews",
+		name: "scScroll",
 		plain: (_opening, sizes, priority, locale) => (
-			<ScViews locale={locale} priority={priority} sizes={sizes} />
+			<ScScroll locale={locale} priority={priority} sizes={sizes} />
 		),
 	},
 	vellkeep: {

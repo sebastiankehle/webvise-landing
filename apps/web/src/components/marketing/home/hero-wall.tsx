@@ -4,7 +4,8 @@ import { versioned } from "@/data/asset-version";
 import { gridSize } from "@/lib/grid-size";
 import { cn } from "@/lib/utils";
 
-import { WallClip, WallScene, type WallSceneName } from "./hero-wall-live";
+import { WallScene, type WallSceneName } from "./hero-wall-live";
+import Clip from "./scenes/clip";
 import "./hero-wall.css";
 
 const shots = "/images/case-studies";
@@ -12,7 +13,8 @@ const wall = "/images/home/wall";
 
 /** One frame. `shape` is its height over its width. With `page`, the picture
  * is a long page (its height over its width) that scrolls inside the frame.
- * With `clip` or `scene`, a workflow plays over the picture. */
+ * With `clip`, a recording plays over the picture, with `scene` a live
+ * workflow. */
 interface Shot {
 	clip?: string;
 	page?: number;
@@ -36,8 +38,9 @@ const phone = (name: string, height: number): Shot => ({
 
 /** The wall, column by column. Each project shows its page once, on a desktop
  * or on a phone, and workflows run between the pages. When the page loads, the
- * middle of each column stands in the middle of the stage: there are Märkische
- * Projekt Bau, the automation and screencurve. */
+ * middle of each column stands in the middle of the stage: there are
+ * screencurve, the automation and Märkische Projekt Bau. That column moves
+ * down, so screencurve crosses the stage first. */
 const columns = (lang: "de" | "en"): Tile[][] => {
 	const de = lang === "de";
 	const clip = (name: string, shape: number): Shot => ({
@@ -67,9 +70,9 @@ const columns = (lang: "de" | "en"): Tile[][] => {
 		],
 		[
 			clip("floor", 0.78),
-			page(`wall/pages/mpb-${lang}`, 1556, 1000),
+			clip("screencurve", 0.625),
 			clip("automate", 0.82),
-			page(`wall/pages/screencurve-${lang}`, de ? 2044 : 2028, 1000),
+			page(`wall/pages/mpb-${lang}`, 1556, 1000),
 			clip("deadline", 1.2),
 		],
 		[
@@ -144,7 +147,7 @@ function Frame({
 			) : (
 				picture
 			)}
-			{clip && <WallClip src={clip} />}
+			{clip && <Clip src={clip} />}
 			{scene && <WallScene lang={lang} name={scene} />}
 		</span>
 	);

@@ -33,44 +33,6 @@ const scenes = {
 
 export type WallSceneName = keyof typeof scenes;
 
-/** A workflow as a silent loop over its still. It plays only while its frame
- * is on the stage, and never when a visitor has turned motion off. */
-export function WallClip({ src }: { src: string }) {
-	const ref = useRef<HTMLVideoElement>(null);
-	useEffect(() => {
-		const video = ref.current;
-		if (
-			!video ||
-			window.matchMedia("(prefers-reduced-motion: reduce)").matches
-		) {
-			return;
-		}
-		// React leaves the attribute out, and only a muted video may start itself
-		video.muted = true;
-		const observer = new IntersectionObserver(([entry]) => {
-			if (entry?.isIntersecting) {
-				// A browser that saves power refuses: the still stays
-				video.play().catch(() => undefined);
-			} else {
-				video.pause();
-			}
-		});
-		observer.observe(video);
-		return () => observer.disconnect();
-	}, []);
-	return (
-		<video
-			className="absolute inset-0 size-full object-cover"
-			loop
-			muted
-			playsInline
-			preload="none"
-			ref={ref}
-			src={src}
-		/>
-	);
-}
-
 /** A project's live scene over its still. It mounts when its frame first comes
  * onto the stage. Phones and visitors without motion keep the still. */
 export function WallScene({

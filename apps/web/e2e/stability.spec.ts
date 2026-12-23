@@ -31,7 +31,7 @@ test("the homepage wall moves without controls and stands still on request", asy
 			for (const name of [
 				"pages%2Fmpb-de",
 				"clips%2Fautomate-de",
-				"pages%2Fscreencurve-de",
+				"clips%2Fscreencurve-de",
 			]) {
 				expect(
 					await wall.evaluate((node, part) => {
@@ -58,8 +58,8 @@ test("the homepage wall moves without controls and stands still on request", asy
 						.filter((a) => (a as CSSAnimation).animationName?.startsWith("hw-"))
 						.length
 			);
-			// Five columns, and the 9 long pages in each of the two sets
-			expect(moving).toBe(reducedMotion === "reduce" ? 0 : 23);
+			// Five columns, and the 8 long pages in each of the two sets
+			expect(moving).toBe(reducedMotion === "reduce" ? 0 : 21);
 			const playing = () =>
 				wall
 					.locator("video")
@@ -133,6 +133,40 @@ test("every project preview plays in view, on phones too", async ({ page }) => {
 				: expect(held).toHaveCount(0));
 		}
 	}
+});
+
+test("the screencurve preview loads in view, holds on request and rests without motion", async ({
+	page,
+}) => {
+	const loaded: string[] = [];
+	page.on("request", (request) => {
+		if (request.url().endsWith("screencurve-de.mp4")) {
+			loaded.push(request.url());
+		}
+	});
+	const clip = page.locator('video[src$="screencurve-de.mp4"]').first();
+	const paused = () =>
+		clip.evaluate((video) => (video as HTMLVideoElement).paused);
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await page.emulateMedia({ reducedMotion: "reduce" });
+	await page.goto("/industries");
+	await clip.scrollIntoViewIfNeeded();
+	expect(await paused()).toBe(true);
+	expect(loaded).toEqual([]);
+	await page.emulateMedia({ reducedMotion: "no-preference" });
+	await expect.poll(paused).toBe(false);
+	expect(loaded.length).toBeGreaterThan(0);
+	const player = page
+		.locator(".group\\/player")
+		.filter({ has: page.locator('video[src$="screencurve-de.mp4"]') })
+		.first();
+	await player.hover();
+	await player.getByRole("button", { name: "Animation anhalten" }).click();
+	await expect.poll(paused).toBe(true);
+	await player.getByRole("button", { name: "Animation abspielen" }).click();
+	await expect.poll(paused).toBe(false);
+	await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
+	await expect.poll(paused).toBe(true);
 });
 
 test("mobile illustrations finish without controls and center the webvise mark", async ({
