@@ -1,8 +1,5 @@
 import { ArrowRight } from "lucide-react";
-import Image from "next/image";
-import ProjectScene, {
-	ProjectSceneDescription,
-} from "@/components/marketing/home/scenes/project-scene";
+import ProjectScene from "@/components/marketing/home/scenes/project-scene";
 import {
 	hasProjectScene,
 	projectSceneControls,
@@ -13,10 +10,6 @@ import { Caption, H3, Muted } from "@/components/ui/typography";
 import type { CaseStudy } from "@/data/case-studies";
 import { Link } from "@/i18n/navigation";
 import { gridSize } from "@/lib/grid-size";
-import { cn } from "@/lib/utils";
-
-/** Cards two to a row, for `sizes`. */
-export const HALF_ROW_SIZES = `(min-width: 1322px) ${gridSize(626)}, (min-width: 768px) calc(50vw - 35px), calc(100vw - 50px)`;
 
 const CARD_SIZES = `(min-width: 1322px) ${gridSize(412)}, (min-width: 1024px) calc(33.34vw - 30px), (min-width: 768px) calc(50vw - 35px), calc(100vw - 50px)`;
 
@@ -50,92 +43,6 @@ export function measuredFigures(
 	caseStudy: Pick<CardCaseStudy, "metrics" | "slug">
 ) {
 	return MEASURED_FIGURES.has(caseStudy.slug) ? (caseStudy.metrics ?? []) : [];
-}
-
-/** A project as picture, industry, title and excerpt. */
-export function CaseStudyCard({
-	caseStudy,
-	className,
-	priority = false,
-	sizes = CARD_SIZES,
-}: {
-	caseStudy: CardCaseStudy;
-	className?: string;
-	priority?: boolean;
-	sizes?: string;
-}) {
-	const image = caseStudy.cardImage ?? caseStudy.coverImage;
-	// A live scene describes the link instead of opening its name
-	const sceneSlug =
-		image && hasProjectScene(caseStudy.slug) ? caseStudy.slug : undefined;
-	const described = sceneSlug && `card-scene-${sceneSlug}`;
-	return (
-		// The scene's buttons sit beside the link, over the picture's corner
-		<ScenePlayer
-			className={cn("flex", className)}
-			controls={Boolean(image) && projectSceneControls(caseStudy.slug)}
-			mobile="full"
-		>
-			<Link
-				aria-describedby={described}
-				className="surface-card group flex flex-1 flex-col justify-between overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
-				href={{
-					pathname: "/case-studies/[slug]",
-					params: { slug: caseStudy.slug },
-				}}
-			>
-				{image && (
-					<div className="media-frame relative aspect-[16/10] w-full bg-foreground/[0.04]">
-						{sceneSlug && (
-							<ProjectScene
-								inLink
-								opening={image}
-								priority={priority}
-								sizes={sizes}
-								slug={sceneSlug}
-							/>
-						)}
-						{!sceneSlug &&
-							// Artwork fills the frame, a page stands in it as a window
-							(image === caseStudy.cardImage ? (
-								<Image
-									alt={`${caseStudy.client} - ${caseStudy.title}`}
-									className="object-cover"
-									fill
-									preload={priority}
-									sizes={sizes}
-									src={image}
-								/>
-							) : (
-								<PageShot
-									alt={`${caseStudy.client} - ${caseStudy.title}`}
-									preload={priority}
-									sizes={sizes}
-									src={image}
-								/>
-							))}
-					</div>
-				)}
-				<div className="flex flex-1 flex-col p-6 md:p-7">
-					{/* The spaces keep the link's name in words */}
-					<Caption className="block text-brand-readable">
-						{caseStudy.industry}
-					</Caption>{" "}
-					<H3 className="mt-3 [overflow-wrap:anywhere]">{caseStudy.title}</H3>{" "}
-					<Muted className="mt-3 line-clamp-4">{caseStudy.excerpt}</Muted>
-					<div className="mt-auto flex items-center justify-end pt-6">
-						<ArrowRight className="h-4 w-4 text-brand-icon transition-transform duration-200 ease-out motion-safe:group-hover:translate-x-1" />
-					</div>
-				</div>
-			</Link>
-			{sceneSlug && (
-				<ProjectSceneDescription
-					id={`card-scene-${sceneSlug}`}
-					slug={sceneSlug}
-				/>
-			)}
-		</ScenePlayer>
-	);
 }
 
 /** The card of the work overview: text first, the picture set in below.

@@ -8,10 +8,6 @@ import {
 	ArrowLink,
 } from "@/components/marketing/action";
 import {
-	CaseStudyCard,
-	HALF_ROW_SIZES,
-} from "@/components/marketing/case-study-card";
-import {
 	FILM_CREDITS_SLUG,
 	FilmStillsNote,
 } from "@/components/marketing/film-credits";
@@ -33,6 +29,7 @@ import { ScenePlayer } from "@/components/marketing/scene-player";
 import { SectionHeading } from "@/components/marketing/section-heading";
 import SectionWrapper from "@/components/marketing/section-wrapper";
 import StaggerChildren from "@/components/marketing/stagger-children";
+import WorkWall from "@/components/marketing/work-wall";
 import { H1, H2, H3 } from "@/components/ui/typography";
 import { caseStudyScreen, getCaseStudyBySlug } from "@/data/case-studies";
 import { getIndustryBySlug, industries } from "@/data/industries";
@@ -254,43 +251,36 @@ export default async function IndustryPage({
 						}
 						title={t("proofTitle")}
 					/>
-					<StaggerChildren
-						className={
-							projects.length <= 3
-								? "mt-10 grid gap-5 md:mt-14 md:grid-cols-2 lg:grid-cols-3"
-								: "mt-10 grid gap-5 md:mt-14 md:grid-cols-2"
-						}
-					>
-						{projects.map((project) => (
-							<CaseStudyCard
-								caseStudy={project}
-								key={project.slug}
-								sizes={projects.length > 3 ? HALF_ROW_SIZES : undefined}
-							/>
-						))}
-						{projects.length === 2 && (
-							<Link
-								className="group/arrow flex flex-col justify-end rounded-[20px] border border-foreground/20 p-6 outline-none hover:border-foreground/50 focus-visible:ring-2 focus-visible:ring-foreground md:col-span-2 md:p-7 lg:col-span-1"
-								href="/book"
-							>
-								<Image
-									alt=""
-									className="mb-auto size-16 rounded-full object-cover"
-									height={64}
-									src="/images/founder.jpeg"
-									width={64}
-								/>
-								<H3 className="mt-8">{t("yours.title")}</H3>
-								<p className="mt-3 text-base text-foreground/75 leading-[1.6]">
-									{t("yours.body")}
-								</p>
-								<span className="mt-6 inline-flex min-h-11 items-center gap-1.5 text-base">
-									{th("hero.assessment")}
-									<ActionArrow />
-								</span>
-							</Link>
-						)}
-					</StaggerChildren>
+					<div className="mt-10 md:mt-14">
+						<WorkWall
+							bento
+							last={
+								projects.length === 2 && (
+									<Link
+										className="group/arrow flex flex-col justify-end rounded-[20px] border border-foreground/20 p-6 outline-none hover:border-foreground/50 focus-visible:ring-2 focus-visible:ring-foreground md:col-span-2 md:p-7 lg:col-span-4"
+										href="/book"
+									>
+										<Image
+											alt=""
+											className="mb-auto size-16 rounded-full object-cover"
+											height={64}
+											src="/images/founder.jpeg"
+											width={64}
+										/>
+										<H3 className="mt-8">{t("yours.title")}</H3>
+										<p className="mt-3 text-base text-foreground/75 leading-[1.6]">
+											{t("yours.body")}
+										</p>
+										<span className="mt-6 inline-flex min-h-11 items-center gap-1.5 text-base">
+											{th("hero.assessment")}
+											<ActionArrow />
+										</span>
+									</Link>
+								)
+							}
+							projects={projects}
+						/>
+					</div>
 				</SectionWrapper>
 			)}
 

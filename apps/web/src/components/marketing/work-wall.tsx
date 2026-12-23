@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { ActionArrow } from "@/components/marketing/action";
 import ProjectScene, {
 	ProjectSceneDescription,
@@ -71,12 +72,16 @@ function bentoSpan(index: number, count: number) {
  * sit beside it and three run below. */
 export default function WorkWall({
 	bento = false,
+	last,
 	projects,
 }: {
 	bento?: boolean;
+	/** A tile of its own after the projects, a third of a row wide. */
+	last?: ReactNode;
 	projects: Project[];
 }) {
-	const single = projects.length === 1;
+	const count = projects.length + (last ? 1 : 0);
+	const single = count === 1;
 	return (
 		<StaggerChildren
 			className={cn(
@@ -86,7 +91,7 @@ export default function WorkWall({
 			)}
 		>
 			{projects.map((project, index) => {
-				const large = bento && index === 0 && projects.length % 3 === 0;
+				const large = bento && index === 0 && count % 3 === 0;
 				const scene =
 					!project.still && hasProjectScene(project.slug)
 						? project.slug
@@ -96,7 +101,7 @@ export default function WorkWall({
 					<ScenePlayer
 						className={cn(
 							"flex min-w-0 flex-col",
-							bento && bentoSpan(index, projects.length)
+							bento && bentoSpan(index, count)
 						)}
 						controls={scene ? projectSceneControls(scene, true) : false}
 						key={project.slug}
@@ -152,6 +157,7 @@ export default function WorkWall({
 					</ScenePlayer>
 				) : null;
 			})}
+			{last}
 		</StaggerChildren>
 	);
 }
