@@ -129,9 +129,7 @@ export function CaseStudyCard({
 					<Caption className="block text-brand-readable">
 						{caseStudy.industry}
 					</Caption>{" "}
-					<H3 className="mt-3 hyphens-auto [overflow-wrap:anywhere]">
-						{caseStudy.title}
-					</H3>{" "}
+					<H3 className="mt-3 [overflow-wrap:anywhere]">{caseStudy.title}</H3>{" "}
 					<Muted className="mt-3 line-clamp-4">{caseStudy.excerpt}</Muted>
 					<div className="mt-auto flex items-center justify-end pt-6">
 						<ArrowRight className="h-4 w-4 text-brand-icon transition-transform duration-200 ease-out motion-safe:group-hover:translate-x-1" />
@@ -174,7 +172,7 @@ export function CaseStudyListCard({
 					<Caption className="block text-brand-readable">
 						{caseStudy.client} &middot; {caseStudy.industry}
 					</Caption>
-					<H3 className="mt-1.5 hyphens-auto text-lg leading-snug [overflow-wrap:anywhere] md:line-clamp-2 lg:in-[[data-lead]:first-child]:mt-3 lg:in-[[data-lead]:first-child]:line-clamp-none lg:in-[[data-lead]:first-child]:text-[1.75rem] lg:in-[[data-lead]:first-child]:leading-[1.15] lg:in-[[data-lead]:first-child]:tracking-[-0.028em]">
+					<H3 className="mt-1.5 text-lg leading-snug [overflow-wrap:anywhere] md:line-clamp-3 lg:in-[[data-lead]:first-child]:mt-3 lg:in-[[data-lead]:first-child]:line-clamp-none lg:in-[[data-lead]:first-child]:text-[1.75rem] lg:in-[[data-lead]:first-child]:leading-[1.15] lg:in-[[data-lead]:first-child]:tracking-[-0.028em]">
 						{caseStudy.title}
 					</H3>
 					<Muted className="mt-2 line-clamp-2 lg:in-[[data-lead]:first-child]:mt-5 lg:in-[[data-lead]:first-child]:line-clamp-none">
