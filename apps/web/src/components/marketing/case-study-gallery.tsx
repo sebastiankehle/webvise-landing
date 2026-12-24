@@ -38,6 +38,7 @@ export default function CaseStudyGallery({
 	return (
 		<div className="grid gap-x-5 gap-y-8 md:grid-cols-2">
 			{pictures.map(({ index, src }, place) => {
+				const preview = src.startsWith("/images/case-studies/preview/");
 				const wide = leads && place === 0;
 				const label = alts?.[index] ?? `${alt} - screenshot ${index + 1}`;
 				return (
@@ -46,17 +47,21 @@ export default function CaseStudyGallery({
 							alt={alts?.[index] ?? alt}
 							className={cn(
 								"group relative aspect-page w-full cursor-zoom-in overflow-hidden rounded-[14px] bg-card outline-none ring-1 ring-foreground/10 focus-visible:ring-2 focus-visible:ring-ring/70 focus-visible:ring-offset-4 focus-visible:ring-offset-background",
-								wide && "md:aspect-[2/1]"
+								preview ? "aspect-video" : wide && "md:aspect-[2/1]"
 							)}
 							label={`${t("expandImage")}: ${label}`}
 							src={src}
 						>
 							<Image
 								alt={label}
-								className="object-cover object-top"
+								className={
+									preview ? "object-contain" : "object-cover object-top"
+								}
 								decoding="async"
 								fill
-								loading="lazy"
+								loading={
+									preview && wide && pictures.length === 3 ? "eager" : "lazy"
+								}
 								quality={90}
 								sizes={
 									wide
@@ -64,6 +69,7 @@ export default function CaseStudyGallery({
 										: `(max-width: 767px) 100vw, (max-width: 1320px) 50vw, ${gridSize(626)}`
 								}
 								src={src}
+								unoptimized={preview}
 							/>
 						</CaseStudyImageAction>
 						{labels?.[index] && (
