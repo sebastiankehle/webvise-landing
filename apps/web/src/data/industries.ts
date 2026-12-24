@@ -55,8 +55,8 @@ export const industries: Industry[] = [
 	{
 		slug: "software-it",
 		cover: {
-			de: "/images/case-studies/hyyve/hero-de-v2.webp",
-			en: "/images/case-studies/hyyve/hero-v2.webp",
+			de: "/images/case-studies/hyyve/hero-de-v3.webp",
+			en: "/images/case-studies/hyyve/hero-v3.webp",
 		},
 		proof: ["hyyve", "keel", "morrow", "vellkeep"],
 		services: [

@@ -5,12 +5,7 @@ import Image, { getImageProps } from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 import HyyveBeam from "@/components/marketing/home/scenes/hyyve-beam";
-import {
-	CellsFigure,
-	RetrievalFigure,
-	SourceFigure,
-} from "@/components/marketing/home/scenes/hyyve-figures";
-import HyyveOrbit from "@/components/marketing/home/scenes/project-hyyve";
+import HyyveChange from "@/components/marketing/home/scenes/project-hyyve";
 import type { ProjectSceneSlug } from "@/components/marketing/home/scenes/project-scene-slugs";
 import WhenNear from "@/components/marketing/home/scenes/when-near";
 import { SceneLayer, ScenePlayer } from "@/components/marketing/scene-player";
@@ -173,10 +168,10 @@ const tiles: Partial<Record<ProjectSceneSlug, Tile[]>> = {
 	],
 	hyyve: [
 		{
-			id: "orbit",
+			id: "change",
 			shape: "wide",
-			name: "hyyveOrbit",
-			render: () => <HyyveOrbit />,
+			name: "hyyveChange",
+			render: () => <HyyveChange />,
 		},
 		{
 			id: "beam",
@@ -357,7 +352,8 @@ const shapes: Record<Tile["shape"], string> = {
 	wide: "aspect-[16/10]",
 };
 
-const hyyveFigures = [SourceFigure, CellsFigure, RetrievalFigure];
+/** hyyve's own renders: separate areas, own storage, full history. */
+const hyyveFigures = [1, 2, 3];
 
 // Lighthouse's own gauge: radius 56 in a 120 box, its pass green.
 const RING = 2 * Math.PI * 56;
@@ -655,15 +651,21 @@ export default function CaseStudyScenes({
 			})}
 			{slug === "hyyve" && (
 				<div className="grid gap-5 sm:grid-cols-3">
-					{hyyveFigures.map((Figure) => (
+					{hyyveFigures.map((figure) => (
 						<div
 							className={cn(
 								frame,
-								"grid aspect-[16/10] place-items-center bg-[#0b0c0e] [--accent-teal:#42d6c3]"
+								"grid aspect-[16/10] place-items-center bg-[#0f1011]"
 							)}
-							key={Figure.name}
+							key={figure}
 						>
-							<Figure className="h-[62%] w-auto" />
+							<Image
+								alt=""
+								height={560}
+								sizes="(min-width: 640px) 33vw, 100vw"
+								src={`/images/case-studies/hyyve/hive/security-${figure}.webp`}
+								width={1120}
+							/>
 						</div>
 					))}
 				</div>

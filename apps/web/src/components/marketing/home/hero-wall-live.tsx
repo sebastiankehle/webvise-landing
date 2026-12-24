@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 
-import HyyveOrbit from "./scenes/project-hyyve";
+import HyyveChange from "./scenes/project-hyyve";
 
 const AutomateScene = dynamic(() => import("./scenes/automate-scene"), {
 	ssr: false,
@@ -23,9 +23,9 @@ const VellkeepCard = dynamic(
 
 const scenes = {
 	automate: () => <AutomateScene />,
+	hyyve: () => <HyyveChange />,
 	keel: () => <KeelScene />,
 	mpb: () => <MpbScene />,
-	orbit: () => <HyyveOrbit />,
 	rb: (locale) => <RbScene locale={locale} />,
 	summary: () => <SummaryScene />,
 	vk: (locale) => <VellkeepCard locale={locale} />,

@@ -59,7 +59,7 @@ const columns = (lang: "de" | "en"): Tile[][] => {
 			clip("booking", 0.9),
 			scene("rb"),
 			[phone("owl-phone", 4062), phone("von-platen-phone", 4430)],
-			scene("orbit"),
+			scene("hyyve"),
 		],
 		[
 			page("work/pages/relay", 3520),
@@ -80,7 +80,7 @@ const columns = (lang: "de" | "en"): Tile[][] => {
 				versioned(`/images/home/work/screencurve-view-2${de ? "-de" : ""}.webp`)
 			),
 			clip("orders", 1.08),
-			[phone(`hyyve-phone-${lang}`, 4062), phone("morrow-phone", 4062)],
+			[phone(`hyyve-phone-v2-${lang}`, 4062), phone("morrow-phone", 4062)],
 			scene("mpb"),
 			scene("keel"),
 		],

@@ -244,7 +244,7 @@ export function Examples({ locale, offer, calendar, local }: Props) {
 						className="rounded-lg"
 						height={1522}
 						sizes={`(max-width:768px) 72vw,${gridSize(920)}`}
-						src="/images/campaign/hyyve-desktop.png"
+						src="/images/campaign/hyyve-desktop-v2.png"
 						width={2760}
 					/>
 					<Image
@@ -252,14 +252,14 @@ export function Examples({ locale, offer, calendar, local }: Props) {
 						className="rounded-lg"
 						height={1918}
 						sizes={`(max-width:768px) 17vw,${gridSize(220)}`}
-						src="/images/campaign/hyyve-mobile.png"
+						src="/images/campaign/hyyve-mobile-v2.png"
 						width={824}
 					/>
 				</div>
 				<figcaption className="mt-4 text-center text-base text-muted-foreground">
 					{de
-						? "hyyve · Besucher können direkt auf der Produktseite Zugang anfragen."
-						: "hyyve · Visitors can request access right on the product page."}
+						? "hyyve · Besucher sehen auf der Produktseite, wer im Unternehmen was sehen darf."
+						: "hyyve · Visitors see on the product page who in a company may see what."}
 				</figcaption>
 			</figure>
 		);

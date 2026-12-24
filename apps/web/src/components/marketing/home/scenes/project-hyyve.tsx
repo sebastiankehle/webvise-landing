@@ -1,10 +1,10 @@
-import type { CSSProperties } from "react";
+import Image from "next/image";
 import "./project-hyyve.css";
 
-// Project card: Hyyve's own orbit, ported from its landing page
-// (magic-visuals.tsx, logo.tsx): the source tools circle the hive on two
-// rings, each in its brand colour, the dark marks reversed to near-white as
-// the product does. Sizes are in container units so it fills any card.
+// Project card: hyyve's own picture of a change on its way to everyone, with
+// the renders from its landing page (change-scene.tsx). One person changes a
+// fact, the hive takes it, and all four have it. The marks below are the
+// tools a project connects; systems-beam.tsx uses them too.
 
 export const MARKS = [
 	{
@@ -49,43 +49,15 @@ export const MARKS = [
 	},
 ] as const;
 
-export function HyyveMark({
-	className,
-	tone = "brand",
-}: {
-	className?: string;
-	tone?: "brand" | "mono";
-}) {
-	const accent = tone === "brand" ? "var(--accent-teal)" : "currentColor";
+export function HyyveMark({ className }: { className?: string }) {
 	return (
 		<svg
 			aria-hidden="true"
 			className={className}
-			fill="none"
-			shapeRendering="geometricPrecision"
+			fill="currentColor"
 			viewBox="0 0 64 64"
 		>
-			{/* top cube face — the single, subtle teal accent */}
-			<path
-				d="M32 5 55.38 18.5 32 32 8.62 18.5Z"
-				fill={accent}
-				fillOpacity={tone === "brand" ? 0.16 : 0.08}
-			/>
-			{/* outer hive cell */}
-			<path
-				d="M32 5 55.38 18.5 55.38 45.5 32 59 8.62 45.5 8.62 18.5Z"
-				stroke="currentColor"
-				strokeLinejoin="round"
-				strokeWidth={2.4}
-			/>
-			{/* three interior edges meeting at the center — forms the cube */}
-			<path
-				d="M32 32V59M32 32 8.62 18.5M32 32 55.38 18.5"
-				stroke="currentColor"
-				strokeLinecap="round"
-				strokeOpacity={0.55}
-				strokeWidth={2}
-			/>
+			<path d="M30.8 3.84A2.4 2.4 0 0 1 33.2 3.84L44.35 10.28A2.4 2.4 0 0 1 45.55 12.36L45.55 25.24A2.4 2.4 0 0 1 44.35 27.32L33.2 33.76A2.4 2.4 0 0 1 30.8 33.76L19.65 27.32A2.4 2.4 0 0 1 18.45 25.24L18.45 12.36A2.4 2.4 0 0 1 19.65 10.28ZM15.56 30.24A2.4 2.4 0 0 1 17.96 30.24L29.11 36.68A2.4 2.4 0 0 1 30.31 38.76L30.31 51.64A2.4 2.4 0 0 1 29.11 53.72L17.96 60.16A2.4 2.4 0 0 1 15.56 60.16L4.4 53.72A2.4 2.4 0 0 1 3.2 51.64L3.2 38.76A2.4 2.4 0 0 1 4.4 36.68ZM46.04 30.24A2.4 2.4 0 0 1 48.44 30.24L59.6 36.68A2.4 2.4 0 0 1 60.8 38.76L60.8 51.64A2.4 2.4 0 0 1 59.6 53.72L48.44 60.16A2.4 2.4 0 0 1 46.04 60.16L34.89 53.72A2.4 2.4 0 0 1 33.69 51.64L33.69 38.76A2.4 2.4 0 0 1 34.89 36.68Z" />
 		</svg>
 	);
 }
@@ -119,91 +91,36 @@ export function SlackColorMark({ className }: { className?: string }) {
 	);
 }
 
-function Satellite({
-	angle,
-	children,
-	duration,
-	radius,
-	reverse = false,
-	size,
-}: {
-	angle: number;
-	children: React.ReactNode;
-	duration: number;
-	radius: number;
-	reverse?: boolean;
-	size: number;
-}) {
-	return (
-		<span
-			className="wphy-sat"
-			data-reverse={reverse || undefined}
-			style={
-				{
-					"--angle": angle,
-					"--duration": duration,
-					"--radius": radius,
-					"--size": size,
-				} as CSSProperties
-			}
-		>
-			{children}
-		</span>
-	);
-}
+const PEOPLE = [
+	{ name: "Petra", x: 18.9, y: 30.5 },
+	{ name: "Olga", x: 64.8, y: 16.2 },
+	{ name: "Sven", x: 23.9, y: 70 },
+	{ name: "Emil", x: 81.3, y: 49.1 },
+];
 
-export default function HyyveOrbit() {
-	// Slack leads the outer ring, as on the product's page
-	const outer = MARKS.slice(0, 3);
-	const inner = MARKS.slice(3);
+export default function HyyveChange() {
 	return (
 		<div className="wphy">
-			<div className="wphy-orbit">
-				<svg aria-hidden="true" className="wphy-rings">
-					<circle cx="50%" cy="50%" fill="none" r="44%" />
-					<circle cx="50%" cy="50%" fill="none" r="27%" />
-				</svg>
-				<span className="wphy-glow" />
-				<HyyveMark className="wphy-mark" />
-				<Satellite angle={0} duration={20} radius={61.6} size={18}>
-					<SlackColorMark className="wphy-icon" />
-				</Satellite>
-				{outer.map((mark, i) => (
-					<Satellite
-						angle={90 * (i + 1)}
-						duration={20}
-						key={mark.label}
-						radius={61.6}
-						size={18}
-					>
-						<svg
-							aria-hidden="true"
-							className="wphy-icon"
-							fill={mark.color}
-							viewBox="0 0 24 24"
-						>
-							<path d={mark.path} />
-						</svg>
-					</Satellite>
+			<div className="wphy-stage">
+				{[1, 2, 3].map((step) => (
+					<Image
+						alt=""
+						className="wphy-step"
+						data-step={step}
+						fill
+						key={step}
+						sizes="(min-width: 768px) 700px, 112vw"
+						src={`/images/case-studies/hyyve/hive/change-${step}.webp`}
+					/>
 				))}
-				{inner.map((mark, i) => (
-					<Satellite
-						angle={(360 / inner.length) * i}
-						duration={20 / 1.4}
-						key={mark.label}
-						radius={37.8}
-						reverse
-						size={14}
+				{PEOPLE.map(({ name, x, y }) => (
+					<span
+						className="wphy-name"
+						key={name}
+						style={{ left: `${x}%`, top: `${y}%` }}
 					>
-						<svg
-							aria-hidden="true"
-							className="wphy-icon"
-							fill={mark.color}
-							viewBox="0 0 24 24"
-						>
-							<path d={mark.path} />
-						</svg>
-					</Satellite>
+						{name}
+					</span>
 				))}
 			</div>
 		</div>

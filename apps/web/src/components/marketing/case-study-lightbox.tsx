@@ -23,9 +23,9 @@ interface CaseStudyLightboxProps {
 }
 
 const imageDimensions: Record<string, { height: number; width: number }> = {
-	"/images/case-studies/hyyve/fullpage-v2.webp": { height: 8391, width: 1512 },
-	"/images/case-studies/hyyve/fullpage-de-v2.webp": {
-		height: 8626,
+	"/images/case-studies/hyyve/fullpage-v3.webp": { height: 9000, width: 1512 },
+	"/images/case-studies/hyyve/fullpage-de-v3.webp": {
+		height: 9036,
 		width: 1512,
 	},
 	"/images/case-studies/vellkeep/site.webp": { height: 1152, width: 2268 },

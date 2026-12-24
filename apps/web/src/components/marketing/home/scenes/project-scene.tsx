@@ -10,7 +10,7 @@ import { PageWindow } from "@/components/marketing/page-shot";
 import { SceneLayer } from "@/components/marketing/scene-player";
 import { useInView } from "@/hooks/use-in-view";
 import PageScroll from "./page-scroll";
-import HyyveOrbit from "./project-hyyve";
+import HyyveChange from "./project-hyyve";
 import KernspanDamper from "./project-kernspan";
 import MpbHouse from "./project-mpb-house";
 import ScScroll from "./project-sc-scroll";
@@ -93,7 +93,7 @@ function Expose({ locale }: { locale: Locale }) {
 
 const scenes: Record<ProjectSceneSlug, Entry> = {
 	finanzierungszertifikat: { name: "site", plain: site("fz", 4096, 0.4) },
-	hyyve: { name: "hyyveOrbit", plain: () => <HyyveOrbit /> },
+	hyyve: { name: "hyyveChange", plain: () => <HyyveChange /> },
 	keel: {
 		name: "keel",
 		plain: (opening, sizes, priority) => (

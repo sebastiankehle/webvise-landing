@@ -9,35 +9,36 @@ import {
 } from "@/components/stageshow/kit";
 import "./case-hyyve-steps.css";
 
-// project card: Hyyve's "from source to scoped memory in four
-// steps", in the product's dark look. Beats: Extract is the step at work;
-// its three tasks run and tick one after another; the client is assigned;
-// the step is done and Review takes over. No pointer: this is what the
-// system does. Plays once.
+// project card: how a change reaches everyone in hyyve, in the product's dark
+// look. Beats: the three steps run and tick one after another; when hyyve has
+// saved the change, the date of the other three people turns to the new one.
+// No pointer: this is what the system does. Plays once.
 //
-// Real strings (the site's own section): the eyebrow, the four steps, the
-// three tasks with their lines, "Running" and "Client assigned".
+// Real strings (the site's own section): the title, the three steps, the four
+// people and both dates.
 
 interface S {
-	next: boolean;
 	run: number;
 }
 
-const STEPS = ["Capture", "Extract", "Review", "Scope"];
+const PEOPLE = ["Sven", "Petra", "Olga", "Emil"];
 const TASKS = [
 	{
-		title: "Split into memory cards",
-		line: "One decision, fact, or rule per card",
+		title: "Someone says it",
+		line: "“The scaffold has to go by 23 January.”",
 	},
 	{
-		title: "Assign a client",
-		line: "Every card belongs to exactly one client",
+		title: "hyyve checks and saves it",
+		line: "Links, access rights, who and when",
 	},
-	{ title: "Tag the type", line: "So it can be scoped later" },
+	{
+		title: "Everyone has the new state",
+		line: "On every connected computer",
+	},
 ];
 
-const initial: S = { run: -1, next: false };
-const poster: S = { run: 3, next: true };
+const initial: S = { run: -1 };
+const poster: S = { run: 3 };
 
 async function script(a: Act<S>) {
 	await a.wait(1000);
@@ -48,9 +49,6 @@ async function script(a: Act<S>) {
 	}
 	a.mark("done");
 	a.put({ run: TASKS.length });
-	await a.wait(800);
-	a.mark("next");
-	a.put({ next: true });
 	await a.wait(2600);
 }
 
@@ -67,51 +65,48 @@ export default function HyyveStepsScene() {
 			theme="dark"
 			width={400}
 		>
-			{(s) => {
-				const active = s.next ? 2 : 1;
-				return (
-					<Window className="wph-win" title="hyyve">
-						<div className="wph-page">
-							<div className="wph-steps">
-								<Text className="wph-eyebrow"># How it works</Text>
-								{STEPS.map((step, i) => (
+			{(s) => (
+				<Window className="wph-win" title="hyyve">
+					<div className="wph-page">
+						<div className="wph-people">
+							{PEOPLE.map((name, i) => {
+								// Sven says it, so he has the new date first
+								const fresh = s.run >= (i === 0 ? 1 : 3);
+								return (
 									<div
-										className="wph-step"
-										data-done={i < active || undefined}
-										data-on={i === active || undefined}
-										key={step}
+										className="wph-person"
+										data-fresh={fresh || undefined}
+										key={name}
 									>
-										<span className="wph-no">{`0${i + 1}`}</span>
-										<Text>{step}</Text>
+										<Text className="wph-name">{name}</Text>
+										<span className="wph-date">
+											{fresh ? "23 January" : "30 January"}
+										</span>
 									</div>
-								))}
-								<span className="wph-state" data-on={s.run >= 2 || undefined}>
-									Client assigned
-								</span>
-							</div>
-
-							<div className="wph-tasks">
-								{TASKS.map((task, i) => (
-									<div
-										className="wph-task"
-										data-done={s.run > i || undefined}
-										data-run={s.run === i || undefined}
-										key={task.title}
-									>
-										<Check on={s.run > i} pending={s.run === i} size={13} />
-										<div className="wph-task-text">
-											<Text className="wph-task-title">{task.title}</Text>
-											<Text className="wph-task-line">{task.line}</Text>
-										</div>
-										<span className="wph-running">Running</span>
-										<span className="wph-bar" />
-									</div>
-								))}
-							</div>
+								);
+							})}
 						</div>
-					</Window>
-				);
-			}}
+
+						<div className="wph-tasks">
+							{TASKS.map((task, i) => (
+								<div
+									className="wph-task"
+									data-done={s.run > i || undefined}
+									data-run={s.run === i || undefined}
+									key={task.title}
+								>
+									<Check on={s.run > i} pending={s.run === i} size={13} />
+									<div className="wph-task-text">
+										<Text className="wph-task-title">{task.title}</Text>
+										<Text className="wph-task-line">{task.line}</Text>
+									</div>
+									<span className="wph-bar" />
+								</div>
+							))}
+						</div>
+					</div>
+				</Window>
+			)}
 		</Stage>
 	);
 }
