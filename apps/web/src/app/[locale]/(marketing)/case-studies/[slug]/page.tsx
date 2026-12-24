@@ -33,6 +33,7 @@ import {
 	getCaseStudyBySlug,
 	getRelatedCaseStudies,
 } from "@/data/case-studies";
+import { industries } from "@/data/industries";
 import {
 	getOfferingBySlug,
 	getOfferingTranslationKey,
@@ -194,12 +195,17 @@ export default async function CaseStudyPage({
 			};
 		});
 	const figures = measuredFigures(cs);
+	const industrySlug =
+		slug === "webvise"
+			? "software-it"
+			: industries.find((industry) => industry.proof.includes(slug))?.slug;
 	const facts = [
-		{ label: t("industry"), value: cs.industry },
+		{ label: t("industry"), value: cs.industry, industrySlug },
 		{ label: t("location"), value: cs.location },
 		{ label: t("deliveryTime"), value: cs.deliveryTime },
-	].filter((fact): fact is { label: string; value: string } =>
-		Boolean(fact.value)
+	].filter(
+		(fact): fact is { label: string; value: string; industrySlug?: string } =>
+			Boolean(fact.value)
 	);
 
 	const world = projectWorld(cs.slug, cs.images);
@@ -219,7 +225,19 @@ export default async function CaseStudyPage({
 					<div key={fact.label}>
 						<dt className="text-sm opacity-75">{fact.label}</dt>
 						<dd className="mt-1 hyphens-auto text-base [overflow-wrap:anywhere]">
-							{fact.value}
+							{fact.industrySlug ? (
+								<Link
+									className="underline decoration-current/40 underline-offset-4 hover:decoration-current"
+									href={{
+										pathname: "/industries/[slug]",
+										params: { slug: fact.industrySlug },
+									}}
+								>
+									{fact.value}
+								</Link>
+							) : (
+								fact.value
+							)}
 						</dd>
 					</div>
 				))}
