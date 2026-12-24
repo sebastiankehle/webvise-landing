@@ -49,6 +49,8 @@ packages/env          # Typed env vars
 | DB start     | `pnpm db:start`        |
 | DB stop      | `pnpm db:stop`         |
 
+Use `pnpm lint` for a read-only review. `pnpm check` rewrites files. Run `pnpm verify` for type checks, lint, tests and a build. Run browser tests separately after the build.
+
 `pnpm dev` runs `portless`, which serves the app at a stable `.localhost` name (config: `apps/web/portless.json`).
 
 Package manager: **pnpm 10.1.0**. Don't use npm or yarn. Node 24 (`.nvmrc`; Vercel runs Node 24).
@@ -88,6 +90,5 @@ ln -s ../../.agents/skills/<name> .claude/skills/<name>
 - Match existing style. Every changed line should trace to the request.
 - Verify before claiming completion: type-check, lint, and (where relevant) build or test.
 - For UI work: run dev server and exercise the change in a browser before reporting done.
-- i18n: if you add user-facing copy in one locale, add it in the other (en + de).
 - Don't commit `.env*`, secrets, or generated artifacts.
 - Don't push or open PRs unless explicitly asked.
