@@ -17,13 +17,13 @@ When the vault is unavailable, locate the shared `webvise-ci-reference-pack` fol
 
 | Asset | Primary reference | Use it for |
 |---|---|---|
-| Service or pitch deck | `$HOME/Documents/webvise/presentations/internal/service-catalog/de/00_WEBVISE_Leistungsuebersicht.html` and the closest numbered service deck | A4 landscape, short argument, objection handling, service hierarchy |
-| Compact sales aid | `$HOME/Documents/webvise/presentations/internal/sales-kit/2026-08/sales-call-sheet-2026-08.html` | Scan-friendly hierarchy and compact prompts |
-| Long guide or handbook | `$HOME/Documents/webvise/presentations/internal/sales-kit/2026-08/sales-playbook-2026-08.html` | Long-form navigation, pacing, section breaks |
-| Comparison or research report | `$HOME/Documents/webvise/presentations/internal/sales-kit/2026-08/wettbewerbsvergleich-2026-08.html` | Fact cards, tables, evidence labels |
-| General team brochure | `$HOME/Documents/webvise/presentations/internal/sales-kit/2026-08/team-sales-brochure-2026-08.html` | Short company and offer overview |
-| Service catalog | `$HOME/Documents/webvise/presentations/internal/sales-kit/2026-08/team-service-katalog-2026-08.html` | Offer matrices and reference routing |
-| One-pager | `$HOME/Documents/webvise/presentations/internal/sales-kit/2026-08/bau-kmu-ki-portal-one-pager-2026-08.html` | Single-page proof and CTA structure |
+| Service or pitch deck | `$HOME/Documents/webvise/presentations/internals/service-catalog/de/00_WEBVISE_Leistungsuebersicht.html` and the closest numbered service deck | A4 landscape, short argument, objection handling, service hierarchy |
+| Compact sales aid | `$HOME/Documents/webvise/presentations/internals/sales-kit/2026-08/sales-call-sheet-2026-08.html` | Scan-friendly hierarchy and compact prompts |
+| Long guide or handbook | `$HOME/Documents/webvise/presentations/internals/sales-kit/2026-08/sales-playbook-2026-08.html` | Long-form navigation, pacing, section breaks |
+| Comparison or research report | `$HOME/Documents/webvise/presentations/internals/sales-kit/2026-08/wettbewerbsvergleich-2026-08.html` | Fact cards, tables, evidence labels |
+| General team brochure | `$HOME/Documents/webvise/presentations/internals/sales-kit/2026-08/team-sales-brochure-2026-08.html` | Short company and offer overview |
+| Service catalog | `$HOME/Documents/webvise/presentations/internals/sales-kit/2026-08/team-service-katalog-2026-08.html` | Offer matrices and reference routing |
+| One-pager | `$HOME/Documents/webvise/presentations/internals/sales-kit/2026-08/bau-kmu-ki-portal-one-pager-2026-08.html` | Single-page proof and CTA structure |
 | Proposal | `$HOME/Documents/webvise/presentations/proposals/dekra/offer-ai-transformation-styled.html` | Proposal sequence and restrained page composition only |
 
 ## Current implementation sources
@@ -31,7 +31,7 @@ When the vault is unavailable, locate the shared `webvise-ci-reference-pack` fol
 - Portable CI specification: `.agents/skills/design-webvise-asset/references/design.md`
 - Website tokens: `apps/web/src/index.css`
 - Print guide: `wiki/work/webvise/operations/print-kit.md`
-- Print files: `$HOME/Documents/webvise/presentations/internal/sales-kit/print-kit/`
+- Print files: `$HOME/Documents/webvise/presentations/internals/sales-kit/print-kit/`
 - Claim controls: `wiki/work/webvise/operations/business-context/proof.md`
 - Offer context: `wiki/work/webvise/offers/architecture.md`
 - Relationship context: `wiki/work/webvise/clients/proposals/index.md`
@@ -40,7 +40,7 @@ The Print-Kit contains `webvise-ci.css`, embedded Hanken Grotesk, `build.py`, so
 
 ## The 15 service decks
 
-The decks are generated, not hand-edited. `$HOME/Documents/webvise/presentations/internal/service-catalog/_build/` holds:
+The decks are generated, not hand-edited. `$HOME/Documents/webvise/presentations/internals/service-catalog/_build/` holds:
 
 - `content/NN_<slug>.json`: German and English copy for one deck; `00_leistungsuebersicht.json` is the one-page overview
 - `content/_shared.json`: labels, links and the "Stand" date shared by every deck
