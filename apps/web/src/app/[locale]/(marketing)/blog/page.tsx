@@ -57,25 +57,44 @@ function computePageItems(page: number, totalPages: number): PageItem[] {
 	return items;
 }
 
+interface BlogProps {
+	params: LocaleParams;
+	searchParams: Promise<{ page?: string; q?: string; topic?: string }>;
+}
+
+function pageNumber(value: string | undefined, total: number) {
+	const number = Number(value);
+	return Number.isInteger(number) ? Math.min(Math.max(1, number), total) : 1;
+}
+
+function archivePath(page: number, filtered: boolean) {
+	return page > 1 && !filtered ? `/blog?page=${page}` : "/blog";
+}
+
 export async function generateMetadata({
 	params,
-}: {
-	params: LocaleParams;
-}): Promise<Metadata> {
+	searchParams,
+}: BlogProps): Promise<Metadata> {
 	await pinLocale(params);
 	const [t, locale] = await Promise.all([getTranslations("blog"), getLocale()]);
+	const query = await searchParams;
+	const total = Math.ceil(getBlogPosts(locale).length / POSTS_PER_PAGE);
+	const path = archivePath(
+		pageNumber(query.page, total),
+		Boolean(query.q || query.topic)
+	);
 	const title = t("title");
 	const description = t("subtitle");
 
 	return {
 		title,
 		description,
-		alternates: generateAlternates("/blog", locale),
+		alternates: generateAlternates(path, locale),
 		openGraph: {
 			title: `${title} | webvise`,
 			description,
 			siteName: "webvise",
-			url: localizedUrl("/blog", locale),
+			url: localizedUrl(path, locale),
 			images: [shareImage(title)],
 		},
 		twitter: {
@@ -86,13 +105,7 @@ export async function generateMetadata({
 	};
 }
 
-export default async function BlogPage({
-	params,
-	searchParams,
-}: {
-	params: LocaleParams;
-	searchParams: Promise<{ page?: string; q?: string; topic?: string }>;
-}) {
+export default async function BlogPage({ params, searchParams }: BlogProps) {
 	await pinLocale(params);
 	const [t, locale, query] = await Promise.all([
 		getTranslations("blog"),
@@ -116,15 +129,21 @@ export default async function BlogPage({
 		...(topic ? { topic: topic.key } : {}),
 		...(search ? { q: search } : {}),
 	};
+	const totalPages = Math.max(1, Math.ceil(posts.length / POSTS_PER_PAGE));
+	const page = pageNumber(query.page, totalPages);
 	const blogUrl = localizedUrl("/blog", locale);
+	const pageUrl = localizedUrl(
+		archivePath(page, Boolean(query.q || query.topic)),
+		locale
+	);
 
 	const jsonLd = {
 		"@context": "https://schema.org",
 		"@type": "CollectionPage",
-		"@id": `${blogUrl}#webpage`,
+		"@id": `${pageUrl}#webpage`,
 		name: t("title"),
 		description: t("subtitle"),
-		url: blogUrl,
+		url: pageUrl,
 		isPartOf: { "@id": "https://www.webvise.io/#website" },
 		mainEntity: {
 			"@type": "Blog",
@@ -134,9 +153,6 @@ export default async function BlogPage({
 		},
 	};
 
-	const currentPage = Math.max(1, Number(query.page) || 1);
-	const totalPages = Math.max(1, Math.ceil(posts.length / POSTS_PER_PAGE));
-	const page = Math.min(currentPage, totalPages);
 	const paginatedPosts = posts.slice(
 		(page - 1) * POSTS_PER_PAGE,
 		page * POSTS_PER_PAGE

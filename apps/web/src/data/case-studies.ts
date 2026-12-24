@@ -54,6 +54,7 @@ export interface CaseStudyMeta {
 	 * `coverImage`. */
 	shareImage?: string;
 	slug: string;
+	updated?: string;
 }
 
 export interface CaseStudyMetric {
@@ -159,6 +160,7 @@ const sourceCaseStudyFileSchema = caseStudyContentSchema
 		location: z.string().min(1).optional(),
 		menuImage: z.string().min(1).optional(),
 		services: z.array(z.string().min(1)),
+		updated: z.iso.date().optional(),
 		shareImage: z.string().min(1).optional(),
 	})
 	.strict();
@@ -301,6 +303,7 @@ function toCaseStudy(slug: string, locale: string): CaseStudy | null {
 		industry: localeFile?.industry ?? enFile.industry,
 		services: [...enFile.services],
 		date: enFile.date,
+		updated: enFile.updated,
 		cardImage: picture(localeFile?.cardImage ?? enFile.cardImage),
 		coverImage: picture(localeFile?.coverImage ?? enFile.coverImage),
 		menuImage: picture(localeFile?.menuImage ?? enFile.menuImage),

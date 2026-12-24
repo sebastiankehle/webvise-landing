@@ -125,6 +125,13 @@ export default function proxy(request: NextRequest) {
 	}
 	preferEnglishOverGerman(request);
 	const response = intlMiddleware(request);
+	// next-intl drops the page number. The archive HTML supplies the correct alternates.
+	if (
+		(pathname === "/blog" || pathname === "/en/blog") &&
+		request.nextUrl.searchParams.has("page")
+	) {
+		response.headers.delete("link");
+	}
 	// Only a page load may change the locale cookie. The router's own fetches
 	// (prefetches, client navigations) can still be in flight when the reader
 	// switches language, and would undo the switch. Next hides its prefetch

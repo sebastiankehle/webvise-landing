@@ -118,7 +118,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
 	const caseStudyPages = getCaseStudies("en").flatMap((cs) =>
 		entriesForPath(`/case-studies/${cs.slug}`, {
-			lastModified: new Date(cs.date),
+			lastModified: new Date(cs.updated ?? cs.date),
 			changeFrequency: "monthly",
 			priority: 0.7,
 		})

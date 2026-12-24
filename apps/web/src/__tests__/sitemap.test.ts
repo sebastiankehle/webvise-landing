@@ -2,6 +2,7 @@ import { NextRequest } from "next/server";
 import { describe, expect, it, vi } from "vitest";
 
 import sitemap from "@/app/sitemap";
+import { getCaseStudies } from "@/data/case-studies";
 import proxy from "@/proxy";
 
 vi.mock("next-intl/middleware", () => ({
@@ -20,6 +21,22 @@ describe("sitemap", () => {
 	it("lists only www URLs", () => {
 		for (const entry of entries) {
 			expect(entry.url.startsWith("https://www.webvise.io")).toBe(true);
+		}
+	});
+
+	it("uses the latest case study revision in both languages", () => {
+		for (const locale of ["de", "en"]) {
+			const studies = getCaseStudies(locale);
+			expect(
+				studies.some((study) => study.updated && study.updated > study.date)
+			).toBe(true);
+			for (const study of studies) {
+				const path = `${locale === "en" ? "/en" : ""}/case-studies/${study.slug}`;
+				const entry = entries.find(({ url }) => new URL(url).pathname === path);
+				expect(new Date(entry?.lastModified ?? 0).getTime(), path).toBe(
+					Date.parse(study.updated ?? study.date)
+				);
+			}
 		}
 	});
 

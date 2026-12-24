@@ -71,3 +71,24 @@ test.describe("Crawler", () => {
 		expect(english).toContain('href="/impressum"');
 	});
 });
+
+for (const prefix of ["", "/en"]) {
+	test(`Blog pagination keeps its canonical and language links on ${prefix}/blog`, async ({
+		page,
+	}) => {
+		const response = await page.goto(`${prefix}/blog?page=2`);
+		const base = "https://www.webvise.io";
+		await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+			"href",
+			`${base}${prefix}/blog?page=2`,
+			{ timeout: 2000 }
+		);
+		for (const language of ["en", "de", "x-default"]) {
+			const target = `${base}${language === "en" ? "/en" : ""}/blog?page=2`;
+			await expect(
+				page.locator(`link[hreflang="${language}"]`)
+			).toHaveAttribute("href", target);
+		}
+		expect(response?.headers().link).not.toContain('/blog>; rel="alternate"');
+	});
+}

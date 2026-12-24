@@ -294,6 +294,7 @@ export default async function CaseStudyPage({
 				headline: cs.title,
 				description: cs.excerpt,
 				datePublished: cs.date,
+				dateModified: cs.updated ?? cs.date,
 				author: {
 					"@type": "Organization",
 					name: "webvise",
